@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
 app.use('/web', express.static(path.join(__dirname, 'web')));
@@ -21,6 +21,10 @@ app.get('/admin', (req, res) => {
   res.redirect('/admin/admin_prezzi.html');
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Milano Informa server listening on http://${HOST}:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Milano Informa server listening on http://${HOST}:${PORT}`);
+  });
+}
+
+export default app;
