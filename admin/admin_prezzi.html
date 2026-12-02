@@ -19,6 +19,14 @@
     th { background: #C8102E; color: #fff; }
     input[type="number"], select { padding: 0.4rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem; }
     input[type="number"] { width: 100px; text-align: right; font-weight: 700; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(25,28,32,0.78); align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
+    .modal { background: #fff; max-width: 420px; width: 100%; border-radius: 12px; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.28); border-top: 5px solid #C8102E; }
+    .modal h3 { margin: 0.5rem 0; color: #22252A; }
+    .badge-admin { background: #F3F4F6; color: #3A3D42; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; border-left: 3px solid #C8102E; display: inline-block; }
+    .form-field { margin-bottom: 0.85rem; }
+    .form-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .form-field input { width: 100%; box-sizing: border-box; padding: 0.6rem; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 0.9rem; }
+    .btn-logout { background: #C8102E; color: #fff; margin-left: 0.5rem; }
   </style>
 </head>
 <body>
@@ -29,10 +37,11 @@
     </div>
     <div>
       <button class="btn-back" onclick="window.location.href='../web/index.html'">Torna al Sito Pubblico</button>
+      <button id="btnLogout" class="btn-logout" style="display:none;" onclick="logoutAdmin()">Esci</button>
     </div>
   </header>
 
-  <div class="container">
+  <div id="adminContainer" class="container" style="display:none;">
     <div class="toolbar">
       <div>
         <strong>Catalogo Consulenze Milano (54 schede)</strong> — Modifica importi e livelli di consulenza, poi clicca su <em>Salva Modifiche Live</em>.
@@ -57,6 +66,29 @@
       </thead>
       <tbody id="adminTableBody"></tbody>
     </table>
+  </div>
+
+  <div id="adminLoginModal" class="modal-backdrop">
+    <div class="modal">
+      <span class="badge-admin">Area Riservata Admin</span>
+      <h3>Accesso Pannello Admin Prezzi</h3>
+      <p style="font-size:0.88rem; color:#5A5F66; margin:0 0 1rem;">Accesso protetto. Inserisci username e password per gestire il listino.</p>
+      <form onsubmit="submitAdminLogin(event)">
+        <div class="form-field">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" required autocomplete="username" placeholder="Inserisci username" />
+        </div>
+        <div class="form-field">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" required autocomplete="current-password" placeholder="Inserisci password" />
+        </div>
+        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.85rem; font-weight:600; margin-bottom:0.85rem;">Credenziali non valide. Controlla username e password.</p>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
+          <button type="button" class="btn-back" onclick="window.location.href='../web/index.html'">Torna al Sito</button>
+          <button type="submit" class="btn-export">Accedi</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -125,7 +157,41 @@
       alert('Tariffe ripristinate ai valori originali.');
     }
 
-    loadAdminTable();
+    function checkAdminAuth() {
+      if (sessionStorage.getItem('cosa_serve_admin_auth') === '1') {
+        document.getElementById('adminLoginModal').style.display = 'none';
+        document.getElementById('adminContainer').style.display = 'block';
+        document.getElementById('btnLogout').style.display = 'inline-block';
+        loadAdminTable();
+      } else {
+        document.getElementById('adminContainer').style.display = 'none';
+        document.getElementById('btnLogout').style.display = 'none';
+        document.getElementById('adminLoginModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('adminUser').focus(), 50);
+      }
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if (user === 'Andrea' && pass === 'Villa') {
+        sessionStorage.setItem('cosa_serve_admin_auth', '1');
+        document.getElementById('adminLoginError').style.display = 'none';
+        checkAdminAuth();
+      } else {
+        document.getElementById('adminLoginError').style.display = 'block';
+        document.getElementById('adminPass').value = '';
+        document.getElementById('adminPass').focus();
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('cosa_serve_admin_auth');
+      window.location.href = '../web/index.html';
+    }
+
+    checkAdminAuth();
   </script>
 </body>
 </html>

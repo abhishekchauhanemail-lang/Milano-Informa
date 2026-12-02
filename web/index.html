@@ -89,7 +89,7 @@
     <div class="nav-actions">
       <button id="btnCatalog" class="active" onclick="switchView('catalog')">Cosa devi fare? (54)</button>
       <button id="btnWizard" onclick="switchView('wizard')">Mappa Eventi Milano</button>
-      <button onclick="window.location.href='../admin/admin_prezzi.html'">Admin Prezzi</button>
+      <button onclick="openAdminLoginModal()">Admin Prezzi</button>
     </div>
   </header>
 
@@ -201,6 +201,32 @@
     </div>
   </div>
 
+  <div id="adminLoginModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminLoginModal()">
+    <div class="modal" style="max-width: 420px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge-portal">Area Riservata Admin</span>
+        <button type="button" onclick="closeAdminLoginModal()" style="border:none; background:none; font-size:1.3rem; cursor:pointer;">&times;</button>
+      </div>
+      <h3 style="margin-top:0.6rem;">Accesso Pannello Admin Prezzi</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem;">Inserisci le credenziali amministratore per accedere alla gestione del listino.</p>
+      <form onsubmit="submitAdminLogin(event)">
+        <div class="form-field">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" required autocomplete="username" placeholder="Inserisci username" />
+        </div>
+        <div class="form-field">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" required autocomplete="current-password" placeholder="Inserisci password" />
+        </div>
+        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.85rem; font-weight:600; margin-bottom:0.85rem;">Credenziali non valide. Controlla username e password.</p>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
+          <button type="button" class="btn-outline" onclick="closeAdminLoginModal()">Annulla</button>
+          <button type="submit" class="btn-primary">Accedi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer>
     <strong>cosa serve Milano</strong> (c ti S) — orientamento &amp; consulenza diretta. Servizio privato non affiliato al Comune di Milano.
   </footer>
@@ -301,6 +327,33 @@
       const contact = document.getElementById('cContact').value;
       alert(`Richiesta di Consulenza Diretta registrata su cosa serve Milano per ${activeItem.id}!\nContatto: ${contact}\nRiceverai riscontro mirato sulle tue esigenze.`);
       closeModal();
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('adminUser').value = '';
+      document.getElementById('adminPass').value = '';
+      document.getElementById('adminLoginError').style.display = 'none';
+      document.getElementById('adminLoginModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('adminUser').focus(), 50);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').style.display = 'none';
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if (user === 'Andrea' && pass === 'Villa') {
+        sessionStorage.setItem('cosa_serve_admin_auth', '1');
+        closeAdminLoginModal();
+        window.location.href = '../admin/admin_prezzi.html';
+      } else {
+        document.getElementById('adminLoginError').style.display = 'block';
+        document.getElementById('adminPass').value = '';
+        document.getElementById('adminPass').focus();
+      }
     }
 
     function switchView(view) {
