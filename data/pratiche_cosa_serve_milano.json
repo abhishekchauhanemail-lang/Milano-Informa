@@ -1,10 +1,20 @@
 {
   "app_metadata": {
-    "brand_name": "Milano Informa",
-    "previous_brand": "Milano Semplice",
-    "version": "2.0.0-handover",
+    "brand_name": "cosa serve Milano",
+    "parent_brand": "cosa serve (c ti S)",
+    "city": "Milano",
+    "payoff": "orientamento & consulenza diretta",
+    "brand_colors": {
+      "primary_red": "#C8102E",
+      "pure_white": "#FFFFFF",
+      "charcoal_gray": "#3A3D42",
+      "soft_gray_bg": "#A6A9AE",
+      "light_surface": "#E8E9EB"
+    },
+    "service_model": "2-Step Advisory: (1) Informazione strutturata generica per obiettivo -> (2) Attivazione contatto e consulenza diretta sui dettagli specifici del cliente (esclusa compilazione/invio diretto pratiche)",
+    "disclaimer": "cosa serve Milano è un servizio privato di informazione, orientamento e consulenza diretta. Non è affiliato al Comune di Milano e non effettua compilazione o protocollazione telematica delle istanze.",
+    "version": "1.0.0-cosa-serve-milano",
     "currency": "EUR",
-    "vat_note": "Tariffe amministratore configurabili al netto di IVA e diritti di segreteria comunali",
     "total_procedures": 54,
     "portals": [
       "Fascicolo del Cittadino & ANPR",
@@ -20,17 +30,17 @@
       "elixForms / Servizi CRM"
     ],
     "packages": {
-      "Guida Rapida": {
-        "description": "Scheda informativa dettagliata, checklist documenti e link diretto al portale comunale.",
-        "default_markup_pct": 0
+      "Scheda Informativa + Contatto": {
+        "description": "Accesso alla scheda strutturata generica + primo contatto di orientamento diretto sul caso specifico.",
+        "step": "Livello 1-2"
       },
-      "Guida + Verifica": {
-        "description": "Analisi preliminare dei requisiti, controllo documentale prima dell'invio telematico.",
-        "default_markup_pct": 0
+      "Analisi Mirata sul Caso": {
+        "description": "Esame dettagliato dei dati specifici del cliente (via, metratura, capienza, vincoli) con mappa operativa personalizzata.",
+        "step": "Livello 2"
       },
-      "Consulenza Completa": {
-        "description": "Gestione integrale della pratica, predisposizione elaborati/asseverazioni e invio tramite tecnico incaricato.",
-        "default_markup_pct": 0
+      "Orientamento Strategico Avanzato": {
+        "description": "Sessione dedicata per iter complessi (Conferenza dei Servizi, vincoli, controdeduzioni) con guida passo-passo per il cliente o il suo tecnico.",
+        "step": "Livello 3"
       }
     }
   },
@@ -45,8 +55,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "SCIA commerciale con verifica requisiti morali e professionali",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 150.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 150.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA commerciale con verifica requisiti morali e professionali.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-002",
@@ -58,8 +70,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Autorizzazione commerciale complessa con valutazioni urbanistiche e viabilistiche",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 450.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 450.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Autorizzazione commerciale complessa con valutazioni urbanistiche e viabilistiche.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-003",
@@ -71,8 +85,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Comunicazione o SCIA di variazione su portale SUAP",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 120.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 120.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione o SCIA di variazione su portale SUAP.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-004",
@@ -84,8 +100,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Include sorvegliabilità locali (DM 564/92), requisiti SAB e notifica ATS",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 350.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 350.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Include sorvegliabilità locali (DM 564/92), requisiti SAB e notifica ATS.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-005",
@@ -97,8 +115,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "SCIA temporanea collegata a manifestazione pubblica o privata",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 180.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 180.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA temporanea collegata a manifestazione pubblica o privata.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-006",
@@ -110,8 +130,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Registrazione Reg. CE 852/2004 per attività alimentari e non alimentari",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 150.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 150.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Registrazione Reg. CE 852/2004 per attività alimentari e non alimentari.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-007",
@@ -123,8 +145,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "SCIA con nomina responsabile tecnico abilitato e planimetrie",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 180.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 180.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA con nomina responsabile tecnico abilitato e planimetrie.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-008",
@@ -136,8 +160,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "SCIA ricettiva con assegnazione CIR/CIN e classificazione",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 200.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 200.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA ricettiva con assegnazione CIR/CIN e classificazione.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-009",
@@ -149,8 +175,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Istruttoria Questura / Commissione Vigilanza Locali Pubblico Spettacolo",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 400.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 400.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Istruttoria Questura / Commissione Vigilanza Locali Pubblico Spettacolo.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-010",
@@ -162,8 +190,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Comunicazione telematica al Settore Trasporti via SUAP",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 90.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 90.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione telematica al Settore Trasporti via SUAP.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-011",
@@ -175,8 +205,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Endoprocedimenti tecnici con asseverazioni di professionista antincendio/acustico",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 450.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 450.0,
+      "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Endoprocedimenti tecnici con asseverazioni di professionista antincendio/acustico.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-012",
@@ -188,8 +220,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Manutenzione straordinaria leggera senza opere strutturali; richiede tecnico asseveratore",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 250.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 250.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Manutenzione straordinaria leggera senza opere strutturali; richiede tecnico asseveratore.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-013",
@@ -201,8 +235,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Manutenzione straordinaria pesante, restauro, ristrutturazione edilizia",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 400.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 400.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Manutenzione straordinaria pesante, restauro, ristrutturazione edilizia.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-014",
@@ -214,8 +250,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Nuove costruzioni, ampliamenti, ristrutturazione urbanistica; calcolo oneri",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 600.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 600.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Nuove costruzioni, ampliamenti, ristrutturazione urbanistica; calcolo oneri.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-015",
@@ -227,8 +265,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Attestazione sicurezza, igiene, salubrità, risparmio energetico e conformità impianti",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 350.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 350.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Attestazione sicurezza, igiene, salubrità, risparmio energetico e conformità impianti.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-016",
@@ -240,8 +280,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Parere Commissione per il Paesaggio e Soprintendenza per immobili/aree vincolate",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 400.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 400.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Parere Commissione per il Paesaggio e Soprintendenza per immobili/aree vincolate.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-017",
@@ -253,8 +295,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Rilascio certificazione PGT vigente per atti notarili o verifiche preliminari",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 110.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 110.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS. Rilascio certificazione PGT vigente per atti notarili o verifiche preliminari.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-018",
@@ -266,8 +310,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Valutazione preventiva fattibilità progettuale presso gli uffici tecnici comunali",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 350.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 350.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Valutazione preventiva fattibilità progettuale presso gli uffici tecnici comunali.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-019",
@@ -279,8 +325,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Comunicazioni obbligatorie lungo il ciclo di vita del cantiere edilizio",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 160.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 160.0,
+      "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazioni obbligatorie lungo il ciclo di vita del cantiere edilizio.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-020",
@@ -292,8 +340,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS",
       "note": "Include elaborati grafici, fotoinserimenti, nulla osta Polizia Locale e calcolo CUP",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 350.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 350.0,
+      "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Include elaborati grafici, fotoinserimenti, nulla osta Polizia Locale e calcolo CUP.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-021",
@@ -305,8 +355,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Richiesta occupazione temporanea con planimetria ingombri e viabilità",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 180.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 180.0,
+      "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Richiesta occupazione temporanea con planimetria ingombri e viabilità.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-022",
@@ -318,8 +370,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Istruttoria tecnica ed estetica con bozzetti quotati, fotoinserimenti e calcolo canone",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 220.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 220.0,
+      "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Istruttoria tecnica ed estetica con bozzetti quotati, fotoinserimenti e calcolo canone.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-023",
@@ -331,8 +385,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Verifica distanza intersezioni (Codice della Strada) e rilascio cartello",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 170.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 170.0,
+      "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Verifica distanza intersezioni (Codice della Strada) e rilascio cartello.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-024",
@@ -344,8 +400,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Richiesta digitalizzazione fascicoli d'archivio (Cittadella degli Archivi / SUE)",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 130.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 130.0,
+      "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Richiesta digitalizzazione fascicoli d'archivio (Cittadella degli Archivi / SUE).",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-025",
@@ -357,8 +415,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Istanza semplificata con planimetria allestimenti e dichiarazione di conformità",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 220.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 220.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza semplificata con planimetria allestimenti e dichiarazione di conformità.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-026",
@@ -370,8 +430,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Compilazione istanze telematiche su modulistica dedicata elixForms",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 90.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 90.0,
+      "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Compilazione istanze telematiche su modulistica dedicata elixForms.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-027",
@@ -383,8 +445,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Istruttoria anagrafica online con allegazione titolo abitativo (rogito/contratto locazione)",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 60.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 60.0,
+      "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Istruttoria anagrafica online con allegazione titolo abitativo (rogito/contratto locazione).",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-028",
@@ -396,8 +460,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Scarico immediato gratuito (esente bollo per uso digitale) o con bollo virtuale",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 35.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 35.0,
+      "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (anagrafenazionale.interno.it) con SPID / CIE / CNS. Scarico immediato gratuito (esente bollo per uso digitale) o con bollo virtuale.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-029",
@@ -409,8 +475,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Gestione agenda appuntamenti e deposito istanze allo Stato Civile",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 50.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 50.0,
+      "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Gestione agenda appuntamenti e deposito istanze allo Stato Civile.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-030",
@@ -422,8 +490,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Consultazione posizione debitoria, avvisi PagoPA e prenotazione sportello ritiro atti",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 45.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 45.0,
+      "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Consultazione posizione debitoria, avvisi PagoPA e prenotazione sportello ritiro atti.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-031",
@@ -435,8 +505,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / Registrazione Portale",
       "note": "Gestione PIN/targa, calcolo ingressi gratuiti residenti e autorizzazioni veicoli servizio",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 45.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 45.0,
+      "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (myareac.it) con SPID / CIE / Registrazione Portale. Gestione PIN/targa, calcolo ingressi gratuiti residenti e autorizzazioni veicoli servizio.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-032",
@@ -448,8 +520,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / Registrazione Portale",
       "note": "Gestione pacchetto giornate di deroga annuali e collegamenti parcheggi interscambio",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 45.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 45.0,
+      "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (areab.atm.it) con SPID / CIE / Registrazione Portale. Gestione pacchetto giornate di deroga annuali e collegamenti parcheggi interscambio.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-033",
@@ -461,8 +535,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Abilitazione sosta negli ambiti territoriali e transito ZTL (Navigli, Sarpi, Quadrilatero)",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 60.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 60.0,
+      "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (servizicrm.comune.milano.it) con SPID / CIE / CNS. Abilitazione sosta negli ambiti territoriali e transito ZTL (Navigli, Sarpi, Quadrilatero).",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-034",
@@ -474,8 +550,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Abilitazione circolazione in Area B, Area C, ZTL e corsie preferenziali",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 40.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 40.0,
+      "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (servizicrm.comune.milano.it) con SPID / CIE / CNS. Abilitazione circolazione in Area B, Area C, ZTL e corsie preferenziali.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-035",
@@ -487,8 +565,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Dichiarazione obbligatoria entro 90 giorni dall'inizio/variazione occupazione",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 75.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 75.0,
+      "info_generica": "Accesso tramite Sportello Tributi Online (formshd2.comune.milano.it) con SPID / CIE / CNS. Dichiarazione obbligatoria entro 90 giorni dall'inizio/variazione occupazione.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-036",
@@ -500,8 +580,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Verifica aliquote delibera comunale, ravvedimento operoso e istanze in autotutela",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 110.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 110.0,
+      "info_generica": "Accesso tramite Sportello Tributi Online (comune.milano.it) con SPID / CIE / CNS. Verifica aliquote delibera comunale, ravvedimento operoso e istanze in autotutela.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-037",
@@ -513,8 +595,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Verifica avvisi di pagamento, rateizzazioni e regolarizzazione canone unico",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 120.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 120.0,
+      "info_generica": "Accesso tramite Sportello Tributi Online (comune.milano.it) con SPID / CIE / CNS. Verifica avvisi di pagamento, rateizzazioni e regolarizzazione canone unico.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-038",
@@ -526,8 +610,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE (o registrazione base)",
       "note": "Invio geolocalizzato con foto e monitoraggio stato presa in carico da parte del Comune",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 25.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 25.0,
+      "info_generica": "Accesso tramite Piattaforma Segnalazioni Città (comune.milano.it) con SPID / CIE (o registrazione base). Invio geolocalizzato con foto e monitoraggio stato presa in carico da parte del Comune.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-039",
@@ -539,8 +625,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / CNS",
       "note": "Domande in finestra temporale dedicata e richiesta agevolazioni tariffarie ISEE",
-      "pacchetto": "Guida Rapida",
-      "tariffa_base": 55.0
+      "pacchetto": "Scheda Informativa + Contatto",
+      "tariffa_base": 55.0,
+      "info_generica": "Accesso tramite Portale Scuola, Educazione e Sport (comune.milano.it) con SPID / CIE / CNS. Domande in finestra temporale dedicata e richiesta agevolazioni tariffarie ISEE.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-040",
@@ -552,8 +640,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Obbligatoria prima dell'inizio lavori per cantieri con più imprese o > 200 uomini-giorno",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 130.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 130.0,
+      "info_generica": "Accesso tramite GECA - Gestione Cantieri (RL/ATS) (previmpresa.servizirl.it/cantieri) con SPID / CIE / CNS. Obbligatoria prima dell'inizio lavori per cantieri con più imprese o > 200 uomini-giorno.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-041",
@@ -565,8 +655,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Istruttoria scavi su sede stradale/marciapiede, cronoprogramma, planimetrie georeferenziate e cauzione",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 380.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 380.0,
+      "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Istruttoria scavi su sede stradale/marciapiede, cronoprogramma, planimetrie georeferenziate e cauzione.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-042",
@@ -578,8 +670,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Comunicazione immediata intervento urgente su acquedotto, fognatura, gas, elettricità o fibra",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 220.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 220.0,
+      "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione immediata intervento urgente su acquedotto, fognatura, gas, elettricità o fibra.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-043",
@@ -591,8 +685,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Gestione ciclo di vita cantiere sottosuolo su piattaforma GeoWorks/GeoPost fino al collaudo finale",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 180.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 180.0,
+      "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Gestione ciclo di vita cantiere sottosuolo su piattaforma GeoWorks/GeoPost fino al collaudo finale.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-044",
@@ -604,8 +700,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Procedura ordinaria con convocazione Conferenza dei Servizi (Municipio, PL, Verde, Mobilità, AMSA)",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 550.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 550.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Procedura ordinaria con convocazione Conferenza dei Servizi (Municipio, PL, Verde, Mobilità, AMSA).",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-045",
@@ -617,8 +715,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS",
       "note": "Planimetria ingombri, calcolo Canone Unico Patrimoniale (CUP) ed eventuali esenzioni/riduzioni",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 320.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 320.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Planimetria ingombri, calcolo Canone Unico Patrimoniale (CUP) ed eventuali esenzioni/riduzioni.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-046",
@@ -630,8 +730,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Relazione tecnica gestione flussi, vie di esodo, varchi, steward, piano sanitario 118 e antincendio",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 450.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 450.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Relazione tecnica gestione flussi, vie di esodo, varchi, steward, piano sanitario 118 e antincendio.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-047",
@@ -643,8 +745,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS",
       "note": "Istanza Assessorati/Municipi per utilizzo logo istituzionale e riduzioni canone; accreditamento palinsesti",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 180.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 180.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza Assessorati/Municipi per utilizzo logo istituzionale e riduzioni canone; accreditamento palinsesti.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-048",
@@ -656,8 +760,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Relazione tecnica asseverata da professionista abilitato sull'agibilità delle strutture",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 280.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 280.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Relazione tecnica asseverata da professionista abilitato sull'agibilità delle strutture.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-049",
@@ -669,8 +775,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Sopralluogo e parere CVLPS per eventi oltre 200 persone, palchi/tribune complesse o oltre le 24:00",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 600.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 600.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Sopralluogo e parere CVLPS per eventi oltre 200 persone, palchi/tribune complesse o oltre le 24:00.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-050",
@@ -682,8 +790,10 @@
       "complessita": "Media",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Bozzetti grafici quotati, fotoinserimenti, nulla osta estetico/viabilistico e calcolo CUP",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 210.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 210.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Bozzetti grafici quotati, fotoinserimenti, nulla osta estetico/viabilistico e calcolo CUP.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-051",
@@ -695,8 +805,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Relazione previsionale redatta da Tecnico Competente in Acustica (TCAA) per concerti e diffusione sonora",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 340.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 340.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Relazione previsionale redatta da Tecnico Competente in Acustica (TCAA) per concerti e diffusione sonora.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-052",
@@ -708,8 +820,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS",
       "note": "Istanza Polizia Locale e Area Mobilità per cortei, gare podistiche, sfilate ed eventi su strada",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 290.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 290.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza Polizia Locale e Area Mobilità per cortei, gare podistiche, sfilate ed eventi su strada.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-053",
@@ -721,8 +835,10 @@
       "complessita": "Alta",
       "credenziali": "SPID / CIE / CNS + Firma Digitale",
       "note": "Autorizzazione paesaggistica/monumentale preventiva (es. Piazza Duomo, Castello Sforzesco, Arco della Pace)",
-      "pacchetto": "Consulenza Completa",
-      "tariffa_base": 390.0
+      "pacchetto": "Orientamento Strategico Avanzato",
+      "tariffa_base": 390.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Autorizzazione paesaggistica/monumentale preventiva (es. Piazza Duomo, Castello Sforzesco, Arco della Pace).",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     },
     {
       "id": "PRAT-054",
@@ -734,8 +850,10 @@
       "complessita": "Bassa",
       "credenziali": "SPID / CIE / Registrazione Portale",
       "note": "Preventivo e contrattualizzazione pulizia post-evento e fornitura energia su colonnine comunali",
-      "pacchetto": "Guida + Verifica",
-      "tariffa_base": 130.0
+      "pacchetto": "Analisi Mirata sul Caso",
+      "tariffa_base": 130.0,
+      "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (comune.milano.it) con SPID / CIE / Registrazione Portale. Preventivo e contrattualizzazione pulizia post-evento e fornitura energia su colonnine comunali.",
+      "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."
     }
   ]
 }

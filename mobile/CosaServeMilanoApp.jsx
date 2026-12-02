@@ -10,11 +10,11 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
-import catalogData from '../data/pratiche_milano_informa.json';
+import catalogData from '../data/pratiche_cosa_serve_milano.json';
 
 const PORTALS = ['Tutti', ...catalogData.app_metadata.portals];
 
-export default function MilanoInformaApp() {
+export default function CosaServeMilanoApp() {
   const [search, setSearch] = useState('');
   const [selectedPortal, setSelectedPortal] = useState('Tutti');
   const [selectedComplexity, setSelectedComplexity] = useState('Tutte');
@@ -33,27 +33,37 @@ export default function MilanoInformaApp() {
     });
   }, [search, selectedPortal, selectedComplexity]);
 
-  const handleRequest = (item) => {
+  const handleOpenStep1And2 = (item) => {
     Alert.alert(
-      'Milano Informa — Richiesta Pratica',
-      `${item.id}: ${item.titolo}\nPortale: ${item.portale}\nPacchetto: ${item.pacchetto} (€ ${item.tariffa_base.toFixed(2)})`,
-      [{ text: 'Annulla', style: 'cancel' }, { text: 'Procedi al Preventivo' }]
+      `Step 1: Info Generale (${item.id})`,
+      `${item.info_generica}\n\n---\nStep 2: Vuoi attivare il contatto diretto per ricevere informazioni mirate sui tuoi dettagli (${item.pacchetto}: € ${item.tariffa_base.toFixed(2)})?`,
+      [
+        { text: 'Chiudi', style: 'cancel' },
+        { text: 'Attiva Consulenza Diretta' },
+      ]
     );
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.brandTitle}>MILANO INFORMA</Text>
-        <Text style={styles.brandSubtitle}>
-          Guida alle pratiche del Comune di Milano • 54 Procedimenti
-        </Text>
+        <View style={styles.logoBadge}>
+          <Text style={styles.logoC}>c</Text>
+          <Text style={styles.logoTi}>ti</Text>
+          <Text style={styles.logoS}>S</Text>
+        </View>
+        <View>
+          <Text style={styles.brandTitle}>cosa serve Milano</Text>
+          <Text style={styles.brandSubtitle}>
+            orientamento &amp; consulenza diretta
+          </Text>
+        </View>
       </View>
 
       <View style={styles.searchBox}>
         <TextInput
           style={styles.searchInput}
-          placeholder="Cerca CILA, OSP, GeoWorks, Eventi, TARI..."
+          placeholder="Cosa devi fare a Milano? (dehors, evento, CILA...)"
           value={search}
           onChangeText={setSearch}
         />
@@ -121,7 +131,7 @@ export default function MilanoInformaApp() {
             <Text style={styles.cardTitle}>{item.titolo}</Text>
             <Text style={styles.cardNotes}>{item.note}</Text>
             <View style={styles.cardFooter}>
-              <View>
+              <View style={{ flex: 1, paddingRight: 8 }}>
                 <Text style={styles.pkgLabel}>{item.pacchetto}</Text>
                 <Text style={styles.priceText}>
                   € {item.tariffa_base.toFixed(2)}
@@ -129,9 +139,9 @@ export default function MilanoInformaApp() {
               </View>
               <TouchableOpacity
                 style={styles.ctaButton}
-                onPress={() => handleRequest(item)}
+                onPress={() => handleOpenStep1And2(item)}
               >
-                <Text style={styles.ctaText}>Seleziona</Text>
+                <Text style={styles.ctaText}>Info &amp; Consulenza</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -142,13 +152,35 @@ export default function MilanoInformaApp() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
-  header: { backgroundColor: '#1B365D', padding: 18 },
-  brandTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: '800' },
-  brandSubtitle: { color: '#CBD5E1', fontSize: 12, marginTop: 2 },
+  container: { flex: 1, backgroundColor: '#EBECEF' },
+  header: {
+    backgroundColor: '#3A3D42',
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: 3,
+    borderBottomColor: '#C8102E',
+  },
+  logoBadge: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    backgroundColor: '#A6A9AE',
+    borderWidth: 2,
+    borderColor: '#C8102E',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  logoC: { color: '#3A3D42', fontSize: 18, fontWeight: '800' },
+  logoTi: { color: '#FFFFFF', fontSize: 13, fontStyle: 'italic', marginHorizontal: 1 },
+  logoS: { color: '#C8102E', fontSize: 18, fontWeight: '800' },
+  brandTitle: { color: '#FFFFFF', fontSize: 19, fontWeight: '700' },
+  brandSubtitle: { color: '#E2E4E8', fontSize: 12, marginTop: 1 },
   searchBox: { padding: 12, backgroundColor: '#FFFFFF' },
   searchInput: {
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#F3F4F6',
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -156,14 +188,14 @@ const styles = StyleSheet.create({
   },
   filterSection: { paddingVertical: 8, paddingHorizontal: 12 },
   chip: {
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#D5D8DD',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
     marginRight: 8,
   },
-  chipActive: { backgroundColor: '#1B365D' },
-  chipText: { fontSize: 12, color: '#334155', fontWeight: '600' },
+  chipActive: { backgroundColor: '#C8102E' },
+  chipText: { fontSize: 12, color: '#22252A', fontWeight: '600' },
   chipTextActive: { color: '#FFFFFF' },
   complexityRow: {
     flexDirection: 'row',
@@ -172,8 +204,8 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   compTab: { paddingVertical: 5, paddingHorizontal: 10, borderRadius: 6 },
-  compTabActive: { backgroundColor: '#D97706' },
-  compTabText: { fontSize: 12, color: '#475569', fontWeight: '600' },
+  compTabActive: { backgroundColor: '#3A3D42' },
+  compTabText: { fontSize: 12, color: '#3A3D42', fontWeight: '600' },
   compTabTextActive: { color: '#FFFFFF' },
   listContent: { padding: 12 },
   card: {
@@ -182,33 +214,35 @@ const styles = StyleSheet.create({
     padding: 14,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#D5D8DD',
+    borderTopWidth: 3,
+    borderTopColor: '#C8102E',
   },
   cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 6,
   },
-  portalTag: { fontSize: 11, fontWeight: '700', color: '#2C5282' },
-  complexityTag: { fontSize: 11, fontWeight: '700', color: '#92400E' },
-  areaText: { fontSize: 11, color: '#64748B', marginBottom: 4 },
-  cardTitle: { fontSize: 15, fontWeight: '700', color: '#1B365D', marginBottom: 6 },
-  cardNotes: { fontSize: 13, color: '#334155', marginBottom: 10 },
+  portalTag: { fontSize: 11, fontWeight: '700', color: '#3A3D42' },
+  complexityTag: { fontSize: 11, fontWeight: '700', color: '#C8102E' },
+  areaText: { fontSize: 11, color: '#C8102E', fontWeight: '700', marginBottom: 4 },
+  cardTitle: { fontSize: 15, fontWeight: '700', color: '#22252A', marginBottom: 6 },
+  cardNotes: { fontSize: 13, color: '#374151', marginBottom: 10 },
   cardFooter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: '#F3F4F6',
     paddingTop: 10,
   },
-  pkgLabel: { fontSize: 11, color: '#64748B' },
-  priceText: { fontSize: 16, fontWeight: '800', color: '#1B365D' },
+  pkgLabel: { fontSize: 11, color: '#5A5F66' },
+  priceText: { fontSize: 16, fontWeight: '800', color: '#22252A' },
   ctaButton: {
-    backgroundColor: '#1B365D',
-    paddingHorizontal: 14,
+    backgroundColor: '#C8102E',
+    paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 6,
   },
-  ctaText: { color: '#FFFFFF', fontWeight: '700', fontSize: 13 },
+  ctaText: { color: '#FFFFFF', fontWeight: '700', fontSize: 12 },
 });

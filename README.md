@@ -1,36 +1,16 @@
-# MILANO INFORMA — Pacchetto Tecnico di Passaggio Consegne (Handover)
+# cosa serve Milano (c ti S) — Pacchetto Tecnico Completo
 
-Questo pacchetto contiene tutti i file di codice, la base dati completa delle **54 pratiche del Comune di Milano** (incluse le verticali **GeoWorks / GeoPost Sottosuolo** e **SUEV / SUAP Eventi e Manifestazioni**), il pannello amministratore per il controllo autonomo dei prezzi e i componenti Web & Mobile aggiornati dal precedente brand *Milano Semplice* a **Milano Informa**.
+Brand definitivo: **cosa serve Milano** — *orientamento & consulenza diretta*
+Architettura scalabile per replicare il format su tutti i capoluoghi di regione italiani (Torino, Bologna, Roma, Napoli, ecc.) mantenendo il monogramma centrale **c ti S** e personalizzando città, stemma e colori locali.
 
----
+## Modello Operativo (2-Step)
+1. **Step 1 (Gratuito — Orientamento Strutturato):** L'utente seleziona cosa deve fare a Milano e consulta la scheda informativa generica con portale comunale di riferimento, credenziali e requisiti di base.
+2. **Step 2 (A Pagamento — Contatto & Consulenza Diretta):** L'utente inserisce i dettagli specifici del proprio caso (via, metratura, capienza, vincoli, date) e attiva il contatto diretto per ricevere una consulenza mirata personalizzata (esclusa la compilazione/invio telematico delle istanze).
 
-## Struttura del Pacchetto (`Milano_Informa_Handover_Codice.zip`)
-
-1. **`/data/pratiche_milano_informa.json`**
-   - Database master in formato JSON pronto per l'importazione su PostgreSQL / Firebase / Supabase o consumo diretto via API REST.
-   - Contiene tutte le 54 pratiche (`PRAT-001` -> `PRAT-054`) mappate per portale comunale, URL istituzionale, area tematica, categoria utente target, livello di complessità (`Bassa`, `Media`, `Alta`), credenziali richieste, pacchetto servizio e tariffa base.
-2. **`/data/config_prezzi.json`**
-   - Configurazione iniziale del motore prezzi amministratore (sconto bundle eventi 15%, supplemento urgenza 25%, stato attivazione singole voci).
-3. **`/web/index.html`**
-   - Applicazione Web completa di **Milano Informa** (HTML5 + CSS3 + Vanilla JS senza dipendenze esterne, apribile subito in browser).
-   - Include:
-     - Ricerca full-text e filtri combinati per **Portale (11)**, **Categoria Utente** e **Livello di Complessità**.
-     - **Configuratore Eventi Milano (Wizard):** calcola automaticamente le pratiche obbligatorie (SUEV, OSP, Safety & Security, CVLPS, Somministrazione, Acustica, Viabilità Polizia Locale, Soprintendenza, AMSA/A2A) e applica lo sconto bundle del 15%.
-     - Sincronizzazione live con le tariffe modificate dal Pannello Admin (`localStorage`).
-4. **`/admin/admin_prezzi.html`**
-   - Pannello di controllo amministratore per modificare in autonomia prezzi, pacchetti (`Guida Rapida`, `Guida + Verifica`, `Consulenza Completa`) ed esportare il listino aggiornato in JSON per il backend.
-5. **`/mobile/MilanoInformaApp.jsx`**
-   - Componente schermata principale per app **React Native / Expo** (iOS & Android) collegato direttamente al catalogo JSON di **Milano Informa**, con filtri orizzontali per portale, tab complessità e flusso richiesta preventivo.
-6. **`/docs/milano_informa_catalogo_pratiche-v3.xlsx`**
-   - Foglio di calcolo master con le 54 pratiche, formattazione condizionale, menu a tendina e scheda *Dashboard & Architettura* con grafici e riepiloghi analitici.
-
----
-
-## Indicazioni per l'Ingegnere Informatico
-
-- **Rebranding completo:** Tutti i riferimenti a *Milano Semplice* sono stati sostituiti con **Milano Informa** (palette istituzionale Navy `#1B365D` / Slate `#2C5282` / Accento Ambra `#D97706`).
-- **Single Source of Truth:** Collegare sia il frontend Web sia l'app Mobile all'endpoint API alimentato da `pratiche_milano_informa.json` e `config_prezzi.json` affinché ogni variazione effettuata dall'amministratore nel pannello prezzi si rifletta istantaneamente su entrambe le piattaforme.
-- **Sviluppi successivi consigliati:**
-  1. Collegamento del pannello `/admin/admin_prezzi.html` a un backend autenticato (es. Supabase / Node.js + PostgreSQL).
-  2. Integrazione gateway di pagamento (Stripe / PagoPA / bonifico) al termine del flusso *Richiedi Pratica* e del *Configuratore Eventi*.
-  3. Caricamento documentale lato cliente per le pratiche con pacchetto *Guida + Verifica* e *Consulenza Completa*.
+## Contenuto dell'Archivio (`Cosa_Serve_Milano_Handover_Codice.zip`)
+- `assets/logo_cosa_serve_milano.jpg`: Logo ufficiale definitivo con monogramma **c ti S**, scudo di Milano, sfondo grigio chiaro arrotondato e payoff *orientamento & consulenza diretta*.
+- `web/index.html`: Interfaccia Web responsive con palette Milano (rosso `#C8102E`, bianco, grigio antracite `#3A3D42` e grigio morbido `#A6A9AE`), 54 schede filtrabili per obiettivo, finestra modale a 2 step e Mappa Eventi Milano.
+- `admin/admin_prezzi.html`: Pannello Amministratore per modificare autonomamente prezzi e livelli di consulenza.
+- `mobile/CosaServeMilanoApp.jsx`: Schermata React Native / Expo con badge monogramma **c ti S** e catalogo sincronizzato.
+- `data/pratiche_cosa_serve_milano.json` e `data/config_prezzi.json`: Database master con le 54 schede e regole tariffarie.
+- `docs/cosa_serve_milano_catalogo_pratiche.xlsx`: Foglio Excel master con catalogo completo, formattazione condizionale e menu a tendina.
