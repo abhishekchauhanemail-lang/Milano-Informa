@@ -1,0 +1,280 @@
+{
+  "admin_controls": {
+    "allow_custom_discounts": true,
+    "show_municipal_fees_separately": true,
+    "urgency_surcharge_pct": 25,
+    "event_bundle_discount_pct": 15
+  },
+  "tariffe_override": {
+    "PRAT-001": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 150.0,
+      "attivo": true
+    },
+    "PRAT-002": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 450.0,
+      "attivo": true
+    },
+    "PRAT-003": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 120.0,
+      "attivo": true
+    },
+    "PRAT-004": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 350.0,
+      "attivo": true
+    },
+    "PRAT-005": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 180.0,
+      "attivo": true
+    },
+    "PRAT-006": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 150.0,
+      "attivo": true
+    },
+    "PRAT-007": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 180.0,
+      "attivo": true
+    },
+    "PRAT-008": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 200.0,
+      "attivo": true
+    },
+    "PRAT-009": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 400.0,
+      "attivo": true
+    },
+    "PRAT-010": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 90.0,
+      "attivo": true
+    },
+    "PRAT-011": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 450.0,
+      "attivo": true
+    },
+    "PRAT-012": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 250.0,
+      "attivo": true
+    },
+    "PRAT-013": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 400.0,
+      "attivo": true
+    },
+    "PRAT-014": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 600.0,
+      "attivo": true
+    },
+    "PRAT-015": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 350.0,
+      "attivo": true
+    },
+    "PRAT-016": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 400.0,
+      "attivo": true
+    },
+    "PRAT-017": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 110.0,
+      "attivo": true
+    },
+    "PRAT-018": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 350.0,
+      "attivo": true
+    },
+    "PRAT-019": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 160.0,
+      "attivo": true
+    },
+    "PRAT-020": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 350.0,
+      "attivo": true
+    },
+    "PRAT-021": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 180.0,
+      "attivo": true
+    },
+    "PRAT-022": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 220.0,
+      "attivo": true
+    },
+    "PRAT-023": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 170.0,
+      "attivo": true
+    },
+    "PRAT-024": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 130.0,
+      "attivo": true
+    },
+    "PRAT-025": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 220.0,
+      "attivo": true
+    },
+    "PRAT-026": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 90.0,
+      "attivo": true
+    },
+    "PRAT-027": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 60.0,
+      "attivo": true
+    },
+    "PRAT-028": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 35.0,
+      "attivo": true
+    },
+    "PRAT-029": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 50.0,
+      "attivo": true
+    },
+    "PRAT-030": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 45.0,
+      "attivo": true
+    },
+    "PRAT-031": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 45.0,
+      "attivo": true
+    },
+    "PRAT-032": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 45.0,
+      "attivo": true
+    },
+    "PRAT-033": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 60.0,
+      "attivo": true
+    },
+    "PRAT-034": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 40.0,
+      "attivo": true
+    },
+    "PRAT-035": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 75.0,
+      "attivo": true
+    },
+    "PRAT-036": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 110.0,
+      "attivo": true
+    },
+    "PRAT-037": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 120.0,
+      "attivo": true
+    },
+    "PRAT-038": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 25.0,
+      "attivo": true
+    },
+    "PRAT-039": {
+      "pacchetto": "Guida Rapida",
+      "prezzo_eur": 55.0,
+      "attivo": true
+    },
+    "PRAT-040": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 130.0,
+      "attivo": true
+    },
+    "PRAT-041": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 380.0,
+      "attivo": true
+    },
+    "PRAT-042": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 220.0,
+      "attivo": true
+    },
+    "PRAT-043": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 180.0,
+      "attivo": true
+    },
+    "PRAT-044": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 550.0,
+      "attivo": true
+    },
+    "PRAT-045": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 320.0,
+      "attivo": true
+    },
+    "PRAT-046": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 450.0,
+      "attivo": true
+    },
+    "PRAT-047": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 180.0,
+      "attivo": true
+    },
+    "PRAT-048": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 280.0,
+      "attivo": true
+    },
+    "PRAT-049": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 600.0,
+      "attivo": true
+    },
+    "PRAT-050": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 210.0,
+      "attivo": true
+    },
+    "PRAT-051": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 340.0,
+      "attivo": true
+    },
+    "PRAT-052": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 290.0,
+      "attivo": true
+    },
+    "PRAT-053": {
+      "pacchetto": "Consulenza Completa",
+      "prezzo_eur": 390.0,
+      "attivo": true
+    },
+    "PRAT-054": {
+      "pacchetto": "Guida + Verifica",
+      "prezzo_eur": 130.0,
+      "attivo": true
+    }
+  }
+}

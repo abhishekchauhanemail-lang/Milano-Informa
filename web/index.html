@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milano Informa — Portale Pratiche e Consulenza Comune di Milano</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-light: #2C5282;
+      --accent: #D97706;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--navy); color: #fff; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .brand h1 { font-size: 1.5rem; letter-spacing: -0.5px; }
+    .brand span { font-size: 0.85rem; opacity: 0.85; }
+    .nav-actions button { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; margin-left: 0.5rem; }
+    .nav-actions button.active, .nav-actions button:hover { background: var(--accent); border-color: var(--accent); }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: #fff; padding: 2.5rem 2rem; text-align: center; }
+    .hero h2 { font-size: 1.9rem; margin-bottom: 0.5rem; }
+    .hero p { max-width: 720px; margin: 0 auto 1.5rem; opacity: 0.9; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; background: var(--card); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .filters input, .filters select { width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+    .stats-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; gap: 0.5rem; }
+    .badge-portal { background: #EFF6FF; color: var(--navy-light); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; }
+    .badge-comp { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
+    .comp-Bassa { background: #DCFCE7; color: #166534; }
+    .comp-Media { background: #FEF3C7; color: #92400E; }
+    .comp-Alta { background: #FEE2E2; color: #991B1B; }
+    .card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .card .area { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.88rem; color: #334155; margin-bottom: 0.9rem; }
+    .meta { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.75rem; margin-bottom: 0.9rem; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; background: #F8FAFC; padding: 0.75rem; border-radius: 8px; }
+    .price-box span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .price-box strong { font-size: 1.15rem; color: var(--navy); }
+    .btn-primary { background: var(--navy); color: #fff; border: none; padding: 0.55rem 0.95rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .btn-primary:hover { background: var(--navy-light); }
+    /* Event Wizard Section */
+    .wizard-panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+    .wizard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .wizard-grid label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .wizard-grid select { width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); }
+    .bundle-summary { background: #EFF6FF; border-left: 4px solid var(--navy); padding: 1.25rem; border-radius: 6px; margin-top: 1.25rem; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>MILANO INFORMA</h1>
+      <span>Orientamento, Pratiche e Consulenza Tecnico-Amministrativa su Milano</span>
+    </div>
+    <div class="nav-actions">
+      <button id="btnCatalog" class="active" onclick="switchView('catalog')">Catalogo Pratiche (54)</button>
+      <button id="btnWizard" onclick="switchView('wizard')">Configuratore Eventi Milano</button>
+      <button onclick="window.location.href='../admin/admin_prezzi.html'">Pannello Admin Prezzi</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Tutte le pratiche del Comune di Milano, spiegate e gestite senza errori</h2>
+    <p>Dallo Sportello Unico (SUAP / SUE) al sottosuolo su GeoWorks/GeoPost, fino ai grandi eventi e alla mobilità Area B/C: individua subito il portale corretto, i requisiti e la tariffa trasparente.</p>
+  </section>
+
+  <div class="container">
+    <!-- VIEW 1: CATALOGO -->
+    <div id="catalogView">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Cerca pratica (es. CILA, dehors, GeoWorks, CVLPS, TARI...)" oninput="renderCatalog()" />
+        <select id="portalFilter" onchange="renderCatalog()">
+          <option value="">Tutti i Portali Comunali (11)</option>
+        </select>
+        <select id="targetFilter" onchange="renderCatalog()">
+          <option value="">Tutte le Categorie Utente</option>
+          <option value="Cittadini">Cittadini e Famiglie</option>
+          <option value="Imprese">Imprese e Commercianti</option>
+          <option value="Tecnici">Tecnici e Professionisti</option>
+          <option value="Organizzatori Eventi">Organizzatori Eventi e Associazioni</option>
+        </select>
+        <select id="compFilter" onchange="renderCatalog()">
+          <option value="">Tutti i Livelli di Complessità</option>
+          <option value="Bassa">Complessità Bassa</option>
+          <option value="Media">Complessità Media</option>
+          <option value="Alta">Complessità Alta</option>
+        </select>
+      </div>
+
+      <div class="stats-bar">
+        <span id="resultsCount">Caricamento pratiche...</span>
+        <span>Prezzi aggiornati in tempo reale dal Pannello Amministratore</span>
+      </div>
+
+      <div id="cardsGrid" class="grid"></div>
+    </div>
+
+    <!-- VIEW 2: CONFIGURATORE EVENTI -->
+    <div id="wizardView" class="wizard-panel">
+      <h2 style="color:var(--navy); margin-bottom:0.5rem;">Configuratore Pratiche Eventi & Manifestazioni (SUEV / SUAP)</h2>
+      <p style="color:var(--muted);">Seleziona le caratteristiche dell'evento a Milano per calcolare automaticamente l'elenco delle pratiche obbligatorie e il preventivo pacchetto (-15% sconto bundle).</p>
+      <div class="wizard-grid">
+        <div>
+          <label>Luogo dell'evento</label>
+          <select id="evLocation" onchange="runEventWizard()">
+            <option value="privato">Spazio privato interno</option>
+            <option value="suolo">Suolo pubblico / Piazza / Parco</option>
+            <option value="vincolato">Area o edificio vincolato (es. Duomo, Castello, Arco Pace)</option>
+          </select>
+        </div>
+        <div>
+          <label>Capienza prevista</label>
+          <select id="evCapacity" onchange="runEventWizard()">
+            <option value="under200">Fino a 200 partecipanti (entro ore 24:00)</option>
+            <option value="over200">Oltre 200 partecipanti o oltre le 24:00</option>
+          </select>
+        </div>
+        <div>
+          <label>Somministrazione Food & Beverage</label>
+          <select id="evFood" onchange="runEventWizard()">
+            <option value="no">Nessuna somministrazione</option>
+            <option value="si">Sì (catering, food truck, bar temporaneo)</option>
+          </select>
+        </div>
+        <div>
+          <label>Musica / Impianti Audio e Viabilità</label>
+          <select id="evExtra" onchange="runEventWizard()">
+            <option value="none">Solo sottofondo / Nessuna chiusura strada</option>
+            <option value="audio">Musica dal vivo / DJ set (Impatto acustico)</option>
+            <option value="strada">Chiusura strada / Deviazione traffico + Audio</option>
+          </select>
+        </div>
+      </div>
+      <div id="wizardOutput" class="bundle-summary"></div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 <strong>Milano Informa</strong> — Piattaforma digitale di orientamento e consulenza amministrativa. Tutti i diritti riservati.
+  </footer>
+
+  <script>
+    const DEFAULT_PRATICHE = [{"id": "PRAT-001", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Apertura / Subingresso esercizio di vicinato", "target": "Imprese / Commercianti", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA commerciale con verifica requisiti morali e professionali", "pacchetto": "Guida + Verifica", "tariffa_base": 150.0}, {"id": "PRAT-002", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Apertura / Variazione media o grande struttura di vendita", "target": "Imprese / Commercianti", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Autorizzazione commerciale complessa con valutazioni urbanistiche e viabilistiche", "pacchetto": "Consulenza Completa", "tariffa_base": 450.0}, {"id": "PRAT-003", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Trasferimento sede, ampliamento/riduzione superficie o cessazione", "target": "Imprese / Commercianti", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione o SCIA di variazione su portale SUAP", "pacchetto": "Guida + Verifica", "tariffa_base": 120.0}, {"id": "PRAT-004", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Somministrazione Alimenti e Bevande", "titolo": "SCIA avvio / subingresso bar, ristoranti e pubblici esercizi", "target": "Imprese / Ristoratori", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Include sorvegliabilità locali (DM 564/92), requisiti SAB e notifica ATS", "pacchetto": "Consulenza Completa", "tariffa_base": 350.0}, {"id": "PRAT-005", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Somministrazione Temporanea", "titolo": "SCIA somministrazione temporanea di alimenti e bevande, food truck e degustazioni in eventi", "target": "Organizzatori Eventi / Imprese / Associazioni", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA temporanea collegata a manifestazione pubblica o privata", "pacchetto": "Guida + Verifica", "tariffa_base": 180.0}, {"id": "PRAT-006", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Sanità e Igiene (ATS)", "titolo": "Notifica Sanitaria ATS (ex DIA sanitaria) e aggiornamenti", "target": "Imprese / Ristoratori / Artigiani", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Registrazione Reg. CE 852/2004 per attività alimentari e non alimentari", "pacchetto": "Guida + Verifica", "tariffa_base": 150.0}, {"id": "PRAT-007", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Artigianato e Servizi alla Persona", "titolo": "Avvio / Subingresso acconciatori, estetisti, lavanderie, panificatori", "target": "Imprese / Artigiani", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA con nomina responsabile tecnico abilitato e planimetrie", "pacchetto": "Guida + Verifica", "tariffa_base": 180.0}, {"id": "PRAT-008", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Strutture Ricettive", "titolo": "Avvio / Variazione alberghi, B&B, case vacanza, locazioni turistiche", "target": "Imprese / Privati Proprietari", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA ricettiva con assegnazione CIR/CIN e classificazione", "pacchetto": "Guida + Verifica", "tariffa_base": 200.0}, {"id": "PRAT-009", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Polizia Amministrativa (TULPS)", "titolo": "Licenze spettacoli/intrattenimenti, sale giochi, apparecchi art. 110 TULPS", "target": "Imprese / Organizzatori Eventi", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Istruttoria Questura / Commissione Vigilanza Locali Pubblico Spettacolo", "pacchetto": "Consulenza Completa", "tariffa_base": 400.0}, {"id": "PRAT-010", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Trasporto Pubblico Non di Linea", "titolo": "Taxi e NCC: seconde guide, collaborazione familiare, sostituzioni", "target": "Titolari Licenze Taxi / NCC", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione telematica al Settore Trasporti via SUAP", "pacchetto": "Guida Rapida", "tariffa_base": 90.0}, {"id": "PRAT-011", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Prevenzione Incendi e Ambiente", "titolo": "SCIA Antincendio VV.F., AUA (Autorizzazione Unica Ambientale), Impatto Acustico", "target": "Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Endoprocedimenti tecnici con asseverazioni di professionista antincendio/acustico", "pacchetto": "Consulenza Completa", "tariffa_base": 450.0}, {"id": "PRAT-012", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Minori", "titolo": "CILA (Comunicazione Inizio Lavori Asseverata) ordinaria e Superbonus", "target": "Privati / Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Manutenzione straordinaria leggera senza opere strutturali; richiede tecnico asseveratore", "pacchetto": "Consulenza Completa", "tariffa_base": 250.0}, {"id": "PRAT-013", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Ordinari", "titolo": "SCIA Edilizia (art. 22 DPR 380/01) e SCIA alternativa al PdC (art. 23)", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Manutenzione straordinaria pesante, restauro, ristrutturazione edilizia", "pacchetto": "Consulenza Completa", "tariffa_base": 400.0}, {"id": "PRAT-014", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Maggiori", "titolo": "Permesso di Costruire (PdC) e Varianti essenziali", "target": "Imprese / Sviluppatori / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Nuove costruzioni, ampliamenti, ristrutturazione urbanistica; calcolo oneri", "pacchetto": "Consulenza Completa", "tariffa_base": 600.0}, {"id": "PRAT-015", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Agibilità e Collaudi", "titolo": "Segnalazione Certificata di Agibilità (SCA) totale o parziale", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Attestazione sicurezza, igiene, salubrità, risparmio energetico e conformità impianti", "pacchetto": "Consulenza Completa", "tariffa_base": 350.0}, {"id": "PRAT-016", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Tutela Paesaggistica", "titolo": "Autorizzazione Paesaggistica ordinaria/semplificata ed Esame Impatto Paesistico", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Parere Commissione per il Paesaggio e Soprintendenza per immobili/aree vincolate", "pacchetto": "Consulenza Completa", "tariffa_base": 400.0}, {"id": "PRAT-017", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Certificazioni Urbanistiche", "titolo": "Certificato di Destinazione Urbanistica (CDU) e Certificato Urbanistico (CU)", "target": "Privati / Notai / Tecnici", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Rilascio certificazione PGT vigente per atti notarili o verifiche preliminari", "pacchetto": "Guida + Verifica", "tariffa_base": 110.0}, {"id": "PRAT-018", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Istruttorie e Pareri", "titolo": "Istruttoria preliminare facoltativa (art. 40 R.E.) e Parere preliminare (art. 55 R.E.)", "target": "Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Valutazione preventiva fattibilità progettuale presso gli uffici tecnici comunali", "pacchetto": "Consulenza Completa", "tariffa_base": 350.0}, {"id": "PRAT-019", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Adempimenti di Cantiere", "titolo": "Inizio/Fine lavori, Proroghe, Deposito Sismica/CA, Fognatura, Ascensori, Svincolo polizze", "target": "Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazioni obbligatorie lungo il ciclo di vita del cantiere edilizio", "pacchetto": "Guida + Verifica", "tariffa_base": 160.0}, {"id": "PRAT-020", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Occupazione Suolo Pubblico (OSP)", "titolo": "Concessione OSP temporanea o permanente per dehors, tavolini e pedane", "target": "Imprese / Bar e Ristoranti", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Include elaborati grafici, fotoinserimenti, nulla osta Polizia Locale e calcolo CUP", "pacchetto": "Consulenza Completa", "tariffa_base": 350.0}, {"id": "PRAT-021", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Occupazione Suolo Pubblico (OSP)", "titolo": "Concessione OSP per ponteggi, cantieri edili, traslochi e riprese", "target": "Imprese / Privati / Produzioni", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Richiesta occupazione temporanea con planimetria ingombri e viabilità", "pacchetto": "Guida + Verifica", "tariffa_base": 180.0}, {"id": "PRAT-022", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Esposizione Pubblicitaria", "titolo": "Autorizzazione insegne d'esercizio, targhe, vetrofanie, cartelli e tende parasole", "target": "Imprese / Commercianti", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istruttoria tecnica ed estetica con bozzetti quotati, fotoinserimenti e calcolo canone", "pacchetto": "Consulenza Completa", "tariffa_base": 220.0}, {"id": "PRAT-023", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Viabilità Privata e Civici", "titolo": "Nuovo passo carrabile, modifica, voltura, cessazione e numerazione civica", "target": "Privati / Condomini / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica distanza intersezioni (Codice della Strada) e rilascio cartello", "pacchetto": "Guida + Verifica", "tariffa_base": 170.0}, {"id": "PRAT-024", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Accesso agli Atti", "titolo": "Visura atti di fabbrica, pratiche edilizie, cementi armati e accesso documentale", "target": "Privati / Tecnici / Avvocati", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Richiesta digitalizzazione fascicoli d'archivio (Cittadella degli Archivi / SUE)", "pacchetto": "Guida + Verifica", "tariffa_base": 130.0}, {"id": "PRAT-025", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Manifestazioni Semplificate", "titolo": "Manifestazione temporanea su suolo pubblico (fino a 200 partecipanti / 1 giorno)", "target": "Organizzatori Eventi / Associazioni / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istanza semplificata con planimetria allestimenti e dichiarazione di conformità", "pacchetto": "Guida + Verifica", "tariffa_base": 220.0}, {"id": "PRAT-026", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Energia, Bandi e Associazioni", "titolo": "Dichiarazioni impianti termici, bandi efficienza energetica, Albo Associazioni", "target": "Privati / Condomini / Associazioni", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Compilazione istanze telematiche su modulistica dedicata elixForms", "pacchetto": "Guida Rapida", "tariffa_base": 90.0}, {"id": "PRAT-027", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Anagrafe e Residenza", "titolo": "Cambio di residenza (da altro Comune/estero), cambio indirizzo interno, convivenza di fatto", "target": "Cittadini / Famiglie", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Istruttoria anagrafica online con allegazione titolo abitativo (rogito/contratto locazione)", "pacchetto": "Guida Rapida", "tariffa_base": 60.0}, {"id": "PRAT-028", "portale": "Fascicolo del Cittadino & ANPR", "url": "anagrafenazionale.interno.it", "area": "Certificati Anagrafici", "titolo": "Rilascio certificati di residenza, stato di famiglia, nascita, matrimonio, cittadinanza", "target": "Cittadini", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Scarico immediato gratuito (esente bollo per uso digitale) o con bollo virtuale", "pacchetto": "Guida Rapida", "tariffa_base": 35.0}, {"id": "PRAT-029", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Stato Civile e Documenti", "titolo": "Prenotazione CIE, pubblicazioni matrimonio, unioni civili, divorzi consensuali, DAT", "target": "Cittadini", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Gestione agenda appuntamenti e deposito istanze allo Stato Civile", "pacchetto": "Guida Rapida", "tariffa_base": 50.0}, {"id": "PRAT-030", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Casa Comunale e Pagamenti", "titolo": "Prenotazione ritiro atti notificati alla Casa Comunale, pagamento multe e PagoPA", "target": "Cittadini / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Consultazione posizione debitoria, avvisi PagoPA e prenotazione sportello ritiro atti", "pacchetto": "Guida Rapida", "tariffa_base": 45.0}, {"id": "PRAT-031", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "myareac.it", "area": "Area C", "titolo": "Registrazione targa, attivazione ticket, pacchetti residenti/equiparati e deroghe", "target": "Cittadini / Imprese / Flotte", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Gestione PIN/targa, calcolo ingressi gratuiti residenti e autorizzazioni veicoli servizio", "pacchetto": "Guida Rapida", "tariffa_base": 45.0}, {"id": "PRAT-032", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "areab.atm.it", "area": "Area B", "titolo": "Verifica classe ambientale, registrazione targa, attivazione deroghe e Move-In", "target": "Cittadini / Imprese / Pendolari", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Gestione pacchetto giornate di deroga annuali e collegamenti parcheggi interscambio", "pacchetto": "Guida Rapida", "tariffa_base": 45.0}, {"id": "PRAT-033", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "servizicrm.comune.milano.it", "area": "Pass Sosta e ZTL", "titolo": "Rilascio, rinnovo e cambio targa pass sosta residenti (gialle/blu) e permessi ZTL", "target": "Cittadini / Residenti / Attività ZTL", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Abilitazione sosta negli ambiti territoriali e transito ZTL (Navigli, Sarpi, Quadrilatero)", "pacchetto": "Guida Rapida", "tariffa_base": 60.0}, {"id": "PRAT-034", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "servizicrm.comune.milano.it", "area": "Contrassegno Disabili (CUDE)", "titolo": "Rilascio/rinnovo CUDE, associazione permanente targhe e comunicazione transiti 48h", "target": "Cittadini con Disabilità / Caregiver", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Abilitazione circolazione in Area B, Area C, ZTL e corsie preferenziali", "pacchetto": "Guida Rapida", "tariffa_base": 40.0}, {"id": "PRAT-035", "portale": "Sportello Tributi Online", "url": "formshd2.comune.milano.it", "area": "TARI (Tassa Rifiuti)", "titolo": "Attivazione nuova utenza, subentro, variazione metratura/occupanti, cessazione, riduzioni", "target": "Cittadini / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Dichiarazione obbligatoria entro 90 giorni dall'inizio/variazione occupazione", "pacchetto": "Guida + Verifica", "tariffa_base": 75.0}, {"id": "PRAT-036", "portale": "Sportello Tributi Online", "url": "comune.milano.it", "area": "IMU", "titolo": "Calcolo IMU, generazione F24, dichiarazioni variazione (comodato, canone concordato), rimborsi", "target": "Cittadini / Proprietari / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica aliquote delibera comunale, ravvedimento operoso e istanze in autotutela", "pacchetto": "Guida + Verifica", "tariffa_base": 110.0}, {"id": "PRAT-037", "portale": "Sportello Tributi Online", "url": "comune.milano.it", "area": "Canone Unico Patrimoniale (CUP)", "titolo": "Gestione posizioni tributarie e pagamenti per OSP, pubblicità e posteggi mercatali", "target": "Imprese / Commercianti / Ambulanti", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica avvisi di pagamento, rateizzazioni e regolarizzazione canone unico", "pacchetto": "Guida + Verifica", "tariffa_base": 120.0}, {"id": "PRAT-038", "portale": "Piattaforma Segnalazioni Città", "url": "comune.milano.it", "area": "Manutenzione, Ambiente e Sicurezza", "titolo": "Segnalazione buche, rifiuti abbandonati, verde pubblico, illuminazione, veicoli abbandonati", "target": "Cittadini / Comitati", "complessita": "Bassa", "credenziali": "SPID / CIE (o registrazione base)", "note": "Invio geolocalizzato con foto e monitoraggio stato presa in carico da parte del Comune", "pacchetto": "Guida Rapida", "tariffa_base": 25.0}, {"id": "PRAT-039", "portale": "Portale Scuola, Educazione e Sport", "url": "comune.milano.it", "area": "Scuola, Refezione e Sport", "titolo": "Iscrizione nidi/infanzia, refezione Milano Ristorazione (ISEE/diete), centri estivi e sport", "target": "Famiglie / Genitori", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Domande in finestra temporale dedicata e richiesta agevolazioni tariffarie ISEE", "pacchetto": "Guida Rapida", "tariffa_base": 55.0}, {"id": "PRAT-040", "portale": "GECA - Gestione Cantieri (RL/ATS)", "url": "previmpresa.servizirl.it/cantieri", "area": "Sicurezza Cantieri (D.Lgs. 81/08)", "titolo": "Notifica Preliminare di Cantiere (art. 99) e aggiornamenti imprese/coordinatori", "target": "Imprese / Committenti / CSP-CSE", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Obbligatoria prima dell'inizio lavori per cantieri con più imprese o > 200 uomini-giorno", "pacchetto": "Guida + Verifica", "tariffa_base": 130.0}, {"id": "PRAT-041", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Manomissione Suolo Pubblico", "titolo": "Autorizzazione ordinaria alla manomissione del suolo pubblico per scavi, allacciamenti e reti", "target": "Imprese / Enti Erogatori / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Istruttoria scavi su sede stradale/marciapiede, cronoprogramma, planimetrie georeferenziate e cauzione", "pacchetto": "Consulenza Completa", "tariffa_base": 380.0}, {"id": "PRAT-042", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Manomissione Suolo Pubblico", "titolo": "Manomissione suolo pubblico d'urgenza / pronto intervento per guasti sottoservizi", "target": "Imprese / Gestori Reti / Condomini", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione immediata intervento urgente su acquedotto, fognatura, gas, elettricità o fibra", "pacchetto": "Guida + Verifica", "tariffa_base": 220.0}, {"id": "PRAT-043", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Sottosuolo e Ripristini", "titolo": "Comunicazione inizio/fine lavori, proroga scavi, collaudo ripristini e svincolo deposito cauzionale", "target": "Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Gestione ciclo di vita cantiere sottosuolo su piattaforma GeoWorks/GeoPost fino al collaudo finale", "pacchetto": "Guida + Verifica", "tariffa_base": 180.0}, {"id": "PRAT-044", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Grandi Eventi & Conferenza Servizi", "titolo": "Grandi eventi e manifestazioni complesse (> 200 partecipanti o più giorni)", "target": "Organizzatori Eventi / Imprese / Agenzie", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Procedura ordinaria con convocazione Conferenza dei Servizi (Municipio, PL, Verde, Mobilità, AMSA)", "pacchetto": "Consulenza Completa", "tariffa_base": 550.0}, {"id": "PRAT-045", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Occupazione Suolo Pubblico", "titolo": "Concessione OSP temporanea per eventi, palchi, gazebi, stand e installazioni", "target": "Organizzatori Eventi / Imprese / Associazioni", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Planimetria ingombri, calcolo Canone Unico Patrimoniale (CUP) ed eventuali esenzioni/riduzioni", "pacchetto": "Consulenza Completa", "tariffa_base": 320.0}, {"id": "PRAT-046", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Safety & Security", "titolo": "Piano di Safety & Security (Circolare Gabrielli / Piantedosi) e piano sanitario AREU", "target": "Organizzatori Eventi / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione tecnica gestione flussi, vie di esodo, varchi, steward, piano sanitario 118 e antincendio", "pacchetto": "Consulenza Completa", "tariffa_base": 450.0}, {"id": "PRAT-047", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Patrocini e Palinsesti", "titolo": "Richiesta Patrocinio Comunale / Municipale e candidatura Palinsesti (Design Week, Fashion Week)", "target": "Organizzatori Eventi / Associazioni / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istanza Assessorati/Municipi per utilizzo logo istituzionale e riduzioni canone; accreditamento palinsesti", "pacchetto": "Guida + Verifica", "tariffa_base": 180.0}, {"id": "PRAT-048", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblico Spettacolo (SCIA)", "titolo": "SCIA Pubblico Spettacolo e Trattenimento (art. 68/69 TULPS) fino a 200 partecipanti entro le 24:00", "target": "Organizzatori Eventi / Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione tecnica asseverata da professionista abilitato sull'agibilità delle strutture", "pacchetto": "Consulenza Completa", "tariffa_base": 280.0}, {"id": "PRAT-049", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblico Spettacolo (CVLPS)", "titolo": "Autorizzazione Pubblico Spettacolo con verifica Commissione Vigilanza (CVLPS) > 200 partecipanti", "target": "Organizzatori Eventi / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Sopralluogo e parere CVLPS per eventi oltre 200 persone, palchi/tribune complesse o oltre le 24:00", "pacchetto": "Consulenza Completa", "tariffa_base": 600.0}, {"id": "PRAT-050", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblicità e Sponsorizzazioni", "titolo": "Autorizzazione esposizione pubblicitaria temporanea, striscioni, totem, LED e sponsor evento", "target": "Organizzatori Eventi / Imprese / Agenzie", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Bozzetti grafici quotati, fotoinserimenti, nulla osta estetico/viabilistico e calcolo CUP", "pacchetto": "Guida + Verifica", "tariffa_base": 210.0}, {"id": "PRAT-051", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Acustica e Deroghe Rumore", "titolo": "Valutazione di Impatto Acustico (L. 447/95) e Autorizzazione in Deroga ai limiti acustici", "target": "Organizzatori Eventi / Tecnici / Locali", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione previsionale redatta da Tecnico Competente in Acustica (TCAA) per concerti e diffusione sonora", "pacchetto": "Consulenza Completa", "tariffa_base": 340.0}, {"id": "PRAT-052", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Viabilità e Polizia Locale", "titolo": "Ordinanza viabilistica per chiusura strade, divieti di sosta e deviazioni linee ATM", "target": "Organizzatori Eventi / Associazioni Sportive", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Istanza Polizia Locale e Area Mobilità per cortei, gare podistiche, sfilate ed eventi su strada", "pacchetto": "Consulenza Completa", "tariffa_base": 290.0}, {"id": "PRAT-053", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "comune.milano.it", "area": "Eventi: Beni Vincolati (Soprintendenza)", "titolo": "Nulla osta Soprintendenza (D.Lgs. 42/2004) per eventi in piazze/immobili vincolati", "target": "Organizzatori Eventi / Agenzie / Imprese", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Autorizzazione paesaggistica/monumentale preventiva (es. Piazza Duomo, Castello Sforzesco, Arco della Pace)", "pacchetto": "Consulenza Completa", "tariffa_base": 390.0}, {"id": "PRAT-054", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "comune.milano.it", "area": "Eventi: Servizi Tecnici AMSA / A2A", "titolo": "Attivazione servizi straordinari pulizia rifiuti (AMSA) e allacciamenti elettrici temporanei (A2A)", "target": "Organizzatori Eventi / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Preventivo e contrattualizzazione pulizia post-evento e fornitura energia su colonnine comunali", "pacchetto": "Guida + Verifica", "tariffa_base": 130.0}];
+
+    // Merge with any live overrides saved from admin_prezzi.html via localStorage
+    function getPratiche() {
+      const saved = localStorage.getItem('milano_informa_prices');
+      if (!saved) return DEFAULT_PRATICHE;
+      const overrides = JSON.parse(saved);
+      return DEFAULT_PRATICHE.map(p => {
+        if (overrides[p.id]) {
+          return { ...p, tariffa_base: Number(overrides[p.id].prezzo_eur), pacchetto: overrides[p.id].pacchetto };
+        }
+        return p;
+      });
+    }
+
+    function initFilters() {
+      const data = getPratiche();
+      const portali = [...new Set(data.map(p => p.portale))];
+      const sel = document.getElementById('portalFilter');
+      portali.forEach(pt => {
+        const opt = document.createElement('option');
+        opt.value = pt;
+        opt.textContent = pt;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderCatalog() {
+      const data = getPratiche();
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const pt = document.getElementById('portalFilter').value;
+      const tg = document.getElementById('targetFilter').value;
+      const cp = document.getElementById('compFilter').value;
+
+      const filtered = data.filter(p => {
+        const matchQ = !q || p.titolo.toLowerCase().includes(q) || p.note.toLowerCase().includes(q) || p.area.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        const matchPt = !pt || p.portale === pt;
+        const matchTg = !tg || p.target.includes(tg);
+        const matchCp = !cp || p.complessita === cp;
+        return matchQ && matchPt && matchTg && matchCp;
+      });
+
+      document.getElementById('resultsCount').textContent = `Visualizzate ${filtered.length} pratiche su ${data.length}`;
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge-portal">${p.portale}</span>
+              <span class="badge-comp comp-${p.complessita}">${p.complessita}</span>
+            </div>
+            <div class="area">${p.id} • ${p.area}</div>
+            <h3>${p.titolo}</h3>
+            <p>${p.note}</p>
+          </div>
+          <div>
+            <div class="meta">
+              <strong>Target:</strong> ${p.target}<br/>
+              <strong>Accesso:</strong> ${p.credenziali} (${p.url})
+            </div>
+            <div class="card-footer">
+              <div class="price-box">
+                <span>${p.pacchetto}</span>
+                <strong>€ ${p.tariffa_base.toFixed(2)}</strong>
+              </div>
+              <button class="btn-primary" onclick="alert('Richiesta avviata per ' + '${p.id}' + ' - ' + '${p.titolo.replace(/'/g, "")}')">Richiedi Pratica</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchView(view) {
+      document.getElementById('catalogView').style.display = view === 'catalog' ? 'block' : 'none';
+      document.getElementById('wizardView').style.display = view === 'wizard' ? 'block' : 'none';
+      document.getElementById('btnCatalog').classList.toggle('active', view === 'catalog');
+      document.getElementById('btnWizard').classList.toggle('active', view === 'wizard');
+      if (view === 'wizard') runEventWizard();
+    }
+
+    function runEventWizard() {
+      const data = getPratiche();
+      const loc = document.getElementById('evLocation').value;
+      const cap = document.getElementById('evCapacity').value;
+      const food = document.getElementById('evFood').value;
+      const extra = document.getElementById('evExtra').value;
+
+      const neededIds = [];
+      if (cap === 'under200') {
+        neededIds.push('PRAT-025', 'PRAT-048');
+      } else {
+        neededIds.push('PRAT-044', 'PRAT-049', 'PRAT-046');
+      }
+      if (loc === 'suolo' || loc === 'vincolato') neededIds.push('PRAT-045', 'PRAT-054');
+      if (loc === 'vincolato') neededIds.push('PRAT-053');
+      if (food === 'si') neededIds.push('PRAT-005', 'PRAT-006');
+      if (extra === 'audio' || extra === 'strada') neededIds.push('PRAT-051');
+      if (extra === 'strada') neededIds.push('PRAT-052');
+
+      const items = data.filter(p => neededIds.includes(p.id));
+      const subtotal = items.reduce((acc, i) => acc + i.tariffa_base, 0);
+      const discounted = subtotal * 0.85;
+
+      document.getElementById('wizardOutput').innerHTML = `
+        <h3 style="color:var(--navy); margin-bottom:0.6rem;">Pratiche Obbligatorie Individuate (${items.length}):</h3>
+        <ul style="margin-left:1.25rem; margin-bottom:1rem;">
+          ${items.map(i => `<li><strong>${i.id}</strong> — ${i.titolo} (<em>${i.portale}</em>): <strong>€ ${i.tariffa_base.toFixed(2)}</strong></li>`).join('')}
+        </ul>
+        <p>Totale singole pratiche: <del>€ ${subtotal.toFixed(2)}</del> &rarr; <strong>Pacchetto Evento Milano Informa (-15%): € ${discounted.toFixed(2)}</strong></p>
+      `;
+    }
+
+    initFilters();
+    renderCatalog();
+  </script>
+</body>
+</html>
