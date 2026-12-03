@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>cosa serve Milano — Pannello Admin Listino Consulenze</title>
+  <link rel="icon" type="image/png" href="/assets/aistudio/logo_f558f3f7.png" />
   <style>
     body { font-family: 'Segoe UI', system-ui, sans-serif; background: #EBECEF; color: #22252A; margin: 0; }
     header { background: #3A3D42; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #C8102E; }
+    .brand-lockup { display: flex; align-items: center; gap: 0.9rem; }
+    .brand-logo { width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; }
     .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
     .toolbar { background: #fff; padding: 1rem 1.5rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); flex-wrap: wrap; gap: 1rem; }
     button { padding: 0.6rem 1.1rem; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; }
@@ -31,9 +34,12 @@
 </head>
 <body>
   <header>
-    <div>
-      <strong>cosa ti serve Milano (c ti S) — ADMIN LISTINO CONSULENZE</strong>
-      <div style="font-size:0.8rem; opacity:0.85;">Modello 2-Step: Info Generiche Gratuite &rarr; Consulenza Diretta su Contatto</div>
+    <div class="brand-lockup">
+      <img src="/assets/aistudio/logo_f558f3f7.png" alt="cosa serve Milano" class="brand-logo" />
+      <div>
+        <strong>cosa serve Milano — ADMIN LISTINO CONSULENZE</strong>
+        <div style="font-size:0.8rem; opacity:0.85;">Modello 2-Step: Info Generiche Gratuite &rarr; Consulenza Diretta su Contatto</div>
+      </div>
     </div>
     <div>
       <button class="btn-back" onclick="window.location.href='../web/index.html'">Torna al Sito Pubblico</button>

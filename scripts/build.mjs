@@ -10,7 +10,7 @@ const publicDir = path.join(rootDir, 'public');
 fs.rmSync(publicDir, { recursive: true, force: true });
 fs.mkdirSync(publicDir, { recursive: true });
 
-for (const dir of ['web', 'admin', 'data']) {
+for (const dir of ['web', 'admin', 'data', 'assets']) {
   const src = path.join(rootDir, dir);
   const dest = path.join(publicDir, dir);
   if (fs.existsSync(src)) {

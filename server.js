@@ -12,6 +12,7 @@ const HOST = '0.0.0.0';
 app.use('/web', express.static(path.join(__dirname, 'web')));
 app.use('/admin', express.static(path.join(__dirname, 'admin')));
 app.use('/data', express.static(path.join(__dirname, 'data')));
+app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'web', 'index.html'));

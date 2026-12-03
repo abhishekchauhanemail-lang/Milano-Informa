@@ -9,6 +9,7 @@ import {
   StyleSheet,
   ScrollView,
   Alert,
+  Image,
 } from 'react-native';
 import catalogData from '../data/pratiche_cosa_serve_milano.json';
 
@@ -47,11 +48,10 @@ export default function CosaServeMilanoApp() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <View style={styles.logoBadge}>
-          <Text style={styles.logoC}>c</Text>
-          <Text style={styles.logoTi}>ti</Text>
-          <Text style={styles.logoS}>S</Text>
-        </View>
+        <Image
+          source={require('../assets/aistudio/logo_f558f3f7.png')}
+          style={styles.logoImage}
+        />
         <View>
           <Text style={styles.brandTitle}>cosa serve Milano</Text>
           <Text style={styles.brandSubtitle}>
@@ -161,21 +161,12 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
     borderBottomColor: '#C8102E',
   },
-  logoBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: 10,
-    backgroundColor: '#A6A9AE',
-    borderWidth: 2,
-    borderColor: '#C8102E',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+  logoImage: {
+    width: 52,
+    height: 52,
+    resizeMode: 'contain',
     marginRight: 12,
   },
-  logoC: { color: '#3A3D42', fontSize: 18, fontWeight: '800' },
-  logoTi: { color: '#FFFFFF', fontSize: 13, fontStyle: 'italic', marginHorizontal: 1 },
-  logoS: { color: '#C8102E', fontSize: 18, fontWeight: '800' },
   brandTitle: { color: '#FFFFFF', fontSize: 19, fontWeight: '700' },
   brandSubtitle: { color: '#E2E4E8', fontSize: 12, marginTop: 1 },
   searchBox: { padding: 12, backgroundColor: '#FFFFFF' },
