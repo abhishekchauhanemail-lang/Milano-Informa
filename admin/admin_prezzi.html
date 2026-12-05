@@ -1,35 +1,96 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cosa serve Milano — Pannello Admin Listino Consulenze</title>
+  <title>cosa serve Milano — Admin 3-Level Pricing Panel</title>
   <link rel="icon" type="image/png" href="/assets/aistudio/logo_f558f3f7.png" />
   <style>
+    * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', system-ui, sans-serif; background: #EBECEF; color: #22252A; margin: 0; }
-    header { background: #3A3D42; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #C8102E; }
+    header { background: #3A3D42; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 4px solid #C8102E; }
     .brand-lockup { display: flex; align-items: center; gap: 0.9rem; }
     .brand-logo { width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; }
-    .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
-    .toolbar { background: #fff; padding: 1rem 1.5rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); flex-wrap: wrap; gap: 1rem; }
-    button { padding: 0.6rem 1.1rem; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; }
+    .container { max-width: 1320px; margin: 1.75rem auto; padding: 0 1.25rem 2.5rem; }
+    .toolbar { background: #fff; padding: 1rem 1.25rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); flex-wrap: wrap; gap: 1rem; border: 1px solid #D5D8DD; }
+    .filter-row { background: #fff; padding: 0.85rem 1.25rem; border-radius: 10px; display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; border: 1px solid #D5D8DD; align-items: center; }
+    .filter-row input, .filter-row select { padding: 0.5rem 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 0.88rem; }
+    .filter-row input { flex: 1; min-width: 220px; }
+    button { padding: 0.58rem 1rem; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
     .btn-save { background: #16A34A; color: #fff; }
     .btn-export { background: #C8102E; color: #fff; }
     .btn-reset { background: #64748B; color: #fff; }
     .btn-back { background: #1E293B; color: #fff; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    th, td { padding: 0.75rem 1rem; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 0.9rem; }
-    th { background: #C8102E; color: #fff; }
-    input[type="number"], select { padding: 0.4rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem; }
-    input[type="number"] { width: 100px; text-align: right; font-weight: 700; }
+    .btn-logout { background: #C8102E; color: #fff; margin-left: 0.5rem; }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-right: 0.5rem;
+    }
+    .lang-switch button {
+      border: none;
+      margin: 0;
+      border-radius: 0;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.78rem;
+      background: transparent;
+      color: #D1D5DB;
+    }
+    .lang-switch button.active { background: #C8102E; color: #fff; }
+    .table-wrap { background: #fff; border-radius: 10px; overflow-x: auto; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #D5D8DD; }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 0.84rem; vertical-align: top; }
+    th { background: #C8102E; color: #fff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    td input[type="number"], td select, td input[type="text"] {
+      padding: 0.38rem 0.45rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+    td input[type="number"] { width: 82px; text-align: right; font-weight: 700; }
+    td input[type="text"] { width: 100%; min-width: 210px; }
+    .status-toast { display: none; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; padding: 0.65rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; font-size: 0.88rem; }
+    .status-toast.warn { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(25,28,32,0.78); align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
     .modal { background: #fff; max-width: 420px; width: 100%; border-radius: 12px; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.28); border-top: 5px solid #C8102E; }
     .modal h3 { margin: 0.5rem 0; color: #22252A; }
     .badge-admin { background: #F3F4F6; color: #3A3D42; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; border-left: 3px solid #C8102E; display: inline-block; }
     .form-field { margin-bottom: 0.85rem; }
     .form-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .form-field input { width: 100%; box-sizing: border-box; padding: 0.6rem; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 0.9rem; }
-    .btn-logout { background: #C8102E; color: #fff; margin-left: 0.5rem; }
+    .form-field input { width: 100%; padding: 0.6rem; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 0.9rem; }
+    .divider-or { text-align: center; font-size: 0.78rem; color: #64748B; margin: 0.85rem 0; position: relative; }
+    .provider-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.62rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+    }
+    .provider-google { background: #fff; color: #1F2937; border: 1px solid #CBD5E1; }
+    .provider-apple { background: #111827; color: #fff; border: 1px solid #111827; }
+    .cloud-banner {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
   </style>
 </head>
 <body>
@@ -37,167 +98,632 @@
     <div class="brand-lockup">
       <img src="/assets/aistudio/logo_f558f3f7.png" alt="cosa serve Milano" class="brand-logo" />
       <div>
-        <strong>cosa serve Milano — ADMIN LISTINO CONSULENZE</strong>
-        <div style="font-size:0.8rem; opacity:0.85;">Modello 2-Step: Info Generiche Gratuite &rarr; Consulenza Diretta su Contatto</div>
+        <strong id="hdrTitle"></strong>
+        <div id="hdrSub" style="font-size:0.8rem; opacity:0.85;"></div>
       </div>
     </div>
-    <div>
-      <button class="btn-back" onclick="window.location.href='../web/index.html'">Torna al Sito Pubblico</button>
-      <button id="btnLogout" class="btn-logout" style="display:none;" onclick="logoutAdmin()">Esci</button>
+    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+      <div class="lang-switch">
+        <button id="langEnBtn" type="button" class="active" onclick="setLanguage('en')">EN</button>
+        <button id="langItBtn" type="button" onclick="setLanguage('it')">IT</button>
+      </div>
+      <button id="btnBackSite" class="btn-back" onclick="window.location.href='/'"></button>
+      <button id="btnLogout" class="btn-logout" style="display:none;" onclick="logoutAdmin()"></button>
     </div>
   </header>
 
   <div id="adminContainer" class="container" style="display:none;">
     <div class="toolbar">
       <div>
-        <strong>Catalogo Consulenze Milano (54 schede)</strong> — Modifica importi e livelli di consulenza, poi clicca su <em>Salva Modifiche Live</em>.
+        <strong id="toolbarTitle"></strong>
+        <div id="toolbarStats" style="font-size:0.84rem; color:#5A5F66; margin-top:0.15rem;"></div>
       </div>
-      <div>
-        <button class="btn-save" onclick="savePrices()">Salva Modifiche Live</button>
-        <button class="btn-export" onclick="exportJson()">Esporta JSON per Backend</button>
-        <button class="btn-reset" onclick="resetPrices()">Ripristina Default</button>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button id="btnSave" class="btn-save" onclick="savePrices()"></button>
+        <button id="btnExport" class="btn-export" onclick="exportJson()"></button>
+        <button id="btnReset" class="btn-reset" onclick="resetPrices()"></button>
       </div>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Portale</th>
-          <th>Obiettivo / Procedura</th>
-          <th>Complessità</th>
-          <th>Livello Consulenza Diretta</th>
-          <th>Tariffa Base (€)</th>
-        </tr>
-      </thead>
-      <tbody id="adminTableBody"></tbody>
-    </table>
+    <div id="cloudAdminBar" class="cloud-banner">
+      <span id="cloudAdminStatus"></span>
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+        <button id="btnAdminGoogleSync" type="button" class="btn-back" style="padding:0.4rem 0.75rem; font-size:0.78rem;" onclick="loginAdminFirebase('google')"></button>
+      </div>
+    </div>
+
+    <div id="statusToast" class="status-toast"></div>
+
+    <div class="filter-row">
+      <input type="text" id="adminSearch" oninput="renderTable()" />
+      <select id="adminPortalFilter" onchange="renderTable()"></select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr id="tableHeadRow"></tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="adminQuotesSection" class="table-wrap" style="margin-top:1.5rem; display:none; padding:1rem;">
+      <strong id="adminQuotesTitle" style="display:block; margin-bottom:0.65rem;"></strong>
+      <table>
+        <thead>
+          <tr id="adminQuotesHead"></tr>
+        </thead>
+        <tbody id="adminQuotesBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <div id="adminLoginModal" class="modal-backdrop">
     <div class="modal">
-      <span class="badge-admin">Area Riservata Admin</span>
-      <h3>Accesso Pannello Admin Prezzi</h3>
-      <p style="font-size:0.88rem; color:#5A5F66; margin:0 0 1rem;">Accesso protetto. Inserisci username e password per gestire il listino.</p>
+      <span id="loginBadge" class="badge-admin"></span>
+      <h3 id="loginHeading"></h3>
+      <p id="loginDesc" style="font-size:0.88rem; color:#5A5F66; margin:0 0 1rem;"></p>
       <form onsubmit="submitAdminLogin(event)">
         <div class="form-field">
-          <label for="adminUser">Username</label>
-          <input type="text" id="adminUser" required autocomplete="username" placeholder="Inserisci username" />
+          <label for="adminUser" id="lblUser"></label>
+          <input type="text" id="adminUser" required autocomplete="username" />
         </div>
         <div class="form-field">
-          <label for="adminPass">Password</label>
-          <input type="password" id="adminPass" required autocomplete="current-password" placeholder="Inserisci password" />
+          <label for="adminPass" id="lblPass"></label>
+          <input type="password" id="adminPass" required autocomplete="current-password" />
         </div>
-        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.85rem; font-weight:600; margin-bottom:0.85rem;">Credenziali non valide. Controlla username e password.</p>
+        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.85rem; font-weight:600; margin-bottom:0.85rem;"></p>
         <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
-          <button type="button" class="btn-back" onclick="window.location.href='../web/index.html'">Torna al Sito</button>
-          <button type="submit" class="btn-export">Accedi</button>
+          <button type="button" id="btnLoginBack" class="btn-back" onclick="window.location.href='/'"></button>
+          <button type="submit" id="btnLoginSubmit" class="btn-export"></button>
         </div>
       </form>
+      <div class="divider-or" id="orDividerText"></div>
+      <button type="button" class="provider-btn provider-google" onclick="loginAdminFirebase('google')" id="btnModalGoogleAdmin"></button>
     </div>
   </div>
 
   <script>
-    const BASE_DATA = [{"id": "PRAT-001", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Apertura / Subingresso esercizio di vicinato", "target": "Imprese / Commercianti", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA commerciale con verifica requisiti morali e professionali", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 150.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA commerciale con verifica requisiti morali e professionali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-002", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Apertura / Variazione media o grande struttura di vendita", "target": "Imprese / Commercianti", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Autorizzazione commerciale complessa con valutazioni urbanistiche e viabilistiche", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 450.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Autorizzazione commerciale complessa con valutazioni urbanistiche e viabilistiche.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-003", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Trasferimento sede, ampliamento/riduzione superficie o cessazione", "target": "Imprese / Commercianti", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione o SCIA di variazione su portale SUAP", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 120.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione o SCIA di variazione su portale SUAP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-004", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Somministrazione Alimenti e Bevande", "titolo": "SCIA avvio / subingresso bar, ristoranti e pubblici esercizi", "target": "Imprese / Ristoratori", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Include sorvegliabilità locali (DM 564/92), requisiti SAB e notifica ATS", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Include sorvegliabilità locali (DM 564/92), requisiti SAB e notifica ATS.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-005", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Somministrazione Temporanea", "titolo": "SCIA somministrazione temporanea di alimenti e bevande, food truck e degustazioni in eventi", "target": "Organizzatori Eventi / Imprese / Associazioni", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA temporanea collegata a manifestazione pubblica o privata", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA temporanea collegata a manifestazione pubblica o privata.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-006", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Sanità e Igiene (ATS)", "titolo": "Notifica Sanitaria ATS (ex DIA sanitaria) e aggiornamenti", "target": "Imprese / Ristoratori / Artigiani", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Registrazione Reg. CE 852/2004 per attività alimentari e non alimentari", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 150.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Registrazione Reg. CE 852/2004 per attività alimentari e non alimentari.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-007", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Artigianato e Servizi alla Persona", "titolo": "Avvio / Subingresso acconciatori, estetisti, lavanderie, panificatori", "target": "Imprese / Artigiani", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA con nomina responsabile tecnico abilitato e planimetrie", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA con nomina responsabile tecnico abilitato e planimetrie.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-008", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Strutture Ricettive", "titolo": "Avvio / Variazione alberghi, B&B, case vacanza, locazioni turistiche", "target": "Imprese / Privati Proprietari", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA ricettiva con assegnazione CIR/CIN e classificazione", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 200.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA ricettiva con assegnazione CIR/CIN e classificazione.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-009", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Polizia Amministrativa (TULPS)", "titolo": "Licenze spettacoli/intrattenimenti, sale giochi, apparecchi art. 110 TULPS", "target": "Imprese / Organizzatori Eventi", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Istruttoria Questura / Commissione Vigilanza Locali Pubblico Spettacolo", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 400.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Istruttoria Questura / Commissione Vigilanza Locali Pubblico Spettacolo.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-010", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Trasporto Pubblico Non di Linea", "titolo": "Taxi e NCC: seconde guide, collaborazione familiare, sostituzioni", "target": "Titolari Licenze Taxi / NCC", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione telematica al Settore Trasporti via SUAP", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 90.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione telematica al Settore Trasporti via SUAP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-011", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Prevenzione Incendi e Ambiente", "titolo": "SCIA Antincendio VV.F., AUA (Autorizzazione Unica Ambientale), Impatto Acustico", "target": "Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Endoprocedimenti tecnici con asseverazioni di professionista antincendio/acustico", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 450.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Endoprocedimenti tecnici con asseverazioni di professionista antincendio/acustico.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-012", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Minori", "titolo": "CILA (Comunicazione Inizio Lavori Asseverata) ordinaria e Superbonus", "target": "Privati / Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Manutenzione straordinaria leggera senza opere strutturali; richiede tecnico asseveratore", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 250.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Manutenzione straordinaria leggera senza opere strutturali; richiede tecnico asseveratore.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-013", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Ordinari", "titolo": "SCIA Edilizia (art. 22 DPR 380/01) e SCIA alternativa al PdC (art. 23)", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Manutenzione straordinaria pesante, restauro, ristrutturazione edilizia", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 400.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Manutenzione straordinaria pesante, restauro, ristrutturazione edilizia.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-014", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Maggiori", "titolo": "Permesso di Costruire (PdC) e Varianti essenziali", "target": "Imprese / Sviluppatori / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Nuove costruzioni, ampliamenti, ristrutturazione urbanistica; calcolo oneri", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 600.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Nuove costruzioni, ampliamenti, ristrutturazione urbanistica; calcolo oneri.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-015", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Agibilità e Collaudi", "titolo": "Segnalazione Certificata di Agibilità (SCA) totale o parziale", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Attestazione sicurezza, igiene, salubrità, risparmio energetico e conformità impianti", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Attestazione sicurezza, igiene, salubrità, risparmio energetico e conformità impianti.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-016", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Tutela Paesaggistica", "titolo": "Autorizzazione Paesaggistica ordinaria/semplificata ed Esame Impatto Paesistico", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Parere Commissione per il Paesaggio e Soprintendenza per immobili/aree vincolate", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 400.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Parere Commissione per il Paesaggio e Soprintendenza per immobili/aree vincolate.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-017", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Certificazioni Urbanistiche", "titolo": "Certificato di Destinazione Urbanistica (CDU) e Certificato Urbanistico (CU)", "target": "Privati / Notai / Tecnici", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Rilascio certificazione PGT vigente per atti notarili o verifiche preliminari", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 110.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS. Rilascio certificazione PGT vigente per atti notarili o verifiche preliminari.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-018", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Istruttorie e Pareri", "titolo": "Istruttoria preliminare facoltativa (art. 40 R.E.) e Parere preliminare (art. 55 R.E.)", "target": "Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Valutazione preventiva fattibilità progettuale presso gli uffici tecnici comunali", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Valutazione preventiva fattibilità progettuale presso gli uffici tecnici comunali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-019", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Adempimenti di Cantiere", "titolo": "Inizio/Fine lavori, Proroghe, Deposito Sismica/CA, Fognatura, Ascensori, Svincolo polizze", "target": "Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazioni obbligatorie lungo il ciclo di vita del cantiere edilizio", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 160.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazioni obbligatorie lungo il ciclo di vita del cantiere edilizio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-020", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Occupazione Suolo Pubblico (OSP)", "titolo": "Concessione OSP temporanea o permanente per dehors, tavolini e pedane", "target": "Imprese / Bar e Ristoranti", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Include elaborati grafici, fotoinserimenti, nulla osta Polizia Locale e calcolo CUP", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Include elaborati grafici, fotoinserimenti, nulla osta Polizia Locale e calcolo CUP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-021", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Occupazione Suolo Pubblico (OSP)", "titolo": "Concessione OSP per ponteggi, cantieri edili, traslochi e riprese", "target": "Imprese / Privati / Produzioni", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Richiesta occupazione temporanea con planimetria ingombri e viabilità", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Richiesta occupazione temporanea con planimetria ingombri e viabilità.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-022", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Esposizione Pubblicitaria", "titolo": "Autorizzazione insegne d'esercizio, targhe, vetrofanie, cartelli e tende parasole", "target": "Imprese / Commercianti", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istruttoria tecnica ed estetica con bozzetti quotati, fotoinserimenti e calcolo canone", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 220.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Istruttoria tecnica ed estetica con bozzetti quotati, fotoinserimenti e calcolo canone.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-023", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Viabilità Privata e Civici", "titolo": "Nuovo passo carrabile, modifica, voltura, cessazione e numerazione civica", "target": "Privati / Condomini / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica distanza intersezioni (Codice della Strada) e rilascio cartello", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 170.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Verifica distanza intersezioni (Codice della Strada) e rilascio cartello.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-024", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Accesso agli Atti", "titolo": "Visura atti di fabbrica, pratiche edilizie, cementi armati e accesso documentale", "target": "Privati / Tecnici / Avvocati", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Richiesta digitalizzazione fascicoli d'archivio (Cittadella degli Archivi / SUE)", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 130.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Richiesta digitalizzazione fascicoli d'archivio (Cittadella degli Archivi / SUE).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-025", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Manifestazioni Semplificate", "titolo": "Manifestazione temporanea su suolo pubblico (fino a 200 partecipanti / 1 giorno)", "target": "Organizzatori Eventi / Associazioni / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istanza semplificata con planimetria allestimenti e dichiarazione di conformità", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 220.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza semplificata con planimetria allestimenti e dichiarazione di conformità.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-026", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Energia, Bandi e Associazioni", "titolo": "Dichiarazioni impianti termici, bandi efficienza energetica, Albo Associazioni", "target": "Privati / Condomini / Associazioni", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Compilazione istanze telematiche su modulistica dedicata elixForms", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 90.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Compilazione istanze telematiche su modulistica dedicata elixForms.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-027", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Anagrafe e Residenza", "titolo": "Cambio di residenza (da altro Comune/estero), cambio indirizzo interno, convivenza di fatto", "target": "Cittadini / Famiglie", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Istruttoria anagrafica online con allegazione titolo abitativo (rogito/contratto locazione)", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 60.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Istruttoria anagrafica online con allegazione titolo abitativo (rogito/contratto locazione).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-028", "portale": "Fascicolo del Cittadino & ANPR", "url": "anagrafenazionale.interno.it", "area": "Certificati Anagrafici", "titolo": "Rilascio certificati di residenza, stato di famiglia, nascita, matrimonio, cittadinanza", "target": "Cittadini", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Scarico immediato gratuito (esente bollo per uso digitale) o con bollo virtuale", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 35.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (anagrafenazionale.interno.it) con SPID / CIE / CNS. Scarico immediato gratuito (esente bollo per uso digitale) o con bollo virtuale.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-029", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Stato Civile e Documenti", "titolo": "Prenotazione CIE, pubblicazioni matrimonio, unioni civili, divorzi consensuali, DAT", "target": "Cittadini", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Gestione agenda appuntamenti e deposito istanze allo Stato Civile", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 50.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Gestione agenda appuntamenti e deposito istanze allo Stato Civile.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-030", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Casa Comunale e Pagamenti", "titolo": "Prenotazione ritiro atti notificati alla Casa Comunale, pagamento multe e PagoPA", "target": "Cittadini / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Consultazione posizione debitoria, avvisi PagoPA e prenotazione sportello ritiro atti", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 45.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Consultazione posizione debitoria, avvisi PagoPA e prenotazione sportello ritiro atti.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-031", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "myareac.it", "area": "Area C", "titolo": "Registrazione targa, attivazione ticket, pacchetti residenti/equiparati e deroghe", "target": "Cittadini / Imprese / Flotte", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Gestione PIN/targa, calcolo ingressi gratuiti residenti e autorizzazioni veicoli servizio", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 45.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (myareac.it) con SPID / CIE / Registrazione Portale. Gestione PIN/targa, calcolo ingressi gratuiti residenti e autorizzazioni veicoli servizio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-032", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "areab.atm.it", "area": "Area B", "titolo": "Verifica classe ambientale, registrazione targa, attivazione deroghe e Move-In", "target": "Cittadini / Imprese / Pendolari", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Gestione pacchetto giornate di deroga annuali e collegamenti parcheggi interscambio", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 45.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (areab.atm.it) con SPID / CIE / Registrazione Portale. Gestione pacchetto giornate di deroga annuali e collegamenti parcheggi interscambio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-033", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "servizicrm.comune.milano.it", "area": "Pass Sosta e ZTL", "titolo": "Rilascio, rinnovo e cambio targa pass sosta residenti (gialle/blu) e permessi ZTL", "target": "Cittadini / Residenti / Attività ZTL", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Abilitazione sosta negli ambiti territoriali e transito ZTL (Navigli, Sarpi, Quadrilatero)", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 60.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (servizicrm.comune.milano.it) con SPID / CIE / CNS. Abilitazione sosta negli ambiti territoriali e transito ZTL (Navigli, Sarpi, Quadrilatero).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-034", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "servizicrm.comune.milano.it", "area": "Contrassegno Disabili (CUDE)", "titolo": "Rilascio/rinnovo CUDE, associazione permanente targhe e comunicazione transiti 48h", "target": "Cittadini con Disabilità / Caregiver", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Abilitazione circolazione in Area B, Area C, ZTL e corsie preferenziali", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 40.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (servizicrm.comune.milano.it) con SPID / CIE / CNS. Abilitazione circolazione in Area B, Area C, ZTL e corsie preferenziali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-035", "portale": "Sportello Tributi Online", "url": "formshd2.comune.milano.it", "area": "TARI (Tassa Rifiuti)", "titolo": "Attivazione nuova utenza, subentro, variazione metratura/occupanti, cessazione, riduzioni", "target": "Cittadini / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Dichiarazione obbligatoria entro 90 giorni dall'inizio/variazione occupazione", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 75.0, "info_generica": "Accesso tramite Sportello Tributi Online (formshd2.comune.milano.it) con SPID / CIE / CNS. Dichiarazione obbligatoria entro 90 giorni dall'inizio/variazione occupazione.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-036", "portale": "Sportello Tributi Online", "url": "comune.milano.it", "area": "IMU", "titolo": "Calcolo IMU, generazione F24, dichiarazioni variazione (comodato, canone concordato), rimborsi", "target": "Cittadini / Proprietari / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica aliquote delibera comunale, ravvedimento operoso e istanze in autotutela", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 110.0, "info_generica": "Accesso tramite Sportello Tributi Online (comune.milano.it) con SPID / CIE / CNS. Verifica aliquote delibera comunale, ravvedimento operoso e istanze in autotutela.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-037", "portale": "Sportello Tributi Online", "url": "comune.milano.it", "area": "Canone Unico Patrimoniale (CUP)", "titolo": "Gestione posizioni tributarie e pagamenti per OSP, pubblicità e posteggi mercatali", "target": "Imprese / Commercianti / Ambulanti", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica avvisi di pagamento, rateizzazioni e regolarizzazione canone unico", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 120.0, "info_generica": "Accesso tramite Sportello Tributi Online (comune.milano.it) con SPID / CIE / CNS. Verifica avvisi di pagamento, rateizzazioni e regolarizzazione canone unico.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-038", "portale": "Piattaforma Segnalazioni Città", "url": "comune.milano.it", "area": "Manutenzione, Ambiente e Sicurezza", "titolo": "Segnalazione buche, rifiuti abbandonati, verde pubblico, illuminazione, veicoli abbandonati", "target": "Cittadini / Comitati", "complessita": "Bassa", "credenziali": "SPID / CIE (o registrazione base)", "note": "Invio geolocalizzato con foto e monitoraggio stato presa in carico da parte del Comune", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 25.0, "info_generica": "Accesso tramite Piattaforma Segnalazioni Città (comune.milano.it) con SPID / CIE (o registrazione base). Invio geolocalizzato con foto e monitoraggio stato presa in carico da parte del Comune.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-039", "portale": "Portale Scuola, Educazione e Sport", "url": "comune.milano.it", "area": "Scuola, Refezione e Sport", "titolo": "Iscrizione nidi/infanzia, refezione Milano Ristorazione (ISEE/diete), centri estivi e sport", "target": "Famiglie / Genitori", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Domande in finestra temporale dedicata e richiesta agevolazioni tariffarie ISEE", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 55.0, "info_generica": "Accesso tramite Portale Scuola, Educazione e Sport (comune.milano.it) con SPID / CIE / CNS. Domande in finestra temporale dedicata e richiesta agevolazioni tariffarie ISEE.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-040", "portale": "GECA - Gestione Cantieri (RL/ATS)", "url": "previmpresa.servizirl.it/cantieri", "area": "Sicurezza Cantieri (D.Lgs. 81/08)", "titolo": "Notifica Preliminare di Cantiere (art. 99) e aggiornamenti imprese/coordinatori", "target": "Imprese / Committenti / CSP-CSE", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Obbligatoria prima dell'inizio lavori per cantieri con più imprese o > 200 uomini-giorno", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 130.0, "info_generica": "Accesso tramite GECA - Gestione Cantieri (RL/ATS) (previmpresa.servizirl.it/cantieri) con SPID / CIE / CNS. Obbligatoria prima dell'inizio lavori per cantieri con più imprese o > 200 uomini-giorno.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-041", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Manomissione Suolo Pubblico", "titolo": "Autorizzazione ordinaria alla manomissione del suolo pubblico per scavi, allacciamenti e reti", "target": "Imprese / Enti Erogatori / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Istruttoria scavi su sede stradale/marciapiede, cronoprogramma, planimetrie georeferenziate e cauzione", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 380.0, "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Istruttoria scavi su sede stradale/marciapiede, cronoprogramma, planimetrie georeferenziate e cauzione.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-042", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Manomissione Suolo Pubblico", "titolo": "Manomissione suolo pubblico d'urgenza / pronto intervento per guasti sottoservizi", "target": "Imprese / Gestori Reti / Condomini", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione immediata intervento urgente su acquedotto, fognatura, gas, elettricità o fibra", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 220.0, "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione immediata intervento urgente su acquedotto, fognatura, gas, elettricità o fibra.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-043", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Sottosuolo e Ripristini", "titolo": "Comunicazione inizio/fine lavori, proroga scavi, collaudo ripristini e svincolo deposito cauzionale", "target": "Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Gestione ciclo di vita cantiere sottosuolo su piattaforma GeoWorks/GeoPost fino al collaudo finale", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Gestione ciclo di vita cantiere sottosuolo su piattaforma GeoWorks/GeoPost fino al collaudo finale.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-044", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Grandi Eventi & Conferenza Servizi", "titolo": "Grandi eventi e manifestazioni complesse (> 200 partecipanti o più giorni)", "target": "Organizzatori Eventi / Imprese / Agenzie", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Procedura ordinaria con convocazione Conferenza dei Servizi (Municipio, PL, Verde, Mobilità, AMSA)", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 550.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Procedura ordinaria con convocazione Conferenza dei Servizi (Municipio, PL, Verde, Mobilità, AMSA).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-045", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Occupazione Suolo Pubblico", "titolo": "Concessione OSP temporanea per eventi, palchi, gazebi, stand e installazioni", "target": "Organizzatori Eventi / Imprese / Associazioni", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Planimetria ingombri, calcolo Canone Unico Patrimoniale (CUP) ed eventuali esenzioni/riduzioni", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 320.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Planimetria ingombri, calcolo Canone Unico Patrimoniale (CUP) ed eventuali esenzioni/riduzioni.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-046", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Safety & Security", "titolo": "Piano di Safety & Security (Circolare Gabrielli / Piantedosi) e piano sanitario AREU", "target": "Organizzatori Eventi / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione tecnica gestione flussi, vie di esodo, varchi, steward, piano sanitario 118 e antincendio", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 450.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Relazione tecnica gestione flussi, vie di esodo, varchi, steward, piano sanitario 118 e antincendio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-047", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Patrocini e Palinsesti", "titolo": "Richiesta Patrocinio Comunale / Municipale e candidatura Palinsesti (Design Week, Fashion Week)", "target": "Organizzatori Eventi / Associazioni / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istanza Assessorati/Municipi per utilizzo logo istituzionale e riduzioni canone; accreditamento palinsesti", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza Assessorati/Municipi per utilizzo logo istituzionale e riduzioni canone; accreditamento palinsesti.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-048", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblico Spettacolo (SCIA)", "titolo": "SCIA Pubblico Spettacolo e Trattenimento (art. 68/69 TULPS) fino a 200 partecipanti entro le 24:00", "target": "Organizzatori Eventi / Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione tecnica asseverata da professionista abilitato sull'agibilità delle strutture", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 280.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Relazione tecnica asseverata da professionista abilitato sull'agibilità delle strutture.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-049", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblico Spettacolo (CVLPS)", "titolo": "Autorizzazione Pubblico Spettacolo con verifica Commissione Vigilanza (CVLPS) > 200 partecipanti", "target": "Organizzatori Eventi / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Sopralluogo e parere CVLPS per eventi oltre 200 persone, palchi/tribune complesse o oltre le 24:00", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 600.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Sopralluogo e parere CVLPS per eventi oltre 200 persone, palchi/tribune complesse o oltre le 24:00.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-050", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblicità e Sponsorizzazioni", "titolo": "Autorizzazione esposizione pubblicitaria temporanea, striscioni, totem, LED e sponsor evento", "target": "Organizzatori Eventi / Imprese / Agenzie", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Bozzetti grafici quotati, fotoinserimenti, nulla osta estetico/viabilistico e calcolo CUP", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 210.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Bozzetti grafici quotati, fotoinserimenti, nulla osta estetico/viabilistico e calcolo CUP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-051", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Acustica e Deroghe Rumore", "titolo": "Valutazione di Impatto Acustico (L. 447/95) e Autorizzazione in Deroga ai limiti acustici", "target": "Organizzatori Eventi / Tecnici / Locali", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione previsionale redatta da Tecnico Competente in Acustica (TCAA) per concerti e diffusione sonora", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 340.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Relazione previsionale redatta da Tecnico Competente in Acustica (TCAA) per concerti e diffusione sonora.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-052", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Viabilità e Polizia Locale", "titolo": "Ordinanza viabilistica per chiusura strade, divieti di sosta e deviazioni linee ATM", "target": "Organizzatori Eventi / Associazioni Sportive", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Istanza Polizia Locale e Area Mobilità per cortei, gare podistiche, sfilate ed eventi su strada", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 290.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza Polizia Locale e Area Mobilità per cortei, gare podistiche, sfilate ed eventi su strada.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-053", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "comune.milano.it", "area": "Eventi: Beni Vincolati (Soprintendenza)", "titolo": "Nulla osta Soprintendenza (D.Lgs. 42/2004) per eventi in piazze/immobili vincolati", "target": "Organizzatori Eventi / Agenzie / Imprese", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Autorizzazione paesaggistica/monumentale preventiva (es. Piazza Duomo, Castello Sforzesco, Arco della Pace)", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 390.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Autorizzazione paesaggistica/monumentale preventiva (es. Piazza Duomo, Castello Sforzesco, Arco della Pace).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-054", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "comune.milano.it", "area": "Eventi: Servizi Tecnici AMSA / A2A", "titolo": "Attivazione servizi straordinari pulizia rifiuti (AMSA) e allacciamenti elettrici temporanei (A2A)", "target": "Organizzatori Eventi / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Preventivo e contrattualizzazione pulizia post-evento e fornitura energia su colonnine comunali", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 130.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (comune.milano.it) con SPID / CIE / Registrazione Portale. Preventivo e contrattualizzazione pulizia post-evento e fornitura energia su colonnine comunali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}];
+    const PRICE_STORAGE_KEY = 'cosa_serve_milano_v3_prices';
+    const LANG_STORAGE_KEY = 'cosa_serve_milano_lang';
 
-    function loadAdminTable() {
-      const saved = JSON.parse(localStorage.getItem('cosa_serve_milano_prices') || '{}');
+    let currentLang = (localStorage.getItem(LANG_STORAGE_KEY) || 'en') === 'it' ? 'it' : 'en';
+    let CATALOG_IT = null;
+    let CATALOG_EN = null;
+    let CONFIG_DEFAULTS = null;
+    let BASE_DATA = [];
+    let WORKING_OVERRIDES = {};
+    let CLOUD_TARIFFS = null;
+    let ADMIN_AUTH = { authReady: false, user: null, isAdmin: false };
+
+    const TXT = {
+      en: {
+        hdrTitle: 'cosa serve Milano — ADMIN 3-LEVEL PRICING',
+        hdrSub: 'Level 1 Info Free (€ 0) • Level 2 Detail (€ 19/39 or Base € 29/Pro € 59) • Level 3 Fee Ranges',
+        btnBackSite: 'Back to Public Site',
+        btnLogout: 'Sign Out',
+        toolbarTitle: '54 Procedures • 11 Portals — Live Tariff Editor',
+        stats: (act, tot, std, cmp) => `Active: ${act}/${tot} • Standard: ${std} • Complex: ${cmp}`,
+        btnSave: 'Save Changes Live',
+        btnExport: 'Export Config JSON',
+        btnReset: 'Restore Defaults',
+        searchPh: 'Search by #ID, title, or tariff note...',
+        allPortals: 'All 11 Portals (54)',
+        cols: ['#ID', 'Portal', 'Procedure', 'Complexity', 'Lvl 2 Detail (€)', 'Fee Min (€)', 'Fee Max (€)', '+', 'Tariff Note & Variables', 'Active'],
+        stdOpt: 'Standard',
+        cmpOpt: 'Complex',
+        savedMsg: '3-level pricing saved to localStorage! Changes are immediately live on the public portal.',
+        minMaxWarn: (id) => `Adjusted ${id}: Fee Min cannot exceed Fee Max (clamped Max = Min).`,
+        resetMsg: 'Restored official default tariffs (54 procedures).',
+        loginBadge: 'Restricted Admin Area',
+        loginHeading: 'Admin Pricing Panel Login',
+        loginDesc: 'Protected access. Enter administrator username and password to manage pricing.',
+        lblUser: 'Username',
+        phUser: 'Enter username',
+        lblPass: 'Password',
+        phPass: 'Enter password',
+        loginErr: 'Invalid credentials. Please check username and password.',
+        btnLoginBack: 'Back to Site',
+        btnLoginSubmit: 'Sign In',
+        orDivider: '— OR —',
+        btnGoogleAdmin: 'Continue with Google (Admin)',
+        btnAppleAdmin: 'Continue with Apple (Admin)',
+        cloudConnected: (email) => `Cloud Sync Active (${email}): "Save Changes Live" publishes tariffs globally via Firestore.`,
+        cloudLocalOnly: 'Local Mode: Connect your verified Admin Google/Apple account to publish tariff updates globally to all users.',
+        savedCloudMsg: '3-level pricing saved locally and published globally to Firestore!',
+        quotesTitle: 'Incoming Client Quote Requests (Firestore)',
+        quotesCols: ['Ref', 'Procedure', 'Client', 'Contact', 'Location', 'Range', 'Status'],
+        notAuthorizedAdmin: 'Signed-in account does not have Admin Firestore permissions.'
+      },
+      it: {
+        hdrTitle: 'cosa serve Milano — ADMIN LISTINO 3 LIVELLI',
+        hdrSub: 'Livello 1 Info Free (0 €) • Livello 2 Dettaglio (19/39 € o Base 29 €/Pro 59 €) • Livello 3 Forbice Incarichi',
+        btnBackSite: 'Torna al Sito Pubblico',
+        btnLogout: 'Esci',
+        toolbarTitle: 'Catalogo 54 Pratiche • 11 Portali',
+        stats: (act, tot, std, cmp) => `Attive: ${act}/${tot} • Standard: ${std} • Complesse: ${cmp}`,
+        btnSave: 'Salva Modifiche Live',
+        btnExport: 'Esporta JSON Config',
+        btnReset: 'Ripristina Default',
+        searchPh: 'Cerca per #ID, titolo o nota...',
+        allPortals: 'Tutti gli 11 Portali (54)',
+        cols: ['#ID', 'Portale', 'Pratica Amministrativa', 'Complessità', 'Dettaglio Liv. 2 (€)', 'Incarico Min (€)', 'Incarico Max (€)', '+', 'Nota Tariffaria & Variabili', 'Attiva'],
+        stdOpt: 'Standard',
+        cmpOpt: 'Complessa',
+        savedMsg: 'Listino a 3 livelli salvato in localStorage! Le modifiche sono attive sul sito pubblico.',
+        minMaxWarn: (id) => `Aggiornato ${id}: Incarico Min non può superare Incarico Max (adeguato Max = Min).`,
+        resetMsg: 'Ripristinate le tariffe ufficiali predefinite (54 pratiche).',
+        loginBadge: 'Area Riservata Admin',
+        loginHeading: 'Accesso Pannello Admin Prezzi',
+        loginDesc: 'Accesso protetto. Inserisci username e password per gestire il listino.',
+        lblUser: 'Username',
+        phUser: 'Inserisci username',
+        lblPass: 'Password',
+        phPass: 'Inserisci password',
+        loginErr: 'Credenziali non valide. Controlla username e password.',
+        btnLoginBack: 'Torna al Sito',
+        btnLoginSubmit: 'Accedi',
+        orDivider: '— OPPURE —',
+        btnGoogleAdmin: 'Continua con Google (Admin)',
+        btnAppleAdmin: 'Continua con Apple (Admin)',
+        cloudConnected: (email) => `Sincronizzazione Cloud Attiva (${email}): "Salva Modifiche Live" pubblica le tariffe globalmente su Firestore.`,
+        cloudLocalOnly: 'Modalità Locale: Connetti l\'account Google/Apple Admin verificato per pubblicare le tariffe globalmente.',
+        savedCloudMsg: 'Listino salvato localmente e pubblicato globalmente su Firestore!',
+        quotesTitle: 'Richieste Preventivo Clienti (Firestore)',
+        quotesCols: ['Rif', 'Pratica', 'Cliente', 'Contatto', 'Zona', 'Forbice', 'Stato'],
+        notAuthorizedAdmin: 'L\'account connesso non dispone dei permessi Admin su Firestore.'
+      }
+    };
+
+    function t(key, ...args) {
+      const val = TXT[currentLang][key];
+      return typeof val === 'function' ? val(...args) : val;
+    }
+
+    function showToast(msg, isWarn = false) {
+      const el = document.getElementById('statusToast');
+      el.textContent = msg;
+      el.className = isWarn ? 'status-toast warn' : 'status-toast';
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'it' ? 'it' : 'en';
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      applyChrome();
+      if (BASE_DATA.length) {
+        populatePortals();
+        renderTable();
+      }
+    }
+
+    function applyChrome() {
+      document.documentElement.lang = currentLang;
+      document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
+      document.getElementById('langItBtn').classList.toggle('active', currentLang === 'it');
+
+      document.getElementById('hdrTitle').textContent = t('hdrTitle');
+      document.getElementById('hdrSub').textContent = t('hdrSub');
+      document.getElementById('btnBackSite').textContent = t('btnBackSite');
+      document.getElementById('btnLogout').textContent = t('btnLogout');
+      document.getElementById('toolbarTitle').textContent = t('toolbarTitle');
+      document.getElementById('btnSave').textContent = t('btnSave');
+      document.getElementById('btnExport').textContent = t('btnExport');
+      document.getElementById('btnReset').textContent = t('btnReset');
+      document.getElementById('adminSearch').placeholder = t('searchPh');
+      document.getElementById('tableHeadRow').innerHTML = t('cols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
+
+      document.getElementById('loginBadge').textContent = t('loginBadge');
+      document.getElementById('loginHeading').textContent = t('loginHeading');
+      document.getElementById('loginDesc').textContent = t('loginDesc');
+      document.getElementById('lblUser').textContent = t('lblUser');
+      document.getElementById('adminUser').placeholder = t('phUser');
+      document.getElementById('lblPass').textContent = t('lblPass');
+      document.getElementById('adminPass').placeholder = t('phPass');
+      document.getElementById('adminLoginError').textContent = t('loginErr');
+      document.getElementById('btnLoginBack').textContent = t('btnLoginBack');
+      document.getElementById('btnLoginSubmit').textContent = t('btnLoginSubmit');
+      document.getElementById('orDividerText').textContent = t('orDivider');
+      document.getElementById('btnModalGoogleAdmin').textContent = t('btnGoogleAdmin');
+      document.getElementById('btnAdminGoogleSync').textContent = t('btnGoogleAdmin');
+      document.getElementById('adminQuotesTitle').textContent = t('quotesTitle');
+      document.getElementById('adminQuotesHead').innerHTML = t('quotesCols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
+      updateCloudStatusBar();
+    }
+
+    async function loadCatalog() {
+      const [resIt, resEn, resCfg] = await Promise.all([
+        fetch('/data/pratiche_cosa_serve_milano.json'),
+        fetch('/data/pratiche_cosa_serve_milano_en.json'),
+        fetch('/data/config_prezzi.json')
+      ]);
+      if (!resIt.ok) throw new Error('Failed to load catalog.');
+      CATALOG_IT = await resIt.json();
+      CATALOG_EN = resEn.ok ? await resEn.json() : null;
+      CONFIG_DEFAULTS = resCfg.ok ? await resCfg.json() : null;
+      BASE_DATA = CATALOG_IT.procedures || [];
+      loadWorkingOverrides();
+      populatePortals();
+      renderTable();
+    }
+
+    function populatePortals() {
+      const prev = document.getElementById('adminPortalFilter').value;
+      const meta = (currentLang === 'en' && CATALOG_EN) ? CATALOG_EN.app_metadata : CATALOG_IT.app_metadata;
+      const sel = document.getElementById('adminPortalFilter');
+      sel.innerHTML = `<option value="">${escapeHtml(t('allPortals'))}</option>`;
+      meta.portals.forEach(pt => {
+        const opt = document.createElement('option');
+        opt.value = String(pt.id);
+        opt.textContent = `P${pt.id}. ${pt.nome}`;
+        sel.appendChild(opt);
+      });
+      sel.value = prev;
+    }
+
+    function loadWorkingOverrides() {
+      const baseCfg = Object.assign(
+        {},
+        (CONFIG_DEFAULTS && CONFIG_DEFAULTS.tariffe_override) || {},
+        CLOUD_TARIFFS || {}
+      );
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(PRICE_STORAGE_KEY) || '{}');
+      } catch (e) {
+        saved = {};
+      }
+      WORKING_OVERRIDES = {};
+      BASE_DATA.forEach(p => {
+        const cfgOv = baseCfg[p.id] || {};
+        const ov = saved[p.id] || {};
+        WORKING_OVERRIDES[p.id] = {
+          complessita: ov.complessita || cfgOv.complessita || p.complessita,
+          dettaglio_singolo_eur: Number(ov.dettaglio_singolo_eur ?? cfgOv.dettaglio_singolo_eur ?? p.livello_2.tariffa_singola_eur),
+          piano_consigliato: ov.piano_consigliato || cfgOv.piano_consigliato || p.livello_2.piano_consigliato,
+          incarico_min_eur: Number(ov.incarico_min_eur ?? cfgOv.incarico_min_eur ?? p.livello_3.incarico_min_eur),
+          incarico_max_eur: Number(ov.incarico_max_eur ?? cfgOv.incarico_max_eur ?? p.livello_3.incarico_max_eur),
+          incarico_plus: ov.incarico_plus !== undefined ? Boolean(ov.incarico_plus)
+            : (cfgOv.incarico_plus !== undefined ? Boolean(cfgOv.incarico_plus) : p.livello_3.incarico_plus),
+          nota_tariffaria: ov.nota_tariffaria !== undefined ? ov.nota_tariffaria : undefined,
+          attivo: ov.attivo !== undefined ? Boolean(ov.attivo)
+            : (cfgOv.attivo !== undefined ? Boolean(cfgOv.attivo) : true)
+        };
+      });
+    }
+
+    function checkAdminAuth() {
+      applyChrome();
+      const isAuthed = sessionStorage.getItem('adminAuthenticated') === 'true' || Boolean(ADMIN_AUTH.isAdmin);
+      document.getElementById('adminContainer').style.display = isAuthed ? 'block' : 'none';
+      document.getElementById('btnLogout').style.display = isAuthed ? 'inline-block' : 'none';
+      document.getElementById('adminLoginModal').style.display = isAuthed ? 'none' : 'flex';
+      if (isAuthed) {
+        if (!BASE_DATA.length) loadCatalog();
+        else renderAdminQuotes();
+      } else {
+        setTimeout(() => document.getElementById('adminUser').focus(), 50);
+      }
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if (user === 'Andrea' && pass === 'Villa') {
+        sessionStorage.setItem('adminAuthenticated', 'true');
+        document.getElementById('adminLoginError').style.display = 'none';
+        checkAdminAuth();
+      } else {
+        document.getElementById('adminLoginError').style.display = 'block';
+      }
+    }
+
+    async function logoutAdmin() {
+      sessionStorage.removeItem('adminAuthenticated');
+      if (ADMIN_AUTH.user && window.FirebaseBridge) {
+        await window.FirebaseBridge.signOutUser();
+      }
+      checkAdminAuth();
+    }
+
+    function updateField(id, field, value) {
+      if (!WORKING_OVERRIDES[id]) return;
+      WORKING_OVERRIDES[id][field] = value;
+      if (field === 'complessita') {
+        const isCompl = value === 'Complessa';
+        WORKING_OVERRIDES[id].dettaglio_singolo_eur = isCompl ? 39 : 19;
+        WORKING_OVERRIDES[id].piano_consigliato = isCompl ? 'Piano Pro 59 €/mese' : 'Piano Base 29 €/mese';
+        const detInput = document.getElementById(`det_${id}`);
+        if (detInput) detInput.value = WORKING_OVERRIDES[id].dettaglio_singolo_eur;
+      }
+      if (field === 'incarico_min_eur' || field === 'incarico_max_eur') {
+        if (WORKING_OVERRIDES[id].incarico_min_eur > WORKING_OVERRIDES[id].incarico_max_eur) {
+          WORKING_OVERRIDES[id].incarico_max_eur = WORKING_OVERRIDES[id].incarico_min_eur;
+          const maxEl = document.getElementById(`max_${id}`);
+          if (maxEl) maxEl.value = WORKING_OVERRIDES[id].incarico_max_eur;
+          showToast(t('minMaxWarn', id), true);
+        }
+      }
+      updateSummaryStats();
+    }
+
+    function updateSummaryStats() {
+      const vals = Object.values(WORKING_OVERRIDES);
+      const act = vals.filter(v => v.attivo).length;
+      const std = vals.filter(v => v.complessita === 'Standard').length;
+      const cmp = vals.filter(v => v.complessita === 'Complessa').length;
+      document.getElementById('toolbarStats').textContent = t('stats', act, vals.length, std, cmp);
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('adminSearch').value || '').trim().toLowerCase();
+      const pNum = document.getElementById('adminPortalFilter').value;
+      const meta = (currentLang === 'en' && CATALOG_EN) ? CATALOG_EN.app_metadata : CATALOG_IT.app_metadata;
+
+      const filtered = BASE_DATA.filter(item => {
+        if (pNum && String(item.portale_num) !== pNum) return false;
+        if (!q) return true;
+        const enP = (CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[item.id] : null;
+        const ov = WORKING_OVERRIDES[item.id];
+        const enPortal = (CATALOG_EN && CATALOG_EN.app_metadata && CATALOG_EN.app_metadata.portals)
+          ? (CATALOG_EN.app_metadata.portals.find(pt => pt.id === item.portale_num)?.nome || '')
+          : '';
+        return [
+          item.id,
+          String(item.num),
+          item.titolo,
+          enP ? enP.titolo : '',
+          item.portale,
+          enPortal,
+          ov.nota_tariffaria || '',
+          item.livello_3.nota_tariffaria,
+          enP ? enP.livello_3.nota_tariffaria : ''
+        ].join(' ').toLowerCase().includes(q);
+      });
+
+      updateSummaryStats();
+
       const tbody = document.getElementById('adminTableBody');
-      tbody.innerHTML = BASE_DATA.map(p => {
-        const currentPrice = saved[p.id] ? saved[p.id].prezzo_eur : p.tariffa_base;
-        const currentPkg = saved[p.id] ? saved[p.id].pacchetto : p.pacchetto;
+      tbody.innerHTML = filtered.map(item => {
+        const ov = WORKING_OVERRIDES[item.id];
+        const enP = (currentLang === 'en' && CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[item.id] : null;
+        const portalObj = meta.portals.find(pt => pt.id === item.portale_num);
+        const displayPortal = portalObj ? portalObj.nome : item.portale;
+        const displayTitle = enP ? enP.titolo : item.titolo;
+        const displayNote = ov.nota_tariffaria !== undefined
+          ? ov.nota_tariffaria
+          : (enP ? enP.livello_3.nota_tariffaria : item.livello_3.nota_tariffaria);
+
         return `
           <tr>
-            <td><strong>${p.id}</strong></td>
-            <td>${p.portale}</td>
-            <td>${p.titolo}</td>
-            <td>${p.complessita}</td>
+            <td><strong>${escapeHtml(item.id)}</strong></td>
+            <td style="max-width:190px;">P${item.portale_num}. ${escapeHtml(displayPortal)}</td>
+            <td style="min-width:210px;"><strong>${escapeHtml(displayTitle)}</strong></td>
             <td>
-              <select id="pkg_${p.id}">
-                <option value="Scheda Informativa + Contatto" ${currentPkg === 'Scheda Informativa + Contatto' ? 'selected' : ''}>Scheda Informativa + Contatto</option>
-                <option value="Analisi Mirata sul Caso" ${currentPkg === 'Analisi Mirata sul Caso' ? 'selected' : ''}>Analisi Mirata sul Caso</option>
-                <option value="Orientamento Strategico Avanzato" ${currentPkg === 'Orientamento Strategico Avanzato' ? 'selected' : ''}>Orientamento Strategico Avanzato</option>
+              <select onchange="updateField('${item.id}', 'complessita', this.value)">
+                <option value="Standard" ${ov.complessita === 'Standard' ? 'selected' : ''}>${escapeHtml(t('stdOpt'))}</option>
+                <option value="Complessa" ${ov.complessita === 'Complessa' ? 'selected' : ''}>${escapeHtml(t('cmpOpt'))}</option>
               </select>
             </td>
             <td>
-              <input type="number" step="5" min="0" id="price_${p.id}" value="${currentPrice}" />
+              <input id="det_${escapeHtml(item.id)}" type="number" min="0" step="1" value="${ov.dettaglio_singolo_eur}" onchange="updateField('${item.id}', 'dettaglio_singolo_eur', parseFloat(this.value || 0))" />
+            </td>
+            <td>
+              <input id="min_${escapeHtml(item.id)}" type="number" min="0" step="10" value="${ov.incarico_min_eur}" onchange="updateField('${item.id}', 'incarico_min_eur', parseFloat(this.value || 0))" />
+            </td>
+            <td>
+              <input id="max_${escapeHtml(item.id)}" type="number" min="0" step="10" value="${ov.incarico_max_eur}" onchange="updateField('${item.id}', 'incarico_max_eur', parseFloat(this.value || 0))" />
+            </td>
+            <td style="text-align:center;">
+              <input type="checkbox" ${ov.incarico_plus ? 'checked' : ''} onchange="updateField('${item.id}', 'incarico_plus', this.checked)" title="Base +" />
+            </td>
+            <td>
+              <input type="text" value="${escapeHtml(displayNote)}" onchange="updateField('${item.id}', 'nota_tariffaria', this.value)" />
+            </td>
+            <td style="text-align:center;">
+              <input type="checkbox" ${ov.attivo ? 'checked' : ''} onchange="updateField('${item.id}', 'attivo', this.checked)" />
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    function savePrices() {
-      const payload = {};
-      BASE_DATA.forEach(p => {
-        payload[p.id] = {
-          prezzo_eur: parseFloat(document.getElementById('price_' + p.id).value) || 0,
-          pacchetto: document.getElementById('pkg_' + p.id).value
-        };
+    async function savePrices() {
+      const cleanToSave = {};
+      BASE_DATA.forEach(item => {
+        const ov = Object.assign({}, WORKING_OVERRIDES[item.id]);
+        if (ov.nota_tariffaria === undefined) delete ov.nota_tariffaria;
+        cleanToSave[item.id] = ov;
       });
-      localStorage.setItem('cosa_serve_milano_prices', JSON.stringify(payload));
-      alert('Tariffe Consulenze cosa serve Milano aggiornate! Ricarica il sito web per vedere i nuovi prezzi.');
+      localStorage.setItem(PRICE_STORAGE_KEY, JSON.stringify(cleanToSave));
+      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+        try {
+          await window.FirebaseBridge.publishPublicTariffs(cleanToSave);
+          showToast(t('savedCloudMsg'));
+          return;
+        } catch (err) {
+          showToast(t('savedMsg'));
+          return;
+        }
+      }
+      showToast(t('savedMsg'));
+    }
+
+    function resetPrices() {
+      localStorage.removeItem(PRICE_STORAGE_KEY);
+      loadWorkingOverrides();
+      renderTable();
+      showToast(t('resetMsg'));
     }
 
     function exportJson() {
-      const payload = {};
-      BASE_DATA.forEach(p => {
-        payload[p.id] = {
-          titolo: p.titolo,
-          portale: p.portale,
-          prezzo_eur: parseFloat(document.getElementById('price_' + p.id).value) || 0,
-          pacchetto: document.getElementById('pkg_' + p.id).value
+      const meta = CATALOG_IT ? CATALOG_IT.app_metadata : {};
+      const payload = {
+        version: '3.0.0',
+        architecture: 'Architettura Tariffaria Ibrida a 3 Livelli',
+        subscription_plans: meta.pricing_levels || {},
+        spese_vive_escluse: meta.spese_vive_escluse || [],
+        regime_fiscale_previdenziale: meta.regime_fiscale_previdenziale || '',
+        admin_controls: (CONFIG_DEFAULTS && CONFIG_DEFAULTS.admin_controls) || {
+          allow_custom_discounts: true,
+          subscriber_incarico_discount_pct: 10,
+          event_bundle_discount_pct: 15,
+          show_spese_vive_disclaimer: true,
+          pro_monthly_prechecks: 2
+        },
+        tariffe_override: {}
+      };
+      BASE_DATA.forEach(item => {
+        const ov = WORKING_OVERRIDES[item.id];
+        payload.tariffe_override[item.id] = {
+          num: item.num,
+          portale_num: item.portale_num,
+          titolo: item.titolo,
+          complessita: ov.complessita,
+          dettaglio_singolo_eur: ov.dettaglio_singolo_eur,
+          piano_consigliato: ov.piano_consigliato,
+          incarico_min_eur: ov.incarico_min_eur,
+          incarico_max_eur: ov.incarico_max_eur,
+          incarico_plus: ov.incarico_plus,
+          nota_tariffaria: ov.nota_tariffaria !== undefined ? ov.nota_tariffaria : item.livello_3.nota_tariffaria,
+          attivo: ov.attivo
         };
       });
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'cosa_serve_milano_listino_consulenze.json';
+      a.download = 'cosa_serve_milano_listino_3_livelli.json';
       a.click();
+      URL.revokeObjectURL(url);
     }
 
-    function resetPrices() {
-      localStorage.removeItem('cosa_serve_milano_prices');
-      loadAdminTable();
-      alert('Tariffe ripristinate ai valori originali.');
-    }
-
-    function checkAdminAuth() {
-      if (sessionStorage.getItem('cosa_serve_admin_auth') === '1') {
-        document.getElementById('adminLoginModal').style.display = 'none';
-        document.getElementById('adminContainer').style.display = 'block';
-        document.getElementById('btnLogout').style.display = 'inline-block';
-        loadAdminTable();
+    function updateCloudStatusBar() {
+      const statusEl = document.getElementById('cloudAdminStatus');
+      const gBtn = document.getElementById('btnAdminGoogleSync');
+      if (!statusEl) return;
+      if (ADMIN_AUTH.isAdmin && ADMIN_AUTH.user) {
+        statusEl.textContent = t('cloudConnected', ADMIN_AUTH.user.email || 'Admin');
+        gBtn.style.display = 'none';
       } else {
-        document.getElementById('adminContainer').style.display = 'none';
-        document.getElementById('btnLogout').style.display = 'none';
-        document.getElementById('adminLoginModal').style.display = 'flex';
-        setTimeout(() => document.getElementById('adminUser').focus(), 50);
+        statusEl.textContent = t('cloudLocalOnly');
+        gBtn.style.display = 'inline-block';
       }
     }
 
-    function submitAdminLogin(e) {
-      e.preventDefault();
-      const user = document.getElementById('adminUser').value.trim();
-      const pass = document.getElementById('adminPass').value;
-      if (user === 'Andrea' && pass === 'Villa') {
-        sessionStorage.setItem('cosa_serve_admin_auth', '1');
-        document.getElementById('adminLoginError').style.display = 'none';
+    async function loginAdminFirebase(providerName) {
+      const errEl = document.getElementById('adminLoginError');
+      if (!window.FirebaseBridge) return;
+      try {
+        if (providerName === 'apple') {
+          await window.FirebaseBridge.signInWithApple();
+        } else {
+          await window.FirebaseBridge.signInWithGoogle();
+        }
+      } catch (err) {
+        if (err && err.code === 'auth/popup-closed-by-user') return;
+        const msg = (err && (err.code === 'APPLE_NOT_CONFIGURED' || err.message === 'APPLE_NOT_CONFIGURED'))
+          ? 'Sign in with Apple must be enabled in Firebase Console with Apple Developer Services ID & .p8 key.'
+          : (err?.message || 'Sign-in failed.');
+        if (document.getElementById('adminLoginModal').style.display === 'flex') {
+          errEl.textContent = msg;
+          errEl.style.display = 'block';
+        } else {
+          showToast(msg, true);
+        }
+      }
+    }
+
+    async function renderAdminQuotes() {
+      const sec = document.getElementById('adminQuotesSection');
+      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+        sec.style.display = 'none';
+        return;
+      }
+      try {
+        const quotes = await window.FirebaseBridge.loadAdminQuoteRequests();
+        sec.style.display = 'block';
+        const body = document.getElementById('adminQuotesBody');
+        if (!quotes.length) {
+          body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">No client quote requests in Firestore yet.</td></tr>';
+          return;
+        }
+        body.innerHTML = quotes.map(q => `
+          <tr>
+            <td><strong>${escapeHtml(q.ref)}</strong></td>
+            <td>${escapeHtml(q.procId)} — ${escapeHtml(q.titolo)}</td>
+            <td>${escapeHtml(q.name)}</td>
+            <td>${escapeHtml(q.contact)}</td>
+            <td>${escapeHtml(q.address)}</td>
+            <td>${escapeHtml(q.forbice)}</td>
+            <td>
+              <select onchange="changeQuoteStatus('${escapeHtml(q.docId)}', this.value)">
+                <option value="submitted" ${q.status === 'submitted' ? 'selected' : ''}>submitted</option>
+                <option value="reviewed" ${q.status === 'reviewed' ? 'selected' : ''}>reviewed</option>
+                <option value="quoted" ${q.status === 'quoted' ? 'selected' : ''}>quoted</option>
+                <option value="closed" ${q.status === 'closed' ? 'selected' : ''}>closed</option>
+              </select>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        sec.style.display = 'none';
+      }
+    }
+
+    async function changeQuoteStatus(docId, status) {
+      if (!window.FirebaseBridge) return;
+      try {
+        await window.FirebaseBridge.updateAdminQuoteStatus(docId, status);
+        showToast(`Quote ${docId} -> ${status}`);
+      } catch (e) {
+        showToast('Unable to update quote status.', true);
+      }
+    }
+
+    window.onAdminFirebaseReady = async function () {
+      if (!window.FirebaseBridge) return;
+      try {
+        CLOUD_TARIFFS = await window.FirebaseBridge.loadPublicTariffs();
+        if (BASE_DATA.length) {
+          loadWorkingOverrides();
+          renderTable();
+        }
+      } catch (e) {}
+
+      window.FirebaseBridge.subscribeAuthState(async (state) => {
+        ADMIN_AUTH = state;
+        updateCloudStatusBar();
+        if (state.user && !state.isAdmin) {
+          showToast(t('notAuthorizedAdmin'), true);
+        }
         checkAdminAuth();
-      } else {
-        document.getElementById('adminLoginError').style.display = 'block';
-        document.getElementById('adminPass').value = '';
-        document.getElementById('adminPass').focus();
-      }
-    }
-
-    function logoutAdmin() {
-      sessionStorage.removeItem('cosa_serve_admin_auth');
-      window.location.href = '../web/index.html';
-    }
+        if (state.isAdmin) {
+          await renderAdminQuotes();
+        }
+      });
+    };
 
     checkAdminAuth();
+  </script>
+  <script type="module">
+    import * as FirebaseBridge from '/web/firebase-client.js';
+    window.FirebaseBridge = FirebaseBridge;
+    await FirebaseBridge.initFirebase();
+    if (typeof window.onAdminFirebaseReady === 'function') {
+      window.onAdminFirebaseReady();
+    }
   </script>
 </body>
 </html>

@@ -22,4 +22,9 @@ const indexSrc = path.join(rootDir, 'web', 'index.html');
 const indexDest = path.join(publicDir, 'index.html');
 fs.copyFileSync(indexSrc, indexDest);
 
+const fbConfigSrc = path.join(rootDir, 'firebase-applet-config.json');
+if (fs.existsSync(fbConfigSrc)) {
+  fs.copyFileSync(fbConfigSrc, path.join(publicDir, 'firebase-applet-config.json'));
+}
+
 console.log('Built static assets to public/ for Vercel deployment.');

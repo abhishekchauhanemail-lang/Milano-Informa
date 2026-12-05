@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import catalogData from '../data/pratiche_cosa_serve_milano.json';
 
-const PORTALS = ['Tutti', ...catalogData.app_metadata.portals];
+const PORTALS = ['Tutti', ...catalogData.app_metadata.portals.map((p) => p.nome)];
 
 export default function CosaServeMilanoApp() {
   const [search, setSearch] = useState('');
@@ -21,11 +21,14 @@ export default function CosaServeMilanoApp() {
   const [selectedComplexity, setSelectedComplexity] = useState('Tutte');
 
   const filteredProcedures = useMemo(() => {
+    const q = search.trim().toLowerCase();
     return catalogData.procedures.filter((item) => {
       const matchesSearch =
-        item.titolo.toLowerCase().includes(search.toLowerCase()) ||
-        item.area.toLowerCase().includes(search.toLowerCase()) ||
-        item.id.toLowerCase().includes(search.toLowerCase());
+        !q ||
+        item.titolo.toLowerCase().includes(q) ||
+        item.portale.toLowerCase().includes(q) ||
+        item.id.toLowerCase().includes(q) ||
+        item.livello_1.nomenclatura_ufficiale.toLowerCase().includes(q);
       const matchesPortal =
         selectedPortal === 'Tutti' || item.portale === selectedPortal;
       const matchesComplexity =
@@ -34,13 +37,16 @@ export default function CosaServeMilanoApp() {
     });
   }, [search, selectedPortal, selectedComplexity]);
 
-  const handleOpenStep1And2 = (item) => {
+  const handleOpenThreeLevels = (item) => {
+    const l1 = item.livello_1;
+    const l2 = item.livello_2;
+    const l3 = item.livello_3;
     Alert.alert(
-      `Step 1: Info Generale (${item.id})`,
-      `${item.info_generica}\n\n---\nStep 2: Vuoi attivare il contatto diretto per ricevere informazioni mirate sui tuoi dettagli (${item.pacchetto}: € ${item.tariffa_base.toFixed(2)})?`,
+      `${item.id} — ${item.titolo}`,
+      `Livello 1 (Info Free 0 €):\n${l1.nomenclatura_ufficiale}\n\n${l1.cos_e}\n\nLivello 2 (Dettaglio Procedurale):\nScheda singola ${l2.tariffa_singola_eur} € o ${l2.piano_consigliato}\nPortale: ${l2.portale_riferimento}\n\nLivello 3 (Incarico Procedurale):\nForbice solo onorario: ${l3.forbice_label}\n${l3.nota_tariffaria}\n(Esclusi diritti PagoPA/ATS/VV.F., bolli 16 €, Cassa e IVA)`,
       [
         { text: 'Chiudi', style: 'cancel' },
-        { text: 'Attiva Consulenza Diretta' },
+        { text: 'Richiedi Preventivo su Misura' },
       ]
     );
   };
@@ -55,7 +61,7 @@ export default function CosaServeMilanoApp() {
         <View>
           <Text style={styles.brandTitle}>cosa serve Milano</Text>
           <Text style={styles.brandSubtitle}>
-            orientamento &amp; consulenza diretta
+            54 pratiche • 11 portali • 3 livelli
           </Text>
         </View>
       </View>
@@ -63,7 +69,7 @@ export default function CosaServeMilanoApp() {
       <View style={styles.searchBox}>
         <TextInput
           style={styles.searchInput}
-          placeholder="Cosa devi fare a Milano? (dehors, evento, CILA...)"
+          placeholder="Cerca pratica (#01, dehors, CILA, GeoWorks, TARI...)"
           value={search}
           onChangeText={setSearch}
         />
@@ -94,7 +100,7 @@ export default function CosaServeMilanoApp() {
       </View>
 
       <View style={styles.complexityRow}>
-        {['Tutte', 'Bassa', 'Media', 'Alta'].map((lvl) => (
+        {['Tutte', 'Standard', 'Complessa'].map((lvl) => (
           <TouchableOpacity
             key={lvl}
             style={[
@@ -109,7 +115,11 @@ export default function CosaServeMilanoApp() {
                 selectedComplexity === lvl && styles.compTabTextActive,
               ]}
             >
-              {lvl === 'Tutte' ? 'Tutte' : `Compl. ${lvl}`}
+              {lvl === 'Tutte'
+                ? 'Tutte (54)'
+                : lvl === 'Standard'
+                  ? 'Standard • 19 €'
+                  : 'Complessa • 39 €'}
             </Text>
           </TouchableOpacity>
         ))}
@@ -122,26 +132,30 @@ export default function CosaServeMilanoApp() {
         renderItem={({ item }) => (
           <View style={styles.card}>
             <View style={styles.cardHeader}>
-              <Text style={styles.portalTag}>{item.portale}</Text>
-              <Text style={styles.complexityTag}>{item.complessita}</Text>
+              <Text style={styles.portalTag}>
+                P{item.portale_num}. {item.portale}
+              </Text>
+              <Text style={styles.complexityTag}>
+                {item.complessita} • {item.livello_2.tariffa_singola_eur} €
+              </Text>
             </View>
             <Text style={styles.areaText}>
-              {item.id} • {item.area}
+              {item.id} • Liv. 1: 0 € | Liv. 2: {item.livello_2.tariffa_singola_eur} €
             </Text>
             <Text style={styles.cardTitle}>{item.titolo}</Text>
-            <Text style={styles.cardNotes}>{item.note}</Text>
+            <Text style={styles.cardNotes} numberOfLines={3}>
+              {item.livello_1.cos_e}
+            </Text>
             <View style={styles.cardFooter}>
               <View style={{ flex: 1, paddingRight: 8 }}>
-                <Text style={styles.pkgLabel}>{item.pacchetto}</Text>
-                <Text style={styles.priceText}>
-                  € {item.tariffa_base.toFixed(2)}
-                </Text>
+                <Text style={styles.pkgLabel}>Preventivo Incarico (Liv. 3)</Text>
+                <Text style={styles.priceText}>{item.livello_3.forbice_label}</Text>
               </View>
               <TouchableOpacity
                 style={styles.ctaButton}
-                onPress={() => handleOpenStep1And2(item)}
+                onPress={() => handleOpenThreeLevels(item)}
               >
-                <Text style={styles.ctaText}>Info &amp; Consulenza</Text>
+                <Text style={styles.ctaText}>Apri 3 Livelli</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -213,10 +227,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 6,
+    gap: 8,
   },
-  portalTag: { fontSize: 11, fontWeight: '700', color: '#3A3D42' },
+  portalTag: { flex: 1, fontSize: 11, fontWeight: '700', color: '#3A3D42' },
   complexityTag: { fontSize: 11, fontWeight: '700', color: '#C8102E' },
-  areaText: { fontSize: 11, color: '#C8102E', fontWeight: '700', marginBottom: 4 },
+  areaText: { fontSize: 11, color: '#5A5F66', fontWeight: '700', marginBottom: 4 },
   cardTitle: { fontSize: 15, fontWeight: '700', color: '#22252A', marginBottom: 6 },
   cardNotes: { fontSize: 13, color: '#374151', marginBottom: 10 },
   cardFooter: {
@@ -228,7 +243,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
   },
   pkgLabel: { fontSize: 11, color: '#5A5F66' },
-  priceText: { fontSize: 16, fontWeight: '800', color: '#22252A' },
+  priceText: { fontSize: 15, fontWeight: '800', color: '#C8102E' },
   ctaButton: {
     backgroundColor: '#C8102E',
     paddingHorizontal: 12,

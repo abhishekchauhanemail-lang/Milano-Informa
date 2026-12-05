@@ -1,334 +1,2517 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cosa serve Milano — orientamento &amp; consulenza diretta</title>
+  <title>cosa serve Milano — 54 Procedures Catalog &amp; 3-Level Pricing</title>
+  <meta name="description" content="Orientation, procedural checklists, and full consulting representation across all 54 Municipality of Milan procedures and 11 portals." />
   <link rel="icon" type="image/png" href="/assets/aistudio/logo_f558f3f7.png" />
   <style>
     :root {
       --milan-red: #C8102E;
       --milan-red-dark: #9E0B22;
+      --milan-red-soft: #FFF5F6;
       --charcoal: #3A3D42;
+      --charcoal-dark: #25272B;
       --mid-gray: #A6A9AE;
       --light-bg: #EBECEF;
       --card: #FFFFFF;
-      --text: #22252A;
+      --text: #1F2328;
       --muted: #5A5F66;
       --border: #D5D8DD;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --blue: #1D4ED8;
+      --blue-bg: #EFF6FF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--light-bg); color: var(--text); line-height: 1.5; }
-    header { background: var(--charcoal); color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 4px solid var(--milan-red); }
-    .brand-lockup { display: flex; align-items: center; gap: 0.9rem; }
-    .brand-logo { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
-    .brand-text h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.3px; }
+
+    /* Header */
+    header {
+      background: var(--charcoal);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 4px solid var(--milan-red);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 0.85rem; cursor: pointer; }
+    .brand-logo { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
+    .brand-text h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; }
     .brand-text h1 span { color: #FF4D67; }
-    .brand-text p { font-size: 0.82rem; color: #E2E4E8; }
-    .nav-actions button { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; margin-left: 0.5rem; transition: 0.15s; }
+    .brand-text p { font-size: 0.8rem; color: #E2E4E8; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .nav-actions button {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 0.48rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.15s;
+    }
     .nav-actions button.active, .nav-actions button:hover { background: var(--milan-red); border-color: var(--milan-red); }
-    .hero { background: linear-gradient(135deg, #2D3035 0%, #454950 100%); color: #fff; padding: 2.3rem 2rem; text-align: center; border-bottom: 1px solid var(--border); }
-    .hero h2 { font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 700; }
-    .hero h2 strong { color: #FF5A72; }
-    .hero p { max-width: 760px; margin: 0 auto 1.25rem; opacity: 0.93; font-size: 0.98rem; }
-    .steps-banner { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 1rem; font-size: 0.88rem; }
-    .step-pill { background: rgba(255,255,255,0.12); padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); }
-    .step-pill strong { color: #FF7589; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
-    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; background: var(--card); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.5rem; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
-    .filters input, .filters select { width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
-    .stats-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem; color: var(--muted); flex-wrap: wrap; gap: 0.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.25rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 4px rgba(0,0,0,0.03); border-top: 3px solid var(--charcoal); }
-    .card:hover { border-top-color: var(--milan-red); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; gap: 0.5rem; }
-    .badge-portal { background: #F3F4F6; color: var(--charcoal); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; border-left: 3px solid var(--milan-red); }
-    .badge-comp { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; }
-    .comp-Bassa { background: #DCFCE7; color: #166534; }
-    .comp-Media { background: #FEF3C7; color: #92400E; }
-    .comp-Alta { background: #FEE2E2; color: #991B1B; }
-    .card h3 { font-size: 1.05rem; color: var(--charcoal); margin-bottom: 0.4rem; }
-    .card .area { font-size: 0.8rem; color: var(--milan-red); font-weight: 700; margin-bottom: 0.45rem; }
-    .card p { font-size: 0.88rem; color: #374151; margin-bottom: 0.9rem; }
-    .meta { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.75rem; margin-bottom: 0.9rem; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; background: #F4F5F7; padding: 0.75rem; border-radius: 8px; gap: 0.5rem; }
-    .price-box span { display: block; font-size: 0.72rem; color: var(--muted); }
-    .price-box strong { font-size: 1.1rem; color: var(--charcoal); }
-    .btn-group { display: flex; gap: 0.4rem; }
-    .btn-outline { background: #fff; color: var(--charcoal); border: 1px solid var(--charcoal); padding: 0.5rem 0.7rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.8rem; }
-    .btn-primary { background: var(--milan-red); color: #fff; border: none; padding: 0.5rem 0.85rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .nav-actions button.btn-admin-nav { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-left: 0.25rem;
+    }
+    .lang-switch button {
+      border: none;
+      margin: 0;
+      border-radius: 0;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.78rem;
+      background: transparent;
+      color: #D1D5DB;
+    }
+    .lang-switch button.active {
+      background: var(--milan-red);
+      color: #fff;
+    }
+    .btn-auth-nav {
+      background: #FFFFFF !important;
+      color: var(--charcoal-dark) !important;
+      border-color: #FFFFFF !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-auth-nav:hover {
+      background: #F3F4F6 !important;
+      border-color: #F3F4F6 !important;
+    }
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem 0.25rem 0.32rem;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255,255,255,0.75);
+      background: var(--milan-red);
+      flex-shrink: 0;
+    }
+    .user-chip-text {
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .user-chip button {
+      margin: 0;
+      padding: 0.22rem 0.55rem;
+      font-size: 0.72rem;
+      border-radius: 999px;
+      background: rgba(200,16,46,0.92);
+      border-color: transparent;
+    }
+    .login-gate-box {
+      background: #FFF5F6;
+      border: 1px solid #FECDD3;
+      border-left: 4px solid var(--milan-red);
+      border-radius: 10px;
+      padding: 1.35rem 1.25rem;
+      text-align: center;
+      margin: 0.5rem 0;
+    }
+    .login-gate-box h4 {
+      color: var(--charcoal-dark);
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+    .login-gate-box p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      max-width: 520px;
+      margin: 0 auto 1rem;
+    }
+    .provider-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.72rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-bottom: 0.65rem;
+    }
+    .provider-google {
+      background: #FFFFFF;
+      color: #1F2937;
+      border: 1px solid #CBD5E1;
+    }
+    .provider-google:hover { background: #F8FAFC; border-color: #94A3B8; }
+    .provider-apple {
+      background: #111827;
+      color: #FFFFFF;
+      border: 1px solid #111827;
+    }
+    .provider-apple:hover { background: #000000; }
+    .auth-notice-box {
+      display: none;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.8rem;
+      color: #78350F;
+      margin-top: 0.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #2B2E33 0%, #43474E 100%);
+      color: #fff;
+      padding: 2rem 2rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 1280px; margin: 0 auto; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+    .hero-copy { max-width: 780px; }
+    .hero-copy h2 { font-size: 1.65rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.5rem; }
+    .hero-copy h2 strong { color: #FF6B81; }
+    .hero-copy p { font-size: 0.93rem; opacity: 0.92; }
+
+    .plan-status-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      min-width: 280px;
+      font-size: 0.84rem;
+    }
+    .plan-status-card .plan-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: #D1D5DB; }
+    .plan-status-card .plan-name { font-size: 1rem; font-weight: 700; color: #fff; margin: 0.15rem 0; }
+    .plan-status-card .plan-meta { font-size: 0.78rem; color: #E5E7EB; margin-bottom: 0.55rem; }
+    .plan-status-card button {
+      background: var(--milan-red);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .levels-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.35rem;
+    }
+    .level-pill-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.82rem;
+    }
+    .level-pill-card strong { color: #FF7589; display: block; margin-bottom: 0.2rem; font-size: 0.86rem; }
+
+    /* Container & Filters */
+    .container { max-width: 1280px; margin: 0 auto; padding: 1.6rem 1.5rem 2.5rem; }
+    .filters {
+      display: grid;
+      grid-template-columns: 1.6fr 1.2fr 1.2fr auto;
+      gap: 0.85rem;
+      background: var(--card);
+      padding: 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+    @media (max-width: 900px) {
+      .filters { grid-template-columns: 1fr; }
+    }
+    .filters input, .filters select {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-clear-filters {
+      background: #F3F4F6;
+      border: 1px solid var(--border);
+      color: var(--charcoal);
+      padding: 0.62rem 0.95rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-clear-filters:hover { background: #E5E7EB; }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 440px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      border-top: 3px solid var(--charcoal);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { border-top-color: var(--milan-red); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.55rem; gap: 0.5rem; }
+    .card-id-portal { display: flex; flex-direction: column; gap: 0.25rem; }
+    .proc-num { font-size: 0.74rem; font-weight: 800; color: var(--milan-red); letter-spacing: 0.3px; }
+    .badge-portal {
+      background: #F3F4F6;
+      color: var(--charcoal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      border-left: 3px solid var(--milan-red);
+      display: inline-block;
+    }
+    .badges-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; flex-shrink: 0; }
+    .badge-tier {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tier-Standard { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .tier-Complessa { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .badge-unlocked {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .card h3 { font-size: 1.03rem; color: var(--charcoal-dark); margin-bottom: 0.4rem; line-height: 1.3; }
+    .card-desc {
+      font-size: 0.85rem;
+      color: #4B5563;
+      margin-bottom: 0.85rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .levels-box {
+      background: #F8F9FA;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      text-align: left;
+    }
+    .lvl-cell { border-right: 1px solid #E5E7EB; padding-right: 0.35rem; }
+    .lvl-cell:last-child { border-right: none; padding-right: 0; }
+    .lvl-cell span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .lvl-cell strong { display: block; font-size: 0.84rem; color: var(--charcoal-dark); margin-top: 0.1rem; }
+    .lvl-cell small { display: block; font-size: 0.69rem; color: var(--muted); line-height: 1.2; margin-top: 0.1rem; }
+    .lvl-cell strong.red { color: var(--milan-red); }
+    .lvl-cell strong.green { color: var(--green); }
+
+    .nota-tariffaria {
+      font-size: 0.77rem;
+      color: var(--muted);
+      background: #FCFCFD;
+      border-left: 3px solid var(--border);
+      padding: 0.4rem 0.55rem;
+      margin-bottom: 0.85rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .card-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--milan-red);
+      color: #fff;
+      border: none;
+      padding: 0.52rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: 0.15s;
+    }
     .btn-primary:hover { background: var(--milan-red-dark); }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(25,28,32,0.68); align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
-    .modal { background: #fff; max-width: 620px; width: 100%; border-radius: 12px; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; border-top: 5px solid var(--milan-red); }
-    .modal h3 { color: var(--charcoal); margin-bottom: 0.5rem; }
-    .step-box { background: #F3F4F6; padding: 1rem; border-radius: 8px; margin: 1rem 0; font-size: 0.9rem; border-left: 4px solid var(--charcoal); }
-    .form-field { margin-bottom: 0.85rem; }
-    .form-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .form-field input, .form-field textarea { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; }
-    .wizard-panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border-top: 4px solid var(--milan-red); }
-    .wizard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
-    .wizard-grid label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .btn-dark {
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      padding: 0.52rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .btn-dark:hover { background: var(--charcoal-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--charcoal);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.79rem;
+    }
+    .btn-outline:hover { border-color: var(--charcoal); background: #F9FAFB; }
+
+    /* Views (Plans & Event Wizard) */
+    .panel-view {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      border-top: 4px solid var(--milan-red);
+    }
+    .panel-view h2 { color: var(--charcoal-dark); margin-bottom: 0.4rem; font-size: 1.4rem; }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .plan-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      background: #FAFBFD;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .plan-card.active-plan { border: 2px solid var(--milan-red); background: var(--milan-red-soft); }
+    .plan-card h3 { font-size: 1rem; color: var(--charcoal-dark); }
+    .plan-price { font-size: 1.45rem; font-weight: 800; color: var(--milan-red); }
+    .plan-card p { font-size: 0.84rem; color: var(--muted); }
+
+    .spese-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+    .spese-box h4 { color: #92400E; margin-bottom: 0.45rem; }
+    .spese-box ul { padding-left: 1.2rem; color: #78350F; }
+    .spese-box li { margin-bottom: 0.3rem; }
+
+    /* Wizard */
+    .wizard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .wizard-grid label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 0.35rem; }
     .wizard-grid select { width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); }
-    .bundle-summary { background: #FFF5F6; border-left: 4px solid var(--milan-red); padding: 1.25rem; border-radius: 6px; margin-top: 1.25rem; }
-    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #fff; }
+    .bundle-summary {
+      background: #FFF5F6;
+      border: 1px solid #FECDD3;
+      border-left: 4px solid var(--milan-red);
+      padding: 1.25rem;
+      border-radius: 8px;
+      margin-top: 1.25rem;
+    }
+    .wizard-proc-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25,28,32,0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal {
+      background: #fff;
+      max-width: 780px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.28);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top: 5px solid var(--milan-red);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .modal-close { border: none; background: #F3F4F6; width: 32px; height: 32px; border-radius: 6px; font-size: 1.25rem; cursor: pointer; color: var(--charcoal); }
+    .modal-title { font-size: 1.25rem; color: var(--charcoal-dark); margin: 0.5rem 0 0.85rem; }
+
+    /* Tabs */
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      background: #F3F4F6;
+      padding: 0.35rem;
+      border-radius: 8px;
+      margin-bottom: 1.15rem;
+    }
+    @media (max-width: 600px) {
+      .modal-tabs { grid-template-columns: 1fr; }
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: 0.15s;
+    }
+    .tab-btn span { display: block; font-size: 0.72rem; font-weight: 500; margin-top: 0.1rem; }
+    .tab-btn.active { background: #fff; color: var(--charcoal-dark); box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-bottom: 2px solid var(--milan-red); }
+
+    .section-block {
+      background: #F8F9FA;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .section-block h4 { font-size: 0.86rem; color: var(--charcoal-dark); margin-bottom: 0.45rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    .section-block p, .section-block li { font-size: 0.88rem; color: #374151; }
+    .section-block ul, .section-block ol { padding-left: 1.25rem; }
+    .section-block li { margin-bottom: 0.35rem; }
+
+    /* Level 2 Unlock Dual Path */
+    .unlock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+    .unlock-option {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .unlock-option.recommended { border: 2px solid var(--milan-red); background: var(--milan-red-soft); }
+    .unlock-option .opt-tag { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--milan-red); }
+    .unlock-option .opt-price { font-size: 1.35rem; font-weight: 800; color: var(--charcoal-dark); }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed #E5E7EB;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] { margin-top: 0.25rem; accent-color: var(--milan-red); cursor: pointer; }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    .tool-box {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 0.8rem;
+      font-size: 0.82rem;
+    }
+    .tool-box strong { display: block; color: var(--charcoal-dark); margin-bottom: 0.25rem; }
+
+    .inline-banner {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      padding: 0.6rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+
+    /* Level 3 Quote Form */
+    .quote-header-box {
+      background: #FFF5F6;
+      border: 1px solid #FECDD3;
+      border-left: 4px solid var(--milan-red);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .quote-range { font-size: 1.4rem; font-weight: 800; color: var(--milan-red); }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
+    .form-field { margin-bottom: 0.8rem; }
+    .form-field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--charcoal-dark); }
+    .form-field input, .form-field textarea, .form-field select {
+      width: 100%;
+      padding: 0.58rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand-lockup">
+    <div class="brand-lockup" onclick="switchView('catalog')">
       <img src="/assets/aistudio/logo_f558f3f7.png" alt="cosa serve Milano" class="brand-logo" />
       <div class="brand-text">
         <h1>cosa <span>ti</span> serve <strong>Milano</strong></h1>
-        <p>orientamento &amp; consulenza diretta</p>
+        <p id="brandSubtitle"></p>
       </div>
     </div>
     <div class="nav-actions">
-      <button id="btnCatalog" class="active" onclick="switchView('catalog')">Cosa devi fare? (54)</button>
-      <button id="btnWizard" onclick="switchView('wizard')">Mappa Eventi Milano</button>
-      <button onclick="openAdminLoginModal()">Admin Prezzi</button>
+      <button id="btnCatalog" class="active" onclick="switchView('catalog')"></button>
+      <button id="btnPlans" onclick="switchView('plans')"></button>
+      <button id="btnWizard" onclick="switchView('wizard')"></button>
+      <button id="btnAdminNav" class="btn-admin-nav" onclick="openAdminLoginModal()"></button>
+      <button id="btnAuthNav" class="btn-auth-nav" onclick="openAuthModal()"></button>
+      <div id="userAccountChip" class="user-chip">
+        <img id="userChipAvatar" class="user-avatar" alt="User avatar" referrerpolicy="no-referrer" />
+        <span id="userChipName" class="user-chip-text"></span>
+        <button id="btnSignOutHeader" type="button" onclick="handleSignOut()"></button>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="langEnBtn" type="button" class="active" onclick="setLanguage('en')">EN</button>
+        <button id="langItBtn" type="button" onclick="setLanguage('it')">IT</button>
+      </div>
     </div>
   </header>
 
   <section class="hero">
-    <h2>Scopri subito <strong>cosa ti serve</strong> a Milano: prima le info chiare, poi la consulenza diretta</h2>
-    <p>Consulta gratuitamente l'inquadramento generale della procedura e il portale comunale di riferimento. Quando hai bisogno di risposte precise sui tuoi dettagli (via, metratura, vincoli, scadenze), attiva il contatto diretto per ricevere una consulenza mirata.</p>
-    <div class="steps-banner">
-      <span class="step-pill"><strong>Step 1:</strong> Consulta la scheda informativa generica (Gratis)</span>
-      <span class="step-pill"><strong>Step 2:</strong> Invia i tuoi dettagli e attiva la consulenza diretta</span>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h2 id="heroTitle"></h2>
+          <p id="heroDesc"></p>
+        </div>
+        <div class="plan-status-card" id="planStatusCard">
+          <div class="plan-label" id="activePlanLabel"></div>
+          <div class="plan-name" id="activePlanName"></div>
+          <div class="plan-meta" id="activePlanMeta"></div>
+          <button id="managePlanBtn" onclick="switchView('plans')"></button>
+        </div>
+      </div>
+
+      <div class="levels-strip" id="levelsStrip"></div>
     </div>
   </section>
 
   <div class="container">
+    <!-- CATALOG VIEW -->
     <div id="catalogView">
       <div class="filters">
-        <input type="text" id="searchInput" placeholder="Cosa devi fare? (es. aprire dehors, evento, CILA, GeoWorks, TARI...)" oninput="renderCatalog()" />
-        <select id="portalFilter" onchange="renderCatalog()">
-          <option value="">Tutti i Portali Comunali (11)</option>
-        </select>
-        <select id="targetFilter" onchange="renderCatalog()">
-          <option value="">Chi sei? (Tutte le Categorie)</option>
-          <option value="Cittadini">Cittadini e Famiglie</option>
-          <option value="Imprese">Imprese e Commercianti</option>
-          <option value="Tecnici">Tecnici e Professionisti</option>
-          <option value="Organizzatori Eventi">Organizzatori Eventi e Associazioni</option>
-        </select>
-        <select id="compFilter" onchange="renderCatalog()">
-          <option value="">Tutti i Livelli di Complessità</option>
-          <option value="Bassa">Complessità Bassa</option>
-          <option value="Media">Complessità Media</option>
-          <option value="Alta">Complessità Alta</option>
-        </select>
+        <input type="text" id="searchInput" oninput="renderCatalog()" />
+        <select id="portalFilter" onchange="renderCatalog()"></select>
+        <select id="compFilter" onchange="renderCatalog()"></select>
+        <button id="btnClearFilters" class="btn-clear-filters" onclick="resetFilters()"></button>
       </div>
 
       <div class="stats-bar">
-        <span id="resultsCount">Caricamento schede informative...</span>
-        <span>Servizio di orientamento e consulenza diretta (esclusa compilazione telematica)</span>
+        <span id="resultsCount"></span>
+        <span id="statsDisclaimer"></span>
       </div>
 
       <div id="cardsGrid" class="grid"></div>
     </div>
 
-    <div id="wizardView" class="wizard-panel">
-      <h2 style="color:var(--charcoal); margin-bottom:0.5rem;">Mappa Informativa Eventi &amp; Manifestazioni — Milano (SUEV / SUAP)</h2>
-      <p style="color:var(--muted);">Indica le caratteristiche del tuo evento per scoprire quali autorizzazioni sono previste a Milano e attivare una consulenza diretta sull'intero iter (-15% pacchetto).</p>
-      <div class="wizard-grid">
-        <div>
-          <label>Luogo dell'evento</label>
-          <select id="evLocation" onchange="runEventWizard()">
-            <option value="privato">Spazio privato interno</option>
-            <option value="suolo">Suolo pubblico / Piazza / Parco</option>
-            <option value="vincolato">Area o edificio vincolato (es. Duomo, Castello, Arco Pace)</option>
-          </select>
-        </div>
-        <div>
-          <label>Capienza prevista</label>
-          <select id="evCapacity" onchange="runEventWizard()">
-            <option value="under200">Fino a 200 partecipanti (entro ore 24:00)</option>
-            <option value="over200">Oltre 200 partecipanti o oltre le 24:00</option>
-          </select>
-        </div>
-        <div>
-          <label>Somministrazione Food &amp; Beverage</label>
-          <select id="evFood" onchange="runEventWizard()">
-            <option value="no">Nessuna somministrazione</option>
-            <option value="si">Sì (catering, food truck, bar temporaneo)</option>
-          </select>
-        </div>
-        <div>
-          <label>Musica / Impianti Audio e Viabilità</label>
-          <select id="evExtra" onchange="runEventWizard()">
-            <option value="none">Solo sottofondo / Nessuna chiusura strada</option>
-            <option value="audio">Musica dal vivo / DJ set (Impatto acustico)</option>
-            <option value="strada">Chiusura strada / Deviazione traffico + Audio</option>
-          </select>
+    <!-- PLANS & SUBSCRIPTIONS VIEW -->
+    <div id="plansView" class="panel-view">
+      <h2 id="plansViewTitle"></h2>
+      <p id="plansViewDesc" style="color:var(--muted); font-size:0.92rem;"></p>
+
+      <div id="plansAuthNotice" class="login-gate-box" style="display:none; margin-top:1rem; padding:1rem;"></div>
+
+      <div class="plans-grid" id="plansComparisonGrid"></div>
+
+      <div class="section-block" style="margin-top:1rem;">
+        <h4 id="unlockedSinglesHeading"></h4>
+        <div id="unlockedSingleList" style="font-size:0.86rem; color:var(--muted);"></div>
+        <h4 id="savedActivityHeading" style="margin-top:1rem;"></h4>
+        <div id="savedActivityList" style="font-size:0.84rem; color:var(--muted);"></div>
+        <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="btnResetDemo" class="btn-outline" onclick="resetUserAccess()"></button>
+          <button id="btnBackToCatalog" class="btn-dark" onclick="switchView('catalog')"></button>
         </div>
       </div>
+
+      <div class="spese-box" id="plansSpeseBox"></div>
+    </div>
+
+    <!-- EVENT WIZARD VIEW -->
+    <div id="wizardView" class="panel-view">
+      <h2 id="wizardViewTitle"></h2>
+      <p id="wizardViewDesc" style="color:var(--muted); font-size:0.92rem;"></p>
+
+      <div class="wizard-grid">
+        <div>
+          <label for="evLocation" id="lblEvLocation"></label>
+          <select id="evLocation" onchange="runEventWizard()"></select>
+        </div>
+        <div>
+          <label for="evCapacity" id="lblEvCapacity"></label>
+          <select id="evCapacity" onchange="runEventWizard()"></select>
+        </div>
+        <div>
+          <label for="evFood" id="lblEvFood"></label>
+          <select id="evFood" onchange="runEventWizard()"></select>
+        </div>
+        <div>
+          <label for="evExtra" id="lblEvExtra"></label>
+          <select id="evExtra" onchange="runEventWizard()"></select>
+        </div>
+      </div>
+
       <div id="wizardOutput" class="bundle-summary"></div>
     </div>
   </div>
 
+  <!-- 3-LEVEL PROCEDURE DETAIL MODAL -->
   <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="mPortal" class="badge-portal"></span>
-        <button onclick="closeModal()" style="border:none; background:none; font-size:1.3rem; cursor:pointer;">&times;</button>
+    <div class="modal" id="detailModalBox">
+      <div class="modal-header">
+        <div>
+          <span id="mPortalBadge" class="badge-portal"></span>
+          <span id="mTierBadge" class="badge-tier" style="margin-left:0.35rem;"></span>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
       </div>
-      <h3 id="mTitle" style="margin-top:0.6rem;"></h3>
-      <div class="step-box">
-        <strong>Step 1 — Inquadramento Generale (Gratuito):</strong>
-        <p id="mGenericInfo" style="margin-top:0.4rem;"></p>
-        <p style="margin-top:0.5rem; font-size:0.82rem; color:var(--muted);"><em>Nota: cosa serve Milano fornisce informazioni strutturate e consulenza diretta personalizzata; la compilazione e l'invio telematico restano in capo all'utente o al suo tecnico abilitato.</em></p>
+      <h3 id="mTitle" class="modal-title"></h3>
+
+      <div class="modal-tabs">
+        <button id="tabBtn1" class="tab-btn active" onclick="setModalTab(1)"></button>
+        <button id="tabBtn2" class="tab-btn" onclick="setModalTab(2)"></button>
+        <button id="tabBtn3" class="tab-btn" onclick="setModalTab(3)"></button>
       </div>
-      <h4 style="color:var(--milan-red); margin-bottom:0.5rem;">Step 2 — Attiva il contatto per ricevere informazioni mirate sul tuo caso (<span id="mPrice"></span>)</h4>
-      <form onsubmit="submitTargetedRequest(event)">
-        <div class="form-field">
-          <label>Nome / Azienda e Email o Telefono *</label>
-          <input type="text" id="cContact" required placeholder="Es. Mario Rossi - mario@email.it - 333 1234567" />
-        </div>
-        <div class="form-field">
-          <label>Dettagli specifici della tua esigenza (via/zona, metrature, date, dubbi) *</label>
-          <textarea id="cDetails" rows="3" required placeholder="Descrivi il tuo caso specifico per ricevere la mappa operativa mirata..."></textarea>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
-          <button type="button" class="btn-outline" onclick="closeModal()">Chiudi</button>
-          <button type="submit" class="btn-primary">Attiva Contatto e Consulenza Diretta</button>
-        </div>
-      </form>
+
+      <div id="modalTabContent"></div>
     </div>
   </div>
 
+  <!-- ADMIN LOGIN MODAL -->
   <div id="adminLoginModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminLoginModal()">
     <div class="modal" style="max-width: 420px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="badge-portal">Area Riservata Admin</span>
-        <button type="button" onclick="closeAdminLoginModal()" style="border:none; background:none; font-size:1.3rem; cursor:pointer;">&times;</button>
+      <div class="modal-header">
+        <span class="badge-portal" id="adminBadgeText"></span>
+        <button type="button" class="modal-close" onclick="closeAdminLoginModal()">&times;</button>
       </div>
-      <h3 style="margin-top:0.6rem;">Accesso Pannello Admin Prezzi</h3>
-      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem;">Inserisci le credenziali amministratore per accedere alla gestione del listino.</p>
+      <h3 id="adminModalHeading" style="margin-top:0.6rem; margin-bottom:0.35rem;"></h3>
+      <p id="adminModalDesc" style="font-size:0.86rem; color:var(--muted); margin-bottom:1rem;"></p>
       <form onsubmit="submitAdminLogin(event)">
         <div class="form-field">
-          <label for="adminUser">Username</label>
-          <input type="text" id="adminUser" required autocomplete="username" placeholder="Inserisci username" />
+          <label for="adminUser" id="lblAdminUser"></label>
+          <input type="text" id="adminUser" required autocomplete="username" />
         </div>
         <div class="form-field">
-          <label for="adminPass">Password</label>
-          <input type="password" id="adminPass" required autocomplete="current-password" placeholder="Inserisci password" />
+          <label for="adminPass" id="lblAdminPass"></label>
+          <input type="password" id="adminPass" required autocomplete="current-password" />
         </div>
-        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.85rem; font-weight:600; margin-bottom:0.85rem;">Credenziali non valide. Controlla username e password.</p>
+        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.84rem; font-weight:600; margin-bottom:0.85rem;"></p>
         <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
-          <button type="button" class="btn-outline" onclick="closeAdminLoginModal()">Annulla</button>
-          <button type="submit" class="btn-primary">Accedi</button>
+          <button type="button" class="btn-outline" id="btnAdminCancel" onclick="closeAdminLoginModal()"></button>
+          <button type="submit" class="btn-primary" id="btnAdminSubmit"></button>
         </div>
       </form>
     </div>
   </div>
 
-  <footer>
-    <strong>cosa serve Milano</strong> — orientamento &amp; consulenza diretta. Servizio privato non affiliato al Comune di Milano.
-  </footer>
+  <!-- GOOGLE LOGIN MODAL -->
+  <div id="authModal" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <span class="badge-portal" id="authBadgeText"></span>
+        <button type="button" class="modal-close" onclick="closeAuthModal()">&times;</button>
+      </div>
+      <h3 id="authModalHeading" style="margin-top:0.6rem; margin-bottom:0.35rem;"></h3>
+      <p id="authModalDesc" style="font-size:0.86rem; color:var(--muted); margin-bottom:1rem;"></p>
+
+      <div id="authSignedOutPanel">
+        <button type="button" class="provider-btn provider-google" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.47H12v4.68h6.46a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.58-5.15 3.58-8.84z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.87-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1C6.22 6.87 8.87 4.76 12 4.76z"/>
+          </svg>
+          <span id="btnGoogleSignIn"></span>
+        </button>
+      </div>
+
+      <div id="authSignedInPanel" style="display:none;">
+        <div class="section-block" style="margin-bottom:0.85rem; display:flex; align-items:center; gap:0.75rem;">
+          <img id="authModalAvatar" class="user-avatar" style="width:42px; height:42px;" alt="User avatar" referrerpolicy="no-referrer" />
+          <div>
+            <h4 id="authAccountHeading" style="margin-bottom:0.15rem;"></h4>
+            <p id="authAccountInfo" style="font-size:0.84rem;"></p>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" id="btnModalSignOut" onclick="handleSignOut()"></button>
+      </div>
+
+      <div id="authErrorBox" class="auth-notice-box"></div>
+    </div>
+  </div>
+
+  <footer id="footerText"></footer>
 
   <script>
-    const DEFAULT_PRATICHE = [{"id": "PRAT-001", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Apertura / Subingresso esercizio di vicinato", "target": "Imprese / Commercianti", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA commerciale con verifica requisiti morali e professionali", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 150.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA commerciale con verifica requisiti morali e professionali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-002", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Apertura / Variazione media o grande struttura di vendita", "target": "Imprese / Commercianti", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Autorizzazione commerciale complessa con valutazioni urbanistiche e viabilistiche", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 450.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Autorizzazione commerciale complessa con valutazioni urbanistiche e viabilistiche.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-003", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Commercio al Dettaglio", "titolo": "Trasferimento sede, ampliamento/riduzione superficie o cessazione", "target": "Imprese / Commercianti", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione o SCIA di variazione su portale SUAP", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 120.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione o SCIA di variazione su portale SUAP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-004", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Somministrazione Alimenti e Bevande", "titolo": "SCIA avvio / subingresso bar, ristoranti e pubblici esercizi", "target": "Imprese / Ristoratori", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Include sorvegliabilità locali (DM 564/92), requisiti SAB e notifica ATS", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Include sorvegliabilità locali (DM 564/92), requisiti SAB e notifica ATS.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-005", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Somministrazione Temporanea", "titolo": "SCIA somministrazione temporanea di alimenti e bevande, food truck e degustazioni in eventi", "target": "Organizzatori Eventi / Imprese / Associazioni", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA temporanea collegata a manifestazione pubblica o privata", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA temporanea collegata a manifestazione pubblica o privata.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-006", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Sanità e Igiene (ATS)", "titolo": "Notifica Sanitaria ATS (ex DIA sanitaria) e aggiornamenti", "target": "Imprese / Ristoratori / Artigiani", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Registrazione Reg. CE 852/2004 per attività alimentari e non alimentari", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 150.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Registrazione Reg. CE 852/2004 per attività alimentari e non alimentari.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-007", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Artigianato e Servizi alla Persona", "titolo": "Avvio / Subingresso acconciatori, estetisti, lavanderie, panificatori", "target": "Imprese / Artigiani", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA con nomina responsabile tecnico abilitato e planimetrie", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA con nomina responsabile tecnico abilitato e planimetrie.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-008", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Strutture Ricettive", "titolo": "Avvio / Variazione alberghi, B&B, case vacanza, locazioni turistiche", "target": "Imprese / Privati Proprietari", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "SCIA ricettiva con assegnazione CIR/CIN e classificazione", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 200.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. SCIA ricettiva con assegnazione CIR/CIN e classificazione.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-009", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Polizia Amministrativa (TULPS)", "titolo": "Licenze spettacoli/intrattenimenti, sale giochi, apparecchi art. 110 TULPS", "target": "Imprese / Organizzatori Eventi", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Istruttoria Questura / Commissione Vigilanza Locali Pubblico Spettacolo", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 400.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Istruttoria Questura / Commissione Vigilanza Locali Pubblico Spettacolo.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-010", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Trasporto Pubblico Non di Linea", "titolo": "Taxi e NCC: seconde guide, collaborazione familiare, sostituzioni", "target": "Titolari Licenze Taxi / NCC", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione telematica al Settore Trasporti via SUAP", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 90.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione telematica al Settore Trasporti via SUAP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-011", "portale": "SUAP - ImpresaInUnGiorno", "url": "impresainungiorno.gov.it", "area": "Prevenzione Incendi e Ambiente", "titolo": "SCIA Antincendio VV.F., AUA (Autorizzazione Unica Ambientale), Impatto Acustico", "target": "Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Endoprocedimenti tecnici con asseverazioni di professionista antincendio/acustico", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 450.0, "info_generica": "Accesso tramite SUAP - ImpresaInUnGiorno (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Endoprocedimenti tecnici con asseverazioni di professionista antincendio/acustico.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-012", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Minori", "titolo": "CILA (Comunicazione Inizio Lavori Asseverata) ordinaria e Superbonus", "target": "Privati / Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Manutenzione straordinaria leggera senza opere strutturali; richiede tecnico asseveratore", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 250.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Manutenzione straordinaria leggera senza opere strutturali; richiede tecnico asseveratore.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-013", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Ordinari", "titolo": "SCIA Edilizia (art. 22 DPR 380/01) e SCIA alternativa al PdC (art. 23)", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Manutenzione straordinaria pesante, restauro, ristrutturazione edilizia", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 400.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Manutenzione straordinaria pesante, restauro, ristrutturazione edilizia.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-014", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Titoli Edilizi Maggiori", "titolo": "Permesso di Costruire (PdC) e Varianti essenziali", "target": "Imprese / Sviluppatori / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Nuove costruzioni, ampliamenti, ristrutturazione urbanistica; calcolo oneri", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 600.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Nuove costruzioni, ampliamenti, ristrutturazione urbanistica; calcolo oneri.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-015", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Agibilità e Collaudi", "titolo": "Segnalazione Certificata di Agibilità (SCA) totale o parziale", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Attestazione sicurezza, igiene, salubrità, risparmio energetico e conformità impianti", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Attestazione sicurezza, igiene, salubrità, risparmio energetico e conformità impianti.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-016", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Tutela Paesaggistica", "titolo": "Autorizzazione Paesaggistica ordinaria/semplificata ed Esame Impatto Paesistico", "target": "Privati / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Parere Commissione per il Paesaggio e Soprintendenza per immobili/aree vincolate", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 400.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Parere Commissione per il Paesaggio e Soprintendenza per immobili/aree vincolate.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-017", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Certificazioni Urbanistiche", "titolo": "Certificato di Destinazione Urbanistica (CDU) e Certificato Urbanistico (CU)", "target": "Privati / Notai / Tecnici", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Rilascio certificazione PGT vigente per atti notarili o verifiche preliminari", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 110.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS. Rilascio certificazione PGT vigente per atti notarili o verifiche preliminari.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-018", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Istruttorie e Pareri", "titolo": "Istruttoria preliminare facoltativa (art. 40 R.E.) e Parere preliminare (art. 55 R.E.)", "target": "Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Valutazione preventiva fattibilità progettuale presso gli uffici tecnici comunali", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Valutazione preventiva fattibilità progettuale presso gli uffici tecnici comunali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-019", "portale": "SUE - Sportello Unico Edilizia", "url": "impresainungiorno.gov.it", "area": "Adempimenti di Cantiere", "titolo": "Inizio/Fine lavori, Proroghe, Deposito Sismica/CA, Fognatura, Ascensori, Svincolo polizze", "target": "Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazioni obbligatorie lungo il ciclo di vita del cantiere edilizio", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 160.0, "info_generica": "Accesso tramite SUE - Sportello Unico Edilizia (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Comunicazioni obbligatorie lungo il ciclo di vita del cantiere edilizio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-020", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Occupazione Suolo Pubblico (OSP)", "titolo": "Concessione OSP temporanea o permanente per dehors, tavolini e pedane", "target": "Imprese / Bar e Ristoranti", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Include elaborati grafici, fotoinserimenti, nulla osta Polizia Locale e calcolo CUP", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 350.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Include elaborati grafici, fotoinserimenti, nulla osta Polizia Locale e calcolo CUP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-021", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Occupazione Suolo Pubblico (OSP)", "titolo": "Concessione OSP per ponteggi, cantieri edili, traslochi e riprese", "target": "Imprese / Privati / Produzioni", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Richiesta occupazione temporanea con planimetria ingombri e viabilità", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Richiesta occupazione temporanea con planimetria ingombri e viabilità.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-022", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Esposizione Pubblicitaria", "titolo": "Autorizzazione insegne d'esercizio, targhe, vetrofanie, cartelli e tende parasole", "target": "Imprese / Commercianti", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istruttoria tecnica ed estetica con bozzetti quotati, fotoinserimenti e calcolo canone", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 220.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Istruttoria tecnica ed estetica con bozzetti quotati, fotoinserimenti e calcolo canone.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-023", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Viabilità Privata e Civici", "titolo": "Nuovo passo carrabile, modifica, voltura, cessazione e numerazione civica", "target": "Privati / Condomini / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica distanza intersezioni (Codice della Strada) e rilascio cartello", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 170.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Verifica distanza intersezioni (Codice della Strada) e rilascio cartello.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-024", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Accesso agli Atti", "titolo": "Visura atti di fabbrica, pratiche edilizie, cementi armati e accesso documentale", "target": "Privati / Tecnici / Avvocati", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Richiesta digitalizzazione fascicoli d'archivio (Cittadella degli Archivi / SUE)", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 130.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Richiesta digitalizzazione fascicoli d'archivio (Cittadella degli Archivi / SUE).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-025", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Manifestazioni Semplificate", "titolo": "Manifestazione temporanea su suolo pubblico (fino a 200 partecipanti / 1 giorno)", "target": "Organizzatori Eventi / Associazioni / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istanza semplificata con planimetria allestimenti e dichiarazione di conformità", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 220.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza semplificata con planimetria allestimenti e dichiarazione di conformità.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-026", "portale": "elixForms / Servizi CRM", "url": "formshd2.comune.milano.it", "area": "Energia, Bandi e Associazioni", "titolo": "Dichiarazioni impianti termici, bandi efficienza energetica, Albo Associazioni", "target": "Privati / Condomini / Associazioni", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Compilazione istanze telematiche su modulistica dedicata elixForms", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 90.0, "info_generica": "Accesso tramite elixForms / Servizi CRM (formshd2.comune.milano.it) con SPID / CIE / CNS. Compilazione istanze telematiche su modulistica dedicata elixForms.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-027", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Anagrafe e Residenza", "titolo": "Cambio di residenza (da altro Comune/estero), cambio indirizzo interno, convivenza di fatto", "target": "Cittadini / Famiglie", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Istruttoria anagrafica online con allegazione titolo abitativo (rogito/contratto locazione)", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 60.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Istruttoria anagrafica online con allegazione titolo abitativo (rogito/contratto locazione).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-028", "portale": "Fascicolo del Cittadino & ANPR", "url": "anagrafenazionale.interno.it", "area": "Certificati Anagrafici", "titolo": "Rilascio certificati di residenza, stato di famiglia, nascita, matrimonio, cittadinanza", "target": "Cittadini", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Scarico immediato gratuito (esente bollo per uso digitale) o con bollo virtuale", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 35.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (anagrafenazionale.interno.it) con SPID / CIE / CNS. Scarico immediato gratuito (esente bollo per uso digitale) o con bollo virtuale.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-029", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Stato Civile e Documenti", "titolo": "Prenotazione CIE, pubblicazioni matrimonio, unioni civili, divorzi consensuali, DAT", "target": "Cittadini", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Gestione agenda appuntamenti e deposito istanze allo Stato Civile", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 50.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Gestione agenda appuntamenti e deposito istanze allo Stato Civile.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-030", "portale": "Fascicolo del Cittadino & ANPR", "url": "fascicolodelcittadino.comune.milano.it", "area": "Casa Comunale e Pagamenti", "titolo": "Prenotazione ritiro atti notificati alla Casa Comunale, pagamento multe e PagoPA", "target": "Cittadini / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Consultazione posizione debitoria, avvisi PagoPA e prenotazione sportello ritiro atti", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 45.0, "info_generica": "Accesso tramite Fascicolo del Cittadino & ANPR (fascicolodelcittadino.comune.milano.it) con SPID / CIE / CNS. Consultazione posizione debitoria, avvisi PagoPA e prenotazione sportello ritiro atti.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-031", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "myareac.it", "area": "Area C", "titolo": "Registrazione targa, attivazione ticket, pacchetti residenti/equiparati e deroghe", "target": "Cittadini / Imprese / Flotte", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Gestione PIN/targa, calcolo ingressi gratuiti residenti e autorizzazioni veicoli servizio", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 45.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (myareac.it) con SPID / CIE / Registrazione Portale. Gestione PIN/targa, calcolo ingressi gratuiti residenti e autorizzazioni veicoli servizio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-032", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "areab.atm.it", "area": "Area B", "titolo": "Verifica classe ambientale, registrazione targa, attivazione deroghe e Move-In", "target": "Cittadini / Imprese / Pendolari", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Gestione pacchetto giornate di deroga annuali e collegamenti parcheggi interscambio", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 45.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (areab.atm.it) con SPID / CIE / Registrazione Portale. Gestione pacchetto giornate di deroga annuali e collegamenti parcheggi interscambio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-033", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "servizicrm.comune.milano.it", "area": "Pass Sosta e ZTL", "titolo": "Rilascio, rinnovo e cambio targa pass sosta residenti (gialle/blu) e permessi ZTL", "target": "Cittadini / Residenti / Attività ZTL", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Abilitazione sosta negli ambiti territoriali e transito ZTL (Navigli, Sarpi, Quadrilatero)", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 60.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (servizicrm.comune.milano.it) con SPID / CIE / CNS. Abilitazione sosta negli ambiti territoriali e transito ZTL (Navigli, Sarpi, Quadrilatero).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-034", "portale": "Portali Mobilità (Area B / C / ZTL)", "url": "servizicrm.comune.milano.it", "area": "Contrassegno Disabili (CUDE)", "titolo": "Rilascio/rinnovo CUDE, associazione permanente targhe e comunicazione transiti 48h", "target": "Cittadini con Disabilità / Caregiver", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Abilitazione circolazione in Area B, Area C, ZTL e corsie preferenziali", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 40.0, "info_generica": "Accesso tramite Portali Mobilità (Area B / C / ZTL) (servizicrm.comune.milano.it) con SPID / CIE / CNS. Abilitazione circolazione in Area B, Area C, ZTL e corsie preferenziali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-035", "portale": "Sportello Tributi Online", "url": "formshd2.comune.milano.it", "area": "TARI (Tassa Rifiuti)", "titolo": "Attivazione nuova utenza, subentro, variazione metratura/occupanti, cessazione, riduzioni", "target": "Cittadini / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Dichiarazione obbligatoria entro 90 giorni dall'inizio/variazione occupazione", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 75.0, "info_generica": "Accesso tramite Sportello Tributi Online (formshd2.comune.milano.it) con SPID / CIE / CNS. Dichiarazione obbligatoria entro 90 giorni dall'inizio/variazione occupazione.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-036", "portale": "Sportello Tributi Online", "url": "comune.milano.it", "area": "IMU", "titolo": "Calcolo IMU, generazione F24, dichiarazioni variazione (comodato, canone concordato), rimborsi", "target": "Cittadini / Proprietari / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica aliquote delibera comunale, ravvedimento operoso e istanze in autotutela", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 110.0, "info_generica": "Accesso tramite Sportello Tributi Online (comune.milano.it) con SPID / CIE / CNS. Verifica aliquote delibera comunale, ravvedimento operoso e istanze in autotutela.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-037", "portale": "Sportello Tributi Online", "url": "comune.milano.it", "area": "Canone Unico Patrimoniale (CUP)", "titolo": "Gestione posizioni tributarie e pagamenti per OSP, pubblicità e posteggi mercatali", "target": "Imprese / Commercianti / Ambulanti", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Verifica avvisi di pagamento, rateizzazioni e regolarizzazione canone unico", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 120.0, "info_generica": "Accesso tramite Sportello Tributi Online (comune.milano.it) con SPID / CIE / CNS. Verifica avvisi di pagamento, rateizzazioni e regolarizzazione canone unico.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-038", "portale": "Piattaforma Segnalazioni Città", "url": "comune.milano.it", "area": "Manutenzione, Ambiente e Sicurezza", "titolo": "Segnalazione buche, rifiuti abbandonati, verde pubblico, illuminazione, veicoli abbandonati", "target": "Cittadini / Comitati", "complessita": "Bassa", "credenziali": "SPID / CIE (o registrazione base)", "note": "Invio geolocalizzato con foto e monitoraggio stato presa in carico da parte del Comune", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 25.0, "info_generica": "Accesso tramite Piattaforma Segnalazioni Città (comune.milano.it) con SPID / CIE (o registrazione base). Invio geolocalizzato con foto e monitoraggio stato presa in carico da parte del Comune.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-039", "portale": "Portale Scuola, Educazione e Sport", "url": "comune.milano.it", "area": "Scuola, Refezione e Sport", "titolo": "Iscrizione nidi/infanzia, refezione Milano Ristorazione (ISEE/diete), centri estivi e sport", "target": "Famiglie / Genitori", "complessita": "Bassa", "credenziali": "SPID / CIE / CNS", "note": "Domande in finestra temporale dedicata e richiesta agevolazioni tariffarie ISEE", "pacchetto": "Scheda Informativa + Contatto", "tariffa_base": 55.0, "info_generica": "Accesso tramite Portale Scuola, Educazione e Sport (comune.milano.it) con SPID / CIE / CNS. Domande in finestra temporale dedicata e richiesta agevolazioni tariffarie ISEE.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-040", "portale": "GECA - Gestione Cantieri (RL/ATS)", "url": "previmpresa.servizirl.it/cantieri", "area": "Sicurezza Cantieri (D.Lgs. 81/08)", "titolo": "Notifica Preliminare di Cantiere (art. 99) e aggiornamenti imprese/coordinatori", "target": "Imprese / Committenti / CSP-CSE", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Obbligatoria prima dell'inizio lavori per cantieri con più imprese o > 200 uomini-giorno", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 130.0, "info_generica": "Accesso tramite GECA - Gestione Cantieri (RL/ATS) (previmpresa.servizirl.it/cantieri) con SPID / CIE / CNS. Obbligatoria prima dell'inizio lavori per cantieri con più imprese o > 200 uomini-giorno.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-041", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Manomissione Suolo Pubblico", "titolo": "Autorizzazione ordinaria alla manomissione del suolo pubblico per scavi, allacciamenti e reti", "target": "Imprese / Enti Erogatori / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Istruttoria scavi su sede stradale/marciapiede, cronoprogramma, planimetrie georeferenziate e cauzione", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 380.0, "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Istruttoria scavi su sede stradale/marciapiede, cronoprogramma, planimetrie georeferenziate e cauzione.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-042", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Manomissione Suolo Pubblico", "titolo": "Manomissione suolo pubblico d'urgenza / pronto intervento per guasti sottoservizi", "target": "Imprese / Gestori Reti / Condomini", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Comunicazione immediata intervento urgente su acquedotto, fognatura, gas, elettricità o fibra", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 220.0, "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Comunicazione immediata intervento urgente su acquedotto, fognatura, gas, elettricità o fibra.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-043", "portale": "GeoWorks / GeoPost (Sottosuolo)", "url": "geoworks.comune.milano.it", "area": "Sottosuolo e Ripristini", "titolo": "Comunicazione inizio/fine lavori, proroga scavi, collaudo ripristini e svincolo deposito cauzionale", "target": "Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Gestione ciclo di vita cantiere sottosuolo su piattaforma GeoWorks/GeoPost fino al collaudo finale", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite GeoWorks / GeoPost (Sottosuolo) (geoworks.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Gestione ciclo di vita cantiere sottosuolo su piattaforma GeoWorks/GeoPost fino al collaudo finale.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-044", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Grandi Eventi & Conferenza Servizi", "titolo": "Grandi eventi e manifestazioni complesse (> 200 partecipanti o più giorni)", "target": "Organizzatori Eventi / Imprese / Agenzie", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Procedura ordinaria con convocazione Conferenza dei Servizi (Municipio, PL, Verde, Mobilità, AMSA)", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 550.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Procedura ordinaria con convocazione Conferenza dei Servizi (Municipio, PL, Verde, Mobilità, AMSA).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-045", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Occupazione Suolo Pubblico", "titolo": "Concessione OSP temporanea per eventi, palchi, gazebi, stand e installazioni", "target": "Organizzatori Eventi / Imprese / Associazioni", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Planimetria ingombri, calcolo Canone Unico Patrimoniale (CUP) ed eventuali esenzioni/riduzioni", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 320.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Planimetria ingombri, calcolo Canone Unico Patrimoniale (CUP) ed eventuali esenzioni/riduzioni.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-046", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Safety & Security", "titolo": "Piano di Safety & Security (Circolare Gabrielli / Piantedosi) e piano sanitario AREU", "target": "Organizzatori Eventi / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione tecnica gestione flussi, vie di esodo, varchi, steward, piano sanitario 118 e antincendio", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 450.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Relazione tecnica gestione flussi, vie di esodo, varchi, steward, piano sanitario 118 e antincendio.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-047", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Patrocini e Palinsesti", "titolo": "Richiesta Patrocinio Comunale / Municipale e candidatura Palinsesti (Design Week, Fashion Week)", "target": "Organizzatori Eventi / Associazioni / Imprese", "complessita": "Media", "credenziali": "SPID / CIE / CNS", "note": "Istanza Assessorati/Municipi per utilizzo logo istituzionale e riduzioni canone; accreditamento palinsesti", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 180.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza Assessorati/Municipi per utilizzo logo istituzionale e riduzioni canone; accreditamento palinsesti.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-048", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblico Spettacolo (SCIA)", "titolo": "SCIA Pubblico Spettacolo e Trattenimento (art. 68/69 TULPS) fino a 200 partecipanti entro le 24:00", "target": "Organizzatori Eventi / Imprese / Tecnici", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione tecnica asseverata da professionista abilitato sull'agibilità delle strutture", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 280.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Relazione tecnica asseverata da professionista abilitato sull'agibilità delle strutture.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-049", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblico Spettacolo (CVLPS)", "titolo": "Autorizzazione Pubblico Spettacolo con verifica Commissione Vigilanza (CVLPS) > 200 partecipanti", "target": "Organizzatori Eventi / Imprese / Tecnici", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Sopralluogo e parere CVLPS per eventi oltre 200 persone, palchi/tribune complesse o oltre le 24:00", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 600.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Sopralluogo e parere CVLPS per eventi oltre 200 persone, palchi/tribune complesse o oltre le 24:00.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-050", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Pubblicità e Sponsorizzazioni", "titolo": "Autorizzazione esposizione pubblicitaria temporanea, striscioni, totem, LED e sponsor evento", "target": "Organizzatori Eventi / Imprese / Agenzie", "complessita": "Media", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Bozzetti grafici quotati, fotoinserimenti, nulla osta estetico/viabilistico e calcolo CUP", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 210.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Bozzetti grafici quotati, fotoinserimenti, nulla osta estetico/viabilistico e calcolo CUP.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-051", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "impresainungiorno.gov.it", "area": "Eventi: Acustica e Deroghe Rumore", "titolo": "Valutazione di Impatto Acustico (L. 447/95) e Autorizzazione in Deroga ai limiti acustici", "target": "Organizzatori Eventi / Tecnici / Locali", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Relazione previsionale redatta da Tecnico Competente in Acustica (TCAA) per concerti e diffusione sonora", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 340.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (impresainungiorno.gov.it) con SPID / CIE / CNS + Firma Digitale. Relazione previsionale redatta da Tecnico Competente in Acustica (TCAA) per concerti e diffusione sonora.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-052", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "formshd2.comune.milano.it", "area": "Eventi: Viabilità e Polizia Locale", "titolo": "Ordinanza viabilistica per chiusura strade, divieti di sosta e deviazioni linee ATM", "target": "Organizzatori Eventi / Associazioni Sportive", "complessita": "Alta", "credenziali": "SPID / CIE / CNS", "note": "Istanza Polizia Locale e Area Mobilità per cortei, gare podistiche, sfilate ed eventi su strada", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 290.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (formshd2.comune.milano.it) con SPID / CIE / CNS. Istanza Polizia Locale e Area Mobilità per cortei, gare podistiche, sfilate ed eventi su strada.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-053", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "comune.milano.it", "area": "Eventi: Beni Vincolati (Soprintendenza)", "titolo": "Nulla osta Soprintendenza (D.Lgs. 42/2004) per eventi in piazze/immobili vincolati", "target": "Organizzatori Eventi / Agenzie / Imprese", "complessita": "Alta", "credenziali": "SPID / CIE / CNS + Firma Digitale", "note": "Autorizzazione paesaggistica/monumentale preventiva (es. Piazza Duomo, Castello Sforzesco, Arco della Pace)", "pacchetto": "Orientamento Strategico Avanzato", "tariffa_base": 390.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (comune.milano.it) con SPID / CIE / CNS + Firma Digitale. Autorizzazione paesaggistica/monumentale preventiva (es. Piazza Duomo, Castello Sforzesco, Arco della Pace).", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}, {"id": "PRAT-054", "portale": "SUEV / SUAP - Eventi e Manifestazioni", "url": "comune.milano.it", "area": "Eventi: Servizi Tecnici AMSA / A2A", "titolo": "Attivazione servizi straordinari pulizia rifiuti (AMSA) e allacciamenti elettrici temporanei (A2A)", "target": "Organizzatori Eventi / Imprese", "complessita": "Bassa", "credenziali": "SPID / CIE / Registrazione Portale", "note": "Preventivo e contrattualizzazione pulizia post-evento e fornitura energia su colonnine comunali", "pacchetto": "Analisi Mirata sul Caso", "tariffa_base": 130.0, "info_generica": "Accesso tramite SUEV / SUAP - Eventi e Manifestazioni (comune.milano.it) con SPID / CIE / Registrazione Portale. Preventivo e contrattualizzazione pulizia post-evento e fornitura energia su colonnine comunali.", "output_mirato": "Mappa operativa personalizzata sui dati specifici del cliente (ubicazione, requisiti, tempistiche ed errori da evitare)."}];
-    let activeItem = null;
+    const PRICE_STORAGE_KEY = 'cosa_serve_milano_v3_prices';
+    const ACCESS_STORAGE_KEY = 'cosa_serve_milano_v3_access';
+    const QUOTES_STORAGE_KEY = 'cosa_serve_milano_v3_quotes';
+    const LANG_STORAGE_KEY = 'cosa_serve_milano_lang';
 
-    function getPratiche() {
-      const saved = localStorage.getItem('cosa_serve_milano_prices');
-      if (!saved) return DEFAULT_PRATICHE;
-      const overrides = JSON.parse(saved);
-      return DEFAULT_PRATICHE.map(p => {
-        if (overrides[p.id]) {
-          return { ...p, tariffa_base: Number(overrides[p.id].prezzo_eur), pacchetto: overrides[p.id].pacchetto };
-        }
-        return p;
-      });
+    let currentLang = (localStorage.getItem(LANG_STORAGE_KEY) || 'en') === 'it' ? 'it' : 'en';
+    let CATALOG_IT = null;
+    let CATALOG_EN = null;
+    let CONFIG_DEFAULTS = null;
+    let BASE_PRATICHE = [];
+    let activeProcedureId = null;
+    let currentModalTab = 1;
+    let wizardPrefillNote = '';
+    let latestWizardQuote = { firstId: '#29', note: '' };
+    let lastPrecheckBanner = '';
+    let CLOUD_TARIFFS = null;
+    let AUTH_STATE = { authReady: false, user: null, isAdmin: false };
+    let CLOUD_QUOTES = [];
+    let CLOUD_PRECHECKS = [];
+
+    const UI = {
+      en: {
+        brandSubtitle: 'orientation & direct consulting • 54 procedures • 11 portals',
+        navCatalog: '54 Procedures Catalog',
+        navPlans: 'Plans & Subscriptions',
+        navWizard: 'Milan Event Mapper',
+        navAdmin: 'Admin Pricing',
+        navSignIn: 'User Login',
+        signOut: 'Sign Out',
+        welcomeUser: (name) => `Welcome, ${name || 'user'}`,
+        authBadge: 'Google Account Sign-In',
+        authHeading: 'User Login with Google',
+        authDesc: 'Level 1 Free Info is always open. Sign in with Google to view Card Level 2 & Level 3, purchase single unlocks, or activate a monthly subscription.',
+        btnGoogleSignIn: 'Continue with Google',
+        authAccountHeading: 'Signed-In Account',
+        authSignedInAs: (name, email) => `${name} (${email})`,
+        loginRequiredL2Title: (id) => `User Login Required for Level 2 Detail (${id})`,
+        loginRequiredL2Desc: 'Level 1 orientation info is free for everyone. Please sign in with your Google account to access Level 2 Procedural Detail, unlock this card, or activate a subscription.',
+        loginRequiredL3Title: (id) => `User Login Required for Level 3 Engagement (${id})`,
+        loginRequiredL3Desc: 'Please sign in with your Google account to view Level 3 fee ranges, scope details, and request a custom procedural engagement quote.',
+        loginRequiredSubBanner: 'Sign in with Google before activating any subscription (Base € 29/mo, Pro € 59/mo) or unlocking individual procedures.',
+        btnLoginWithGoogleCta: 'User Login with Google',
+        authSyncBanner: 'Sign in with Google to submit & track quote requests.',
+        heroTitle: 'All 54 Municipality of Milan procedures with a <strong>3-level hybrid architecture</strong>',
+        heroDesc: 'From free orientation guides to operational SUAP/SUE/GeoWorks checklists and custom fee quotes for full representation, calibrated to 2026 national consulting benchmarks.',
+        activePlanLabel: 'Active Access Tier',
+        managePlanBtn: 'Manage Plan & Unlocks',
+        tierFreeName: 'Level 1 – Info Free (€ 0)',
+        tierFreeMeta: (n) => `${n} single ${n === 1 ? 'procedure' : 'procedures'} unlocked • All 54 free guides active`,
+        tierBaseName: 'Level 2B – Base Plan (€ 29/month)',
+        tierBaseMeta: (disc) => `54/54 checklists unlocked • Deadline alerts • -${disc}% engagement fees`,
+        tierProName: 'Level 2C – Pro Plan (€ 59/month)',
+        tierProMeta: (rem, total, disc) => `54/54 unlocked • ${rem}/${total} pre-checks left • -${disc}% fees`,
+        strip1Title: 'Level 1 — Info Free (€ 0)',
+        strip1Desc: 'Official nomenclature, plain-language overview, chronological steps, and base document checklist—always free.',
+        strip2Title: 'Level 2 — Procedural Detail',
+        strip2Desc: 'Single unlock (€ 19 Standard / € 39 Complex) or All-Access Monthly Plan (Base € 29/mo • Pro € 59/mo).',
+        strip3Title: 'Level 3 — Procedural Engagement',
+        strip3Desc: 'Indicative professional fee range + custom quote form for end-to-end representation (-10% subscribers).',
+        searchPlaceholder: 'Search by number (#01), title, portal, keyword...',
+        allPortals: (n) => `All 11 Milan Portals (${n})`,
+        portalPrefix: 'Portal',
+        allComp: (n) => `All Complexity Tiers (${n})`,
+        compStd: (n) => `Standard — Detail € 19 / Base € 29 (${n})`,
+        compCmp: (n) => `Complex — Detail € 39 / Pro € 59 (${n})`,
+        clearFilters: 'Reset filters',
+        resultsCount: (vis, tot, std, cmp) => `Showing ${vis} of ${tot} active procedures (${std} Standard • ${cmp} Complex)`,
+        statsDisclaimer: 'Level 3 amounts show indicative consulting fees only (excluding PagoPA/stamps/third-party fees, Cassa & VAT).',
+        noResults: 'No procedures match your filters.',
+        showAllBtn: 'Show all 54 procedures',
+        procLabel: (id, pnum) => `PROCEDURE ${id} • PORTAL ${pnum}`,
+        tierBadgeStd: 'Standard',
+        tierBadgeCmp: 'Complex',
+        badgeIncludedPlan: 'Included in Plan',
+        badgeUnlockedSingle: 'Detail Unlocked',
+        lvl1CellTitle: 'Lvl 1 Free',
+        lvl1CellSub: 'Guide & base docs',
+        lvl2CellTitle: 'Lvl 2 Detail',
+        lvl2Unlocked: 'Unlocked',
+        lvl2Or: 'or',
+        lvl3CellTitle: 'Lvl 3 Engagement',
+        lvl3SubFee: 'Est. consulting fee',
+        lvl3Disc: (disc, rng) => `-${disc}% Subscriber: ${rng}`,
+        noteLabel: 'Pricing note:',
+        btnOpen3: 'Open 3-Level Card',
+        btnLvl2: 'Level 2 Detail',
+        btnLvl3: 'Level 3 Quote',
+        tab1Title: 'Level 1 — Info Free',
+        tab1Sub: '€ 0 • Always accessible',
+        tab2Title: 'Level 2 — Procedural Detail',
+        tab2SubActive: 'Access unlocked',
+        tab2SubLocked: (eur, plan) => `€ ${eur} single • ${plan}`,
+        tab3Title: 'Level 3 — Engagement & Quote',
+        l1Nom: 'Official Nomenclature',
+        l1Desc: 'What it is & how it works',
+        l1Steps: 'Chronological workflow',
+        l1Docs: 'Required base documents',
+        goLvl2: 'Go to Level 2 — Procedural Detail →',
+        goLvl3: 'Request Custom Engagement Quote (Level 3) →',
+        l2ProtectedTitle: (tier) => `Protected Operational Back-Office — Level 2 (${tier})`,
+        l2ProtectedDesc: (id) => `Unlock full operational execution guidance for procedure ${id}: reference portal, preliminary due diligence, mandatory technical formats (.p7m / CAD / certifications), Milan timelines & pitfalls, interactive checklist, delegation templates, deadline alerts, and document pre-check.`,
+        opt2aTag: 'Level 2A • Single Procedure On-Demand',
+        optOnce: 'one-time',
+        opt2aDesc: (id) => `Immediate permanent access to Level 2 operational details for procedure ${id}, interactive checklist, delegation templates, and 1 document pre-check.`,
+        opt2aBtn: (id, eur) => `Unlock ${id} (€ ${eur})`,
+        opt2bTag: 'Level 2B • Monthly Subscription (All 54)',
+        optPerMonth: '/month',
+        opt2bDesc: (disc) => `All 54 advanced checklists unlocked, deadline alerts (CUP, TARI, OSP/sign renewals), plus a ${disc}% discount on Level 3 engagements.`,
+        opt2bBtn: 'Activate Base Plan (€ 29/mo)',
+        opt2cTag: 'Level 2C • Pro Plan (Studios / Multi-Site)',
+        opt2cDesc: (pre) => `Full Base Plan + ${pre} monthly document pre-checks included, editable technical templates, and priority quote lane.`,
+        opt2cBtn: 'Activate Pro Plan (€ 59/mo)',
+        optAdvice: (tier, plan, eur) => `Recommended for this ${tier} procedure: ${plan} — or € ${eur} single unlock.`,
+        unlockedProBanner: (rem, total) => `Unlocked via Pro Plan (€ 59/mo) — Editable templates + ${rem}/${total} monthly pre-checks left`,
+        unlockedBaseBanner: (disc) => `Unlocked via Base Plan (€ 29/mo) — Deadline alerts + -${disc}% on engagements`,
+        unlockedSingleBanner: (id, eur) => `Single Procedure ${id} unlocked on-demand (€ ${eur})`,
+        l2Portal: 'Reference Portal',
+        l2DD: 'Preliminary Checks (Due Diligence)',
+        l2Tech: 'Mandatory Technical Attachments & Formats (.p7m / CAD / Certifications)',
+        l2Time: 'Timelines & Typical Milan Pitfalls',
+        l2Checklist: (done, tot) => `Executive Operational Checklist (${done}/${tot} completed)`,
+        ddPrefix: 'Due Diligence:',
+        techPrefix: 'Attachment:',
+        stepPrefix: 'Step',
+        toolModTitle: (isPro) => `Templates & Powers of Attorney (${isPro ? 'Editable Pro' : 'Pre-formatted'})`,
+        toolModDesc: (id) => `Download pre-filled SUAP/SUE special power of attorney & attachment checklist for ${id}.`,
+        toolModBtn: (isPro) => `Download Template (${isPro ? 'Editable .txt' : 'Fac-simile .txt'})`,
+        toolAlertTitle: 'Deadline & Compliance Alerts',
+        toolAlertDesc: 'Track statutory windows (60-day SCIA audit, CUP/OSP renewals, 90-day TARI, GeoWorks 5-day filing).',
+        toolAlertOn: 'Alert Active ✓',
+        toolAlertOff: 'Enable Deadline Alert',
+        toolPreTitle: 'Document Pre-Check',
+        toolPrePro: (rem, tot) => `Included in Pro Plan: ${rem}/${tot} remaining this month.`,
+        toolPreSingle: (used) => used ? 'Single-card pre-check submitted ✓' : '1 included pre-check available with this single unlock.',
+        toolPreBase: 'Base Plan unlocks all 54 checklists; upgrade to Pro for 2 monthly pre-checks or request a Level 3 review.',
+        toolPreBtn: 'Request Pre-Check',
+        goLvl3From2: 'Proceed to Procedural Engagement (Level 3) →',
+        l3HeaderTitle: 'Indicative Engagement Fee Range (Consulting Fee Only)',
+        l3SubDisc: (disc, rng) => `Subscriber estimate (-${disc}%): ${rng}`,
+        l3ProLane: 'Pro Priority Lane Active',
+        l3ScopeTitle: 'Full Representation Scope (Level 3)',
+        l3ScopeDesc: 'Full end-to-end procedural management by your appointed consultant: preliminary zoning/hygiene verification, drafting technical reports & CAD drawings/certifications, electronic submission on SUAP/SUE/GeoWorks/Advertising Portal, and handling municipal integration requests through final issuance.',
+        l3SpeseTitle: 'Mandatory Notice: Excluded Third-Party Fees, Pension Fund & VAT',
+        l3FormHeading: (id) => `Request a Custom Quote (${id})`,
+        qName: 'Full Name / Company Name *',
+        qNamePh: 'e.g., Rossi S.r.l. / Mario Rossi',
+        qContact: 'Email or Phone *',
+        qContactPh: 'e.g., mario@studio.it • +39 333 1234567',
+        qAddress: 'Milan Street Address / District *',
+        qAddressPh: 'e.g., Corso Buenos Aires / Municipio 1',
+        qMetrics: 'Floor Area (sqm) / Capacity / Technical Params',
+        qMetricsPh: 'e.g., 120 sqm, C/1, 180 guests...',
+        qReadiness: 'Document Readiness & Urgency',
+        qReady1: 'Technical docs already available (floor plans / prior deeds)',
+        qReady2: 'Incomplete documents (requires check or Civic Archive access)',
+        qReady3: 'Urgent timeline / imminent opening or statutory deadline',
+        qNotes: 'Case Details & Specific Constraints *',
+        qNotesPh: 'Describe condo rules, heritage constraints, works planned, or target dates...',
+        btnClose: 'Close',
+        btnSendQuote: 'Request Custom Quote',
+        quoteConfirmedTitle: (ref) => `Custom Quote Request Logged — Ref. ${ref}`,
+        quoteConfirmedBody: (id, title, addr) => `We have logged your custom quote request for ${id} — ${title} (${addr}).`,
+        quoteConfirmedRange: (rng, sub, disc, pro) => `Indicative consulting fee range: ${rng}${sub ? ` (-${disc}% subscriber discount applied upon confirmation)` : ''}.${pro ? ' Pro Priority Lane active.' : ''}`,
+        quoteConfirmedFoot: 'You will receive a tailored formal quote including an itemized breakdown of third-party charges (PagoPA, revenue stamps, ATS/VV.F. fees) after document review.',
+        plansViewTitle: 'Plans, Single Unlocks & Official 3-Level Pricing',
+        plansViewDesc: 'Choose between one-time unlocks for individual procedures or an all-access monthly subscription covering all 54 Municipality of Milan procedures.',
+        planCardActive: 'Active Plan ✓',
+        planCardSwitchFree: 'Switch to Info Free',
+        planCardChooseCatalog: 'Pick from Catalog',
+        planCardSwitchBase: 'Activate Base Plan',
+        planCardSwitchPro: 'Activate Pro Plan',
+        planCardGoL3: 'Request from Procedures',
+        unlockedSinglesHeading: (n) => `Single Procedures Unlocked On-Demand (${n})`,
+        noSinglesUnlocked: 'No single procedures unlocked in this session yet.',
+        savedActivityHeading: 'Your Saved Alerts, Pre-Checks & Custom Quote Requests',
+        noSavedActivity: 'No active deadline alerts, pre-checks, or quote requests yet.',
+        btnResetDemo: 'Reset Demo Access (Info Free)',
+        btnBackToCatalog: 'Back to 54 Procedures',
+        speseBoxHeading: 'Third-party charges & statutory taxes always excluded from consulting fees',
+        regimeLabel: 'Tax & Pension Fund Terms:',
+        wizardTitle: 'Milan Event & Manifestation Mapper (SUEV / SUAP / Acoustics)',
+        wizardDesc: (disc) => `Select your event parameters to identify the exact required procedures (#11, #21, #29, #30, #33, #38, #47, #49), inspect indicative fee ranges, and request a coordinated event quote (-${disc}% multi-procedure bundle).`,
+        lblEvLocation: 'Event Venue / Space',
+        evLocPrivato: 'Private indoor/courtyard venue (showroom, gallery, loft)',
+        evLocSuolo: 'Public space / Plaza / Park / Street',
+        evLocVincolato: 'Heritage / Listed area or monument (Superintendency)',
+        lblEvCapacity: 'Expected Attendance & Hours',
+        evCapUnder: 'Up to 200 attendees (ending by 24:00)',
+        evCapOver: 'Over 200 attendees or past 24:00',
+        lblEvFood: 'Food & Beverage Service',
+        evFoodNo: 'No temporary F&B / licensed private catering only',
+        evFoodYes: 'Yes (temporary bar, food truck, or pop-up stands)',
+        lblEvExtra: 'Audio / Music & Traffic Impact',
+        evExtNone: 'No noise derogation / no street closure',
+        evExtAudio: 'Live music / DJ set (Acoustic Derogation TCAA)',
+        evExtStrada: 'Street closure / Traffic detour + Acoustic Derogation',
+        wizHeading: (n) => `Estimated Event Permit Roadmap (${n} ${n === 1 ? 'procedure' : 'procedures'})`,
+        wizRowMeta: (pnum, pname, eur, rng) => `Portal ${pnum}. ${pname} • Level 2 Detail: € ${eur} • Level 3 Engagement: ${rng}`,
+        wizOpenCard: 'Open Card',
+        wizTotalRaw: (rng) => `Cumulative Indicative Consulting Fee Range (Level 3): ${rng}`,
+        wizEstCoord: (rng) => `Coordinated Event Estimate: ${rng}`,
+        wizEvtDisc: (d) => `(-${d}% Event Bundle)`,
+        wizSubDisc: (d) => `(-${d}% Subscriber)`,
+        wizExcl: 'Excludes PagoPA/ATS/ARPA fees, €16.00 revenue stamps, CUP occupation tax, Pension Fund (4%/5%), and VAT (22%).',
+        wizCta: 'Request Custom Event Quote',
+        adminBadge: 'Restricted Admin Area',
+        adminHeading: 'Admin Pricing Panel Login',
+        adminDesc: 'Enter administrator credentials to manage Level 2 pricing, Level 3 ranges, and tariff notes.',
+        lblAdminUser: 'Username',
+        phAdminUser: 'Enter username',
+        lblAdminPass: 'Password',
+        phAdminPass: 'Enter password',
+        adminErr: 'Invalid credentials. Please check username and password.',
+        btnAdminCancel: 'Cancel',
+        btnAdminSubmit: 'Sign In',
+        footerText: '<strong>cosa serve Milano</strong> — 54 Procedures Catalog &bull; 11 Portals &bull; 3-Level Hybrid Pricing Architecture. Private technical-administrative orientation & consulting service, not affiliated with the Municipality of Milan.'
+      },
+      it: {
+        brandSubtitle: 'orientamento & consulenza diretta • 54 pratiche • 11 portali',
+        navCatalog: 'Catalogo Pratiche (54)',
+        navPlans: 'Piani & Abbonamenti',
+        navWizard: 'Mappa Eventi Milano',
+        navAdmin: 'Admin Prezzi',
+        navSignIn: 'Accedi Utente',
+        signOut: 'Esci',
+        welcomeUser: (name) => `Benvenuto, ${name || 'utente'}`,
+        authBadge: 'Accesso Account Google',
+        authHeading: 'Accesso Utente con Google',
+        authDesc: 'Il Livello 1 Info Free è sempre pubblico. Accedi con Google per visualizzare il Livello 2 e il Livello 3 della scheda o attivare un abbonamento.',
+        btnGoogleSignIn: 'Continua con Google',
+        authAccountHeading: 'Account Connesso',
+        authSignedInAs: (name, email) => `${name} (${email})`,
+        loginRequiredL2Title: (id) => `Accesso Richiesto per Livello 2 (${id})`,
+        loginRequiredL2Desc: 'Le informazioni orientative di Livello 1 sono gratuite senza accesso. Accedi con il tuo account Google per vedere il Dettaglio Procedurale (Livello 2), sbloccare la scheda o attivare un abbonamento.',
+        loginRequiredL3Title: (id) => `Accesso Richiesto per Livello 3 (${id})`,
+        loginRequiredL3Desc: 'Accedi con il tuo account Google per visualizzare i dettagli di Incarico Procedurale (Livello 3) e inviare una richiesta di preventivo su misura.',
+        loginRequiredSubBanner: 'Effettua il login con Google per attivare qualsiasi abbonamento (Base 29 €/m, Pro 59 €/m) o sbloccare singole schede.',
+        btnLoginWithGoogleCta: 'Accedi con Google',
+        authSyncBanner: 'Accedi con Google per inviare e salvare le richieste di preventivo.',
+        heroTitle: 'Le 54 pratiche del Comune di Milano con <strong>architettura a 3 livelli</strong>',
+        heroDesc: 'Dalla guida orientativa gratuita alle checklist operative SUAP/SUE/GeoWorks fino al preventivo su misura per l\'incarico procedurale completo, con tariffe calibrate sulle medie nazionali 2026.',
+        activePlanLabel: 'Profilo Accesso Attivo',
+        managePlanBtn: 'Gestisci Piano / Sblocchi',
+        tierFreeName: 'Livello 1 – Info Free (0 €)',
+        tierFreeMeta: (n) => `${n} ${n === 1 ? 'scheda singola sbloccata' : 'schede singole sbloccate'} • Tutte le 54 guide gratuite attive`,
+        tierBaseName: 'Livello 2B – Abbonamento Base (29 €/mese)',
+        tierBaseMeta: (disc) => `54/54 checklist sbloccate • Alert scadenze • -${disc}% sugli incarichi`,
+        tierProName: 'Livello 2C – Abbonamento Pro (59 €/mese)',
+        tierProMeta: (rem, total, disc) => `54/54 sbloccate • ${rem}/${total} pre-check inclusi • -${disc}% incarichi`,
+        strip1Title: 'Livello 1 — Info Free (0 €)',
+        strip1Desc: 'Nomenclatura ufficiale, come funziona, ordine cronologico e documenti base sempre accessibili.',
+        strip2Title: 'Livello 2 — Dettaglio Procedurale',
+        strip2Desc: 'Scheda singola (19 € Standard / 39 € Complessa) o Abbonamento su tutte le 54 pratiche (Base 29 €/m • Pro 59 €/m).',
+        strip3Title: 'Livello 3 — Incarico Procedurale',
+        strip3Desc: 'Forbice previsionale onorario e richiesta preventivo su misura con presa in carico integrale (-10% abbonati).',
+        searchPlaceholder: 'Cerca per numero (#01), pratica, portale, parola chiave...',
+        allPortals: (n) => `Tutti gli 11 Portali / Verticali (${n})`,
+        portalPrefix: 'Portale',
+        allComp: (n) => `Tutte le Complessità (${n})`,
+        compStd: (n) => `Standard — Dettaglio 19 € / Base 29 € (${n})`,
+        compCmp: (n) => `Complessa — Dettaglio 39 € / Pro 59 € (${n})`,
+        clearFilters: 'Azzera filtri',
+        resultsCount: (vis, tot, std, cmp) => `Visualizzate ${vis} pratiche su ${tot} (${std} Standard • ${cmp} Complesse)`,
+        statsDisclaimer: 'Importi Livello 3: forbici indicative di solo onorario professionale (esclusi diritti PagoPA/bolli/enti terzi, Cassa e IVA).',
+        noResults: 'Nessuna pratica trovata con i filtri selezionati.',
+        showAllBtn: 'Mostra tutte le 54 pratiche',
+        procLabel: (id, pnum) => `PRATICA ${id} • PORTALE ${pnum}`,
+        tierBadgeStd: 'Standard',
+        tierBadgeCmp: 'Complessa',
+        badgeIncludedPlan: 'Inclusa nel Piano',
+        badgeUnlockedSingle: 'Dettaglio Sbloccato',
+        lvl1CellTitle: 'Liv. 1 Free',
+        lvl1CellSub: 'Guida & doc. base',
+        lvl2CellTitle: 'Liv. 2 Dettaglio',
+        lvl2Unlocked: 'Sbloccato',
+        lvl2Or: 'o',
+        lvl3CellTitle: 'Liv. 3 Incarico',
+        lvl3SubFee: 'Solo onorario stima',
+        lvl3Disc: (disc, rng) => `-${disc}% Abbonato: ${rng}`,
+        noteLabel: 'Nota:',
+        btnOpen3: 'Apri Scheda (3 Livelli)',
+        btnLvl2: 'Dettaglio Liv. 2',
+        btnLvl3: 'Preventivo Liv. 3',
+        tab1Title: 'Livello 1 — Info Free',
+        tab1Sub: '0 € • Sempre accessibile',
+        tab2Title: 'Livello 2 — Dettaglio Procedurale',
+        tab2SubActive: 'Accesso attivo',
+        tab2SubLocked: (eur, plan) => `${eur} € singola • ${plan}`,
+        tab3Title: 'Livello 3 — Incarico Procedurale',
+        l1Nom: 'Nomenclatura Ufficiale',
+        l1Desc: 'Cos\'è e come funziona',
+        l1Steps: 'Ordine cronologico delle attività',
+        l1Docs: 'Documenti necessari (elenco base)',
+        goLvl2: 'Vai a Livello 2 — Dettaglio Procedurale →',
+        goLvl3: 'Richiedi Preventivo Incarico (Livello 3) →',
+        l2ProtectedTitle: (tier) => `Contenuto Operativo Protetto — Livello 2 (${tier})`,
+        l2ProtectedDesc: (id) => `Sblocca il back-office operativo per la pratica ${id}: portale di riferimento, verifiche preliminari Due Diligence, formati tecnici obbligatori (.p7m / CAD / asseverazioni), tempi e criticità tipiche di Milano, checklist esecutiva, fac-simili deleghe/procure, alert scadenze e pre-check documentale.`,
+        opt2aTag: 'Livello 2A • Singola Scheda On-Demand',
+        optOnce: 'una tantum',
+        opt2aDesc: (id) => `Accesso immediato e permanente al Dettaglio Procedurale completo di questa singola scheda (${id}), checklist operativa, modulistica procure e 1 pre-check documentale.`,
+        opt2aBtn: (id, eur) => `Sblocca Scheda ${id} (${eur} €)`,
+        opt2bTag: 'Livello 2B • Abbonamento Mensile (54 Pratiche)',
+        optPerMonth: '/mese',
+        opt2bDesc: (disc) => `Tutte le 54 checklist operative avanzate sbloccate, alert scadenze (CUP, TARI, rinnovi OSP/insegne) e sconto ${disc}% sugli incarichi.`,
+        opt2bBtn: 'Attiva Piano Base (29 €/mese)',
+        opt2cTag: 'Livello 2C • Abbonamento Pro (Studi / Multi-Sede)',
+        opt2cDesc: (pre) => `Tutto il Piano Base + ${pre} pre-verifiche documentali mensili incluse, modulistica tecnica editabile e corsia prioritaria preventivi.`,
+        opt2cBtn: 'Attiva Piano Pro (59 €/mese)',
+        optAdvice: (tier, plan, eur) => `Consiglio per questa pratica (${tier}): ${plan} — oppure sblocco singolo ${eur} €.`,
+        unlockedProBanner: (rem, total) => `Sbloccato con Abbonamento Pro (59 €/mese) — Modulistica editabile + ${rem}/${total} pre-check residui`,
+        unlockedBaseBanner: (disc) => `Sbloccato con Abbonamento Base (29 €/mese) — Alert scadenze + -${disc}% sugli incarichi`,
+        unlockedSingleBanner: (id, eur) => `Scheda Singola ${id} sbloccata on-demand (${eur} €)`,
+        l2Portal: 'Portale di riferimento',
+        l2DD: 'Verifiche preliminari (Due Diligence)',
+        l2Tech: 'Allegati tecnici obbligatori & formati (.p7m / CAD / Asseverazioni)',
+        l2Time: 'Tempi & Criticità tipiche Milano',
+        l2Checklist: (done, tot) => `Checklist Operativa Esecutiva (${done}/${tot} completati)`,
+        ddPrefix: 'Due Diligence:',
+        techPrefix: 'Allegato / Formato:',
+        stepPrefix: 'Step',
+        toolModTitle: (isPro) => `Modulistica & Procure (${isPro ? 'Editabile Pro' : 'Fac-simile'})`,
+        toolModDesc: (id) => `Scarica la traccia precompilata di delega/procura speciale SUAP/SUE e distinta allegati per ${id}.`,
+        toolModBtn: (isPro) => `Scarica Modello (${isPro ? '.txt editabile' : 'Fac-simile .txt'})`,
+        toolAlertTitle: 'Alert Scadenze & Conformazione',
+        toolAlertDesc: 'Promemoria termini (60gg SCIA, rinnovi CUP/OSP, TARI 90gg, regolarizzazioni GeoWorks).',
+        toolAlertOn: 'Alert Attivo ✓',
+        toolAlertOff: 'Attiva Alert Scadenza',
+        toolPreTitle: 'Pre-Check Documentale',
+        toolPrePro: (rem, tot) => `Incluso nel Piano Pro: ${rem}/${tot} disponibili questo mese.`,
+        toolPreSingle: (used) => used ? 'Pre-check scheda singola richiesto ✓' : '1 pre-check incluso disponibile per questa scheda.',
+        toolPreBase: 'Il Piano Base sblocca le 54 checklist; passa a Pro per 2 pre-check mensili inclusi o richiedi Livello 3.',
+        toolPreBtn: 'Richiedi Pre-Check',
+        goLvl3From2: 'Passa a Incarico Procedurale (Livello 3) →',
+        l3HeaderTitle: 'Preventivo Incarico (Forbice Previsionale Solo Onorario)',
+        l3SubDisc: (disc, rng) => `Stima riservata abbonati (-${disc}%): ${rng}`,
+        l3ProLane: 'Corsia Prioritaria Pro Attiva',
+        l3ScopeTitle: 'Presa in carico integrale (Livello 3)',
+        l3ScopeDesc: 'L\'incarico procedurale prevede la gestione completa da parte del professionista/consulente incaricato: verifica preliminare urbanistico-sanitaria, redazione delle relazioni tecniche ed elaborati grafici/asseverazioni, predisposizione e invio telematico su SUAP/SUE/GeoWorks/Portale Pubblicità e gestione di eventuali richieste di integrazione fino alla definizione della pratica.',
+        l3SpeseTitle: 'Avvertenza: Esclusione Spese Vive Enti Terzi, Cassa e IVA',
+        l3FormHeading: (id) => `Richiedi Preventivo su Misura (${id})`,
+        qName: 'Nome / Ragione Sociale *',
+        qNamePh: 'Es. Rossi S.r.l. / Mario Rossi',
+        qContact: 'Email o Telefono *',
+        qContactPh: 'Es. mario@studio.it • 333 1234567',
+        qAddress: 'Indirizzo / Zona a Milano *',
+        qAddressPh: 'Es. Corso Buenos Aires / Municipio 1',
+        qMetrics: 'Superficie (mq) / Capienza / Dati tecnici',
+        qMetricsPh: 'Es. 120 mq, C/1, 180 persone...',
+        qReadiness: 'Stato documentazione e tempistica',
+        qReady1: 'Documentazione tecnica già disponibile (planimetrie/titoli)',
+        qReady2: 'Documentazione incompleta (serve verifica o accesso atti)',
+        qReady3: 'Urgenza operativa / Apertura imminente o scadenza',
+        qNotes: 'Note aggiuntive sul caso *',
+        qNotesPh: 'Descrivi vincoli condominiali/paesaggistici, lavori previsti o richieste specifiche...',
+        btnClose: 'Chiudi',
+        btnSendQuote: 'Richiedi Preventivo su Misura',
+        quoteConfirmedTitle: (ref) => `Richiesta Preventivo Registrata — Rif. ${ref}`,
+        quoteConfirmedBody: (id, title, addr) => `Abbiamo preso in carico la richiesta per ${id} — ${title} (${addr}).`,
+        quoteConfirmedRange: (rng, sub, disc, pro) => `Forbice indicativa solo onorario: ${rng}${sub ? ` (applicabile sconto abbonati -${disc}% in sede di conferma definitiva)` : ''}.${pro ? ' Corsia Prioritaria Piano Pro attivata.' : ''}`,
+        quoteConfirmedFoot: 'Riceverai il preventivo definitivo su misura comprensivo del riepilogo spese vive (PagoPA, bolli, diritti ATS/VV.F.) dopo l\'esame documentale.',
+        plansViewTitle: 'Piani, Sblocchi On-Demand & Listino Ufficiale (3 Livelli)',
+        plansViewDesc: 'Scegli l\'accesso più adatto alle tue esigenze: singolo sblocco una tantum per singola pratica oppure abbonamento mensile illimitato su tutte le 54 procedure di Milano.',
+        planCardActive: 'Piano Attivo ✓',
+        planCardSwitchFree: 'Passa a Info Free',
+        planCardChooseCatalog: 'Scegli dal Catalogo',
+        planCardSwitchBase: 'Attiva Piano Base',
+        planCardSwitchPro: 'Attiva Piano Pro',
+        planCardGoL3: 'Richiedi dalle Schede',
+        unlockedSinglesHeading: (n) => `Schede Singole Sbloccate On-Demand (${n})`,
+        noSinglesUnlocked: 'Nessuna scheda singola sbloccata on-demand in questa sessione.',
+        savedActivityHeading: 'Alert Scadenze, Pre-Check e Richieste Preventivo Salvate',
+        noSavedActivity: 'Nessun alert scadenze, pre-check o preventivo inviato in questa sessione.',
+        btnResetDemo: 'Ripristina Accesso Demo (Info Free)',
+        btnBackToCatalog: 'Torna alle 54 Pratiche',
+        speseBoxHeading: 'Spese vive ed oneri enti terzi sempre esclusi dagli onorari professionali',
+        regimeLabel: 'Regime fiscale e previdenziale:',
+        wizardTitle: 'Mappa Eventi & Manifestazioni — Milano (SUEV / SUAP / Acustica)',
+        wizardDesc: (disc) => `Seleziona le caratteristiche del tuo evento per individuare le esatte schede operative (#11, #21, #29, #30, #33, #38, #47, #49), verificare le forbici previsionali e richiedere un preventivo coordinato (-${disc}% multi-pratica evento).`,
+        lblEvLocation: 'Luogo dell\'evento',
+        evLocPrivato: 'Spazio privato (showroom, location, cortile privato)',
+        evLocSuolo: 'Suolo pubblico / Piazza / Parco / Strada',
+        evLocVincolato: 'Area o edificio vincolato / Soprintendenza',
+        lblEvCapacity: 'Capienza e orario',
+        evCapUnder: 'Fino a 200 partecipanti (entro ore 24:00)',
+        evCapOver: 'Oltre 200 partecipanti o oltre le ore 24:00',
+        lblEvFood: 'Somministrazione Food & Beverage',
+        evFoodNo: 'Nessuna somministrazione / solo catering già abilitato in privato',
+        evFoodYes: 'Sì (stand, food truck, bar o somministrazione temporanea)',
+        lblEvExtra: 'Audio / Musica e Viabilità',
+        evExtNone: 'Nessuna deroga acustica / nessuna chiusura strada',
+        evExtAudio: 'Musica dal vivo / DJ set (Deroga Acustica TCAA)',
+        evExtStrada: 'Chiusura strada / Deviazione traffico + Deroga Acustica',
+        wizHeading: (n) => `Iter Autorizzativo Evento Stimato (${n} ${n === 1 ? 'pratica' : 'pratiche'})`,
+        wizRowMeta: (pnum, pname, eur, rng) => `Portale ${pnum}. ${pname} • Dettaglio Liv. 2: ${eur} € • Incarico Liv. 3: ${rng}`,
+        wizOpenCard: 'Apri Scheda',
+        wizTotalRaw: (rng) => `Forbice Previsionale Cumulativa Solo Onorario (Livello 3): ${rng}`,
+        wizEstCoord: (rng) => `Stima Coordinata Evento: ${rng}`,
+        wizEvtDisc: (d) => `(-${d}% Pacchetto Evento)`,
+        wizSubDisc: (d) => `(-${d}% Abbonato)`,
+        wizExcl: 'Esclusi diritti istruttori PagoPA/ATS/ARPA, marche da bollo (16,00 €), Canone Unico (CUP), Cassa Previdenziale (4%/5%) e IVA (22%).',
+        wizCta: 'Richiedi Preventivo Evento su Misura',
+        adminBadge: 'Area Riservata Admin',
+        adminHeading: 'Accesso Pannello Admin Prezzi',
+        adminDesc: 'Inserisci le credenziali amministratore per gestire tariffe Livello 2, forbici Livello 3 e note operative.',
+        lblAdminUser: 'Username',
+        phAdminUser: 'Inserisci username',
+        lblAdminPass: 'Password',
+        phAdminPass: 'Inserisci password',
+        adminErr: 'Credenziali non valide. Controlla username e password.',
+        btnAdminCancel: 'Annulla',
+        btnAdminSubmit: 'Accedi',
+        footerText: '<strong>cosa serve Milano</strong> — Catalogo 54 Pratiche &bull; 11 Portali &bull; Architettura Tariffaria Ibrida a 3 Livelli. Servizio privato di orientamento tecnico-amministrativo e consulenza professionale non affiliato al Comune di Milano.'
+      }
+    };
+
+    function t(key, ...args) {
+      const val = UI[currentLang][key];
+      return typeof val === 'function' ? val(...args) : val;
     }
 
-    function initFilters() {
-      const data = getPratiche();
-      const portali = [...new Set(data.map(p => p.portale))];
-      const sel = document.getElementById('portalFilter');
-      portali.forEach(pt => {
-        const opt = document.createElement('option');
-        opt.value = pt;
-        opt.textContent = pt;
-        sel.appendChild(opt);
-      });
+    function getAdminControls() {
+      const defaults = {
+        subscriber_incarico_discount_pct: 10,
+        event_bundle_discount_pct: 15,
+        pro_monthly_prechecks: 2
+      };
+      return Object.assign({}, defaults, (CONFIG_DEFAULTS && CONFIG_DEFAULTS.admin_controls) || {});
+    }
+
+    function getAccessStorageKeyForUser(uid) {
+      return uid ? `${ACCESS_STORAGE_KEY}_${uid}` : null;
+    }
+
+    function getAccessState() {
+      const defaults = {
+        plan: 'free',
+        unlocked: [],
+        checklist: {},
+        alerts: [],
+        prechecksUsed: 0,
+        singlePrechecksUsed: {},
+        prechecksHistory: []
+      };
+      if (!AUTH_STATE.user) return defaults;
+      try {
+        const key = getAccessStorageKeyForUser(AUTH_STATE.user.uid);
+        const raw = key ? localStorage.getItem(key) : null;
+        if (!raw) return defaults;
+        return Object.assign({}, defaults, JSON.parse(raw));
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function saveAccessState(state) {
+      if (AUTH_STATE.user) {
+        const key = getAccessStorageKeyForUser(AUTH_STATE.user.uid);
+        if (key) localStorage.setItem(key, JSON.stringify(state));
+        if (window.FirebaseBridge) {
+          window.FirebaseBridge.saveUserAccessState(AUTH_STATE.user.uid, state).catch(() => {});
+        }
+      }
+      updatePlanHeaderBanner();
+    }
+
+    function hasLevel2Access(procId) {
+      if (!AUTH_STATE.user) return false;
+      const access = getAccessState();
+      if (access.plan === 'base' || access.plan === 'pro') return true;
+      return access.unlocked.includes(procId);
+    }
+
+    function getPriceOverrides() {
+      const baseCfg = Object.assign(
+        {},
+        (CONFIG_DEFAULTS && CONFIG_DEFAULTS.tariffe_override) || {},
+        CLOUD_TARIFFS || {}
+      );
+      let localOv = {};
+      try {
+        localOv = JSON.parse(localStorage.getItem(PRICE_STORAGE_KEY) || '{}');
+      } catch (e) {
+        localOv = {};
+      }
+      return { baseCfg, localOv };
+    }
+
+    function formatEur(n) {
+      const num = Number(n).toLocaleString(currentLang === 'en' ? 'en-IE' : 'it-IT', { maximumFractionDigits: 0 });
+      return currentLang === 'en' ? `€ ${num}` : `${num} €`;
+    }
+
+    function formatRange(min, max, plus) {
+      return `${formatEur(min)} – ${formatEur(max)}${plus ? '+' : ''}`;
+    }
+
+    function getActiveMeta() {
+      return (currentLang === 'en' && CATALOG_EN && CATALOG_EN.app_metadata)
+        ? CATALOG_EN.app_metadata
+        : (CATALOG_IT ? CATALOG_IT.app_metadata : null);
+    }
+
+    function getEffectiveProcedure(proc) {
+      const { baseCfg, localOv } = getPriceOverrides();
+      const cfgOv = baseCfg[proc.id] || {};
+      const ov = localOv[proc.id] || {};
+      const minEur = Number(ov.incarico_min_eur ?? cfgOv.incarico_min_eur ?? proc.livello_3.incarico_min_eur);
+      const maxEur = Number(ov.incarico_max_eur ?? cfgOv.incarico_max_eur ?? proc.livello_3.incarico_max_eur);
+      const isPlus = ov.incarico_plus !== undefined ? Boolean(ov.incarico_plus)
+        : (cfgOv.incarico_plus !== undefined ? Boolean(cfgOv.incarico_plus) : proc.livello_3.incarico_plus);
+      const comp = ov.complessita || cfgOv.complessita || proc.complessita;
+      const singleEur = Number(ov.dettaglio_singolo_eur ?? cfgOv.dettaglio_singolo_eur ?? proc.livello_2.tariffa_singola_eur);
+      const attivo = ov.attivo !== undefined ? Boolean(ov.attivo)
+        : (cfgOv.attivo !== undefined ? Boolean(cfgOv.attivo) : true);
+
+      const enEntry = (currentLang === 'en' && CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[proc.id] : null;
+      const enMeta = getActiveMeta();
+      const portalObj = enMeta && enMeta.portals ? enMeta.portals.find(pt => pt.id === proc.portale_num) : null;
+
+      const localizedNota = ov.nota_tariffaria !== undefined ? ov.nota_tariffaria
+        : (enEntry ? enEntry.livello_3.nota_tariffaria : (cfgOv.nota_tariffaria ?? proc.livello_3.nota_tariffaria));
+
+      const defaultPlan = comp === 'Complessa'
+        ? (currentLang === 'en' ? 'Pro Plan € 59/month' : 'Piano Pro 59 €/mese')
+        : (currentLang === 'en' ? 'Base Plan € 29/month' : 'Piano Base 29 €/mese');
+
+      return {
+        ...proc,
+        _rawIt: proc,
+        portale: portalObj ? portalObj.nome : proc.portale,
+        titolo: enEntry ? enEntry.titolo : proc.titolo,
+        complessita: comp,
+        complessita_label: comp === 'Standard' ? t('tierBadgeStd') : t('tierBadgeCmp'),
+        attivo,
+        livello_1: enEntry ? enEntry.livello_1 : proc.livello_1,
+        livello_2: {
+          ...proc.livello_2,
+          ...(enEntry ? enEntry.livello_2 : {}),
+          tariffa_singola_eur: singleEur,
+          piano_consigliato: ov.piano_consigliato || defaultPlan
+        },
+        livello_3: {
+          ...proc.livello_3,
+          incarico_min_eur: minEur,
+          incarico_max_eur: maxEur,
+          incarico_plus: isPlus,
+          forbice_label: formatRange(minEur, maxEur, isPlus),
+          nota_tariffaria: localizedNota
+        }
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function initApp() {
+      try {
+        const [resIt, resEn, resCfg] = await Promise.all([
+          fetch('/data/pratiche_cosa_serve_milano.json'),
+          fetch('/data/pratiche_cosa_serve_milano_en.json'),
+          fetch('/data/config_prezzi.json')
+        ]);
+        if (!resIt.ok) throw new Error('Unable to load procedures catalog.');
+        CATALOG_IT = await resIt.json();
+        CATALOG_EN = resEn.ok ? await resEn.json() : null;
+        CONFIG_DEFAULTS = resCfg.ok ? await resCfg.json() : null;
+        BASE_PRATICHE = CATALOG_IT.procedures || [];
+        applyLanguageUI();
+      } catch (err) {
+        document.getElementById('resultsCount').textContent = 'Catalog loading error: ' + err.message;
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'it' ? 'it' : 'en';
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      applyLanguageUI();
+    }
+
+    function applyLanguageUI() {
+      document.documentElement.lang = currentLang;
+      document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
+      document.getElementById('langItBtn').classList.toggle('active', currentLang === 'it');
+
+      document.getElementById('brandSubtitle').textContent = t('brandSubtitle');
+      document.getElementById('btnCatalog').textContent = t('navCatalog');
+      document.getElementById('btnPlans').textContent = t('navPlans');
+      document.getElementById('btnWizard').textContent = t('navWizard');
+      document.getElementById('btnAdminNav').textContent = t('navAdmin');
+      document.getElementById('btnAuthNav').textContent = t('navSignIn');
+      document.getElementById('btnSignOutHeader').textContent = t('signOut');
+      document.getElementById('authBadgeText').textContent = t('authBadge');
+      document.getElementById('authModalHeading').textContent = t('authHeading');
+      document.getElementById('authModalDesc').textContent = t('authDesc');
+      document.getElementById('btnGoogleSignIn').textContent = t('btnGoogleSignIn');
+      document.getElementById('authAccountHeading').textContent = t('authAccountHeading');
+      document.getElementById('btnModalSignOut').textContent = t('signOut');
+      updateAuthHeaderUI();
+
+      document.getElementById('heroTitle').innerHTML = t('heroTitle');
+      document.getElementById('heroDesc').textContent = t('heroDesc');
+      document.getElementById('activePlanLabel').textContent = t('activePlanLabel');
+      document.getElementById('managePlanBtn').textContent = t('managePlanBtn');
+
+      document.getElementById('levelsStrip').innerHTML = `
+        <div class="level-pill-card"><strong>${escapeHtml(t('strip1Title'))}</strong>${escapeHtml(t('strip1Desc'))}</div>
+        <div class="level-pill-card"><strong>${escapeHtml(t('strip2Title'))}</strong>${escapeHtml(t('strip2Desc'))}</div>
+        <div class="level-pill-card"><strong>${escapeHtml(t('strip3Title'))}</strong>${escapeHtml(t('strip3Desc'))}</div>
+      `;
+
+      document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+      document.getElementById('btnClearFilters').textContent = t('clearFilters');
+      document.getElementById('statsDisclaimer').textContent = t('statsDisclaimer');
+
+      document.getElementById('plansViewTitle').textContent = t('plansViewTitle');
+      document.getElementById('plansViewDesc').textContent = t('plansViewDesc');
+      document.getElementById('btnResetDemo').textContent = t('btnResetDemo');
+      document.getElementById('btnBackToCatalog').textContent = t('btnBackToCatalog');
+
+      document.getElementById('wizardViewTitle').textContent = t('wizardTitle');
+      document.getElementById('wizardViewDesc').textContent = t('wizardDesc', getAdminControls().event_bundle_discount_pct);
+      populateWizardSelects();
+
+      document.getElementById('adminBadgeText').textContent = t('adminBadge');
+      document.getElementById('adminModalHeading').textContent = t('adminHeading');
+      document.getElementById('adminModalDesc').textContent = t('adminDesc');
+      document.getElementById('lblAdminUser').textContent = t('lblAdminUser');
+      document.getElementById('adminUser').placeholder = t('phAdminUser');
+      document.getElementById('lblAdminPass').textContent = t('lblAdminPass');
+      document.getElementById('adminPass').placeholder = t('phAdminPass');
+      document.getElementById('adminLoginError').textContent = t('adminErr');
+      document.getElementById('btnAdminCancel').textContent = t('btnAdminCancel');
+      document.getElementById('btnAdminSubmit').textContent = t('btnAdminSubmit');
+      document.getElementById('footerText').innerHTML = t('footerText');
+
+      populateFilters();
+      updatePlanHeaderBanner();
+      renderCatalog();
+      renderPlansView();
+      runEventWizard();
+
+      if (activeProcedureId && document.getElementById('detailModal').style.display === 'flex') {
+        openModal(activeProcedureId, currentModalTab, wizardPrefillNote);
+      }
+    }
+
+    function populateFilters() {
+      const prevPortal = document.getElementById('portalFilter').value;
+      const prevComp = document.getElementById('compFilter').value;
+      const meta = getActiveMeta();
+      const total = BASE_PRATICHE.length;
+
+      const pSel = document.getElementById('portalFilter');
+      pSel.innerHTML = `<option value="">${escapeHtml(t('allPortals', total))}</option>`;
+      if (meta && meta.portals) {
+        meta.portals.forEach(pt => {
+          const opt = document.createElement('option');
+          opt.value = String(pt.id);
+          opt.textContent = `${t('portalPrefix')} ${pt.id}. ${pt.nome} (#${pt.range} • ${pt.count})`;
+          pSel.appendChild(opt);
+        });
+      }
+      pSel.value = prevPortal;
+
+      const allEff = BASE_PRATICHE.map(getEffectiveProcedure).filter(p => p.attivo);
+      const stdN = allEff.filter(p => p.complessita === 'Standard').length;
+      const cmpN = allEff.filter(p => p.complessita === 'Complessa').length;
+      const cSel = document.getElementById('compFilter');
+      cSel.innerHTML = `
+        <option value="">${escapeHtml(t('allComp', allEff.length))}</option>
+        <option value="Standard">${escapeHtml(t('compStd', stdN))}</option>
+        <option value="Complessa">${escapeHtml(t('compCmp', cmpN))}</option>
+      `;
+      cSel.value = prevComp;
+    }
+
+    function populateWizardSelects() {
+      const saveVals = {
+        loc: document.getElementById('evLocation').value || 'privato',
+        cap: document.getElementById('evCapacity').value || 'under200',
+        food: document.getElementById('evFood').value || 'no',
+        ext: document.getElementById('evExtra').value || 'none'
+      };
+      document.getElementById('lblEvLocation').textContent = t('lblEvLocation');
+      document.getElementById('evLocation').innerHTML = `
+        <option value="privato">${escapeHtml(t('evLocPrivato'))}</option>
+        <option value="suolo">${escapeHtml(t('evLocSuolo'))}</option>
+        <option value="vincolato">${escapeHtml(t('evLocVincolato'))}</option>
+      `;
+      document.getElementById('evLocation').value = saveVals.loc;
+
+      document.getElementById('lblEvCapacity').textContent = t('lblEvCapacity');
+      document.getElementById('evCapacity').innerHTML = `
+        <option value="under200">${escapeHtml(t('evCapUnder'))}</option>
+        <option value="over200">${escapeHtml(t('evCapOver'))}</option>
+      `;
+      document.getElementById('evCapacity').value = saveVals.cap;
+
+      document.getElementById('lblEvFood').textContent = t('lblEvFood');
+      document.getElementById('evFood').innerHTML = `
+        <option value="no">${escapeHtml(t('evFoodNo'))}</option>
+        <option value="si">${escapeHtml(t('evFoodYes'))}</option>
+      `;
+      document.getElementById('evFood').value = saveVals.food;
+
+      document.getElementById('lblEvExtra').textContent = t('lblEvExtra');
+      document.getElementById('evExtra').innerHTML = `
+        <option value="none">${escapeHtml(t('evExtNone'))}</option>
+        <option value="audio">${escapeHtml(t('evExtAudio'))}</option>
+        <option value="strada">${escapeHtml(t('evExtStrada'))}</option>
+      `;
+      document.getElementById('evExtra').value = saveVals.ext;
+    }
+
+    function updatePlanHeaderBanner() {
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const disc = ctrl.subscriber_incarico_discount_pct;
+      const totalPre = ctrl.pro_monthly_prechecks;
+      const nameEl = document.getElementById('activePlanName');
+      const metaEl = document.getElementById('activePlanMeta');
+      if (access.plan === 'pro') {
+        const rem = Math.max(0, totalPre - (access.prechecksUsed || 0));
+        nameEl.textContent = t('tierProName');
+        metaEl.textContent = t('tierProMeta', rem, totalPre, disc);
+      } else if (access.plan === 'base') {
+        nameEl.textContent = t('tierBaseName');
+        metaEl.textContent = t('tierBaseMeta', disc);
+      } else {
+        nameEl.textContent = t('tierFreeName');
+        metaEl.textContent = t('tierFreeMeta', access.unlocked.length);
+      }
+    }
+
+    function switchView(view) {
+      document.getElementById('catalogView').style.display = view === 'catalog' ? 'block' : 'none';
+      document.getElementById('plansView').style.display = view === 'plans' ? 'block' : 'none';
+      document.getElementById('wizardView').style.display = view === 'wizard' ? 'block' : 'none';
+      document.getElementById('btnCatalog').classList.toggle('active', view === 'catalog');
+      document.getElementById('btnPlans').classList.toggle('active', view === 'plans');
+      document.getElementById('btnWizard').classList.toggle('active', view === 'wizard');
+      if (view === 'plans') renderPlansView();
+      if (view === 'wizard') runEventWizard();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('portalFilter').value = '';
+      document.getElementById('compFilter').value = '';
+      renderCatalog();
     }
 
     function renderCatalog() {
-      const data = getPratiche();
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const pt = document.getElementById('portalFilter').value;
-      const tg = document.getElementById('targetFilter').value;
-      const cp = document.getElementById('compFilter').value;
+      if (!BASE_PRATICHE.length) return;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const pNum = document.getElementById('portalFilter').value;
+      const comp = document.getElementById('compFilter').value;
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const disc = ctrl.subscriber_incarico_discount_pct;
+      const isSubscriber = access.plan === 'base' || access.plan === 'pro';
 
-      const filtered = data.filter(p => {
-        const matchQ = !q || p.titolo.toLowerCase().includes(q) || p.note.toLowerCase().includes(q) || p.area.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-        const matchPt = !pt || p.portale === pt;
-        const matchTg = !tg || p.target.includes(tg);
-        const matchCp = !cp || p.complessita === cp;
-        return matchQ && matchPt && matchTg && matchCp;
+      const allActive = BASE_PRATICHE.map(getEffectiveProcedure).filter(item => item.attivo);
+      const list = allActive.filter(item => {
+        if (pNum && String(item.portale_num) !== pNum) return false;
+        if (comp && item.complessita !== comp) return false;
+        if (!q) return true;
+        const raw = item._rawIt;
+        const normalizedQ = q.replace(/^#/, '');
+        if (String(item.num) === normalizedQ || item.id.toLowerCase() === q) return true;
+        const haystack = [
+          item.id,
+          String(item.num),
+          item.portale,
+          raw.portale,
+          item.titolo,
+          raw.titolo,
+          item.complessita,
+          item.complessita_label,
+          item.livello_1.nomenclatura_ufficiale,
+          raw.livello_1.nomenclatura_ufficiale,
+          item.livello_1.cos_e,
+          item.livello_2.portale_riferimento,
+          item.livello_3.nota_tariffaria,
+          raw.livello_3.nota_tariffaria
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
       });
 
-      document.getElementById('resultsCount').textContent = `Trovate ${filtered.length} schede informative su ${data.length}`;
+      const stdCount = list.filter(i => i.complessita === 'Standard').length;
+      const cmpCount = list.filter(i => i.complessita === 'Complessa').length;
+      document.getElementById('resultsCount').textContent = t('resultsCount', list.length, allActive.length, stdCount, cmpCount);
+
       const grid = document.getElementById('cardsGrid');
-      grid.innerHTML = filtered.map(p => `
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <span class="badge-portal">${p.portale}</span>
-              <span class="badge-comp comp-${p.complessita}">${p.complessita}</span>
-            </div>
-            <div class="area">${p.id} • ${p.area}</div>
-            <h3>${p.titolo}</h3>
-            <p>${p.note}</p>
-          </div>
-          <div>
-            <div class="meta">
-              <strong>A chi si rivolge:</strong> ${p.target}<br/>
-              <strong>Portale:</strong> ${p.url} (${p.credenziali})
-            </div>
-            <div class="card-footer">
-              <div class="price-box">
-                <span>${p.pacchetto}</span>
-                <strong>€ ${p.tariffa_base.toFixed(2)}</strong>
+      if (!list.length) {
+        grid.innerHTML = `<div class="section-block" style="grid-column:1/-1;text-align:center;">${escapeHtml(t('noResults'))} <button class="btn-outline" style="margin-left:0.5rem;" onclick="resetFilters()">${escapeHtml(t('showAllBtn'))}</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const unlocked = hasLevel2Access(item.id);
+        const factor = 1 - (disc / 100);
+        const minDisc = Math.round(item.livello_3.incarico_min_eur * factor);
+        const maxDisc = Math.round(item.livello_3.incarico_max_eur * factor);
+        const discLine = isSubscriber
+          ? `<small style="color:var(--green);font-weight:700;">${escapeHtml(t('lvl3Disc', disc, formatRange(minDisc, maxDisc, item.livello_3.incarico_plus)))}</small>`
+          : `<small>${escapeHtml(t('lvl3SubFee'))}</small>`;
+
+        const shortPlan = item.livello_2.piano_consigliato
+          .replace(/^Piano /i, '')
+          .replace(/ Plan /i, ' ')
+          .replace('/month', '/mo')
+          .replace('/mese', '/m');
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="card-id-portal">
+                  <span class="proc-num">${escapeHtml(t('procLabel', item.id, item.portale_num))}</span>
+                  <span class="badge-portal">${escapeHtml(item.portale)}</span>
+                </div>
+                <div class="badges-right">
+                  <span class="badge-tier tier-${escapeHtml(item.complessita)}">${escapeHtml(item.complessita_label)} &bull; ${formatEur(item.livello_2.tariffa_singola_eur)}</span>
+                  ${unlocked ? `<span class="badge-unlocked">${escapeHtml(isSubscriber ? t('badgeIncludedPlan') : t('badgeUnlockedSingle'))}</span>` : ''}
+                </div>
               </div>
-              <div class="btn-group">
-                <button class="btn-outline" onclick="openModal('${p.id}')">Info Generiche</button>
-                <button class="btn-primary" onclick="openModal('${p.id}')">Consulenza Diretta</button>
+
+              <h3>${escapeHtml(item.titolo)}</h3>
+              <p class="card-desc">${escapeHtml(item.livello_1.cos_e)}</p>
+            </div>
+
+            <div>
+              <div class="levels-box">
+                <div class="lvl-cell">
+                  <span>${escapeHtml(t('lvl1CellTitle'))}</span>
+                  <strong class="green">${formatEur(0)}</strong>
+                  <small>${escapeHtml(t('lvl1CellSub'))}</small>
+                </div>
+                <div class="lvl-cell">
+                  <span>${escapeHtml(t('lvl2CellTitle'))}</span>
+                  <strong>${unlocked ? escapeHtml(t('lvl2Unlocked')) : formatEur(item.livello_2.tariffa_singola_eur)}</strong>
+                  <small>${escapeHtml(t('lvl2Or'))} ${escapeHtml(shortPlan)}</small>
+                </div>
+                <div class="lvl-cell">
+                  <span>${escapeHtml(t('lvl3CellTitle'))}</span>
+                  <strong class="red">${escapeHtml(item.livello_3.forbice_label)}</strong>
+                  ${discLine}
+                </div>
+              </div>
+
+              <div class="nota-tariffaria">
+                <strong>${escapeHtml(t('noteLabel'))}</strong> ${escapeHtml(item.livello_3.nota_tariffaria)}
+              </div>
+
+              <div class="card-actions">
+                <button class="btn-dark" onclick="openModal('${item.id}', 1)">${escapeHtml(t('btnOpen3'))}</button>
+                <button class="btn-outline" onclick="openModal('${item.id}', 2)">${escapeHtml(t('btnLvl2'))}</button>
+                <button class="btn-primary" onclick="openModal('${item.id}', 3)">${escapeHtml(t('btnLvl3'))}</button>
               </div>
             </div>
-          </div>
-        </div>
-      `).join('');
+          </article>
+        `;
+      }).join('');
     }
 
-    function openModal(id) {
-      const data = getPratiche();
-      activeItem = data.find(p => p.id === id);
-      if (!activeItem) return;
-      document.getElementById('mPortal').textContent = `${activeItem.portale} • Complessità ${activeItem.complessita}`;
-      document.getElementById('mTitle').textContent = `${activeItem.id} — ${activeItem.titolo}`;
-      document.getElementById('mGenericInfo').textContent = activeItem.info_generica;
-      document.getElementById('mPrice').textContent = `${activeItem.pacchetto}: € ${activeItem.tariffa_base.toFixed(2)}`;
+    function openModal(id, tab = 1, prefillNote = '') {
+      const found = BASE_PRATICHE.find(p => p.id === id);
+      if (!found) return;
+      activeProcedureId = id;
+      wizardPrefillNote = prefillNote || '';
+      lastPrecheckBanner = '';
+
+      const activeProcedure = getEffectiveProcedure(found);
+      document.getElementById('mPortalBadge').textContent = `${t('portalPrefix')} ${activeProcedure.portale_num}. ${activeProcedure.portale}`;
+      const tierEl = document.getElementById('mTierBadge');
+      tierEl.textContent = `${activeProcedure.complessita_label} • ${t('lvl2CellTitle')} ${formatEur(activeProcedure.livello_2.tariffa_singola_eur)}`;
+      tierEl.className = `badge-tier tier-${activeProcedure.complessita}`;
+      document.getElementById('mTitle').textContent = `${activeProcedure.id} — ${activeProcedure.titolo}`;
+
+      document.getElementById('tabBtn1').innerHTML = `${escapeHtml(t('tab1Title'))}<span>${escapeHtml(t('tab1Sub'))}</span>`;
+      const tab2Sub = hasLevel2Access(activeProcedure.id)
+        ? t('tab2SubActive')
+        : t('tab2SubLocked', activeProcedure.livello_2.tariffa_singola_eur, activeProcedure.livello_2.piano_consigliato);
+      document.getElementById('tabBtn2').innerHTML = `${escapeHtml(t('tab2Title'))}<span id="tab2SubLabel">${escapeHtml(tab2Sub)}</span>`;
+      document.getElementById('tabBtn3').innerHTML = `${escapeHtml(t('tab3Title'))}<span>${escapeHtml(activeProcedure.livello_3.forbice_label)}</span>`;
+
       document.getElementById('detailModal').style.display = 'flex';
+      setModalTab(tab);
     }
 
     function closeModal() {
       document.getElementById('detailModal').style.display = 'none';
+      activeProcedureId = null;
+      wizardPrefillNote = '';
+      lastPrecheckBanner = '';
     }
 
-    function submitTargetedRequest(e) {
-      e.preventDefault();
-      const contact = document.getElementById('cContact').value;
-      alert(`Richiesta di Consulenza Diretta registrata su cosa serve Milano per ${activeItem.id}!\nContatto: ${contact}\nRiceverai riscontro mirato sulle tue esigenze.`);
-      closeModal();
+    function setModalTab(tabNum) {
+      currentModalTab = tabNum;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`tabBtn${n}`).classList.toggle('active', n === tabNum);
+      });
+      if (!activeProcedureId) return;
+      const found = BASE_PRATICHE.find(p => p.id === activeProcedureId);
+      if (!found) return;
+      const activeProcedure = getEffectiveProcedure(found);
+      const container = document.getElementById('modalTabContent');
+      if (tabNum === 1) container.innerHTML = renderTab1(activeProcedure);
+      else if (tabNum === 2) container.innerHTML = renderTab2(activeProcedure);
+      else container.innerHTML = renderTab3(activeProcedure);
+      document.getElementById('detailModalBox').scrollTop = 0;
+    }
+
+    function renderTab1(item) {
+      const l1 = item.livello_1;
+      return `
+        <div class="section-block">
+          <h4>${escapeHtml(t('l1Nom'))}</h4>
+          <p><strong>${escapeHtml(l1.nomenclatura_ufficiale)}</strong></p>
+        </div>
+
+        <div class="section-block">
+          <h4>${escapeHtml(t('l1Desc'))}</h4>
+          <p>${escapeHtml(l1.cos_e)}</p>
+        </div>
+
+        <div class="section-block">
+          <h4>${escapeHtml(t('l1Steps'))}</h4>
+          <ol>${l1.ordine_cronologico.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+        </div>
+
+        <div class="section-block">
+          <h4>${escapeHtml(t('l1Docs'))}</h4>
+          <ul>${l1.documenti_necessari.map(doc => `<li>${escapeHtml(doc)}</li>`).join('')}</ul>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; margin-top:1rem;">
+          <button class="btn-outline" onclick="setModalTab(2)">${escapeHtml(t('goLvl2'))}</button>
+          <button class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('goLvl3'))}</button>
+        </div>
+      `;
+    }
+
+    function renderLoginGateHtml(titleText, descText) {
+      return `
+        <div class="login-gate-box">
+          <h4>${escapeHtml(titleText)}</h4>
+          <p>${escapeHtml(descText)}</p>
+          <button type="button" class="provider-btn provider-google" style="max-width:290px; margin:0 auto;" onclick="loginWithGoogle()">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.47H12v4.68h6.46a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.58-5.15 3.58-8.84z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.87-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1C6.22 6.87 8.87 4.76 12 4.76z"/>
+            </svg>
+            <span>${escapeHtml(t('btnLoginWithGoogleCta'))}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderTab2(item) {
+      if (!AUTH_STATE.user) {
+        return renderLoginGateHtml(t('loginRequiredL2Title', item.id), t('loginRequiredL2Desc'));
+      }
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const disc = ctrl.subscriber_incarico_discount_pct;
+      const totalPre = ctrl.pro_monthly_prechecks;
+      const unlocked = hasLevel2Access(item.id);
+      const l2 = item.livello_2;
+
+      if (!unlocked) {
+        const isComplessa = item.complessita === 'Complessa';
+        return `
+          <div class="section-block" style="border-left:4px solid var(--milan-red);">
+            <h4>${escapeHtml(t('l2ProtectedTitle', item.complessita_label))}</h4>
+            <p>${escapeHtml(t('l2ProtectedDesc', item.id))}</p>
+          </div>
+
+          <div class="unlock-grid">
+            <div class="unlock-option">
+              <div>
+                <div class="opt-tag">${escapeHtml(t('opt2aTag'))}</div>
+                <div class="opt-price">${formatEur(l2.tariffa_singola_eur)} <small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optOnce'))}</small></div>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2aDesc', item.id))}</p>
+              </div>
+              <button class="btn-dark" onclick="unlockSingleProcedure('${item.id}')">${escapeHtml(t('opt2aBtn', item.id, l2.tariffa_singola_eur))}</button>
+            </div>
+
+            <div class="unlock-option ${!isComplessa ? 'recommended' : ''}">
+              <div>
+                <div class="opt-tag">${escapeHtml(t('opt2bTag'))}</div>
+                <div class="opt-price">${formatEur(29)}<small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optPerMonth'))}</small></div>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2bDesc', disc))}</p>
+              </div>
+              <button class="btn-outline" style="border-color:var(--milan-red);color:var(--milan-red);" onclick="activatePlan('base', true)">${escapeHtml(t('opt2bBtn'))}</button>
+            </div>
+
+            <div class="unlock-option ${isComplessa ? 'recommended' : ''}">
+              <div>
+                <div class="opt-tag">${escapeHtml(t('opt2cTag'))}</div>
+                <div class="opt-price">${formatEur(59)}<small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optPerMonth'))}</small></div>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2cDesc', totalPre))}</p>
+              </div>
+              <button class="btn-primary" onclick="activatePlan('pro', true)">${escapeHtml(t('opt2cBtn'))}</button>
+            </div>
+          </div>
+
+          <p style="font-size:0.78rem; color:var(--muted); text-align:center;">${escapeHtml(t('optAdvice', item.complessita_label, l2.piano_consigliato, l2.tariffa_singola_eur))}</p>
+        `;
+      }
+
+      const remPrecheck = Math.max(0, totalPre - (access.prechecksUsed || 0));
+      const planBadgeText = access.plan === 'pro'
+        ? t('unlockedProBanner', remPrecheck, totalPre)
+        : access.plan === 'base'
+          ? t('unlockedBaseBanner', disc)
+          : t('unlockedSingleBanner', item.id, l2.tariffa_singola_eur);
+
+      const checklistRows = [
+        ...l2.verifiche_preliminari.map((v, idx) => ({ key: `v_${idx}`, label: `${t('ddPrefix')} ${v}` })),
+        ...l2.allegati_tecnici.map((a, idx) => ({ key: `a_${idx}`, label: `${t('techPrefix')} ${a}` })),
+        ...item.livello_1.ordine_cronologico.map((s, idx) => ({ key: `s_${idx}`, label: `${t('stepPrefix')} ${idx + 1}: ${s}` }))
+      ];
+      const savedChecks = access.checklist[item.id] || {};
+      const doneCount = checklistRows.filter(r => savedChecks[r.key]).length;
+      const isAlertSaved = (access.alerts || []).includes(item.id);
+      const isSinglePreUsed = Boolean((access.singlePrechecksUsed || {})[item.id]);
+
+      const precheckInfoHtml = access.plan === 'pro'
+        ? escapeHtml(t('toolPrePro', remPrecheck, totalPre))
+        : (access.plan === 'free' && access.unlocked.includes(item.id))
+          ? escapeHtml(t('toolPreSingle', isSinglePreUsed))
+          : escapeHtml(t('toolPreBase'));
+
+      return `
+        <div style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:600; margin-bottom:0.9rem;">
+          ${escapeHtml(planBadgeText)}
+        </div>
+
+        <div class="section-block">
+          <h4>${escapeHtml(t('l2Portal'))}</h4>
+          <p><strong>${escapeHtml(l2.portale_riferimento)}</strong></p>
+        </div>
+
+        <div class="section-block">
+          <h4>${escapeHtml(t('l2DD'))}</h4>
+          <ul>${l2.verifiche_preliminari.map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>
+        </div>
+
+        <div class="section-block">
+          <h4>${escapeHtml(t('l2Tech'))}</h4>
+          <ul>${l2.allegati_tecnici.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>
+        </div>
+
+        <div class="section-block" style="border-left:4px solid var(--milan-red);">
+          <h4>${escapeHtml(t('l2Time'))}</h4>
+          <p>${escapeHtml(l2.tempi_criticita)}</p>
+        </div>
+
+        <div class="section-block">
+          <h4 id="checklistProgressCount">${escapeHtml(t('l2Checklist', doneCount, checklistRows.length))}</h4>
+          <div>
+            ${checklistRows.map(row => `
+              <label class="checklist-item">
+                <input type="checkbox" ${savedChecks[row.key] ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}', '${row.key}', this.checked, ${checklistRows.length})" />
+                <span>${escapeHtml(row.label)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-box">
+            <strong>${escapeHtml(t('toolModTitle', access.plan === 'pro'))}</strong>
+            <p style="color:var(--muted); margin-bottom:0.5rem;">${escapeHtml(t('toolModDesc', item.id))}</p>
+            <button class="btn-outline" onclick="downloadTemplate('${item.id}')">${escapeHtml(t('toolModBtn', access.plan === 'pro'))}</button>
+          </div>
+
+          <div class="tool-box">
+            <strong>${escapeHtml(t('toolAlertTitle'))}</strong>
+            <p style="color:var(--muted); margin-bottom:0.5rem;">${escapeHtml(t('toolAlertDesc'))}</p>
+            <button class="${isAlertSaved ? 'btn-dark' : 'btn-outline'}" onclick="toggleDeadlineAlert('${item.id}')">
+              ${escapeHtml(isAlertSaved ? t('toolAlertOn') : t('toolAlertOff'))}
+            </button>
+          </div>
+
+          <div class="tool-box">
+            <strong>${escapeHtml(t('toolPreTitle'))}</strong>
+            <p style="color:var(--muted); margin-bottom:0.5rem;">${precheckInfoHtml}</p>
+            <button class="btn-primary" onclick="requestPrecheck('${item.id}')">${escapeHtml(t('toolPreBtn'))}</button>
+          </div>
+        </div>
+
+        ${lastPrecheckBanner ? `<div class="inline-banner">${escapeHtml(lastPrecheckBanner)}</div>` : ''}
+
+        <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+          <button class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('goLvl3From2'))}</button>
+        </div>
+      `;
+    }
+
+    function renderTab3(item) {
+      if (!AUTH_STATE.user) {
+        return renderLoginGateHtml(t('loginRequiredL3Title', item.id), t('loginRequiredL3Desc'));
+      }
+      const l3 = item.livello_3;
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const disc = ctrl.subscriber_incarico_discount_pct;
+      const isSubscriber = access.plan === 'base' || access.plan === 'pro';
+      const isPro = access.plan === 'pro';
+      const factor = 1 - (disc / 100);
+      const minDisc = Math.round(l3.incarico_min_eur * factor);
+      const maxDisc = Math.round(l3.incarico_max_eur * factor);
+      const meta = getActiveMeta();
+      const speseList = (meta && meta.spese_vive_escluse) || [];
+      const regimeText = (meta && meta.regime_fiscale_previdenziale) || '';
+
+      return `
+        <div class="quote-header-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--charcoal);">${escapeHtml(t('l3HeaderTitle'))}</div>
+              <div class="quote-range">${escapeHtml(l3.forbice_label)}</div>
+              ${isSubscriber ? `<div style="font-size:0.86rem; font-weight:700; color:var(--green); margin-top:0.2rem;">${escapeHtml(t('l3SubDisc', disc, formatRange(minDisc, maxDisc, l3.incarico_plus)))}</div>` : ''}
+            </div>
+            ${isPro ? `<span class="badge-unlocked" style="background:#FEE2E2;color:#991B1B;">${escapeHtml(t('l3ProLane'))}</span>` : ''}
+          </div>
+          <p style="font-size:0.86rem; color:var(--text); margin-top:0.55rem;"><strong>${escapeHtml(t('noteLabel'))}</strong> ${escapeHtml(l3.nota_tariffaria)}</p>
+        </div>
+
+        <div class="section-block">
+          <h4>${escapeHtml(t('l3ScopeTitle'))}</h4>
+          <p>${escapeHtml(t('l3ScopeDesc'))}</p>
+        </div>
+
+        <div class="spese-box" style="margin-top:0; margin-bottom:1rem;">
+          <h4>${escapeHtml(t('l3SpeseTitle'))}</h4>
+          <ul>${speseList.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+          <p style="margin-top:0.5rem; font-size:0.8rem; color:#78350F;">${escapeHtml(regimeText)}</p>
+        </div>
+
+        <h4 style="color:var(--milan-red); margin-bottom:0.65rem;">${escapeHtml(t('l3FormHeading', item.id))}</h4>
+        ${!AUTH_STATE.user ? `<p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem;">${escapeHtml(t('authSyncBanner'))} <button type="button" class="btn-outline" style="padding:0.2rem 0.55rem;font-size:0.76rem;margin-left:0.35rem;" onclick="openAuthModal()">${escapeHtml(t('navSignIn'))}</button></p>` : ''}
+        <form id="quoteForm" onsubmit="submitCustomQuote(event, '${item.id}')">
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="qName">${escapeHtml(t('qName'))}</label>
+              <input type="text" id="qName" required value="${escapeHtml(AUTH_STATE.user?.displayName || '')}" placeholder="${escapeHtml(t('qNamePh'))}" />
+            </div>
+            <div class="form-field">
+              <label for="qContact">${escapeHtml(t('qContact'))}</label>
+              <input type="text" id="qContact" required value="${escapeHtml(AUTH_STATE.user?.email || '')}" placeholder="${escapeHtml(t('qContactPh'))}" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="qAddress">${escapeHtml(t('qAddress'))}</label>
+              <input type="text" id="qAddress" required placeholder="${escapeHtml(t('qAddressPh'))}" />
+            </div>
+            <div class="form-field">
+              <label for="qMetrics">${escapeHtml(t('qMetrics'))}</label>
+              <input type="text" id="qMetrics" placeholder="${escapeHtml(t('qMetricsPh'))}" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="qReadiness">${escapeHtml(t('qReadiness'))}</label>
+            <select id="qReadiness">
+              <option value="${escapeHtml(t('qReady1'))}">${escapeHtml(t('qReady1'))}</option>
+              <option value="${escapeHtml(t('qReady2'))}">${escapeHtml(t('qReady2'))}</option>
+              <option value="${escapeHtml(t('qReady3'))}">${escapeHtml(t('qReady3'))}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="qNotes">${escapeHtml(t('qNotes'))}</label>
+            <textarea id="qNotes" rows="3" required placeholder="${escapeHtml(t('qNotesPh'))}">${escapeHtml(wizardPrefillNote)}</textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.75rem;">
+            <button type="button" class="btn-outline" onclick="closeModal()">${escapeHtml(t('btnClose'))}</button>
+            <button type="submit" class="btn-primary">${escapeHtml(t('btnSendQuote'))}</button>
+          </div>
+        </form>
+        <div id="quoteConfirmation"></div>
+      `;
+    }
+
+    function unlockSingleProcedure(id) {
+      if (!AUTH_STATE.user) {
+        openAuthModal();
+        return;
+      }
+      const access = getAccessState();
+      if (!access.unlocked.includes(id)) access.unlocked.push(id);
+      saveAccessState(access);
+      const subEl = document.getElementById('tab2SubLabel');
+      if (subEl) subEl.textContent = t('tab2SubActive');
+      renderCatalog();
+      renderPlansView();
+      setModalTab(2);
+    }
+
+    function activatePlan(plan, stayInModal = false) {
+      if (!AUTH_STATE.user) {
+        openAuthModal();
+        return;
+      }
+      const access = getAccessState();
+      access.plan = plan;
+      saveAccessState(access);
+      renderCatalog();
+      renderPlansView();
+      runEventWizard();
+      if (stayInModal && activeProcedureId) {
+        const subEl = document.getElementById('tab2SubLabel');
+        if (subEl) subEl.textContent = t('tab2SubActive');
+        setModalTab(currentModalTab);
+      }
+    }
+
+    function resetUserAccess() {
+      if (AUTH_STATE.user) {
+        const key = getAccessStorageKeyForUser(AUTH_STATE.user.uid);
+        if (key) localStorage.removeItem(key);
+        if (window.FirebaseBridge) {
+          window.FirebaseBridge.saveUserAccessState(AUTH_STATE.user.uid, {
+            plan: 'free',
+            unlocked: [],
+            checklist: {},
+            alerts: [],
+            prechecksUsed: 0,
+            singlePrechecksUsed: {},
+            prechecksHistory: []
+          }).catch(() => {});
+        }
+      }
+      lastPrecheckBanner = '';
+      updatePlanHeaderBanner();
+      renderCatalog();
+      renderPlansView();
+      runEventWizard();
+    }
+
+    function toggleChecklistItem(procId, key, checked, totalCount) {
+      const access = getAccessState();
+      if (!access.checklist[procId]) access.checklist[procId] = {};
+      access.checklist[procId][key] = checked;
+      saveAccessState(access);
+      const doneCount = Object.values(access.checklist[procId]).filter(Boolean).length;
+      const heading = document.getElementById('checklistProgressCount');
+      if (heading) heading.textContent = t('l2Checklist', doneCount, totalCount);
+    }
+
+    function toggleDeadlineAlert(procId) {
+      const access = getAccessState();
+      if (!access.alerts) access.alerts = [];
+      if (access.alerts.includes(procId)) {
+        access.alerts = access.alerts.filter(id => id !== procId);
+      } else {
+        access.alerts.push(procId);
+      }
+      saveAccessState(access);
+      renderPlansView();
+      const scrollY = document.getElementById('detailModalBox').scrollTop;
+      setModalTab(2);
+      document.getElementById('detailModalBox').scrollTop = scrollY;
+    }
+
+    function requestPrecheck(procId) {
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const totalPre = ctrl.pro_monthly_prechecks;
+
+      if (access.plan === 'pro') {
+        if ((access.prechecksUsed || 0) >= totalPre) {
+          lastPrecheckBanner = currentLang === 'en'
+            ? `All ${totalPre} monthly Pro pre-checks have been used. Submit your files via Level 3 Custom Quote for immediate consultant review.`
+            : `Hai utilizzato tutte le ${totalPre} pre-verifiche mensili incluse nel Piano Pro. Puoi inviare i documenti tramite Richiesta Preventivo (Livello 3).`;
+        } else {
+          access.prechecksUsed = (access.prechecksUsed || 0) + 1;
+          access.prechecksHistory = access.prechecksHistory || [];
+          access.prechecksHistory.unshift({ id: procId, mode: 'Pro', date: new Date().toISOString() });
+          lastPrecheckBanner = currentLang === 'en'
+            ? `Document pre-check logged for ${procId} (${totalPre - access.prechecksUsed}/${totalPre} Pro pre-checks remaining this month).`
+            : `Pre-check documentale registrato per ${procId} (${totalPre - access.prechecksUsed}/${totalPre} pre-check Pro residui questo mese).`;
+        }
+      } else if (access.plan === 'free' && access.unlocked.includes(procId)) {
+        access.singlePrechecksUsed = access.singlePrechecksUsed || {};
+        if (access.singlePrechecksUsed[procId]) {
+          lastPrecheckBanner = currentLang === 'en'
+            ? `The included document pre-check for single unlock ${procId} has already been logged.`
+            : `Il pre-check documentale incluso nello sblocco singolo ${procId} è già stato registrato.`;
+        } else {
+          access.singlePrechecksUsed[procId] = true;
+          access.prechecksHistory = access.prechecksHistory || [];
+          access.prechecksHistory.unshift({ id: procId, mode: 'Single', date: new Date().toISOString() });
+          lastPrecheckBanner = currentLang === 'en'
+            ? `Single-card document pre-check logged for ${procId}.`
+            : `Pre-check documentale scheda singola registrato per ${procId}.`;
+        }
+      } else {
+        access.prechecksHistory = access.prechecksHistory || [];
+        access.prechecksHistory.unshift({ id: procId, mode: 'On-Demand', date: new Date().toISOString() });
+        lastPrecheckBanner = currentLang === 'en'
+          ? `On-demand pre-check request queued for ${procId} (Upgrade to Pro €59/mo for ${totalPre} monthly included pre-checks).`
+          : `Richiesta pre-check on-demand registrata per ${procId} (Passa al Piano Pro 59 €/mese per ${totalPre} pre-check inclusi al mese).`;
+      }
+
+      saveAccessState(access);
+      if (AUTH_STATE.user && window.FirebaseBridge) {
+        const loggedMode = access.plan === 'pro'
+          ? 'Pro'
+          : (access.plan === 'free' && access.unlocked.includes(procId) ? 'Single' : 'On-Demand');
+        window.FirebaseBridge.logUserPrecheck(AUTH_STATE.user.uid, procId, loggedMode)
+          .then(() => window.FirebaseBridge.loadUserPrechecks(AUTH_STATE.user.uid))
+          .then((rows) => { CLOUD_PRECHECKS = rows || []; renderPlansView(); })
+          .catch(() => {});
+      }
+      renderPlansView();
+      const scrollY = document.getElementById('detailModalBox').scrollTop;
+      setModalTab(2);
+      document.getElementById('detailModalBox').scrollTop = scrollY;
+    }
+
+    function downloadTemplate(procId) {
+      const found = BASE_PRATICHE.find(p => p.id === procId);
+      if (!found) return;
+      const item = getEffectiveProcedure(found);
+      const isEn = currentLang === 'en';
+      const lines = isEn ? [
+        `COSA SERVE MILANO — OPERATIONAL TEMPLATE & POWER OF ATTORNEY (${item.id})`,
+        `=========================================================================`,
+        `Procedure: ${item.id} — ${item.titolo}`,
+        `Official Nomenclature: ${item.livello_1.nomenclatura_ufficiale}`,
+        `Reference Portal: ${item.livello_2.portale_riferimento}`,
+        ``,
+        `1. SPECIAL POWER OF ATTORNEY (PROCURA SPECIALE SUAP / SUE TELEMATIC FILING)`,
+        `I, the undersigned __________________________________, Tax Code ____________________,`,
+        `acting as Owner / Legal Representative of __________________________________________,`,
+        `HEREBY AUTHORIZE Technician / Consultant _________________________, Tax Code ________,`,
+        `to digitally sign (.p7m) and submit the electronic filing "${found.titolo}"`,
+        `for the premises located in Milan, Via ___________________________________ No. _____.`,
+        ``,
+        `2. PRELIMINARY DUE DILIGENCE CHECKS`,
+        ...item.livello_2.verifiche_preliminari.map((v, i) => `   [ ] ${i + 1}. ${v}`),
+        ``,
+        `3. MANDATORY TECHNICAL ATTACHMENTS & FORMATS`,
+        ...item.livello_2.allegati_tecnici.map((a, i) => `   [ ] ${i + 1}. ${a}`),
+        ``,
+        `4. TIMELINES & MILAN PITFALLS`,
+        `   ${item.livello_2.tempi_criticita}`
+      ] : [
+        `COSA SERVE MILANO — FAC-SIMILE MODULISTICA OPERATIVA (${item.id})`,
+        `================================================================`,
+        `Pratica: ${item.id} — ${item.titolo}`,
+        `Nomenclatura Ufficiale: ${item.livello_1.nomenclatura_ufficiale}`,
+        `Portale di riferimento: ${item.livello_2.portale_riferimento}`,
+        ``,
+        `1. PROCURA SPECIALE / DELEGA ALLA SOTTOSCRIZIONE DIGITALE E INVIO TELEMATICO`,
+        `Il/La sottoscritto/a _____________________________, C.F. _____________________,`,
+        `in qualità di Titolare / Legale Rappresentante dell'impresa _______________________,`,
+        `DELEGA il Tecnico / Consulente _________________________, C.F. ___________________,`,
+        `alla predisposizione, sottoscrizione digitale (.p7m) e trasmissione telematica della pratica`,
+        `"${found.titolo}" per l'unità locale sita in Milano, Via ________________________ n. ___.`,
+        ``,
+        `2. VERIFICHE PRELIMINARI DUE DILIGENCE`,
+        ...item.livello_2.verifiche_preliminari.map((v, i) => `   [ ] ${i + 1}. ${v}`),
+        ``,
+        `3. ALLEGATI TECNICI OBBLIGATORI E FORMATI`,
+        ...item.livello_2.allegati_tecnici.map((a, i) => `   [ ] ${i + 1}. ${a}`),
+        ``,
+        `4. TEMPI E CRITICITA' MILANO`,
+        `   ${item.livello_2.tempi_criticita}`
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `template_${item.id.replace('#', '')}_milano_${currentLang}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function submitCustomQuote(event, procId) {
+      event.preventDefault();
+      const found = BASE_PRATICHE.find(p => p.id === procId);
+      if (!found) return;
+      const eff = getEffectiveProcedure(found);
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const disc = ctrl.subscriber_incarico_discount_pct;
+      const isSubscriber = access.plan === 'base' || access.plan === 'pro';
+      const refCode = 'PREV-' + Math.floor(100000 + Math.random() * 900000);
+
+      const payload = {
+        ref: refCode,
+        procId: eff.id,
+        titolo: eff.titolo,
+        name: document.getElementById('qName').value.trim(),
+        contact: document.getElementById('qContact').value.trim(),
+        address: document.getElementById('qAddress').value.trim(),
+        metrics: document.getElementById('qMetrics').value.trim(),
+        readiness: document.getElementById('qReadiness').value,
+        notes: document.getElementById('qNotes').value.trim(),
+        plan: access.plan,
+        forbice: eff.livello_3.forbice_label,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const prev = JSON.parse(localStorage.getItem(QUOTES_STORAGE_KEY) || '[]');
+        prev.unshift(payload);
+        localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(prev.slice(0, 20)));
+      } catch (e) {}
+
+      if (AUTH_STATE.user && window.FirebaseBridge) {
+        window.FirebaseBridge.submitUserQuoteRequest(AUTH_STATE.user.uid, payload)
+          .then(() => window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid))
+          .then((rows) => { CLOUD_QUOTES = rows || []; renderPlansView(); })
+          .catch(() => {});
+      }
+
+      renderPlansView();
+      document.getElementById('quoteForm').style.display = 'none';
+      document.getElementById('quoteConfirmation').innerHTML = `
+        <div class="section-block" style="background:#ECFDF5; border-color:#A7F3D0; border-left:4px solid var(--green);">
+          <h4 style="color:#065F46;">${escapeHtml(t('quoteConfirmedTitle', refCode))}</h4>
+          <p style="margin-bottom:0.4rem;">${escapeHtml(t('quoteConfirmedBody', eff.id, eff.titolo, payload.address))}</p>
+          <p style="font-size:0.84rem;"><strong>${escapeHtml(t('quoteConfirmedRange', eff.livello_3.forbice_label, isSubscriber, disc, access.plan === 'pro'))}</strong></p>
+          <p style="font-size:0.8rem; color:#065F46; margin-top:0.4rem;">${escapeHtml(t('quoteConfirmedFoot'))}</p>
+        </div>
+      `;
+    }
+
+    function renderPlansView() {
+      const meta = getActiveMeta();
+      if (!meta || !meta.pricing_levels) return;
+      const access = getAccessState();
+      const pl = meta.pricing_levels;
+      const cards = [
+        {
+          key: 'free',
+          title: pl.livello_1.codice,
+          price: pl.livello_1.tariffa_label,
+          desc: pl.livello_1.descrizione,
+          btn: access.plan === 'free' ? t('planCardActive') : t('planCardSwitchFree')
+        },
+        {
+          key: 'single',
+          title: currentLang === 'en' ? 'Level 2A – Single Procedure Unlock' : 'Livello 2A – Scheda Singola On-Demand',
+          price: currentLang === 'en' ? '€ 19 / € 39' : '19 € / 39 €',
+          desc: currentLang === 'en'
+            ? 'One-time catalog unlock: € 19 for Standard procedures (26), € 39 for Complex procedures (28). Includes checklist, templates, and 1 document pre-check.'
+            : 'Acquisto singolo una tantum dal catalogo: 19 € per pratiche Standard (26), 39 € per pratiche Complesse (28). Include checklist, modulistica e 1 pre-check.',
+          btn: t('planCardChooseCatalog')
+        },
+        {
+          key: 'base',
+          title: pl.livello_2b_base.codice,
+          price: pl.livello_2b_base.tariffa_label,
+          desc: pl.livello_2b_base.descrizione,
+          btn: access.plan === 'base' ? t('planCardActive') : t('planCardSwitchBase')
+        },
+        {
+          key: 'pro',
+          title: pl.livello_2c_pro.codice,
+          price: pl.livello_2c_pro.tariffa_label,
+          desc: pl.livello_2c_pro.descrizione,
+          btn: access.plan === 'pro' ? t('planCardActive') : t('planCardSwitchPro')
+        },
+        {
+          key: 'l3',
+          title: pl.livello_3.codice,
+          price: pl.livello_3.tariffa_label,
+          desc: pl.livello_3.descrizione,
+          btn: t('planCardGoL3')
+        }
+      ];
+
+      const noticeEl = document.getElementById('plansAuthNotice');
+      if (!AUTH_STATE.user) {
+        noticeEl.style.display = 'block';
+        noticeEl.innerHTML = renderLoginGateHtml(t('authHeading'), t('loginRequiredSubBanner'));
+      } else {
+        noticeEl.style.display = 'none';
+        noticeEl.innerHTML = '';
+      }
+
+      document.getElementById('plansComparisonGrid').innerHTML = cards.map(c => {
+        const isActive = AUTH_STATE.user && (c.key === access.plan);
+        const requiresLogin = !AUTH_STATE.user && c.key !== 'free';
+        let onClick = `switchView('catalog')`;
+        if (requiresLogin) {
+          onClick = `openAuthModal()`;
+        } else if (c.key === 'free' || c.key === 'base' || c.key === 'pro') {
+          onClick = `activatePlan('${c.key}')`;
+        }
+        const btnLabel = requiresLogin ? t('navSignIn') : c.btn;
+        return `
+          <div class="plan-card ${isActive ? 'active-plan' : ''}">
+            <div>
+              <h3>${escapeHtml(c.title)}</h3>
+              <div class="plan-price">${escapeHtml(c.price)}</div>
+              <p style="margin-top:0.45rem;">${escapeHtml(c.desc)}</p>
+            </div>
+            <button class="${isActive ? 'btn-dark' : 'btn-primary'}" onclick="${onClick}">${escapeHtml(btnLabel)}</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('unlockedSinglesHeading').textContent = t('unlockedSinglesHeading', access.unlocked.length);
+      const listEl = document.getElementById('unlockedSingleList');
+      if (!access.unlocked.length) {
+        listEl.textContent = t('noSinglesUnlocked');
+      } else {
+        listEl.innerHTML = access.unlocked.map(id => {
+          const found = BASE_PRATICHE.find(x => x.id === id);
+          const eff = found ? getEffectiveProcedure(found) : null;
+          return `<button class="btn-outline" style="margin:0.2rem 0.35rem 0.2rem 0;" onclick="openModal('${escapeHtml(id)}', 2)">${escapeHtml(id)}${eff ? ' — ' + escapeHtml(eff.titolo) : ''}</button>`;
+        }).join('');
+      }
+
+      document.getElementById('savedActivityHeading').textContent = t('savedActivityHeading');
+      let localQuotes = [];
+      try { localQuotes = JSON.parse(localStorage.getItem(QUOTES_STORAGE_KEY) || '[]'); } catch (e) {}
+      const quotes = (AUTH_STATE.user && CLOUD_QUOTES.length) ? CLOUD_QUOTES : localQuotes;
+      const alerts = access.alerts || [];
+      const prechecks = (AUTH_STATE.user && CLOUD_PRECHECKS.length)
+        ? CLOUD_PRECHECKS
+        : (access.prechecksHistory || []);
+      const actEl = document.getElementById('savedActivityList');
+      if (!alerts.length && !prechecks.length && !quotes.length) {
+        actEl.textContent = t('noSavedActivity');
+      } else {
+        const parts = [];
+        if (alerts.length) {
+          parts.push(`<div style="margin-bottom:0.45rem;"><strong>Alerts (${alerts.length}):</strong> ${alerts.map(id => `<button class="btn-outline" style="padding:0.2rem 0.5rem;font-size:0.75rem;margin-right:0.3rem;" onclick="openModal('${escapeHtml(id)}', 2)">${escapeHtml(id)}</button>`).join('')}</div>`);
+        }
+        if (prechecks.length) {
+          parts.push(`<div style="margin-bottom:0.45rem;"><strong>Pre-checks (${prechecks.length}):</strong> ${prechecks.slice(0, 6).map(pc => `${escapeHtml(pc.id || pc.procId)} (${escapeHtml(pc.mode)})`).join(' • ')}</div>`);
+        }
+        if (quotes.length) {
+          parts.push(`<div><strong>Quotes (${quotes.length}):</strong> ${quotes.slice(0, 5).map(q => `<span style="display:inline-block;margin-right:0.5rem;">${escapeHtml(q.ref)} (${escapeHtml(q.procId)}${q.status ? ' • ' + escapeHtml(q.status) : ''})</span>`).join('')}</div>`);
+        }
+        actEl.innerHTML = parts.join('');
+      }
+
+      document.getElementById('plansSpeseBox').innerHTML = `
+        <h4>${escapeHtml(t('speseBoxHeading'))}</h4>
+        <ul>${meta.spese_vive_escluse.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+        <p style="margin-top:0.55rem; font-size:0.82rem; color:#78350F;"><strong>${escapeHtml(t('regimeLabel'))}</strong> ${escapeHtml(meta.regime_fiscale_previdenziale)}</p>
+      `;
+    }
+
+    function runEventWizard() {
+      if (!BASE_PRATICHE.length) return;
+      const loc = document.getElementById('evLocation').value;
+      const cap = document.getElementById('evCapacity').value;
+      const food = document.getElementById('evFood').value;
+      const extra = document.getElementById('evExtra').value;
+
+      const reqIds = [];
+      if (loc === 'privato' && cap === 'under200') {
+        reqIds.push('#33');
+      } else if (cap === 'under200') {
+        reqIds.push('#29');
+      } else {
+        reqIds.push('#30');
+      }
+
+      if (loc === 'suolo' || loc === 'vincolato') reqIds.push('#21');
+      if (loc === 'vincolato') reqIds.push('#38');
+      if (food === 'si') reqIds.push('#11');
+      if (extra === 'audio' || extra === 'strada') reqIds.push('#49');
+      if (extra === 'strada') reqIds.push('#47');
+
+      const uniqueIds = [...new Set(reqIds)];
+      const procs = uniqueIds
+        .map(id => BASE_PRATICHE.find(p => p.id === id))
+        .filter(Boolean)
+        .map(getEffectiveProcedure);
+
+      let sumMin = 0;
+      let sumMax = 0;
+      let hasPlus = false;
+      procs.forEach(p => {
+        sumMin += p.livello_3.incarico_min_eur;
+        sumMax += p.livello_3.incarico_max_eur;
+        if (p.livello_3.incarico_plus) hasPlus = true;
+      });
+
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const isSubscriber = access.plan === 'base' || access.plan === 'pro';
+      const evtPct = procs.length >= 2 ? ctrl.event_bundle_discount_pct : 0;
+      const subPct = isSubscriber ? ctrl.subscriber_incarico_discount_pct : 0;
+      const factor = (1 - evtPct / 100) * (1 - subPct / 100);
+      const finalMin = Math.round(sumMin * factor);
+      const finalMax = Math.round(sumMax * factor);
+
+      latestWizardQuote = {
+        firstId: procs[0] ? procs[0].id : '#29',
+        note: `Milan Event (${loc}, ${cap}, food: ${food}, extra: ${extra}) — Procedures: ${procs.map(p => p.id + ' ' + p.titolo).join('; ')}.`
+      };
+
+      document.getElementById('wizardOutput').innerHTML = `
+        <h3 style="color:var(--milan-red); margin-bottom:0.65rem;">${escapeHtml(t('wizHeading', procs.length))}</h3>
+        <div>
+          ${procs.map(p => `
+            <div class="wizard-proc-item">
+              <div>
+                <strong>${escapeHtml(p.id)} — ${escapeHtml(p.titolo)}</strong>
+                <div style="font-size:0.8rem; color:var(--muted);">${escapeHtml(t('wizRowMeta', p.portale_num, p.portale, p.livello_2.tariffa_singola_eur, p.livello_3.forbice_label))}</div>
+              </div>
+              <button class="btn-outline" onclick="openModal('${escapeHtml(p.id)}', 1)">${escapeHtml(t('wizOpenCard'))}</button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.9rem 1rem; margin-top:0.85rem;">
+          <div style="font-size:0.84rem; color:var(--muted);">${escapeHtml(t('wizTotalRaw', formatRange(sumMin, sumMax, hasPlus)))}</div>
+          <div style="font-size:1.15rem; font-weight:800; color:var(--milan-red); margin:0.25rem 0;">
+            ${escapeHtml(t('wizEstCoord', formatRange(finalMin, finalMax, hasPlus)))}
+            ${evtPct ? `<span style="font-size:0.78rem; color:var(--green); margin-left:0.4rem;">${escapeHtml(t('wizEvtDisc', evtPct))}</span>` : ''}
+            ${subPct ? `<span style="font-size:0.78rem; color:var(--green); margin-left:0.4rem;">${escapeHtml(t('wizSubDisc', subPct))}</span>` : ''}
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted);">${escapeHtml(t('wizExcl'))}</p>
+          <div style="margin-top:0.75rem;">
+            <button class="btn-primary" onclick="openWizardQuote()">${escapeHtml(t('wizCta'))}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openWizardQuote() {
+      openModal(latestWizardQuote.firstId, 3, latestWizardQuote.note);
     }
 
     function openAdminLoginModal() {
+      if (sessionStorage.getItem('adminAuthenticated') === 'true') {
+        window.location.href = '/admin/admin_prezzi.html';
+        return;
+      }
+      document.getElementById('adminLoginError').style.display = 'none';
       document.getElementById('adminUser').value = '';
       document.getElementById('adminPass').value = '';
-      document.getElementById('adminLoginError').style.display = 'none';
       document.getElementById('adminLoginModal').style.display = 'flex';
       setTimeout(() => document.getElementById('adminUser').focus(), 50);
     }
@@ -337,63 +2520,206 @@
       document.getElementById('adminLoginModal').style.display = 'none';
     }
 
-    function submitAdminLogin(e) {
-      e.preventDefault();
+    function submitAdminLogin(event) {
+      event.preventDefault();
       const user = document.getElementById('adminUser').value.trim();
       const pass = document.getElementById('adminPass').value;
       if (user === 'Andrea' && pass === 'Villa') {
-        sessionStorage.setItem('cosa_serve_admin_auth', '1');
-        closeAdminLoginModal();
-        window.location.href = '../admin/admin_prezzi.html';
+        sessionStorage.setItem('adminAuthenticated', 'true');
+        window.location.href = '/admin/admin_prezzi.html';
       } else {
         document.getElementById('adminLoginError').style.display = 'block';
-        document.getElementById('adminPass').value = '';
-        document.getElementById('adminPass').focus();
       }
     }
 
-    function switchView(view) {
-      document.getElementById('catalogView').style.display = view === 'catalog' ? 'block' : 'none';
-      document.getElementById('wizardView').style.display = view === 'wizard' ? 'block' : 'none';
-      document.getElementById('btnCatalog').classList.toggle('active', view === 'catalog');
-      document.getElementById('btnWizard').classList.toggle('active', view === 'wizard');
-      if (view === 'wizard') runEventWizard();
+    function openAuthModal() {
+      const errBox = document.getElementById('authErrorBox');
+      errBox.style.display = 'none';
+      errBox.textContent = '';
+      updateAuthModalPanels();
+      document.getElementById('authModal').style.display = 'flex';
     }
 
-    function runEventWizard() {
-      const data = getPratiche();
-      const loc = document.getElementById('evLocation').value;
-      const cap = document.getElementById('evCapacity').value;
-      const food = document.getElementById('evFood').value;
-      const extra = document.getElementById('evExtra').value;
+    function closeAuthModal() {
+      document.getElementById('authModal').style.display = 'none';
+    }
 
-      const neededIds = [];
-      if (cap === 'under200') {
-        neededIds.push('PRAT-025', 'PRAT-048');
+    function getFallbackAvatarSvg(name) {
+      const ch = escapeHtml((name || 'U').trim().charAt(0).toUpperCase() || 'U');
+      return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#C8102E"/><text x="50%" y="55%" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">${ch}</text></svg>`)}`;
+    }
+
+    function updateAuthModalPanels() {
+      const signedIn = Boolean(AUTH_STATE.user);
+      document.getElementById('authSignedOutPanel').style.display = signedIn ? 'none' : 'block';
+      document.getElementById('authSignedInPanel').style.display = signedIn ? 'block' : 'none';
+      if (signedIn && AUTH_STATE.user) {
+        const u = AUTH_STATE.user;
+        const avatarEl = document.getElementById('authModalAvatar');
+        const fallback = getFallbackAvatarSvg(u.displayName || u.email);
+        avatarEl.onerror = () => { avatarEl.src = fallback; };
+        avatarEl.src = u.photoURL || fallback;
+        document.getElementById('authAccountInfo').textContent = t(
+          'authSignedInAs',
+          u.displayName || u.email || 'user',
+          u.email || '-'
+        );
+      }
+    }
+
+    function updateAuthHeaderUI() {
+      const btn = document.getElementById('btnAuthNav');
+      const chip = document.getElementById('userAccountChip');
+      if (AUTH_STATE.user) {
+        const u = AUTH_STATE.user;
+        const name = u.displayName || u.email || 'user';
+        const fallback = getFallbackAvatarSvg(name);
+        const avatarEl = document.getElementById('userChipAvatar');
+        avatarEl.onerror = () => { avatarEl.src = fallback; };
+        avatarEl.src = u.photoURL || fallback;
+        document.getElementById('userChipName').textContent = t('welcomeUser', name);
+        btn.style.display = 'none';
+        chip.style.display = 'inline-flex';
       } else {
-        neededIds.push('PRAT-044', 'PRAT-049', 'PRAT-046');
+        btn.style.display = 'inline-flex';
+        chip.style.display = 'none';
       }
-      if (loc === 'suolo' || loc === 'vincolato') neededIds.push('PRAT-045', 'PRAT-054');
-      if (loc === 'vincolato') neededIds.push('PRAT-053');
-      if (food === 'si') neededIds.push('PRAT-005', 'PRAT-006');
-      if (extra === 'audio' || extra === 'strada') neededIds.push('PRAT-051');
-      if (extra === 'strada') neededIds.push('PRAT-052');
-
-      const items = data.filter(p => neededIds.includes(p.id));
-      const subtotal = items.reduce((acc, i) => acc + i.tariffa_base, 0);
-      const discounted = subtotal * 0.85;
-
-      document.getElementById('wizardOutput').innerHTML = `
-        <h3 style="color:var(--charcoal); margin-bottom:0.6rem;">Ecco cosa ti serve per il tuo evento a Milano (${items.length} autorizzazioni):</h3>
-        <ul style="margin-left:1.25rem; margin-bottom:1rem;">
-          ${items.map(i => `<li><strong>${i.id}</strong> — ${i.titolo} (<em>${i.portale}</em>): <strong>€ ${i.tariffa_base.toFixed(2)}</strong></li>`).join('')}
-        </ul>
-        <p>Somma consulenze singole: <del>€ ${subtotal.toFixed(2)}</del> &rarr; <strong>Pacchetto Consulenza Diretta Evento (-15%): € ${discounted.toFixed(2)}</strong></p>
-      `;
+      updateAuthModalPanels();
     }
 
-    initFilters();
-    renderCatalog();
+    async function loginWithGoogle() {
+      const errBox = document.getElementById('authErrorBox');
+      if (errBox) errBox.style.display = 'none';
+      if (!window.FirebaseBridge) {
+        if (errBox) {
+          errBox.textContent = 'Authentication service is still loading. Please try again in a moment.';
+          errBox.style.display = 'block';
+        }
+        return;
+      }
+      try {
+        await window.FirebaseBridge.signInWithGoogle();
+        closeAuthModal();
+      } catch (err) {
+        if (err && err.code === 'auth/popup-closed-by-user') return;
+        if (errBox) {
+          errBox.textContent = (err && err.message) ? err.message : 'Google sign-in failed.';
+          errBox.style.display = 'block';
+        }
+      }
+    }
+
+    async function handleSignOut() {
+      if (window.FirebaseBridge) {
+        await window.FirebaseBridge.signOutUser();
+      }
+      CLOUD_QUOTES = [];
+      CLOUD_PRECHECKS = [];
+      closeAuthModal();
+      updatePlanHeaderBanner();
+      renderCatalog();
+      renderPlansView();
+      runEventWizard();
+      if (activeProcedureId && document.getElementById('detailModal').style.display === 'flex') {
+        setModalTab(currentModalTab);
+      }
+    }
+
+    async function syncCloudAccountData(user) {
+      if (!user || !window.FirebaseBridge) return;
+      try {
+        const [cloudAccess, cloudQuotes, cloudPrechecks] = await Promise.all([
+          window.FirebaseBridge.loadUserAccessState(user.uid),
+          window.FirebaseBridge.loadUserQuoteRequests(user.uid),
+          window.FirebaseBridge.loadUserPrechecks(user.uid)
+        ]);
+        const key = getAccessStorageKeyForUser(user.uid);
+        if (cloudAccess && key) {
+          localStorage.setItem(key, JSON.stringify({
+            plan: cloudAccess.plan || 'free',
+            unlocked: cloudAccess.unlocked || [],
+            alerts: cloudAccess.alerts || [],
+            prechecksUsed: Number(cloudAccess.prechecksUsed || 0),
+            checklist: cloudAccess.checklist || {},
+            singlePrechecksUsed: cloudAccess.singlePrechecksUsed || {},
+            prechecksHistory: []
+          }));
+        } else if (key) {
+          const baseState = {
+            plan: 'free',
+            unlocked: [],
+            checklist: {},
+            alerts: [],
+            prechecksUsed: 0,
+            singlePrechecksUsed: {},
+            prechecksHistory: []
+          };
+          localStorage.setItem(key, JSON.stringify(baseState));
+          await window.FirebaseBridge.saveUserAccessState(user.uid, baseState);
+        }
+        CLOUD_QUOTES = cloudQuotes || [];
+        CLOUD_PRECHECKS = cloudPrechecks || [];
+        updatePlanHeaderBanner();
+        renderCatalog();
+        renderPlansView();
+        runEventWizard();
+        if (activeProcedureId && document.getElementById('detailModal').style.display === 'flex') {
+          const found = BASE_PRATICHE.find(p => p.id === activeProcedureId);
+          if (found) {
+            const eff = getEffectiveProcedure(found);
+            const tab2Sub = hasLevel2Access(eff.id)
+              ? t('tab2SubActive')
+              : t('tab2SubLocked', eff.livello_2.tariffa_singola_eur, eff.livello_2.piano_consigliato);
+            const subEl = document.getElementById('tab2SubLabel');
+            if (subEl) subEl.textContent = tab2Sub;
+          }
+          setModalTab(currentModalTab);
+        }
+      } catch (e) {
+        console.warn('Cloud account sync issue:', e);
+      }
+    }
+
+    window.onFirebaseBridgeReady = async function () {
+      if (!window.FirebaseBridge) return;
+      try {
+        const tariffs = await window.FirebaseBridge.loadPublicTariffs();
+        if (tariffs) {
+          CLOUD_TARIFFS = tariffs;
+          populateFilters();
+          renderCatalog();
+          runEventWizard();
+        }
+      } catch (e) {}
+
+      window.FirebaseBridge.subscribeAuthState(async (state) => {
+        AUTH_STATE = state;
+        updateAuthHeaderUI();
+        if (state.user) {
+          await syncCloudAccountData(state.user);
+        } else {
+          CLOUD_QUOTES = [];
+          CLOUD_PRECHECKS = [];
+          updatePlanHeaderBanner();
+          renderCatalog();
+          renderPlansView();
+          runEventWizard();
+          if (activeProcedureId && document.getElementById('detailModal').style.display === 'flex') {
+            setModalTab(currentModalTab);
+          }
+        }
+      });
+    };
+
+    initApp();
+  </script>
+  <script type="module">
+    import * as FirebaseBridge from '/web/firebase-client.js';
+    window.FirebaseBridge = FirebaseBridge;
+    await FirebaseBridge.initFirebase();
+    if (typeof window.onFirebaseBridgeReady === 'function') {
+      window.onFirebaseBridgeReady();
+    }
   </script>
 </body>
 </html>

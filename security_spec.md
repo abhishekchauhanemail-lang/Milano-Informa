@@ -1,0 +1,23 @@
+# Security Specification — Cosa Serve Milano
+
+## 1. Data Invariants
+1. **Default Deny**: All unmatched paths in Firestore are denied (`match /{document=**} { allow read, write: if false; }`).
+2. **Verified Identity**: Write operations require an authenticated user (`request.auth != null`) with `request.auth.token.email_verified == true`.
+3. **PII Isolation**: User PII (`users/{userId}/private/profile`) and quote requests (`quoteRequests/{quoteId}`) can only be read (`get`/`list`) by the owning user (`uid == request.auth.uid`) or a verified admin (`isAdmin()`).
+4. **Immutable Ownership & Timestamps**: `uid` and `createdAt` cannot be altered after creation; `createdAt` and `updatedAt` must equal `request.time`.
+5. **Quote State Integrity**: Users can only create `quoteRequests` in status `'submitted'` and cannot self-escalate status to `'quoted'` or `'closed'`; only verified admins can transition quote status or publish `publicConfig/tariffs`.
+6. **Bounded Payloads**: Every string, array (`<= 54`), and map (`<= 54`) has explicit `.size()` limits, and all document IDs match `^[a-zA-Z0-9_\-]+$`.
+
+## 2. "Dirty Dozen" Adversarial Payloads
+1. **Unauthenticated Write**: Create `quoteRequests/q1` without `request.auth` -> `PERMISSION_DENIED`.
+2. **Unverified Email Spoof**: Admin email claim with `email_verified: false` writing `publicConfig/tariffs` -> `PERMISSION_DENIED`.
+3. **Cross-User PII Read**: User B reading `/users/userA/private/profile` -> `PERMISSION_DENIED`.
+4. **UID Spoofing on Create**: User A creating `/users/userA/state/access` with `uid: "userB"` -> `PERMISSION_DENIED`.
+5. **Shadow Field Injection**: Creating `UserAccessState` with an undeclared field `isAdmin: true` -> `PERMISSION_DENIED`.
+6. **Self-Escalate Quote Status**: User A updating `quoteRequests/q1` status from `'submitted'` to `'quoted'` -> `PERMISSION_DENIED`.
+7. **Unscoped List Scraping**: User B calling `list` on `/quoteRequests` without `where('uid', '==', userB)` -> `PERMISSION_DENIED`.
+8. **ID Poisoning**: Creating `quoteRequests/` with a 300-character invalid document ID containing `/` or spaces -> `PERMISSION_DENIED`.
+9. **Resource Exhaustion (1MB String)**: Creating `QuoteRequest` with `notes.size() > 2000` -> `PERMISSION_DENIED`.
+10. **Array Overflow**: Writing `UserAccessState.unlocked` with 100 entries (`> 54`) -> `PERMISSION_DENIED`.
+11. **Backdated Timestamp Forgery**: Creating `QuoteRequest` with client-supplied `createdAt` different from `request.time` -> `PERMISSION_DENIED`.
+12. **Unauthorized Tariff Tampering**: Standard user writing `/publicConfig/tariffs` -> `PERMISSION_DENIED`.

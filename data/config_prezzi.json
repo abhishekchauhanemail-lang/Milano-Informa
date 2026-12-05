@@ -1,279 +1,764 @@
 {
+  "version": "3.0.0",
+  "architecture": "Architettura Tariffaria Ibrida a 3 Livelli",
+  "subscription_plans": {
+    "livello_1": {
+      "codice": "Livello 1 – Info Free",
+      "tariffa_eur": 0,
+      "tariffa_label": "0 €",
+      "descrizione": "Accesso illimitato alle 54 schede orientative in app (nomenclatura ufficiale, cos'è e come funziona, ordine cronologico ed elenco documenti base)."
+    },
+    "livello_2a_standard": {
+      "codice": "Livello 2A – Scheda Singola On-Demand (Standard)",
+      "tariffa_eur": 19,
+      "tariffa_label": "19 €",
+      "descrizione": "Acquisto singolo on-demand per pratiche standard: checklist operativa esecutiva, verifiche preliminari Due Diligence, allegati tecnici/.p7m, fac-simili deleghe/procure e pre-check documentale."
+    },
+    "livello_2a_complessa": {
+      "codice": "Livello 2A – Scheda Singola On-Demand (Complessa)",
+      "tariffa_eur": 39,
+      "tariffa_label": "39 €",
+      "descrizione": "Acquisto singolo on-demand per pratiche complesse (edilizia, acustica, spettacoli, AUA, MSV, dehors, scavi): checklist operativa esecutiva, Due Diligence, elaborati CAD/.p7m, tempi/criticità Milano, fac-simili deleghe/procure e pre-check documentale."
+    },
+    "livello_2b_base": {
+      "codice": "Livello 2B – Abbonamento Base (Impresa/Attività)",
+      "tariffa_eur": 29,
+      "periodo": "mese",
+      "tariffa_label": "29 €/mese",
+      "sconto_incarichi_pct": 10,
+      "descrizione": "Accesso illimitato a tutte le 54 checklist operative avanzate, alert scadenze (CUP, TARI, rinnovi OSP/insegne) e sconto 10% sugli incarichi."
+    },
+    "livello_2c_pro": {
+      "codice": "Livello 2C – Abbonamento Pro (Studi / Multi-Sede)",
+      "tariffa_eur": 59,
+      "periodo": "mese",
+      "tariffa_label": "59 €/mese",
+      "sconto_incarichi_pct": 10,
+      "precheck_mensili": 2,
+      "descrizione": "Ideale per studi e attività multi-sede: tutto il Piano Base + 2 pre-verifiche documentali mensili incluse, modulistica tecnica editabile e corsia prioritaria preventivi."
+    },
+    "livello_3": {
+      "codice": "Livello 3 – Incarico Procedurale Completo",
+      "tariffa_label": "Preventivo su misura",
+      "descrizione": "Presa in carico integrale da parte del consulente: redazione relazioni/tavole, asseverazioni, invio telematico SUAP/SUE/GeoWorks e gestione integrazioni fino al rilascio."
+    }
+  },
+  "spese_vive_escluse": [
+    "Diritti di segreteria ed istruttoria Comune di Milano (PagoPA): variabili da 25 € a 150 € secondo procedimento (esenti per mere cessazioni).",
+    "Diritti sanitari ATS Città Metropolitana di Milano (Notifica Sanitaria Reg. CE 852/2004): circa 20 € – 50 €.",
+    "Imposta di bollo (per istanze autorizzative e rilascio provvedimenti): 16,00 € per ciascuna marca da bollo prevista.",
+    "Diritti istruttori Vigili del Fuoco (DPR 151/2011), ARPA Lombardia, Città Metropolitana (AUA), Camera di Commercio (diritti + bollo ComUnica).",
+    "Canone Unico Patrimoniale (CUP) per OSP/Dehors, Insegne > 5 mq, Passi Carrabili e Pubbliche Affissioni; Contributo di Costruzione / Monetizzazioni urbanistiche / sanzioni (SUE)."
+  ],
+  "regime_fiscale_previdenziale": "Tutti i preventivi iniziali previsionali indicati nelle 54 schede rappresentano l'onorario professionale stimato sulla media nazionale 2026 per l'istruttoria tecnica/amministrativa e restano soggetti a conferma definitiva da parte del consulente incaricato a seguito dell'analisi documentale. Gli importi di Incarico Procedurale si intendono al netto delle spese vive/oneri enti terzi, del contributo integrativo Cassa Previdenziale (4% o 5%) e dell'IVA di legge (22%, ove applicabile).",
   "admin_controls": {
     "allow_custom_discounts": true,
-    "show_disclaimer_at_checkout": true,
-    "urgency_surcharge_pct": 25,
-    "event_bundle_discount_pct": 15
+    "subscriber_incarico_discount_pct": 10,
+    "event_bundle_discount_pct": 15,
+    "show_spese_vive_disclaimer": true,
+    "pro_monthly_prechecks": 2
   },
   "tariffe_override": {
-    "PRAT-001": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 150.0,
+    "#01": {
+      "num": 1,
+      "portale_num": 1,
+      "titolo": "Apertura Esercizio di Vicinato (Settore Non Alimentare)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 550,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include istruttoria SUAP e invio. Esclusa redazione planimetria asseverata (+250–400 € se mancante).",
       "attivo": true
     },
-    "PRAT-002": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 450.0,
+    "#02": {
+      "num": 2,
+      "portale_num": 1,
+      "titolo": "Apertura Esercizio di Vicinato (Settore Alimentare + ATS)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 750,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include SCIA SUAP + Notifica Sanitaria ATS + relazione ciclo alimentare. Esclusa planimetria tecnica (+300–450 €).",
       "attivo": true
     },
-    "PRAT-003": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 120.0,
+    "#03": {
+      "num": 3,
+      "portale_num": 1,
+      "titolo": "Subingresso in Esercizio di Vicinato (Cessione o Affitto d'Azienda)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 250,
+      "incarico_max_eur": 450,
+      "incarico_plus": false,
+      "nota_tariffaria": "Fascia alta se settore alimentare (con subingresso Notifica Sanitaria ATS) e verifica catena titoli cedente.",
       "attivo": true
     },
-    "PRAT-004": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 350.0,
+    "#04": {
+      "num": 4,
+      "portale_num": 1,
+      "titolo": "Variazione Superficie di Vendita o Settore Merceologico",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 600,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica soglia 250 mq e aggiunta settore alimentare/ATS. Esclusa eventuale CILA per opere murarie.",
       "attivo": true
     },
-    "PRAT-005": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 180.0,
+    "#05": {
+      "num": 5,
+      "portale_num": 1,
+      "titolo": "Apertura Media Struttura di Vendita (MSV: da 251 a 2.500 mq)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 2500,
+      "incarico_max_eur": 5500,
+      "incarico_plus": false,
+      "nota_tariffaria": "Procedimento autorizzativo complesso: verifica standard PGT/parcheggi, viabilità e conferenza servizi.",
       "attivo": true
     },
-    "PRAT-006": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 150.0,
+    "#06": {
+      "num": 6,
+      "portale_num": 1,
+      "titolo": "Cessazione o Sospensione Temporanea Esercizio Commerciale",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 120,
+      "incarico_max_eur": 220,
+      "incarico_plus": false,
+      "nota_tariffaria": "Solo comunicazione SUAP (eventuale pacchetto coordinato con CCIAA e TARI a parte).",
       "attivo": true
     },
-    "PRAT-007": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 180.0,
+    "#07": {
+      "num": 7,
+      "portale_num": 2,
+      "titolo": "Apertura Bar / Ristorante (Somministrazione in Zona Non Tutelata)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 650,
+      "incarico_max_eur": 1100,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include SCIA + Notifica Sanitaria ATS + verifica RLI/canna fumaria. Esclusi planimetria tecnica e relazione acustica TCAA.",
       "attivo": true
     },
-    "PRAT-008": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 200.0,
+    "#08": {
+      "num": 8,
+      "portale_num": 2,
+      "titolo": "Apertura Bar / Ristorante in Zona Tutelata (Autorizzazione)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 1400,
+      "incarico_max_eur": 2500,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include istruttoria punteggio scheda d'ambito, istanza autorizzazione e successiva Notifica ATS.",
       "attivo": true
     },
-    "PRAT-009": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 400.0,
+    "#09": {
+      "num": 9,
+      "portale_num": 2,
+      "titolo": "Subingresso in Attività di Somministrazione (Cessione o Affitto d'Azienda)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 550,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica validità titolo cedente (non decaduto) + subingresso SUAP + subingresso ATS.",
       "attivo": true
     },
-    "PRAT-010": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 90.0,
+    "#10": {
+      "num": 10,
+      "portale_num": 2,
+      "titolo": "Ampliamento Superficie o Modifica Strutturale Locale di Somministrazione",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 550,
+      "incarico_max_eur": 950,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include variante SUAP + nuova Notifica Sanitaria ATS. Esclusa CILA/SCIA edilizia e adeguamento WC.",
       "attivo": true
     },
-    "PRAT-011": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 450.0,
+    "#11": {
+      "num": 11,
+      "portale_num": 2,
+      "titolo": "Somministrazione Temporanea in Occasione di Eventi e Manifestazioni",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 280,
+      "incarico_max_eur": 480,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include SCIA temporanea + Notifica ATS temporanea + relazione igienica stand/food truck.",
       "attivo": true
     },
-    "PRAT-012": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 250.0,
+    "#12": {
+      "num": 12,
+      "portale_num": 2,
+      "titolo": "Somministrazione Non Assistita (Asporto / Consumo sul Posto in Esercizi Artigianali o di Vicinato)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 250,
+      "incarico_max_eur": 400,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica requisiti L.R. 6/2010 (assenza servizio al tavolo) e delimitazione planimetrica.",
       "attivo": true
     },
-    "PRAT-013": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 400.0,
+    "#13": {
+      "num": 13,
+      "portale_num": 3,
+      "titolo": "Apertura Acconciatore / Estetista / Centro Benessere",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 750,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica Responsabile Tecnico, conformità cabine/docce e schede macchinari D.M. 206/2015.",
       "attivo": true
     },
-    "PRAT-014": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 600.0,
+    "#14": {
+      "num": 14,
+      "portale_num": 3,
+      "titolo": "Apertura Laboratorio Artigianale Alimentare (Pizzeria d'Asporto, Gelateria, Gastronomia)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 750,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include SCIA + Notifica ATS + verifica canna fumaria/altezze RLI. Esclusa eventuale SCIA vicinato bibite.",
       "attivo": true
     },
-    "PRAT-015": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 350.0,
+    "#15": {
+      "num": 15,
+      "portale_num": 3,
+      "titolo": "Avvio Attività Ricettiva Extralberghiera (Case Vacanze, B&B, Affittacamere / CAV)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 650,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include SCIA SUAP, check requisiti sicurezza CIN (rilevatori CO/gas/estintori) e supporto attivazione CIR/CIN.",
       "attivo": true
     },
-    "PRAT-016": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 400.0,
+    "#16": {
+      "num": 16,
+      "portale_num": 3,
+      "titolo": "Apertura Palestra, Centro Fitness o Scuola di Danza",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 650,
+      "incarico_max_eur": 1200,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica Direttore Tecnico Scienze Motorie, spogliatoi, DAE e soglie antincendio.",
       "attivo": true
     },
-    "PRAT-017": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 110.0,
+    "#17": {
+      "num": 17,
+      "portale_num": 3,
+      "titolo": "Apertura Autorimessa / Parcheggio Privato o Autolavaggio",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 900,
+      "incarico_max_eur": 1800,
+      "incarico_plus": false,
+      "nota_tariffaria": "Procedura articolata: coordinamento con SCIA VV.F. (>300 mq) o AUA scarichi (autolavaggi).",
       "attivo": true
     },
-    "PRAT-018": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 350.0,
+    "#18": {
+      "num": 18,
+      "portale_num": 4,
+      "titolo": "Concessione Occupazione Suolo Pubblico Permanente per Dehors (Tavoli e Sedie)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 750,
+      "incarico_max_eur": 1400,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include rilievo marciapiede, tavola progetto 1:100 e istruttoria. +350–600 € se soggetto a Soprintendenza.",
       "attivo": true
     },
-    "PRAT-019": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 160.0,
+    "#19": {
+      "num": 19,
+      "portale_num": 4,
+      "titolo": "Occupazione Suolo Pubblico Temporanea per Cantieri Edili (Ponteggi, Gru, Traslochi)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 750,
+      "incarico_plus": false,
+      "nota_tariffaria": "Fascia bassa per traslochi/piattaforme brevi; fascia alta per ponteggi con tunnel pedonale e pratica ATM.",
       "attivo": true
     },
-    "PRAT-020": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 350.0,
+    "#20": {
+      "num": 20,
+      "portale_num": 4,
+      "titolo": "Proroga, Rinnovo o Subentro in Concessione OSP / Dehors",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 250,
+      "incarico_max_eur": 450,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include asseverazione invarianza arredi, verifica regolarità pagamenti CUP e iter voltura/proroga.",
       "attivo": true
     },
-    "PRAT-021": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 180.0,
+    "#21": {
+      "num": 21,
+      "portale_num": 4,
+      "titolo": "Occupazione Suolo Pubblico per Espositori, Cavalletti, Fioriere o Banchetti Promozionali",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 280,
+      "incarico_max_eur": 480,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include planimetria ingombro marciapiede e verifica conformità Regolamento Arredo Urbano.",
       "attivo": true
     },
-    "PRAT-022": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 220.0,
+    "#22": {
+      "num": 22,
+      "portale_num": 4,
+      "titolo": "Apertura / Riparazione Botole, Griglie di Aerazione e Intercapedini su Suolo Pubblico",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 600,
+      "incarico_max_eur": 1100,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include rilievo sezione costruttiva e verifica statica di carrabilità UNI EN 124.",
       "attivo": true
     },
-    "PRAT-023": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 170.0,
+    "#23": {
+      "num": 23,
+      "portale_num": 4,
+      "titolo": "Concessione di Suolo Pubblico per Riprese Cinematografiche, Shooting Fotografici e Set",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 900,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include planimetria mezzi tecnici/set e coordinamento SUEV/Polizia Locale.",
       "attivo": true
     },
-    "PRAT-024": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 130.0,
+    "#24": {
+      "num": 24,
+      "portale_num": 5,
+      "titolo": "Autorizzazione Insegna d'Esercizio (Luminosa o Non Luminosa)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 650,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include tavola facciata, fotoinserimento e verifica statica/elettrica. +250–450 € se vincolo Soprintendenza.",
       "attivo": true
     },
-    "PRAT-025": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 220.0,
+    "#25": {
+      "num": 25,
+      "portale_num": 5,
+      "titolo": "Autorizzazione Tende Solari con Scritta / Logo e Targhe Professionali",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 300,
+      "incarico_max_eur": 550,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include sezione aggetto marciapiede (h >= 2,20 m), bozzetto mantovana e fotoinserimento.",
       "attivo": true
     },
-    "PRAT-026": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 90.0,
+    "#26": {
+      "num": 26,
+      "portale_num": 5,
+      "titolo": "Autorizzazione Impianti Pubblicitari Temporanei (Teli su Ponteggio, Striscioni, Locandine)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 650,
+      "incarico_max_eur": 1300,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include calcolo superficie pubblicitaria vs architettonica, fotoinserimento e verifica carico vento.",
       "attivo": true
     },
-    "PRAT-027": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 60.0,
+    "#27": {
+      "num": 27,
+      "portale_num": 5,
+      "titolo": "Subentro, Rinnovo o Cessazione di Mezzi Pubblicitari (Voltura Insegne)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 150,
+      "incarico_max_eur": 280,
+      "incarico_plus": false,
+      "nota_tariffaria": "Comunicazione voltura (a dimensioni invariate) o cancellazione definitiva dal Portale Pubblicità.",
       "attivo": true
     },
-    "PRAT-028": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 35.0,
+    "#28": {
+      "num": 28,
+      "portale_num": 5,
+      "titolo": "Prenotazione e Pagamento Pubbliche Affissioni (Manifesti e Locandine Comunali)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 150,
+      "incarico_max_eur": 250,
+      "incarico_plus": false,
+      "nota_tariffaria": "Gestione prenotazione turni, verifica bozza grafica ed eventuale riduzione 50% ETS/patrocini.",
       "attivo": true
     },
-    "PRAT-029": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 50.0,
+    "#29": {
+      "num": 29,
+      "portale_num": 6,
+      "titolo": "SCIA per Eventi Temporanei / Manifestazioni Pubbliche fino a 200 Persone (entro le ore 24:00)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 550,
+      "incarico_max_eur": 950,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include relazione tecnica asseverata D.M. 19/08/1996, planimetria vie d'esodo e scheda Safety.",
       "attivo": true
     },
-    "PRAT-030": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 45.0,
+    "#30": {
+      "num": 30,
+      "portale_num": 6,
+      "titolo": "Licenza Pubblico Spettacolo / Eventi oltre 200 Persone o oltre le ore 24:00 (Commissione di Vigilanza)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 1800,
+      "incarico_max_eur": 4000,
+      "incarico_plus": false,
+      "nota_tariffaria": "Progetto completo per CCVLPS/CPVLPS, Piano Safety & Security, Piano Sanitario AREU e presenza a sopralluogo.",
       "attivo": true
     },
-    "PRAT-031": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 45.0,
+    "#31": {
+      "num": 31,
+      "portale_num": 6,
+      "titolo": "SCIA per Piccoli Trattenimenti Musicali nei Pubblici Esercizi (Bar e Ristoranti)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 600,
+      "incarico_plus": false,
+      "nota_tariffaria": "Solo pratica amministrativa SUAP + layout (esclusa relazione fonometrica TCAA obbligatoria: +450–800 €).",
       "attivo": true
     },
-    "PRAT-032": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 45.0,
+    "#32": {
+      "num": 32,
+      "portale_num": 6,
+      "titolo": "Licenza per Locale di Pubblico Spettacolo Permanente (Discoteca, Teatro, Cinema, Live Club)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 3000,
+      "incarico_max_eur": 6500,
+      "incarico_plus": false,
+      "nota_tariffaria": "Istruttoria complessa artt. 68/80 TULPS, coordinamento progetto VV.F., Commissione Vigilanza e acustica.",
       "attivo": true
     },
-    "PRAT-033": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 60.0,
+    "#33": {
+      "num": 33,
+      "portale_num": 6,
+      "titolo": "Comunicazione / SCIA per Sfilate, Eventi Aziendali o Inaugurazioni in Spazi Privati",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 950,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica capienza, vie d'esodo, certificazioni allestimenti e coordinamento catering ATS.",
       "attivo": true
     },
-    "PRAT-034": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 40.0,
+    "#34": {
+      "num": 34,
+      "portale_num": 7,
+      "titolo": "CILA – Comunicazione Inizio Lavori Asseverata (Manutenzione Straordinaria Leggera)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 750,
+      "incarico_max_eur": 1400,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include rilievo, tavole stato legittimo/sovrapposto/progetto e invio GECA. Esclusi DL, DOCFA e accesso atti.",
       "attivo": true
     },
-    "PRAT-035": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 75.0,
+    "#35": {
+      "num": 35,
+      "portale_num": 7,
+      "titolo": "SCIA Edilizia – Segnalazione Certificata di Inizio Attività (Opere Strutturali, Prospetti, Restauro)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 1200,
+      "incarico_max_eur": 2400,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include progetto architettonico e asseverazione. Esclusi calcoli strutturali/sismica, Legge 10 e Direzione Lavori.",
       "attivo": true
     },
-    "PRAT-036": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 110.0,
+    "#36": {
+      "num": 36,
+      "portale_num": 7,
+      "titolo": "CILA / SCIA in Sanatoria (Accertamento di Conformità per Opere Già Eseguite)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 1100,
+      "incarico_max_eur": 2500,
+      "incarico_plus": false,
+      "nota_tariffaria": "Maggiorazione per ricostruzione stato legittimo e rilievo post-opera. Esclusa sanzione comunale (1.000 € CILA).",
       "attivo": true
     },
-    "PRAT-037": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 120.0,
+    "#37": {
+      "num": 37,
+      "portale_num": 7,
+      "titolo": "Segnalazione Certificata di Agibilità (SCA)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 650,
+      "incarico_max_eur": 1300,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include raccolta/check Di.Co., verifica coerenza progetto-catasto e deposito telematico GECA.",
       "attivo": true
     },
-    "PRAT-038": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 25.0,
+    "#38": {
+      "num": 38,
+      "portale_num": 7,
+      "titolo": "Autorizzazione Paesaggistica (Ordinaria o Semplificata)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 1100,
+      "incarico_max_eur": 2200,
+      "incarico_plus": false,
+      "nota_tariffaria": "Fascia bassa per Semplificata (D.P.R. 31/17); fascia alta per Ordinaria (art. 146) con relazione e rendering.",
       "attivo": true
     },
-    "PRAT-039": {
-      "pacchetto": "Scheda Informativa + Contatto",
-      "prezzo_eur": 55.0,
+    "#39": {
+      "num": 39,
+      "portale_num": 7,
+      "titolo": "Permesso di Costruire (PdC) o Cambio di Destinazione d'Uso Urbanisticamente Rilevante",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 2800,
+      "incarico_max_eur": 6500,
+      "incarico_plus": true,
+      "nota_tariffaria": "Calibrato su complessità urbanistica PGT, calcolo standard/parcheggi, invarianza idraulica e computi.",
       "attivo": true
     },
-    "PRAT-040": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 130.0,
+    "#40": {
+      "num": 40,
+      "portale_num": 8,
+      "titolo": "Concessione di Manomissione del Suolo Pubblico per Scavi e Allacci Sottoservizi (GeoWorks)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 650,
+      "incarico_max_eur": 1300,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica moratoria pavimentazioni, planimetria tracciato/sezioni scavo e calcolo cauzione.",
       "attivo": true
     },
-    "PRAT-041": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 380.0,
+    "#41": {
+      "num": 41,
+      "portale_num": 8,
+      "titolo": "Comunicazione di Scavo per Pronto Intervento / Riparazione Guasti Urgenti (GeoWorks)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 850,
+      "incarico_plus": false,
+      "nota_tariffaria": "Attivazione d'urgenza + regolarizzazione tecnica entro 5 giorni lavorativi su GeoWorks.",
       "attivo": true
     },
-    "PRAT-042": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 220.0,
+    "#42": {
+      "num": 42,
+      "portale_num": 8,
+      "titolo": "Allaccio alla Pubblica Fognatura e Scarico Acque Meteoriche (MM Spa / GeoWorks)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 850,
+      "incarico_max_eur": 1700,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include schema fognario separato, profili altimetrici e relazione invarianza idraulica (R.R. 7/2017).",
       "attivo": true
     },
-    "PRAT-043": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 180.0,
+    "#43": {
+      "num": 43,
+      "portale_num": 8,
+      "titolo": "Collaudo Ripristini Stradali e Svincolo Deposito Cauzionale / Fideiussione (GeoWorks)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 300,
+      "incarico_max_eur": 550,
+      "incarico_plus": false,
+      "nota_tariffaria": "Sopralluogo post-ripristino, dossier fotografico, certificato regolare esecuzione e istanza svincolo.",
       "attivo": true
     },
-    "PRAT-044": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 550.0,
+    "#44": {
+      "num": 44,
+      "portale_num": 9,
+      "titolo": "Concessione Apertura, Regolarizzazione o Voltura di Passo Carrabile",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 850,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include tavola verifica distanza 12 m incroci e raggi curvatura. (220–350 € se semplice voltura).",
       "attivo": true
     },
-    "PRAT-045": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 320.0,
+    "#45": {
+      "num": 45,
+      "portale_num": 9,
+      "titolo": "Permesso Transito / Sosta Operativa in Area C, Area B e ZTL (Merci, Cantieri, Manutenzioni)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 150,
+      "incarico_max_eur": 320,
+      "incarico_plus": false,
+      "nota_tariffaria": "Gestione deroghe cantieri/manutenzioni e istanze nominative Polizia Locale per Aree Pedonali.",
       "attivo": true
     },
-    "PRAT-046": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 450.0,
+    "#46": {
+      "num": 46,
+      "portale_num": 9,
+      "titolo": "Autorizzazione Trasporti Eccezionali e Autogrù su Strada Urbana",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 450,
+      "incarico_max_eur": 900,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica percorso urbano, portata manufatti e coordinamento nulla osta linea aerea ATM.",
       "attivo": true
     },
-    "PRAT-047": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 180.0,
+    "#47": {
+      "num": 47,
+      "portale_num": 9,
+      "titolo": "Istanza di Ordinanza Viabilistica Temporanea (Chiusura Strada, Senso Unico Alternato, Divieto di Sosta)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 350,
+      "incarico_max_eur": 650,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include piano segnaletica temporanea D.M. 10/07/2002 e concertazione linee deviazione ATM.",
       "attivo": true
     },
-    "PRAT-048": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 280.0,
+    "#48": {
+      "num": 48,
+      "portale_num": 10,
+      "titolo": "Valutazione di Impatto Acustico (VIAC / VPIA) e Dichiarazione Sostitutiva D.P.R. 227/2011",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 550,
+      "incarico_max_eur": 1100,
+      "incarico_plus": false,
+      "nota_tariffaria": "Con firma Tecnico Competente Acustica (TCAA) e rilievi fonometrici (150–250 € se sola DSAN esente).",
       "attivo": true
     },
-    "PRAT-049": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 600.0,
+    "#49": {
+      "num": 49,
+      "portale_num": 10,
+      "titolo": "Autorizzazione in Deroga ai Limiti Acustici per Cantieri Edili ed Eventi Temporanei",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 500,
+      "incarico_max_eur": 950,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include relazione previsionale TCAA, cronoprogramma fasce orarie e iter parere ARPA.",
       "attivo": true
     },
-    "PRAT-050": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 210.0,
+    "#50": {
+      "num": 50,
+      "portale_num": 10,
+      "titolo": "Autorizzazione Unica Ambientale (AUA) – Scarichi Industriali, Emissioni in Atmosfera e Rumore",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 1800,
+      "incarico_max_eur": 3800,
+      "incarico_plus": false,
+      "nota_tariffaria": "Istruttoria multidisciplinare 15ennale presso Città Metropolitana / ATO / ARPA.",
       "attivo": true
     },
-    "PRAT-051": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 340.0,
+    "#51": {
+      "num": 51,
+      "portale_num": 10,
+      "titolo": "Piano di Gestione Terre e Rocce da Scavo / Bonifica Siti Contaminati (D.P.R. 120/2017 e D.Lgs. 152/2006)",
+      "complessita": "Complessa",
+      "dettaglio_singolo_eur": 39,
+      "piano_consigliato": "Piano Pro 59 €/mese",
+      "incarico_min_eur": 750,
+      "incarico_max_eur": 1800,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include dichiarazione ARPA/Comune (escluse analisi chimiche di laboratorio e carotaggi).",
       "attivo": true
     },
-    "PRAT-052": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 290.0,
+    "#52": {
+      "num": 52,
+      "portale_num": 11,
+      "titolo": "Pratica Telematica Registro Imprese / Albo Artigiani (ComUnica – Inizio, Variazione, Unità Locale)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 180,
+      "incarico_max_eur": 350,
+      "incarico_plus": false,
+      "nota_tariffaria": "Fascia alta per apertura Unità Locale con SCIA regolamentata (impiantisti/autoriparatori).",
       "attivo": true
     },
-    "PRAT-053": {
-      "pacchetto": "Orientamento Strategico Avanzato",
-      "prezzo_eur": 390.0,
+    "#53": {
+      "num": 53,
+      "portale_num": 11,
+      "titolo": "Dichiarazione TARI – Tassa Rifiuti (Attivazione, Variazione Metratura, Cessazione)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 150,
+      "incarico_max_eur": 300,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include scorporo superfici per categoria tariffaria (magazzini vs vendita) o istanza rifiuti speciali.",
       "attivo": true
     },
-    "PRAT-054": {
-      "pacchetto": "Analisi Mirata sul Caso",
-      "prezzo_eur": 130.0,
+    "#54": {
+      "num": 54,
+      "portale_num": 11,
+      "titolo": "Calcolo, Rettifica Sgravio o Rimborso Canone Unico Patrimoniale (CUP – Ex COSAP/ICP)",
+      "complessita": "Standard",
+      "dettaglio_singolo_eur": 19,
+      "piano_consigliato": "Piano Base 29 €/mese",
+      "incarico_min_eur": 200,
+      "incarico_max_eur": 450,
+      "incarico_plus": false,
+      "nota_tariffaria": "Include verifica esenzione insegne <= 5 mq, categoria viaria e istanza autotutela Area Finanze.",
       "attivo": true
     }
   }

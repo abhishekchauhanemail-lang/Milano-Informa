@@ -1,0 +1,2035 @@
+{
+  "app_metadata": {
+    "portals": [
+      {
+        "id": 1,
+        "nome": "SUAP – Retail & Neighborhood Shops",
+        "range": "1–6",
+        "count": 6
+      },
+      {
+        "id": 2,
+        "nome": "SUAP – Food & Beverage (Bars / Restaurants)",
+        "range": "7–12",
+        "count": 6
+      },
+      {
+        "id": 3,
+        "nome": "SUAP – Crafts, Personal Care & Hospitality",
+        "range": "13–17",
+        "count": 5
+      },
+      {
+        "id": 4,
+        "nome": "OSP – Public Space Occupation & Outdoor Seating",
+        "range": "18–23",
+        "count": 6
+      },
+      {
+        "id": 5,
+        "nome": "Advertising Portal – Signs, Displays & Posters",
+        "range": "24–28",
+        "count": 5
+      },
+      {
+        "id": 6,
+        "nome": "SUEV / Entertainment – Events, Fairs & Shows",
+        "range": "29–33",
+        "count": 5
+      },
+      {
+        "id": 7,
+        "nome": "SUE / GECA – Private Building & Construction Permits",
+        "range": "34–39",
+        "count": 6
+      },
+      {
+        "id": 8,
+        "nome": "GeoWorks – Excavations, Utilities & Roadworks",
+        "range": "40–43",
+        "count": 4
+      },
+      {
+        "id": 9,
+        "nome": "Mobility, ZTL & Driveway Crossings",
+        "range": "44–47",
+        "count": 4
+      },
+      {
+        "id": 10,
+        "nome": "Environment, Acoustics & Wastewater",
+        "range": "48–51",
+        "count": 4
+      },
+      {
+        "id": 11,
+        "nome": "Chamber of Commerce (ComUnica) & Local Taxes (TARI / CUP)",
+        "range": "52–54",
+        "count": 3
+      }
+    ],
+    "pricing_levels": {
+      "livello_1": {
+        "codice": "Level 1 – Info Free",
+        "tariffa_eur": 0,
+        "tariffa_label": "€ 0",
+        "descrizione": "Unlimited in-app access to all 54 orientation guides (official nomenclature, step-by-step workflow, and base document checklist)."
+      },
+      "livello_2a_standard": {
+        "codice": "Level 2A – Single Procedure Unlock (Standard)",
+        "tariffa_eur": 19,
+        "tariffa_label": "€ 19",
+        "descrizione": "One-time on-demand unlock for standard procedures: executive operational checklist, preliminary due diligence, technical formats/.p7m, delegation templates, and document pre-check."
+      },
+      "livello_2a_complessa": {
+        "codice": "Level 2A – Single Procedure Unlock (Complex)",
+        "tariffa_eur": 39,
+        "tariffa_label": "€ 39",
+        "descrizione": "One-time on-demand unlock for complex procedures (building permits, acoustics, events, AUA, MSV, outdoor seating, excavations): executive checklist, due diligence, CAD/.p7m deliverables, Milan pitfalls, and pre-check."
+      },
+      "livello_2b_base": {
+        "codice": "Level 2B – Base Plan (Monthly)",
+        "tariffa_eur": 29,
+        "periodo": "month",
+        "tariffa_label": "€ 29 / month",
+        "sconto_incarichi_pct": 10,
+        "descrizione": "Unlimited access to all 54 advanced operational checklists, deadline alerts (CUP, TARI, OSP/sign renewals), and a 10% discount on Level 3 engagements."
+      },
+      "livello_2c_pro": {
+        "codice": "Level 2C – Pro Plan (Studios / Multi-Site)",
+        "tariffa_eur": 59,
+        "periodo": "month",
+        "tariffa_label": "€ 59 / month",
+        "sconto_incarichi_pct": 10,
+        "precheck_mensili": 2,
+        "descrizione": "Built for technical studios and multi-site operators: full Base Plan + 2 monthly document pre-checks included, editable technical templates, and priority quote lane."
+      },
+      "livello_3": {
+        "codice": "Level 3 – Full Procedural Engagement",
+        "tariffa_label": "Custom Quote",
+        "descrizione": "End-to-end representation by an appointed consultant: drafting technical reports and drawings, certifications, electronic filing on SUAP/SUE/GeoWorks, and handling municipal integrations."
+      }
+    },
+    "spese_vive_escluse": [
+      "Municipality of Milan administrative/filing fees (PagoPA): € 25 – € 150 depending on the procedure (exempt for mere business closures).",
+      "ATS Metropolitan City of Milan health fees (Reg. CE 852/2004 Health Notification): approx. € 20 – € 50.",
+      "Revenue stamps (Marche da bollo for permit applications & issuances): € 16.00 per required stamp.",
+      "Fire Brigade (DPR 151/2011), ARPA Lombardia, Metropolitan City (AUA), and Chamber of Commerce (ComUnica) statutory fees & stamps.",
+      "Canone Unico Patrimoniale (CUP) for OSP/Outdoor Seating, Signs > 5 sqm, Driveways & Public Posters; Construction Contribution / Urbanization & SUE penalties."
+    ],
+    "regime_fiscale_previdenziale": "All indicative fee ranges listed across the 54 procedures represent preliminary 2026 national-average estimates of professional consulting fees only and remain subject to final confirmation after document review. Level 3 figures always exclude third-party charges/taxes, Professional Pension Fund contribution (Cassa Previdenziale 4% or 5%), and statutory VAT (22%, where applicable)."
+  },
+  "procedures": {
+    "#01": {
+      "titolo": "Opening a Neighborhood Retail Shop (Non-Food Sector)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for opening a neighborhood retail establishment (sales area up to 250 sqm) – Non-food sector.",
+        "cos_e": "This certified notification (SCIA) allows you to open a retail store (clothing, homeware, electronics, etc.) with a net sales floor not exceeding 250 sqm. It takes effect immediately: you can open to the public on the same day it is filed.",
+        "ordine_cronologico": [
+          "Verify commercial zoning use of the premises (habitability/agibilità and urban-planning compliance).",
+          "Register the business with the Chamber of Commerce (sole proprietorship or company).",
+          "Submit the SCIA electronically to the Municipality of Milan SUAP portal.",
+          "Open immediately and register for local waste tax (TARI)."
+        ],
+        "documenti_necessari": [
+          "ID card and Italian tax code (Codice Fiscale) of the owner or legal representative.",
+          "Proof of premises availability (registered lease agreement or ownership deed).",
+          "Dimensioned floor plan clearly showing the net sales area and back-of-house spaces (storage, restrooms).",
+          "Chamber of Commerce extract (Visura Camerale) and PagoPA fee receipt."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno.gov.it – Sportello Unico Attività Produttive (SUAP) Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Check cadastral category (C/1 or legally compliant commercial use) and absence of unpermitted alterations against the latest SUE/GECA building record.",
+          "Check Milan PGT zoning restrictions or condominium rules (specific prohibited retail activities).",
+          "Verify moral/clean-record requirements under Art. 71 D.Lgs. 59/2010 for all required partners/directors."
+        ],
+        "allegati_tecnici": [
+          "1:100 floor plan stamped and signed by a licensed technician, clearly distinguishing Sales Area (max 250 sqm including fitting rooms, counters, display windows) from Non-Sales Area (restrooms, back-room, staff lockers).",
+          "Special power of attorney (Procura speciale) for digital signing and filing + delegator ID copy.",
+          "SUAP PagoPA administrative fee receipt."
+        ],
+        "tempi_criticita": "Immediate effect upon filing; the Municipality has 60 days for compliance checks. Typical Milan pitfall: miscalculating sales floor by including behind-the-counter zones or omitting open display areas."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes SUAP dossier preparation and filing. Excludes certified floor plan drafting (+€ 250–400 if missing)."
+      }
+    },
+    "#02": {
+      "titolo": "Opening a Neighborhood Retail Shop (Food Sector + ATS)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for opening a neighborhood retail shop (up to 250 sqm) – Food sector + ATS Health Notification (Reg. EC 852/2004).",
+        "cos_e": "Required to open a retail shop selling food or beverages (deli, mini-market, wine shop without table service). Requires both commercial authorization and sanitary registration with ATS Metropolitan City of Milan.",
+        "ordine_cronologico": [
+          "Verify professional food qualification (SAB/ex-REC course, eligible degree, or 2-year experience) or appoint a qualified manager (preposto).",
+          "Ensure sanitary compliance of the premises (staff restroom, changing room, washable surfaces, potable water).",
+          "File unified commercial SCIA + ATS Health Notification through SUAP.",
+          "Open to the public immediately."
+        ],
+        "documenti_necessari": [
+          "SAB professional qualification certificate (or equivalent proof for owner/appointed manager).",
+          "Dimensioned sanitary floor plan showing equipment layout, water points, and staff/customer restrooms.",
+          "Technical report describing food storage and sales workflow.",
+          "Registered lease, ID, Chamber of Commerce extract, and PagoPA receipts (Municipality + ATS)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) with automated forwarding to ATS Metropolitan City of Milan (DPR 160/2010).",
+        "verifiche_preliminari": [
+          "Verify moral and professional requirements (Art. 71 c. 6 D.Lgs. 59/2010); if appointing a preposto, attach formal acceptance.",
+          "Verify Milan Local Hygiene Regulation (RLI Title III / Reg. EC 852/2004): staff changing room with double-compartment lockers, anteroom + dedicated staff WC, certified natural/mechanical ventilation.",
+          "Check commercial protection restrictions in specific Milan zones (e.g., central/monumental districts for mini-markets)."
+        ],
+        "allegati_tecnici": [
+          "Technician-signed 1:100 plan indicating sales vs storage, refrigerated counters, hands-free sinks, restrooms, and locker room.",
+          "Certified technical hygiene report & HACCP/waste workflow + SUAP & ATS PagoPA payment receipts."
+        ],
+        "tempi_criticita": "Immediate effect; spot ATS inspection within weeks. Typical Milan pitfall: missing double-compartment lockers or restroom anteroom in small historic ground-floor units."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes SUAP SCIA + ATS Health Notification + food cycle report. Excludes technical floor plan (+€ 300–450)."
+      }
+    },
+    "#03": {
+      "titolo": "Business Transfer / Takeover in Neighborhood Retail (Subingresso)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Notification / SCIA for takeover (subingresso) in an existing neighborhood retail shop (business purchase, lease, gift, or succession).",
+        "cos_e": "Used when acquiring or leasing an already authorized retail shop, taking over the license without altering the layout or sales area. Ensures uninterrupted operation.",
+        "ordine_cronologico": [
+          "Execute the notarial deed of business sale or business lease.",
+          "Record the business transfer with the Chamber of Commerce.",
+          "Submit the takeover SCIA to SUAP (plus ATS Health Notification transfer if food sector)."
+        ],
+        "documenti_necessari": [
+          "Registered notarial deed (or notary attestation with deed details).",
+          "Reference number of the seller's previous SCIA/authorization.",
+          "IDs, buyer's Visura Camerale, and SAB qualification (if food sector).",
+          "Floor plan (only if non-modification certification is required)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Subingresso Procedure (coordinated with ComUnica if applicable).",
+        "verifiche_preliminari": [
+          "Verify chain of seller's titles: ensure the shop is active and has not been closed beyond statutory suspension limits (1 year under D.Lgs. 114/98).",
+          "Confirm the notarial deed explicitly transfers the commercial business unit and administrative titles.",
+          "For food retail: confirm zero layout alterations vs the filed ATS floor plan (otherwise file structural change notification)."
+        ],
+        "allegati_tecnici": [
+          "Digitally signed (.p7m) notarial deed in PDF/A or notary certificate.",
+          "Declaration of no structural modification + buyer moral/SAB requirements + SUAP & ATS PagoPA receipts."
+        ],
+        "tempi_criticita": "Immediate effect upon filing (within 30 days of deed). Typical Milan pitfall: buying a shop closed for >12 months without a formal suspension notice, rendering the license lapsed."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Upper bracket applies to food retail (with ATS transfer) and full verification of prior title chain."
+      }
+    },
+    "#04": {
+      "titolo": "Change of Sales Surface Area or Merchandise Sector",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for expansion/reduction of net sales area or addition/change of merchandise sector (food / non-food).",
+        "cos_e": "Required when changing internal sales floor area (e.g., annexing storage or reducing display space within the 250 sqm cap) or adding food products to a non-food store (or vice versa).",
+        "ordine_cronologico": [
+          "File building permit (CILA/SCIA) if internal partition walls are demolished or built.",
+          "Update cadastral floor plan (DOCFA) if room layout or area changes.",
+          "Submit variation SCIA to SUAP (plus ATS Health Notification if adding/modifying food)."
+        ],
+        "documenti_necessari": [
+          "Updated dimensioned floor plan comparing authorized vs new layout with area breakdown.",
+          "Reference details of building permit (if works occurred) and original SCIA.",
+          "SAB qualification (if adding food sector).",
+          "IDs and PagoPA administrative fee receipts."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan).",
+        "verifiche_preliminari": [
+          "Watch the 250 sqm cap: expanding past 250 sqm converts the shop into a Medium Sales Structure (MSV), triggering prior authorization, PGT parking standards, and traffic assessment.",
+          "Ensure exact alignment across SUAP plan, SUE CILA/SCIA drawing, and cadastral plan."
+        ],
+        "allegati_tecnici": [
+          "Technician-signed comparative drawing (Authorized vs Proposed) with net sales calculation.",
+          "If adding food: full sanitary plan + hygiene report + ATS fee payment."
+        ],
+        "tempi_criticita": "Immediate effect (up to 250 sqm). Typical Milan pitfall: opening internal passages into adjacent units without prior building and cadastral regularization."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes 250 sqm threshold check and food/ATS addition. Excludes CILA if masonry works are needed."
+      }
+    },
+    "#05": {
+      "titolo": "Opening a Medium-Sized Retail Store (MSV: 251 – 2,500 sqm)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Authorization Application for opening a Medium Sales Structure (MSV) – D.Lgs. 114/1998 & Lombardy Regional Law 6/2010.",
+        "cos_e": "Mandatory formal authorization process to open medium retail stores (supermarkets, large apparel, electronics, or furniture stores) with net sales floor between 251 sqm and 2,500 sqm. Cannot open with a simple SCIA: municipal approval must be issued first.",
+        "ordine_cronologico": [
+          "Urban-planning feasibility under Milan PGT and verification of private/public parking standards.",
+          "Building permit (SCIA or Permesso di Costruire) and Fire Brigade clearance (>400 sqm).",
+          "Submit MSV Authorization application to SUAP.",
+          "Receive authorization, then file activation notice and Fire Brigade SCIA before opening."
+        ],
+        "documenti_necessari": [
+          "Certified urban-commercial technical report and parking standards calculation.",
+          "Full architectural & urban site plans, traffic flow, and detailed sales-area layout.",
+          "Traffic impact study (above regulatory floor thresholds).",
+          "Visura Camerale, moral/SAB requirements, revenue stamps, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Ordinary Authorization Procedure.",
+        "verifiche_preliminari": [
+          "Check admissibility in Milan PGT Implementation Rules (TUC, urban renewal zones, food MSV restrictions).",
+          "Calculate required pertinential parking & urban standards (physical spaces or monetization).",
+          "Assess DPR 151/2011 (Activity 69 – retail >400 sqm) fire safety and acoustic impact (HVAC/refrigeration units)."
+        ],
+        "allegati_tecnici": [
+          "Certified urban-commercial report + parking/standards compliance drawings.",
+          "Traffic and loading/unloading accessibility study.",
+          "Fire safety project / VV.F. SCIA and ATS Health Notification (if food)."
+        ],
+        "tempi_criticita": "90-day statutory review (silent consent after 90 days of formal completeness unless Services Conference applies). Typical Milan pitfall: failing to prove truck unloading bay access or lacking pertinential parking."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Complex authorization workflow: includes PGT/parking standards check, traffic review, and Services Conference."
+      }
+    },
+    "#06": {
+      "titolo": "Permanent Closure or Temporary Suspension of Retail Business",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Notification of permanent cessation or temporary suspension of commercial activity.",
+        "cos_e": "Notifies the Municipality of permanent shop closure or temporary suspension (for renovation, extended holiday, or corporate reasons, up to 12 months). Essential to halt administrative liability and cancel TARI waste tax.",
+        "ordine_cronologico": [
+          "Cease operations to the public.",
+          "File closure/suspension notice via SUAP within 30 days.",
+          "Update Chamber of Commerce (close local unit) and file TARI cessation with Milan Tax Office."
+        ],
+        "documenti_necessari": [
+          "Reference protocol of the opening or takeover SCIA/authorization.",
+          "Exact cessation date (or start/end dates of temporary suspension).",
+          "Owner or legal representative ID."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – often coordinated with ComUnica (CCIAA Milan).",
+        "verifiche_preliminari": [
+          "Check if a business sale is pending: never file permanent cessation before the notarial deed if selling goodwill/license (use Subingresso instead).",
+          "For suspensions: closing >12 consecutive months without reopening (absent prior force-majeure extension) causes automatic license forfeiture."
+        ],
+        "allegati_tecnici": [
+          "Completed SUAP form citing original authorization protocol + digitally signed power of attorney & ID. Municipal filing fee is exempt for mere cessations."
+        ],
+        "tempi_criticita": "Immediate acknowledgment. Typical Milan pitfall: failing to file separate TARI waste tax cessation (SUAP closure does NOT stop TARI billing)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "SUAP notification only (coordinated CCIAA & TARI cancellation package quoted separately)."
+      }
+    },
+    "#07": {
+      "titolo": "Opening a Bar or Restaurant (Non-Protected Area – Immediate SCIA)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for opening a food & beverage establishment (Reg. Type A/B) in a non-protected area + ATS Health Notification.",
+        "cos_e": "Certified notification required to open a bar, restaurant, pizzeria, or bistro with table service outside Milan's regulated/protected nightlife zones. Takes immediate effect upon electronic submission.",
+        "ordine_cronologico": [
+          "Confirm the street address lies outside Milan's Protected Zones (otherwise express Authorization under #08 is required).",
+          "Verify sanitary compliance (roof-vented flue/chimney for hot cooking, customer/disabled/staff WCs, changing room) and SAB professional requirement.",
+          "Prepare Acoustic Impact Assessment (if noisy equipment or music is planned).",
+          "Submit unified SCIA + ATS Health Notification on SUAP and open immediately."
+        ],
+        "documenti_necessari": [
+          "SAB qualification certificate (or formal appointment of a preposto).",
+          "Dimensioned sanitary plan (kitchen layout, bar counter, dining room, restrooms, changing room).",
+          "Technical report describing production cycle and equipment.",
+          "Acoustic impact documentation (self-declaration or TCAA noise report).",
+          "Registered lease, ID, Visura Camerale, and PagoPA receipts (SUAP + ATS)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) with simultaneous ATS Metropolitan City of Milan transmission.",
+        "verifiche_preliminari": [
+          "Verify on Milan Geoportal/Protected Zones map (Historic Center, Brera, Navigli, Corso Como, Sarpi, Arco della Pace, etc.): if inside a protected zone, SCIA is inadmissible and Procedure #08 applies.",
+          "Verify Milan Local Hygiene Regulation (RLI Title III): restroom anteroom, staff-only WC, customer/accessible WCs, 3.00 m minimum kitchen ceiling height, roof-level flue for fume/odor cooking.",
+          "Check DPR 227/2011 (Acoustics): self-declaration only if zero music & zero noisy outdoor equipment; otherwise full TCAA forecast report."
+        ],
+        "allegati_tecnici": [
+          "Certified 1:100 plan with dining vs kitchen areas, clean/dirty flow, hands-free sinks, extractor hoods, and flue routing.",
+          "Signed hygiene report + acoustic form (.p7m) + SUAP and ATS PagoPA receipts."
+        ],
+        "tempi_criticita": "Immediate effect; ATS inspection within 30–60 days. Typical Milan pitfall: missing condominium approval/feasibility for a roof-level kitchen flue or insufficient kitchen air/light ratios."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes SCIA + ATS Notification + RLI/flue check. Excludes floor plan drafting and TCAA acoustic report."
+      }
+    },
+    "#08": {
+      "titolo": "Opening a Bar or Restaurant in a Protected Zone (Formal Authorization)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Authorization Application for opening or relocating a food & beverage establishment in a regulated Protected Zone.",
+        "cos_e": "In Milan's high-density districts (Center, Navigli, Brera, Isola, Corso Como, Porta Romana), opening with an immediate SCIA is prohibited: you must apply for formal municipal Authorization evaluated against urban sustainability and quality scoring criteria.",
+        "ordine_cronologico": [
+          "Verify minimum qualitative score required under the district's Protected Zone Schedule (soundproofing, accessibility, sustainability, food concept).",
+          "Submit Authorization Application via SUAP and await formal issuance.",
+          "Complete premises fit-out and submit ATS Health Notification before opening."
+        ],
+        "documenti_necessari": [
+          "Detailed business project addressing district quality scoring criteria.",
+          "Full floor plan of premises and seating areas.",
+          "Predictive Acoustic Impact Report signed by a qualified TCAA engineer.",
+          "Moral & SAB qualifications, lease/deed, revenue stamps, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Ordinary Authorization (Protected Zones).",
+        "verifiche_preliminari": [
+          "Calculate district scoring criteria in advance (no slot/VLT machines, certified sound insulation, barrier-free access, waste sorting, reduced closing hours).",
+          "Ensure all commitments declared in the application are technically feasible and maintainable (non-compliance triggers license revocation)."
+        ],
+        "allegati_tecnici": [
+          "Certified technical report proving structural compliance and district scoring thresholds.",
+          "Dimensioned 1:100 plan + TCAA acoustic report + premises deed/lease + revenue stamps (application + issuance)."
+        ],
+        "tempi_criticita": "60-day review period; operation CANNOT begin before formal Authorization and subsequent ATS Notification. Typical Milan pitfall: underestimating minimum district points or opening prematurely."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes district scoring dossier, authorization application, and subsequent ATS Notification."
+      }
+    },
+    "#09": {
+      "titolo": "Takeover of Existing Bar / Restaurant (Business Purchase or Lease)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA / Notification for takeover (subingresso) in a food & beverage business + ATS Health Notification transfer.",
+        "cos_e": "Allows taking over an already authorized bar or restaurant via business purchase or business lease, preserving continuity even inside Protected Zones (provided no relocation occurs).",
+        "ordine_cronologico": [
+          "Sign notarial deed of business purchase or business lease.",
+          "Register transfer with Chamber of Commerce.",
+          "Submit commercial + ATS sanitary takeover via SUAP (within 30 days)."
+        ],
+        "documenti_necessari": [
+          "Registered notarial deed (or notary attestation).",
+          "Previous operator's license/SCIA reference.",
+          "Buyer's SAB qualification certificate (or preposto appointment).",
+          "Declaration of unchanged premises, Visura Camerale, ID, and PagoPA fees (SUAP + ATS)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Food & Beverage Takeover + ATS.",
+        "verifiche_preliminari": [
+          "Verify seller's title validity: confirm the venue has NOT been closed >12 months (statutory forfeiture) and has no pending suspension/flue orders.",
+          "If upgrading from cold prep to hot kitchen or altering layout: file takeover on approved state plus structural/cycle modification to ATS.",
+          "Check lease reversion clauses when a business lease expires."
+        ],
+        "allegati_tecnici": [
+          "Digitally signed (.p7m) notarial deed + SAB certificate / preposto acceptance.",
+          "Non-modification certification vs filed ATS/SUAP plans + SUAP & ATS PagoPA receipts."
+        ],
+        "tempi_criticita": "Immediate effect upon filing. Typical Milan pitfall: buying 'dormant licenses' of venues shuttered for years in protected zones, unaware the title already lapsed."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes seller title validity check (non-forfeiture) + SUAP takeover + ATS transfer."
+      }
+    },
+    "#10": {
+      "titolo": "Floor Expansion or Structural Alteration of Food & Beverage Venue",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for expansion/reduction of food & beverage floor area and/or ATS Health Notification for structural/production changes.",
+        "cos_e": "Required when enlarging or shrinking dining areas, redesigning kitchen layout, or adding hot cooking to a previously cold-food bar.",
+        "ordine_cronologico": [
+          "File building permit (CILA/SCIA) with SUE for masonry/MEP works and update cadastral plan.",
+          "Check fire safety if total capacity exceeds 100 persons or kitchen thermal power exceeds 116 kW.",
+          "Submit variation SCIA to SUAP + updated ATS Health Notification."
+        ],
+        "documenti_necessari": [
+          "Comparative floor plan (authorized vs new layout) with equipment details.",
+          "Technical report on structural or kitchen workflow changes.",
+          "Reference to building permit and original commercial title.",
+          "Updated acoustic assessment (if adding noisy equipment/rooms) and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan).",
+        "verifiche_preliminari": [
+          "In Milan Protected Zones: verify maximum allowed expansion caps (expansions into adjacent units are often barred or require new authorization).",
+          "Check DPR 151/2011: Activity 65 (>100 people) or Activity 74 (kitchens/boilers >116 kW).",
+          "Verify proportional expansion of customer WCs per Milan Local Hygiene Regulation (RLI)."
+        ],
+        "allegati_tecnici": [
+          "1:100 overlaid demolition/construction plan (yellow/red) + dimensioned proposed plan.",
+          "Technical report on updated cooking cycle and hoods + SUAP & ATS PagoPA receipts."
+        ],
+        "tempi_criticita": "Immediate effect (unless protected zone expansion cap exceeded). Typical Milan pitfall: increasing seating capacity without adding required customer restrooms."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes SUAP variation + new ATS Health Notification. Excludes building CILA/SCIA and WC fit-out works."
+      }
+    },
+    "#11": {
+      "titolo": "Temporary Food & Beverage Service for Events & Festivals",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for temporary food & beverage service at fairs, festivals, markets, or events + Temporary ATS Health Notification.",
+        "cos_e": "Authorizes serving food and drinks (food trucks, catering stands, pop-up bars) at public or public-access private events for the duration of the event.",
+        "ordine_cronologico": [
+          "Obtain main event authorization or public space concession (OSP).",
+          "Set up stand hygiene utilities (potable water, graywater holding tanks, refrigeration, hand-wash stations).",
+          "File temporary SCIA + ATS Notification on SUAP before event start."
+        ],
+        "documenti_necessari": [
+          "Event site plan locating the food stand/truck and sanitary facilities.",
+          "Technical hygiene note on water supply, food cold-chain, and wastewater/waste disposal.",
+          "Main event permit / OSP reference.",
+          "Moral requirements (SAB professional qualification is exempt for temporary events) and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Temporary Catering Procedure.",
+        "verifiche_preliminari": [
+          "SAB exemption check: under Art. 72 L.R. 6/2010, temporary event service does NOT require SAB qualification, but moral requirements and HACCP hygiene fully apply.",
+          "Verify LPG/electrical certifications for mobile food trucks (DM 37/08 & Fire Brigade temporary event guidelines)."
+        ],
+        "allegati_tecnici": [
+          "Dimensioned stand layout indicating potable water, graywater tanks, hands-free sinks, and operator-dedicated WC.",
+          "Temporary hygiene technical report + menu/product list + SUAP & ATS PagoPA receipts."
+        ],
+        "tempi_criticita": "Immediate effect (must be filed strictly before service starts). Typical Milan pitfall: lacking restrooms reserved exclusively for food handlers separate from public toilets."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes temporary SCIA + temporary ATS Notification + stand/food truck hygiene report."
+      }
+    },
+    "#12": {
+      "titolo": "Unassisted On-Premise Consumption (Takeaway / Bakery & Retail Counters)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Notification for unassisted on-site consumption in neighborhood food shops / artisan food labs (Art. 3 DL 223/2006 & L.R. 6/2010).",
+        "cos_e": "Allows bakeries, gelaterias, rotisseries, slice-pizza shops, and delis to provide counters, shelves, and basic seating for customers to consume purchased food without table service.",
+        "ordine_cronologico": [
+          "Hold an active food retail or artisan food lab title (with ATS Health Notification).",
+          "Arrange non-dominant counter/shelf seating without table setting or waiter service.",
+          "Submit SUAP update notification if required."
+        ],
+        "documenti_necessari": [
+          "Reference to active food retail SCIA or artisan registration + ATS Notification.",
+          "Floor plan delineating the consumption zone (must not exceed sales/lab area).",
+          "ID and Visura Camerale."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan).",
+        "verifiche_preliminari": [
+          "Strict operational boundary vs full restaurant service (heavily enforced in Milan protected zones): zero waiter/table service, zero table-ordering menus, disposable/biodegradable tableware only.",
+          "Confirm counter/seating space remains strictly ancillary to production/retail area."
+        ],
+        "allegati_tecnici": [
+          "1:100 floor plan separating production/retail space from immediate consumption corner.",
+          "Compliance declaration under L.R. 6/2010 unassisted consumption rules."
+        ],
+        "tempi_criticita": "Immediate effect. Typical Milan pitfall: Local Police Commercial Squad fines for 'unlicensed table service' when tablecloths, waiters, or full crockery are used."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes L.R. 6/2010 compliance check (zero table service) and floor-plan zoning."
+      }
+    },
+    "#13": {
+      "titolo": "Opening a Hair Salon, Beauty Center, or Wellness Spa",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for hairdressing, barber, aesthetics, beauty center, or tattoo/piercing activities + ATS Health Notification.",
+        "cos_e": "Immediate-effect SCIA to open hair salons, beauty clinics, nail bars, or wellness spas. Requires appointing a qualified Technical Manager (Responsabile Tecnico) and meeting strict Milan RLI cabin & hygiene rules.",
+        "ordine_cronologico": [
+          "Verify Technical Manager qualification (recognized by Region/Chamber of Commerce) present throughout opening hours.",
+          "Fit out premises (washable floors, mechanical ventilation, sterilization area, locker room).",
+          "Submit SCIA to SUAP (forwarded to ATS) and open immediately."
+        ],
+        "documenti_necessari": [
+          "Technical Manager qualification certificate + signed acceptance.",
+          "Dimensioned floor plan showing stations, treatment cabins, washbasins, sterilization zone, and WCs.",
+          "Technical hygiene report listing electromechanical devices (if aesthetics) and sanitization protocols.",
+          "Lease, ID, Visura Camerale, and PagoPA fees (SUAP + ATS)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) with forwarding to ATS Metropolitan City of Milan.",
+        "verifiche_preliminari": [
+          "Technical Manager exclusivity: one Technical Manager can serve only one location and must be physically present during opening hours.",
+          "Milan Hair/Aesthetics Regulation & RLI: single beauty cabin min 6 sqm, dedicated shower for body/mud treatments, sink inside or adjacent to every cabin.",
+          "Aesthetic electromechanical equipment (laser, IPL, RF): must comply with Ministerial Decree 206/2015 technical sheets (medical-only devices banned)."
+        ],
+        "allegati_tecnici": [
+          "1:100 technician-signed plan with cabins, water points, forced air-exchange calculations for windowless cabins, and sterilization corner.",
+          "Hygiene report + DM 206/2015 device inventory + SUAP & ATS PagoPA receipts."
+        ],
+        "tempi_criticita": "Immediate effect. Typical Milan pitfall: windowless beauty cabins lacking certified mechanical air changes or using restricted medical aesthetic devices."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes Technical Manager verification, cabin/shower RLI check, and DM 206/2015 equipment compliance."
+      }
+    },
+    "#14": {
+      "titolo": "Opening an Artisan Food Lab (Takeaway Pizza, Gelateria, Bakery, Deli)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for artisan food production and direct retail sale + ATS Health Notification (Reg. EC 852/2004).",
+        "cos_e": "Required to open an artisan kitchen/lab producing takeaway food (pizza-by-the-slice, artisan gelato, pastry, kebab). Does not require SAB qualification unless reselling packaged commercial drinks.",
+        "ordine_cronologico": [
+          "Verify structural lab requirements (roof-level flue if hot cooking, washable walls, changing room, anteroom + WC).",
+          "Submit SCIA + ATS Health Notification via SUAP.",
+          "Register with Artisan Crafts Register (Albo Artigiani) at Chamber of Commerce and open."
+        ],
+        "documenti_necessari": [
+          "Dimensioned sanitary floor plan of lab and counter/sales area.",
+          "Technical report on production, cooking, and cold storage cycle.",
+          "Acoustic documentation (extractor fans, compressors, mixers).",
+          "Lease, ID, Visura Camerale, and PagoPA receipts (SUAP + ATS)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) with forwarding to ATS Metropolitan City of Milan.",
+        "verifiche_preliminari": [
+          "Flue/chimney check: pizzerias, fryers, and hot labs require a vertical flue exhausting above roof ridge (activated-carbon hoods alone are rejected for heavy cooking).",
+          "Minimum lab ceiling height (3.00 m under Milan RLI; lower ceilings/basements require specific ATS/SUE derogations if legitimate).",
+          "Selling bottled sodas/water not produced on-site triggers food retail SCIA (#02) and makes SAB qualification mandatory."
+        ],
+        "allegati_tecnici": [
+          "Certified 1:100 plan with equipment layout, hands-free sinks, double lockers, anteroom/WC.",
+          "Sanitary workflow report + acoustic declaration + SUAP & ATS PagoPA receipts."
+        ],
+        "tempi_criticita": "Immediate effect. Typical Milan pitfall: selling canned drinks alongside takeaway pizza without pairing a neighborhood food retail SCIA (and SAB)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes SCIA + ATS Notification + flue/RLI ceiling height check. Excludes retail SCIA if selling packaged drinks."
+      }
+    },
+    "#15": {
+      "titolo": "Short-Term / Non-Hotel Accommodation (Holiday Homes, B&B, Guest Houses)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA / Preventive Notification for non-hotel hospitality – Holiday Apartments (CAV), Foresteria Lombarda / Guest Houses, Bed & Breakfast (L.R. 27/2015).",
+        "cos_e": "Mandatory procedure to operate tourist rentals/apartments or B&Bs in Milan in business or non-business form, enabling issuance of the Regional Code (CIR) and National Code (CIN).",
+        "ordine_cronologico": [
+          "Verify urban/cadastral compliance, room sizing, MEP certificates, CO/gas detectors, and fire extinguishers.",
+          "Submit SCIA/Notification via Milan SUAP.",
+          "Register on Lombardy Ross1000 (CIR), obtain Ministry CIN code, set up Police Alloggiati Web, and City Tourist Tax."
+        ],
+        "documenti_necessari": [
+          "Cadastral or dimensioned plan showing room sizes and bed count.",
+          "Electrical/gas compliance certificates (DM 37/08) and safety declaration for CO/gas detectors & extinguishers (D.L. 145/2023).",
+          "Property deed or lease containing explicit sublease/hospitality authorization.",
+          "Mandatory third-party liability insurance (RC Terzi) in Lombardy, ID, Tax Code, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Non-Hotel Hospitality (L.R. 27/2015 & R.R. 7/2016).",
+        "verifiche_preliminari": [
+          "Correct legal classification: non-entrepreneurial CAV (up to 3 units in Lombardy without VAT), entrepreneurial CAV (4+ units or organized VAT), Foresteria Lombarda (max 6 rooms / 14 beds), B&B (owner residency mandatory).",
+          "Check bedroom minimum dimensions and air/light ratios under Milan Building Code & R.R. 7/2016.",
+          "Mandatory CIN safety check: certified combustible gas & CO detectors + portable fire extinguishers (at least 1 per 200 sqm and per floor).",
+          "Verify condominium bylaws for explicit bans on short-term/B&B use."
+        ],
+        "allegati_tecnici": [
+          "Dimensioned floor plan with room areas, bathrooms, and bed layout.",
+          "MEP certificates (DM 37/08 or DIRI) + safety device attestation (CO/gas/extinguishers) + RC Terzi policy + SUAP PagoPA receipt."
+        ],
+        "tempi_criticita": "Immediate effect; SUAP triggers Lombardy CIR issuance required for CIN. Typical Milan pitfall: missing landlord sublease consent or lacking CO/gas detectors during Local Police inspections."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes SUAP SCIA, CIN safety check (CO/gas detectors & extinguishers), and CIR/CIN activation support."
+      }
+    },
+    "#16": {
+      "titolo": "Opening a Gym, Fitness Studio, or Dance School",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for opening a gym, fitness center, weight room, or dance school (Lombardy Regional Law 26/2014).",
+        "cos_e": "Certified notification required to open a private sports/fitness facility open to the public (gyms, personal-training studios, yoga/pilates, dance schools). Takes immediate effect if hygiene, safety, and technical direction standards are met.",
+        "ordine_cronologico": [
+          "Verify commercial/sports zoning use and hygiene layout (gender-separated locker rooms, showers, air exchange, AED defibrillator).",
+          "Appoint a Technical Director holding a Sports Science (Scienze Motorie / ISEF) degree and qualified instructors.",
+          "Prepare Acoustic Impact Assessment (for music, weight-drop vibration, HVAC).",
+          "Submit SCIA on SUAP and open to the public."
+        ],
+        "documenti_necessari": [
+          "Technical Director's Sports Science / ISEF degree and signed acceptance.",
+          "Dimensioned floor plan detailing workout rooms, changing rooms, showers, WCs, and AED station.",
+          "Technical hygiene and equipment report.",
+          "Acoustic Impact Assessment by a qualified technician.",
+          "Lease, ID, Visura Camerale, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Sports Facilities / Gyms.",
+        "verifiche_preliminari": [
+          "Verify PGT zoning & Fire Safety (DPR 151/2011 – Activity 65) if capacity >100 persons or indoor gross area >200 sqm.",
+          "Check Milan RLI & ATS standards: separate locker rooms sized to peak simultaneous capacity, showers, WCs, first-aid corner, and AED with BLSD-trained staff.",
+          "Structural acoustic check: weight drops and subwoofers in mixed residential buildings require vibration/impact insulation."
+        ],
+        "allegati_tecnici": [
+          "Technician-signed 1:100 plan showing max simultaneous occupancy per room, locker/shower layout, and mechanical air changes.",
+          "Hygiene report + TCAA acoustic report + Technical Director degree + SUAP PagoPA receipt."
+        ],
+        "tempi_criticita": "Immediate effect. Typical Milan pitfall: opening boutique fitness studios in basements lacking legal habitability for human occupancy or certified mechanical ventilation."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes Sports Science Technical Director check, locker rooms/AED compliance, and fire-safety threshold review."
+      }
+    },
+    "#17": {
+      "titolo": "Opening a Commercial Garage / Parking Lot or Car Wash",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for public/private commercial garage (DPR 480/2001) or car wash + Wastewater Discharge / Acoustic Authorization.",
+        "cos_e": "Required to operate a paid parking garage/valet facility or a manual/automatic car wash. Subject to strict Fire Brigade, industrial wastewater, and driveway regulations.",
+        "ordine_cronologico": [
+          "Verify zoning admissibility and legal Driveway Crossing (Passo Carrabile).",
+          "Obtain Fire Brigade (VV.F.) clearance if garage area exceeds 300 sqm.",
+          "For car washes: secure AUA industrial wastewater authorization and acoustic assessment prior to launch.",
+          "Submit SCIA electronically via SUAP."
+        ],
+        "documenti_necessari": [
+          "Dimensioned plan marking parking bays, maneuvering lanes, emergency exits, or washing bays & oil separators.",
+          "Fire Brigade SCIA / CPI (for garages >300 sqm).",
+          "Driveway concession reference (#44) and (for car washes) AUA discharge permit + acoustic report.",
+          "Lease/deed, ID, Visura Camerale, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan).",
+        "verifiche_preliminari": [
+          "Fire Safety (DPR 151/2011 – Activity 75): garages >300 sqm require VV.F. SCIA (RTV V.6 DM 15/05/2020) BEFORE filing SUAP.",
+          "Car washes: runoff contains mineral oils & surfactants (industrial wastewater) -> mandatory grit/oil separator and preventive AUA permit (MM Spa / Metropolitan City).",
+          "Verify Driveway Crossing (#44) matches projected vehicle traffic."
+        ],
+        "allegati_tecnici": [
+          "1:100/1:200 layout with bays, turning radii, ramp slopes, and ventilation/smoke exhaust.",
+          "VV.F. SCIA receipt (garages >300 sqm) or AUA wastewater permit + TCAA acoustic report (car washes)."
+        ],
+        "tempi_criticita": "SUAP SCIA is effective only after prerequisite VV.F. / AUA permits are in place. Typical Milan pitfall: operating hand car-washes inside existing garages without industrial wastewater AUA (criminal/administrative penalties)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Multi-agency procedure: coordination with VV.F. SCIA (>300 sqm) or wastewater AUA (car washes)."
+      }
+    },
+    "#18": {
+      "titolo": "Permanent Public Space Concession for Outdoor Seating (Dehors)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for permanent/seasonal Public Space Occupation (OSP) Concession with furniture (light or structured dehors) – Milan CUP Regulation.",
+        "cos_e": "Authorization allowing bars, restaurants, and gelaterias to place tables, chairs, umbrellas, planters, or platforms on public sidewalks, plazas, or parking bays. Not an immediate SCIA: furniture cannot be placed until the concession is granted.",
+        "ordine_cronologico": [
+          "Perform metric survey of the sidewalk/roadway (verify at least 2.00 m unobstructed pedestrian corridor).",
+          "Draft architectural layout (tables, chairs, umbrellas, windscreens/platforms) compliant with Milan Urban Decor rules.",
+          "Submit electronic application to SUAP / Public Space Office.",
+          "Receive internal clearances (Local Police, Parks/Decor, Superintendency if heritage zone), pay CUP tax, and collect concession."
+        ],
+        "documenti_necessari": [
+          "1:100 / 1:50 dimensioned survey plan (poles, trees, manholes, driveways, crosswalks, adjacent storefronts) + furniture layout.",
+          "Color photographs of existing streetscape and facade.",
+          "Technical report specifying furniture materials, colors, dimensions, and Class 1 fireproof specs.",
+          "Food & beverage license reference, Visura Camerale, ID, revenue stamps, and filing fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Public Space Occupation / Dehors.",
+        "verifiche_preliminari": [
+          "Strict Milan OSP & Highway Code (Art. 20) clearances: >= 2.00 m clear pedestrian lane; >= 5 m from intersections/crosswalks & ATM transit stops; >= 1.50 m from driveways; width bounded by shop frontage unless neighbors give written consent.",
+          "Heritage constraints (D.Lgs. 42/2004): in Historic Center, Navigli, Brera, or protected avenues, binding Superintendency ABAP clearance applies (neutral tones, no commercial logos on umbrellas, no side enclosures).",
+          "Check zero arrears on prior CUP/COSAP accounts (outstanding debt blocks issuance)."
+        ],
+        "allegati_tecnici": [
+          "Technician-signed (.p7m) drawing pack: 1:1000 site locator, 1:100 existing survey with utility manholes, 1:50/1:100 design plan & cross-section.",
+          "Photo dossier + realistic photomontage (in heritage zones) + furniture fire-rating sheets + two €16.00 stamps + SUAP PagoPA receipt."
+        ],
+        "tempi_criticita": "30–60 days standard (90–120 days if Superintendency review applies). Typical Milan pitfall: incomplete sidewalk survey omitting A2A/Unareti/MM utility manholes or tree pits."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes sidewalk survey, 1:100 design drawings, and filing. +€ 350–600 if Superintendency clearance required."
+      }
+    },
+    "#19": {
+      "titolo": "Temporary Public Space Occupation for Construction Sites, Scaffolding & Removals",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for Temporary Public Space Occupation (OSP) for building works, scaffolding, site hoarding, cranes, or moving trucks.",
+        "cos_e": "Required prior to erecting facade scaffolding, placing cranes/skips on sidewalks or roads, or reserving parking bays for moving lifts.",
+        "ordine_cronologico": [
+          "Measure exact footprint of scaffolding, hoarding, or equipment and evaluate pedestrian/traffic impact.",
+          "If narrowing roadway or banning parking, concurrently request a Temporary Traffic Ordinance (48h advance signage).",
+          "Submit online application 15–30 days prior for construction sites (7–10 days for brief lifts/moves).",
+          "Pay CUP fee, collect concession, and install site signage."
+        ],
+        "documenti_necessari": [
+          "Dimensioned footprint plan (length x width = sqm) showing protected pedestrian walkway and remaining carriageway width.",
+          "Building permit reference (CILA, SCIA, PdC) or free-works declaration.",
+          "Contractor details (Visura Camerale & valid DURC) or moving company details.",
+          "Applicant ID (building manager, owner, or contractor), revenue stamps, and filing fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Public Space / Mobility Portal Municipality of Milan (or SUAP for businesses).",
+        "verifiche_preliminari": [
+          "Protected pedestrian passage: if occupying the full sidewalk, must provide illuminated covered tunnel or barriered 1.00–1.20 m corridor with disabled ramps.",
+          "ATM overhead tram/trolleybus lines & traffic lights: if facade/road has ATM traction cables, prior ATM Spa technical clearance is mandatory.",
+          "Place 'No Parking' signs at least 48h prior and notify Local Police for tow-away enforceability."
+        ],
+        "allegati_tecnici": [
+          "1:100 layout with scaffolding footprint, pedestrian tunnel cross-section, min 3.00–3.50 m residual lane, and DM 10/07/2002 signage plan.",
+          "Building permit reference + contractor Visura/DURC + €16.00 stamps + fee receipt."
+        ],
+        "tempi_criticita": "15–30 days for construction sites; 7–10 days for short lifts/moves. Typical Milan pitfall: overlooking ATM overhead traction wires or filing renewal after expiry."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Lower tier for brief moves/aerial platforms; upper tier for scaffolding with pedestrian tunnel & ATM clearance."
+      }
+    },
+    "#20": {
+      "titolo": "Extension, Renewal, or Transfer of OSP / Dehors Concession",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for temporary extension, renewal upon expiry, or transfer/takeover of an existing Public Space Occupation (OSP) concession.",
+        "cos_e": "Extends construction OSP duration past initial expiry, renews an expiring dehors concession with unchanged furniture, or transfers an active dehors concession to a new venue owner.",
+        "ordine_cronologico": [
+          "Submit BEFORE current concession expiry (at least 15–30 days ahead for dehors, 5–7 days for sites).",
+          "Verify zero arrears on prior CUP payments.",
+          "File online with certified non-modification declaration (for renewals/transfers)."
+        ],
+        "documenti_necessari": [
+          "Reference number and date of active OSP concession.",
+          "For transfers: notarial business transfer deed and new commercial SCIA.",
+          "Certified declaration that dimensions, layout, and furniture remain identical.",
+          "Paid CUP receipts, ID, and revenue stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) / Milan OSP Portal.",
+        "verifiche_preliminari": [
+          "Strict deadline rule: applications filed AFTER expiry are rejected and treated as brand-new requests requiring immediate removal of furniture/scaffolding + fine.",
+          "Check zero CUP/COSAP debt with Milan Finance Department.",
+          "For transfers: confirm incoming operator made zero modifications (even changing one planter/umbrella triggers a design variation)."
+        ],
+        "allegati_tecnici": [
+          "Original concession + paid CUP PagoPA receipts.",
+          "Certified compliance declaration + current furniture photos + notarial deed (for transfers)."
+        ],
+        "tempi_criticita": "15–30 days. Typical Milan pitfall: buying a venue with a dehors does not auto-transfer the OSP; without an OSP transfer filing, the concession remains with the seller or lapses."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes non-modification certification, CUP payment regularity check, and transfer/extension filing."
+      }
+    },
+    "#21": {
+      "titolo": "Public Space Occupation for Displays, Planters, or Promo Booths",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "OSP Concession for merchandise displays, external fixtures (planters, bike racks, A-boards) or informational/fundraising gazebos.",
+        "cos_e": "Required to place fruit/vegetable racks, flower stands, decorative planters outside a shopfront, or temporary promotional/non-profit gazebos in a square/street.",
+        "ordine_cronologico": [
+          "Measure footprint (typically max 50–80 cm depth flush to storefront leaving full pedestrian clearance).",
+          "File application with SUAP / OSP Office (or Municipal District for temporary booths).",
+          "Pay CUP fee (exemptions apply for registered NGOs/ETS within limits) and collect concession."
+        ],
+        "documenti_necessari": [
+          "Dimensioned sidewalk plan marking exact footprint of display/planter/gazebo.",
+          "Photo or technical sheet of item (decent materials, no sharp edges).",
+          "Visura Camerale (shops) or bylaws/statute (associations/NGOs), ID, and stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) for shops; Municipal Districts / Public Space Portal for associative booths.",
+        "verifiche_preliminari": [
+          "A-frame sandwich boards: strictly banned on sidewalks across most of Milan (hazard for visually impaired & pedestrians).",
+          "Outdoor food displays (produce): must comply with ATS hygiene (min 70–80 cm off ground, dust/weather protection)."
+        ],
+        "allegati_tecnici": [
+          "1:100 storefront plan + site photos + photo/drawing of fixture + €16.00 stamps (exempt for RUNTS ETS/ONLUS)."
+        ],
+        "tempi_criticita": "15–30 days. Typical Milan pitfall: placing unauthorized 'daily menu' A-frames outside restaurants (frequent Art. 20 CdS + advertising fines)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes sidewalk footprint plan and Urban Decor Regulation compliance check."
+      }
+    },
+    "#22": {
+      "titolo": "Public Space Concession for Vaults, Ventilation Grates & Inspection Hatches",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Permanent Subsurface/Surface Public Space Concession for underground lightwells, cellar ventilation grilles, or inspection hatches.",
+        "cos_e": "Applies to buildings or shops featuring basement air grilles, lightwells, or floor hatches recessed into the public sidewalk. Mandatory for both new openings and unpermitted historic grilles.",
+        "ordine_cronologico": [
+          "Measure existing/planned sidewalk grilles and verify structural load capacity.",
+          "Obtain building title (SCIA/CILA) if cutting new openings.",
+          "Submit permanent concession request to Milan and pay annual CUP tax."
+        ],
+        "documenti_necessari": [
+          "Dimensioned plan and structural cross-section of sidewalk grille/vault.",
+          "Certified static load report (pedestrian or vehicular rating per UNI EN 124).",
+          "Photos, property deed/condo authorization, ID, and stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "OSP / Infrastructure & Public Space Portal Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Check UNI EN 124 load class (min B125 sidewalks, C250/D400 near curbs/driveways) and heel-safe mesh spacing (max 10–15 mm gap) to prevent pedestrian trip liability.",
+          "Verify clearance from underground sidewalk utilities."
+        ],
+        "allegati_tecnici": [
+          "Engineer/architect-signed drawings (1:50 plan, vault cross-section, grille detail).",
+          "Static load-bearing certification + photographic dossier."
+        ],
+        "tempi_criticita": "30–60 days. Typical Milan pitfall: unpermitted historic basement grilles flagged during real-estate sales or condo renovations."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes structural cross-section survey and UNI EN 124 static load verification."
+      }
+    },
+    "#23": {
+      "titolo": "Public Space Occupation for Film Shoots, Commercials & Photo Sets",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Temporary OSP Concession for film/audiovisual shoots, commercials, and photo shoots – Events Office / Milan Film Commission.",
+        "cos_e": "Required to reserve Milan streets, plazas, parks, or parking bays for production trucks (generators, lighting, base camp) or cordon off shooting sets.",
+        "ordine_cronologico": [
+          "Conduct tech scout and define vehicle + set footprint at least 10–15 working days ahead.",
+          "Submit electronic application to SUEV / Public Space Office (coordinated with Local Police).",
+          "Pay CUP fee, collect permit, and place 'No Parking' signs 48h prior."
+        ],
+        "documenti_necessari": [
+          "Production tech sheet (title, outdoor scene synopsis, dates, time slots, crew size).",
+          "Dimensioned site plan locating tech vehicles and filming perimeter.",
+          "Production company RCT/RCO liability insurance policy.",
+          "Visura Camerale, legal representative ID, and stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Single Event Desk (SUEV) / OSP Portal Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Assess need for 'stop & go' pedestrian/traffic pauses: requires paid Local Police traffic escort.",
+          "Historic parks (Parco Sempione, Indro Montanelli Gardens) or monumental plazas (Duomo, Castello Sforzesco): prior Parks/Culture/Superintendency clearance mandatory."
+        ],
+        "allegati_tecnici": [
+          "1:200/1:500 layout separating tech parking (plates & dimensions) from set area.",
+          "RCT insurance certificate + acoustic declaration (if generators/PA systems used)."
+        ],
+        "tempi_criticita": "10–15 working days (20+ for monumental zones/road closures). Typical Milan pitfall: late applications during Fashion Week or Salone del Mobile when special central bans apply."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes vehicle/set site plan and SUEV/Local Police coordination."
+      }
+    },
+    "#24": {
+      "titolo": "Business Sign Authorization (Illuminated or Non-Illuminated)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Authorization Application for advertising media / shop signs (Art. 23 Highway Code & Milan Advertising Regulation).",
+        "cos_e": "Mandatory prior approval BEFORE installing a shop, office, or venue sign (lightbox, individual letters, illuminated, painted glass). Not an immediate SCIA: installation must wait for formal issuance.",
+        "ordine_cronologico": [
+          "Design sign within Milan Advertising Regulation projection/dimension caps (and condo bylaws).",
+          "Submit online application to Milan Advertising Portal / SUAP.",
+          "Obtain Superintendency opinion if building is listed or in a landscape zone.",
+          "Receive permit, pay CUP (exempt if total sign area <= 5 sqm), and install."
+        ],
+        "documenti_necessari": [
+          "Dimensioned color artwork (W x H x depth, exact wording, RAL colors, lighting specs).",
+          "Realistic color photomontage overlaid on building facade.",
+          "Facade elevation and plan showing exact placement and ground clearance.",
+          "Static stability & electrical compliance declaration (if lit), ID, Visura Camerale, and stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Milan Advertising Portal / Impresainungiorno (SUAP).",
+        "verifiche_preliminari": [
+          "Highway Code Art. 23 & Milan Advertising rules: flush wall signs max 15–20 cm projection inside window bay/frieze; projecting blade signs prohibited (except pharmacies, tobacconists, ER, hotels, garages); window decals regulated above threshold.",
+          "Heritage constraints (D.Lgs. 42/2004 – Navigli, Historic Center, tree-lined avenues): mandatory Superintendency ABAP clearance (opal lightboxes banned; warm-lit individual letters required)."
+        ],
+        "allegati_tecnici": [
+          "Technician-signed (.p7m) drawing: site locator, 1:50 facade existing/proposed, 1:20 section with materials/projections.",
+          "Hi-res color photomontage + structural stability & lighting compliance (DM 37/08 & light pollution law) + condo consent."
+        ],
+        "tempi_criticita": "30–60 days (90–120 days with Superintendency). Typical Milan pitfall: mounting the sign before permit issuance (Local Police fine > €400 + removal order)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes facade drawing, photomontage, and static/electrical check. +€ 250–450 if Superintendency applies."
+      }
+    },
+    "#25": {
+      "titolo": "Authorization for Branded Awnings & Professional Plaques",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Authorization Application for street-projecting awnings (with or without logo/text) and professional facade plaques.",
+        "cos_e": "Allows installing sun awnings above shop windows projecting over public sidewalks, or medical/professional brass/plexiglass plaques beside building entrances.",
+        "ordine_cronologico": [
+          "Verify awning valance height is >= 2.20 m above sidewalk and projection stays >= 50 cm back from curb.",
+          "Obtain condominium aesthetic approval.",
+          "Submit online application to Advertising Portal / SUE and await permit before mounting."
+        ],
+        "documenti_necessari": [
+          "Dimensioned facade elevation and sidewalk section (ground height, open projection, sidewalk width).",
+          "Valance artwork with logo/name and fabric color swatch.",
+          "Proposed photomontage + condominium / landlord approval.",
+          "ID, Visura Camerale / professional board registration, and stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Milan Advertising Portal (if text/logo or commercial projection) / SUE (plain unbranded awning).",
+        "verifiche_preliminari": [
+          "Milan Building & Advertising Rules: >= 2.20 m clear height (including valance); max 1.50–2.00 m projection set back >= 0.50 m from curb; text allowed ONLY on front valance (not top sloped canvas).",
+          "Professional plaques beside doorway: max regulatory size (30x40 / 40x50 cm) matching building plaque directory."
+        ],
+        "allegati_tecnici": [
+          "1:50 dimensioned sidewalk cross-section with open awning + facade elevation + valance detail.",
+          "Color photomontage + condo assembly minutes / landlord clearance."
+        ],
+        "tempi_criticita": "30–60 days. Typical Milan pitfall: installing low-hanging extendable arms (<2.20 m) or awnings protruding to the curb clipped by ATM buses or waste trucks."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes sidewalk projection section (h >= 2.20 m), valance artwork, and photomontage."
+      }
+    },
+    "#26": {
+      "titolo": "Temporary Advertising Installations (Scaffolding Wraps & Banners)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Authorization for temporary advertising media (scaffolding pictorial wraps, street banners, oversized 'For Sale/Rent' boards).",
+        "cos_e": "Required to display temporary ads (e.g., sponsored maxi-wraps covering building renovation scaffolding or event banners).",
+        "ordine_cronologico": [
+          "For scaffolding wraps: first obtain building permit for facade works and scaffolding OSP concession.",
+          "Design artwork respecting max ad-to-architectural-reproduction surface ratios.",
+          "File application on Milan Advertising Portal, pay CUP tax, and install."
+        ],
+        "documenti_necessari": [
+          "Dimensioned graphic layout calculating exact advertising sqm.",
+          "Photomontage of wrap on scaffolding/facade.",
+          "Scaffolding OSP concession + building title references + exact display dates.",
+          "Wind-load stability & fire-retardant mesh certification, Visura Camerale, and stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Milan Advertising Portal.",
+        "verifiche_preliminari": [
+          "Milan Advertising Rules for scaffolding wraps: permitted ONLY during active facade works (with works schedule); max ad percentage depends on urban zone (in Historic Center/listed buildings, remainder must depict facade elevation with Superintendency approval).",
+          "For Sale/Rent signs: exempt up to 0.25 sqm (A4) on the property itself; larger signs or scaffolding placement require permit & CUP."
+        ],
+        "allegati_tecnici": [
+          "Dimensioned scaffolding elevation, total vs net advertising area split, artwork, and photomontage.",
+          "Engineer-signed wind-load static verification for sheeted scaffolding + Class 1 / B-s1,d0 fire reaction cert."
+        ],
+        "tempi_criticita": "30 days standard (60+ days with Superintendency). Typical Milan pitfall: leaving ad wrap up after facade renovation has ended (fined as illegal advertising)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes ad vs architectural surface calculation, photomontage, and wind-load verification."
+      }
+    },
+    "#27": {
+      "titolo": "Transfer, Renewal, or Cessation of Advertising Media (Sign Voltura)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Notification of transfer (voltura) or cancellation of authorization for advertising media / shop signs.",
+        "cos_e": "Used when taking over a shop while keeping the existing authorized sign (at most changing faceplate text with identical size/lighting) OR when physically removing a sign upon closure to stop annual CUP tax.",
+        "ordine_cronologico": [
+          "For transfer: verify original sign is validly authorized and measurements remain unchanged.",
+          "For cessation: physically remove the entire sign and brackets from the facade.",
+          "Submit electronic notification on Milan Advertising Portal within 30 days."
+        ],
+        "documenti_necessari": [
+          "Number and date of original advertising permit.",
+          "Current facade photograph (unchanged sign for transfer, or clean restored wall for cessation).",
+          "New graphic layout (if replacing panel within identical authorized frame).",
+          "Visura Camerale, business transfer deed (if takeover), and ID."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Milan Advertising Portal.",
+        "verifiche_preliminari": [
+          "Transfer boundary: valid ONLY if position, dimensions, projection, and illumination type remain identical. Any dimension/lighting change requires new application (#24).",
+          "Cessation rule: filing cancellation without physically dismantling the sign triggers illegal-advertising fines upon inspection."
+        ],
+        "allegati_tecnici": [
+          "Original permit copy + recent facade photo + replacement panel sketch (if applicable)."
+        ],
+        "tempi_criticita": "Immediate acknowledgment for cessation; 15–30 days for transfer. Typical Milan pitfall: still receiving annual CUP sign bills after closure because SUAP closure does NOT cancel Advertising Portal records."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Transfer notification (unchanged dimensions) or permanent cancellation from Advertising Portal."
+      }
+    },
+    "#28": {
+      "titolo": "Municipal Public Poster Booking & Stamping (Affissioni)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Public Poster Service Application (municipal billboards 70x100, 100x140, 140x200, 6x3 m) and storefront flyer stamping.",
+        "cos_e": "Municipal service for posting paper posters on dedicated City of Milan billboards (cultural events, shows, commercial promos) or stamping flyers for shop-window display.",
+        "ordine_cronologico": [
+          "Reserve billboard circuits and display period (typically 10- or 14-day cycles) via the dedicated portal.",
+          "Submit graphic proof for decor and advertising compliance check.",
+          "Pay public poster fee (PagoPA) and deliver printed posters to the City depot (at least 3–5 working days prior)."
+        ],
+        "documenti_necessari": [
+          "PDF artwork of poster/flyer (including mandatory footer with commissioner/printer info).",
+          "Quantity, format (e.g. 70x100 cm), and exact start/end dates.",
+          "Commissioner tax details (VAT/Tax Code) and ID."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Advertising Portal / Public Posters Online Service Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Check Milan CUP fee reductions/exemptions (50% reduction for non-profit associations/committees, city-sponsored cultural or sports events).",
+          "Verify physical paper delivery lead times to municipal poster depot (3–4 working days before campaign start)."
+        ],
+        "allegati_tecnici": [
+          "Color PDF artwork with declared dimensions + municipal patronage decree or ETS/ONLUS bylaws (if claiming 50% discount)."
+        ],
+        "tempi_criticita": "Processed in 3–5 working days subject to board availability. Typical Milan pitfall: unauthorized flyposting on walls or poles ('affissione abusiva'), incurring heavy fines plus tax recovery."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes slot booking, artwork compliance check, and 50% ETS/patronage discount handling."
+      }
+    },
+    "#29": {
+      "titolo": "SCIA for Temporary Events up to 200 People (Ending by Midnight)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA for temporary public entertainment events up to 200 simultaneous participants ending by 24:00 (Art. 68/69 TULPS & Art. 38-bis D.L. 76/2020).",
+        "cos_e": "Fast-track procedure for small-to-medium events, concerts, shows, or cultural gatherings in Milan (<=200 simultaneous attendees, ending by midnight). Replaces the Supervisory Commission inspection with an engineer-certified safety report.",
+        "ordine_cronologico": [
+          "Verify strict attendance cap (<=200 people) and midnight (24:00) cutoff.",
+          "Obtain space availability or OSP concession (if on public street/park).",
+          "Engage qualified engineer to draft certified technical safety report (D.M. 19/08/1996) and evacuation layout.",
+          "Submit SCIA on SUEV / SUAP before event start (attach acoustic assessment/derogation under #49)."
+        ],
+        "documenti_necessari": [
+          "Technician-certified technical report confirming venue/stage safety, emergency exits, and fire resistance.",
+          "Dimensioned site plan marking crowd capacity, escape routes, extinguishers, and stages/equipment.",
+          "Venue availability or OSP reference + acoustic impact / noise derogation.",
+          "Organizer ID, Visura Camerale/bylaws, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Single Event Desk (SUEV) / Impresainungiorno Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Verify all 3 cumulative rules under Art. 38-bis D.L. 76/2020: (1) Capacity <= 200 people; (2) Ends by 24:00 on start day (past midnight requires TULPS License #30); (3) No blocking environmental/heritage constraints.",
+          "Safety & Security Plan (Piantedosi/Gabrielli Directive): event risk sheet specifying trained fire wardens & first-aid staff on site."
+        ],
+        "allegati_tecnici": [
+          "Digitally signed (.p7m) certified report ex D.M. 19/08/1996 + 1:100/1:200 exit-width & occupancy drawing.",
+          "Temporary electrical compliance (DM 37/08), stage static test, and acoustic report/derogation (#49)."
+        ],
+        "tempi_criticita": "Immediate effect (recommended filing 5–7 days prior). Typical Milan pitfall: running past midnight under a SCIA instead of obtaining a TULPS License."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes certified technical report D.M. 19/08/1996, escape-route plan, and Safety risk sheet."
+      }
+    },
+    "#30": {
+      "titolo": "Public Entertainment License > 200 People or Past 24:00 (Supervisory Commission)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "License Application for temporary public shows/events >200 people or extending past 24:00 (Arts. 68, 69, 80 TULPS) with Supervisory Commission review (CCVLPS / CPVLPS).",
+        "cos_e": "Formal authorization required for major events, concerts, festivals, high-traffic Fuorisalone activations, fashion shows, or late-night events in Milan. Requires project review and on-site safety inspection by the Supervisory Commission prior to public entry.",
+        "ordine_cronologico": [
+          "Submit complete application on SUEV at least 30–45 days prior to event date.",
+          "Supervisory Commission project review (CCVLPS up to 5,000 outdoor / 1,300 indoor; Prefecture CPVLPS above).",
+          "Complete build-out, submit static/electrical tests, and pass on-site Commission inspection.",
+          "Collect TULPS License and open to public."
+        ],
+        "documenti_necessari": [
+          "Full fire-safety and venue suitability project (D.M. 19/08/1996 report + 1:100/1:200 drawings).",
+          "Emergency Evacuation Plan + Safety & Security Plan (AREU/ambulance & fire team).",
+          "Predictive Acoustic Impact Report / noise derogation request.",
+          "Structural designs & post-build static tests for stages, trusses, grandstands + DM 37/08 electrical certs.",
+          "Space deed/OSP, RCT insurance, revenue stamps, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Single Event Desk (SUEV) / Impresainungiorno Municipality of Milan.",
+        "verifiche_preliminari": [
+          "200–5,000 threshold: 201–5,000 outdoor (or 201–1,300 indoor) -> Municipal CCVLPS; above -> Prefecture CPVLPS (45–60 days).",
+          "AREU 118 coordination: medium/high-risk events (Maurer score / Piantedosi Directive) require advance Healthcare Plan upload on AREU GAMES portal.",
+          "Fire Safety (DPR 151/2011 – Activity 65): check need for temporary VV.F. SCIA."
+        ],
+        "allegati_tecnici": [
+          "Full .p7m project pack: Art. 80 TULPS report, 1:500/1:100 drawings, TCAA acoustic report, structural calculations.",
+          "On inspection day: static test certificates, electrical Di.Co. + grounding test, fire-retardant certs, high-risk fire warden certs."
+        ],
+        "tempi_criticita": "Minimum 30 days ahead (45–60 days for major events / Fuorisalone). Typical Milan pitfall: underestimating crowd density (e.g., 150 sqm Fuorisalone pop-up drawing >200 people) or late delivery of static/electrical sign-offs."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Full project for CCVLPS/CPVLPS, Safety & Security Plan, AREU Healthcare Plan, and inspection attendance."
+      }
+    },
+    "#31": {
+      "titolo": "SCIA for Small Musical Entertainment in Bars & Restaurants",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCIA / Notification for minor musical entertainment ancillary to food & beverage service (live acoustic, piano bar, DJ without dancing) – Milan Urban Police & Acoustic Rules.",
+        "cos_e": "Allows bars and restaurants to host background/live music or a DJ to entertain seated/dining guests without becoming a nightclub (no dancefloor, no cover charge, no high-power club sound).",
+        "ordine_cronologico": [
+          "Obtain Predictive Acoustic Impact Report drafted by a Qualified Acoustic Technician (TCAA – mandatory for any music).",
+          "Verify compliance with Milan permitted music hours.",
+          "File SCIA on SUAP and settle SIAE/SCF music royalties."
+        ],
+        "documenti_necessari": [
+          "Predictive Acoustic Impact Assessment signed by an ENTECA-registered TCAA.",
+          "Active food & beverage license/SCIA reference.",
+          "Floor plan indicating music/DJ corner (no dancefloor, no capacity increase).",
+          "ID, Visura Camerale, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Ancillary Entertainment in Public Venues.",
+        "verifiche_preliminari": [
+          "Strict boundary vs Public Entertainment Venue (Art. 68 TULPS): zero ticket/cover charge, zero dancefloor, no nightclub-style event promotion, capacity <100–200.",
+          "Mandatory acoustic study: under DPR 227/2011, live/DJ music CANNOT use self-declaration; a TCAA noise report (often with sealed sound limiter) is mandatory."
+        ],
+        "allegati_tecnici": [
+          "Digitally signed (.p7m) TCAA Acoustic Impact Report + 1:100 plan locating speakers."
+        ],
+        "tempi_criticita": "Immediate effect upon SUAP filing. Typical Milan pitfall: closure & criminal fines for 'unlicensed disco' (Art. 68/80 TULPS) when patrons dance after clearing tables, or breaching the +3 dB night differential limit after 22:00."
+      },
+      "livello_3": {
+        "nota_tariffaria": "SUAP administrative filing + layout only (mandatory TCAA acoustic report excluded: +€ 450–800)."
+      }
+    },
+    "#32": {
+      "titolo": "Permanent Public Entertainment Venue License (Nightclub / Disco / Concert Hall)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Permanent Public Entertainment & Dance License (Arts. 68, 69, 80 TULPS) with Fire Brigade approval & Supervisory Commission inspection.",
+        "cos_e": "Full licensing procedure for nightclubs, concert halls, theaters, cinemas, or live clubs operating on a permanent basis with dancing, cover charge, or public shows.",
+        "ordine_cronologico": [
+          "Verify urban zoning admissibility (PGT) and parking standards.",
+          "Obtain Fire Brigade project approval (VV.F. for >100 people / >200 sqm) and carry out structural/acoustic insulation works.",
+          "Submit Art. 68/80 TULPS application via SUAP for Supervisory Commission review.",
+          "Pass on-site inspection, file VV.F. SCIA, and receive permanent License."
+        ],
+        "documenti_necessari": [
+          "Full architectural & fire-safety project (exits, fire-compartment walls, ventilation).",
+          "VV.F. project opinion & Fire Safety SCIA.",
+          "TCAA Acoustic Impact Assessment + sound system compliance (DPCM 215/1999).",
+          "MEP certificates (electrical, mechanical air, emergency lighting, smoke detection).",
+          "Lease/deed, anti-mafia/moral clearances, revenue stamps, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – Permanent Entertainment (CCVLPS / CPVLPS).",
+        "verifiche_preliminari": [
+          "Verify Milan PGT zoning compatibility & parking standards.",
+          "Fire Safety (DPR 151/2011 – Activity 65): advance VV.F. project approval (>100 people or >200 sqm) + SCIA VV.F.",
+          "DPCM 215/1999: audience sound-exposure study (max 95 dBA Leq / 102 dBA Lmax) with calibrated limiter/logger."
+        ],
+        "allegati_tecnici": [
+          "Complete .p7m dossier: 1:100 drawings, D.M. 19/08/1996 fire report, VV.F. opinion, DPCM 215/1999 & L. 447/95 noise reports, Di.Co. MEP certs, and fire-retardant fabric certs."
+        ],
+        "tempi_criticita": "60–120 days (including VV.F. & Commission inspection). Typical Milan pitfall: locating clubs in mixed residential buildings where attenuating bass frequencies within the +3 dB night differential limit is technically unfeasible."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Complex Arts. 68/80 TULPS dossier, VV.F. project coordination, Supervisory Commission, and acoustics."
+      }
+    },
+    "#33": {
+      "titolo": "Notification / SCIA for Fashion Shows, Corporate Events & Launches in Private Venues",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Notification / SCIA for invite-only or public-access events in showrooms, courtyards, foundations, or private exhibition spaces (Fuorisalone, Fashion Week, product launches).",
+        "cos_e": "Regularizes corporate events, cocktail receptions, pop-up exhibitions, or fashion shows hosted inside private Milan venues (showrooms, galleries, lofts, inner courtyards).",
+        "ordine_cronologico": [
+          "Distinguish strictly closed/named private invite events from public-access events (even free entry or open online RSVP).",
+          "If public-access: file Temporary Event SCIA (#29 if <=200 people & by 24:00) or License (#30 if >200 people).",
+          "If serving catered food/drinks: confirm caterer holds active ATS banqueting Health Notification."
+        ],
+        "documenti_necessari": [
+          "Private venue floor plan showing setup, max calculated capacity, emergency exits, and extinguishers.",
+          "Certified capacity & safety declaration (if public-access) and temporary installation certs.",
+          "Caterer's ATS Health Notification reference (if F&B provided).",
+          "Organizer ID and venue availability agreement."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Single Event Desk (SUEV) / Impresainungiorno Municipality of Milan.",
+        "verifiche_preliminari": [
+          "The 'private invite' myth: events promoted on social/web with open registration are legally treated as public entertainment (subject to Arts. 68/80 TULPS & exit/capacity rules).",
+          "Temporary use of industrial/commercial lofts: ensure compliant exit widths, ventilation, and temporary rig/lighting certifications."
+        ],
+        "allegati_tecnici": [
+          "1:100 floor plan verifying exit widths (min 2 modules = 1.20 m for >50 attendees) and peak occupancy calculation.",
+          "Temporary lighting/audio compliance + fire-retardant decor certs + caterer ATS Notification."
+        ],
+        "tempi_criticita": "Immediate effect for SCIA <=200 people; 30+ days if >200. Typical Milan pitfall: overflow queues blocking public sidewalks outside Fuorisalone showrooms without stewards or queue OSP."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes capacity check, escape-route review, setup certifications, and ATS catering coordination."
+      }
+    },
+    "#34": {
+      "titolo": "CILA – Certified Notice of Commencement of Works (Light Renovation)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "CILA – Comunicazione di Inizio Lavori Asseverata (Art. 6-bis D.P.R. 380/2001).",
+        "cos_e": "Standard Milan building filing for renovating apartments, offices, or shops when moving non-load-bearing interior walls, updating bathrooms or MEP systems without altering load-bearing structures, facades, or building envelope. Works can begin the same day.",
+        "ordine_cronologico": [
+          "Site inspection & metric survey comparing current state against prior municipal building records (Stato Legittimo).",
+          "Appoint licensed architect/engineer/geometra and select contractor (verify valid DURC).",
+          "Submit CILA online via Milan GECA / SUE portal and start works immediately.",
+          "Upon completion: file Works Completion, update cadastral plan (DOCFA), and collect MEP certs."
+        ],
+        "documenti_necessari": [
+          "Architectural drawing set (Existing, Yellow/Red Demolition-Construction Overlay, Proposed) signed by licensed technician.",
+          "Technician's certified compliance report (Asseverazione).",
+          "Contractor details (Visura Camerale, valid DURC, workforce declaration) & ASL Preliminary Notice if multi-contractor.",
+          "Property deed or lease with landlord consent, IDs, and PagoPA filing fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GECA Portal / SUE Municipality of Milan (or SUAP if linked to productive activity DPR 160/2010).",
+        "verifiche_preliminari": [
+          "Record access / Legitimate State (Art. 9-bis DPR 380/2001): retrieve latest building title from Civic Archive / SUE (a cadastral plan alone does not prove urban legitimacy).",
+          "Milan Building Code & RLI: min room sizes (single bedroom >= 9 sqm, double >= 14 sqm, living >= 14 sqm), air/light ratio >= 1/8, mandatory bathroom anteroom off living/kitchen.",
+          "Check D.Lgs. 42/2004 heritage status (direct Part II listed buildings require Art. 21 Superintendency approval BEFORE CILA)."
+        ],
+        "allegati_tecnici": [
+          "Digitally signed (.p7m) PDF/A drawing set: PGT zoning, 1:100 plans (Legitimate, Overlay, Proposed), air/light tables, debris disposal notes.",
+          "CILA form + .p7m certification + special power of attorney + contractor DURC + D.Lgs. 81/08 Notice + SUE PagoPA (~€52.00)."
+        ],
+        "tempi_criticita": "Immediate effect upon filing; SUE random audit within 30–60 days. Typical Milan pitfall: filing CILA on units with unpermitted past partition changes (requires prior retroactive CILA/SCIA)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes survey, legitimate/overlay/proposed drawings, and GECA filing. Excludes Site Supervision (DL), DOCFA, and archive access."
+      }
+    },
+    "#35": {
+      "titolo": "Building SCIA – Structural Works, Facade Changes & Restoration",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Building SCIA – Segnalazione Certificata di Inizio Attività (Arts. 22 & 23 D.P.R. 380/2001 & Lombardy L.R. 12/2005).",
+        "cos_e": "Required for works beyond CILA scope: opening/closing facade windows or doors, installing/removing internal stairs, modifying load-bearing walls/slabs, splitting/merging units with structural works, or relevant change of use.",
+        "ordine_cronologico": [
+          "Survey legitimate state and obtain prerequisite clearances (condo vote for facade/common parts, Superintendency/Landscape if listed).",
+          "Draft architectural & structural designs (file seismic/reinforced concrete deposit BEFORE starting structural works).",
+          "Submit SCIA on GECA / SUE (immediate effect under Art. 22; 30-day wait under Art. 23 alternative to PdC).",
+          "Execute with Site Supervisor (DL) & Safety Coordinator, then file Completion, Static Test, DOCFA, and Habitability (SCA)."
+        ],
+        "documenti_necessari": [
+          "Full architectural project (plans, elevations, sections: existing, overlay, proposed).",
+          "Certified report + hygiene, accessibility (L. 13/89), and energy compliance (Legge 10 / D.Lgs. 192/2005 if envelope/MEP altered).",
+          "Seismic/structural deposit and condominium minutes (if affecting facade/common parts).",
+          "Contractor DURC, owner ID, revenue stamps (if applicable), and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GECA Portal / SUE Municipality of Milan (or SUAP if commercial/industrial).",
+        "verifiche_preliminari": [
+          "Ordinary SCIA (Art. 22) vs Alternative SCIA (Art. 23): heavy renovation (massing/facade changes in Zone A, volume increase, or use change increasing urban load) triggers Art. 23 with mandatory 30-day wait & Construction Contribution.",
+          "Seismic / Reinforced Concrete (Lombardy L.R. 33/2015): digital seismic filing via MUTA / GECA prior to structural works.",
+          "Legge 10 Energy Report (DGR 18546/2019): required when altering >25% envelope, replacing windows, or renovating HVAC."
+        ],
+        "allegati_tecnici": [
+          "Digitally signed (.p7m) drawings: plans, elevations, sections, construction details, accessibility plan.",
+          "Asseveration + construction contribution calc + seismic receipt + Legge 10 report + contractor docs."
+        ],
+        "tempi_criticita": "Immediate (Art. 22) or 30 days (Art. 23); 30-day SUE audit window. Typical Milan pitfall: opening new shopfronts or altering facade windows without condo resolution or landscape review."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes architectural project and certification. Excludes structural/seismic calcs, Legge 10, and Site Supervision."
+      }
+    },
+    "#36": {
+      "titolo": "Retroactive CILA / SCIA in Sanatoria (Compliance Regularization)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Late / Retroactive CILA (Art. 6-bis c. 5 D.P.R. 380/2001) or Retroactive SCIA / Accertamento di Conformità (Arts. 36-bis & 37 D.P.R. 380/2001).",
+        "cos_e": "Essential to regularize past unpermitted interior or exterior works (moved partitions, added bathroom, altered window) that otherwise block property sales and mortgage approvals.",
+        "ordine_cronologico": [
+          "Full survey of actual premises vs latest building record filed with the Municipality.",
+          "Verify conformity under current/double-conformity rules (including D.L. 69/2024 'Salva Casa') and Milan Building Code / RLI.",
+          "Submit retroactive filing via GECA / SUE and pay statutory administrative penalty.",
+          "Align cadastral floor plan (DOCFA) to newly regularized state."
+        ],
+        "documenti_necessari": [
+          "Detailed comparative drawings (Original Legitimate State, Surveyed As-Built highlighting discrepancies, Overlay).",
+          "Certified technical report stating work date and proving hygiene & urban-planning compliance.",
+          "Color photographs of all regularized rooms.",
+          "Property deed, ID, filing fees, and penalty payment receipt."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GECA Portal / SUE Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Correct legal bracket: Construction Tolerances Art. 34-bis (2%–5%, penalty-free); Late CILA (€1,000 fixed fine, €333.33 if works in progress); Retroactive SCIA Arts. 36-bis / 37 (municipal penalty based on value increase, min €516 / €1,032).",
+          "Strict hygiene rules: rooms failing Milan RLI minimums (WC opening directly onto kitchen/living without anteroom, bedroom <9 sqm, RAI <1/8) CANNOT be regularized without corrective works."
+        ],
+        "allegati_tecnici": [
+          "1:100 dimensioned drawings (Legitimate, As-Built, Overlay) + dated photo dossier.",
+          "Certified report with violation date & hygiene/structural suitability + PagoPA penalty & SUE fee receipts."
+        ],
+        "tempi_criticita": "Immediate for Late CILA; 30–45 days for Retroactive SCIA. Typical Milan pitfall: unpermitted interior mezzanines with ceiling heights below Milan Building Code minimums (often un-regularizable without demolition)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes post-work survey and legitimate-state reconstruction. Excludes municipal fine (€ 1,000 for CILA)."
+      }
+    },
+    "#37": {
+      "titolo": "Certified Habitability Notification (SCA – Agibilità)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "SCA – Segnalazione Certificata di Agibilità (Art. 24 D.P.R. 380/2001).",
+        "cos_e": "Technical filing certifying safety, hygiene, healthiness, energy performance, and MEP compliance of a building or unit (home, shop, office) upon completion of new construction, heavy renovation, subdivision, or change of use.",
+        "ordine_cronologico": [
+          "Complete construction and file Notice of Completion with SUE.",
+          "Collect all MEP Declarations of Conformity (electrical, plumbing, gas, HVAC/fire) and Static Test Certificate (if structural).",
+          "Complete cadastral registration (DOCFA) and Energy Performance Certificate (APE).",
+          "Submit SCA via GECA / SUE within 15 days of works completion."
+        ],
+        "documenti_necessari": [
+          "Site Supervisor (or qualified technician) Habitability Certification.",
+          "Declarations of Conformity (Di.Co. under D.M. 37/2008) for all new/modified systems + installer Visura.",
+          "Filed Static Test Certificate (Collaudo Statico) or no-structural-works declaration.",
+          "Cadastral DOCFA filing receipt + Energy Certificate (APE).",
+          "Fire Brigade SCIA / CPI reference (if applicable) and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GECA Portal / SUE Municipality of Milan (or SUAP for productive units).",
+        "verifiche_preliminari": [
+          "Verify 100% match across: latest SUE building drawing, cadastral DOCFA plan, and physical reality (even minor layout mismatch invalidates SCA).",
+          "Check formal completeness of all DM 37/08 Di.Co. certs (or Di.Ri. for pre-2008 systems).",
+          "Verify public sewer connection (MM Spa) and passive acoustic requirements (DPCM 5/12/1997) for full renovations."
+        ],
+        "allegati_tecnici": [
+          "SCA form + .p7m technician certification + Static Test / suitability + MEP Di.Co. certs + DOCFA receipt & cadastral plan + Lombardy CEER APE + VV.F. SCIA if required."
+        ],
+        "tempi_criticita": "Immediate effect upon filing (late filing >15 days after completion carries €77–€464 fine). Typical Milan pitfall: filing partial SCA for a single unit inside historic condos lacking overall building habitability/static test."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes Di.Co. collection/audit, plan-to-cadastre consistency check, and GECA digital deposit."
+      }
+    },
+    "#38": {
+      "titolo": "Landscape Authorization (Ordinary or Simplified)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for Ordinary (Art. 146 D.Lgs. 42/2004) or Simplified (D.P.R. 31/2017) Landscape Authorization.",
+        "cos_e": "Mandatory prior permit to alter the exterior appearance of any building or site within a Milan landscape-protected zone (Navigli, Parco Sempione, Castello Sforzesco, Lambro/Martesana banks, protected tree avenues). Must be issued BEFORE starting building works.",
+        "ordine_cronologico": [
+          "Check Milan PGT maps for landscape protection and determine track (Simplified Annex B DPR 31/2017 vs Ordinary).",
+          "Draft Landscape Report with realistic visual simulations/photomontages.",
+          "Submit via SUE / Milan Landscape Commission, which forwards to Superintendency for binding opinion.",
+          "Obtain Landscape Authorization, then activate building title (CILA/SCIA/PdC)."
+        ],
+        "documenti_necessari": [
+          "Landscape Report (Simplified or Ordinary per DPCM 12/12/2005) signed by licensed technician.",
+          "Existing, proposed, and comparative architectural drawings (plans, elevations, sections, materials/colors).",
+          "Wide & detail photos of existing site + photomontages / renderings in context.",
+          "Property deed, ID, two €16.00 stamps (application + issuance), and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GECA Portal / SUE Municipality of Milan – Landscape Protection.",
+        "verifiche_preliminari": [
+          "Distinguish Landscape Constraint (Part III D.Lgs. 42/2004: City of Milan + ABAP Superintendency opinion) vs Direct Monumental Constraint (Part II listed building: exclusive Superintendency Art. 21 permit).",
+          "Check Annex A DPR 31/2017 (exempt works) vs Annex B (Simplified: facade color changes, visible AC units, awnings, signs, windows)."
+        ],
+        "allegati_tecnici": [
+          "Simplified Landscape Sheet (Annex D DPR 31/17) or Ordinary Report (.p7m) + 1:100/1:50 drawings with Milan color palette codes + hi-res photo dossier & photomontage."
+        ],
+        "tempi_criticita": "60 days Simplified; 105 days Ordinary. Typical Milan pitfall: installing AC condensers or flues on visible facades/courtyards in Navigli/Historic Center without Landscape Permit (criminal offense under Art. 181 D.Lgs. 42/2004)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Lower tier for Simplified (D.P.R. 31/17); upper tier for Ordinary (Art. 146) with full report and rendering."
+      }
+    },
+    "#39": {
+      "titolo": "Building Permit (Permesso di Costruire) or Relevant Change of Use",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for Building Permit (Art. 10 D.P.R. 380/2001) and/or Urbanistically Relevant Change of Functional Use (Art. 23-ter D.P.R. 380/2001 & L.R. 12/2005).",
+        "cos_e": "Major building authorization required for new construction, volumetric expansions, rooftop additions, attic conversions beyond SCIA limits, or functional use changes affecting urban load/standards (e.g., warehouse/lab to residential or retail).",
+        "ordine_cronologico": [
+          "Urban-planning feasibility under Milan PGT (building indexes, heights, setbacks, parking/service standards, monetizations).",
+          "Submit Building Permit application to Milan SUE via lead architect/engineer.",
+          "Municipal technical review, internal/external opinions, and calculation of Construction Contribution (urbanization + building cost).",
+          "Pay fees, collect Building Permit, and file Start of Works within 1 year."
+        ],
+        "documenti_necessari": [
+          "Complete architectural project with PGT urban framing, SL/volume calculations, permeable surface, plans, elevations, sections, and drainage.",
+          "Certified report covering urban, hygiene, accessibility, acoustic, and energy rules.",
+          "Cadastral records and ownership deed proving legal standing.",
+          "Revenue stamps, PagoPA fees, and subsequent urbanization/standard monetization fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GECA Portal / SUE Municipality of Milan – Building Permit.",
+        "verifiche_preliminari": [
+          "Milan PGT check: urban fabric (TUC, ADR, NAF), floor-area indexes, min permeable area, Tognoli parking (1 sqm/10 mc) or monetization, Art. 23-ter use change.",
+          "Landscape Impact Examination (Part IV PGT PdP Rules) and Hydraulic Invariance (Lombardy R.R. 7/2017)."
+        ],
+        "allegati_tecnici": [
+          "Complete .p7m design bundle: 1:100/1:200 urban & architectural drawings, certified report, bill of quantities, standards/parking sheet, hydraulic invariance study."
+        ],
+        "tempi_criticita": "60 days review + 30 days issuance (paused for integrations or Services Conference). Typical Milan pitfall: converting C/2 storage or C/3 ground/basement units to residential without meeting habitation, ventilated crawlspace, and radon-gas rules."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Scaled to PGT urban complexity, parking/standard calculations, hydraulic invariance, and bills of quantities."
+      }
+    },
+    "#40": {
+      "titolo": "Public Space Excavation & Utility Trenching Concession (GeoWorks)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for Public Roadway/Sidewalk Excavation Concession (Milan Excavation Regulation – GeoWorks Platform).",
+        "cos_e": "Mandatory permit BEFORE cutting asphalt, porphyry cobbles, or stone sidewalks in Milan to connect sewer, water, gas, power, fiber, district heating, or repair private underground pipes.",
+        "ordine_cronologico": [
+          "Obtain utility provider technical plan/quote (MM Spa water/sewer, Unareti power/gas, telecom) or private trench design.",
+          "Check GeoWorks for recent-paving moratoriums (streets repaved within 3–5 years restrict cuts except emergencies).",
+          "Submit GeoWorks application, post restoration surety bond / cash deposit, and pay CUP.",
+          "Request Traffic Ordinance (if lane/parking closure needed), excavate, pass final resurfacing inspection, and release bond."
+        ],
+        "documenti_necessari": [
+          "1:200/1:500 dimensioned trench plan (length, width, depth in meters) showing existing underground utilities.",
+          "Typical trench cross-section and resurfacing layers compliant with Milan Technical Specs.",
+          "Detailed works schedule and road-work signage layout.",
+          "Bank/insurance surety bond or cash deposit guaranteeing restoration, contractor data, stamps, and fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GeoWorks Platform – Municipality of Milan (Infrastructure & Public Space – Subsurface Office).",
+        "verifiche_preliminari": [
+          "GeoWorks Paving Moratorium check: 3 years for asphalt, 5 years for stone/porphyry slabs (except emergencies or no-dig boring).",
+          "Strategic utility clearances (Metro MM, ATM tram tracks, municipal trees within 3 m): advance clearance from MM Spa, ATM Spa, or Parks Office.",
+          "Two-step restoration rule: temporary fill + final milling and hot-asphalt overlay across regulatory width."
+        ],
+        "allegati_tecnici": [
+          "Georeferenced CAD/PDF (.p7m) drawings: trench alignment, cross-sections, and DM 10/07/2002 road signage.",
+          "Surface-area breakdown (asphalt, sidewalk, porphyry, granite) for bond calculation + surety bond + PagoPA receipt."
+        ],
+        "tempi_criticita": "30 days standard issuance. Typical Milan pitfall: trenching on historic porphyry/stone streets (high bonds) or failing to log restoration completion on GeoWorks, preventing bond release."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes paving moratorium check, trench layout/sections, and surety bond calculation."
+      }
+    },
+    "#41": {
+      "titolo": "Emergency Utility Repair Excavation Notice (GeoWorks Pronto Intervento)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Emergency Public Space Excavation Notice for sudden utility failures (Milan Excavation Regulation).",
+        "cos_e": "Fast-track emergency procedure usable strictly for sudden, hazardous underground failures (water main burst, gas leak, collapsed private sewer, power outage) that cannot wait the 30-day ordinary review.",
+        "ordine_cronologico": [
+          "Secure area immediately (barriers, warning lights) and notify Local Police Operations Center & Subsurface Office.",
+          "File Emergency Notice on GeoWorks simultaneously with excavation start (or within first 24 working hours if night/holiday).",
+          "Complete full documentary regularization within 5–10 days (layout plan, burst-pipe photos, restoration surety bond)."
+        ],
+        "documenti_necessari": [
+          "Technical emergency declaration confirming sudden, unplannable failure.",
+          "Open-trench photographs clearly showing damaged/leaking pipe.",
+          "Dimensioned plan of completed excavation and contractor details.",
+          "Restoration surety deposit and CUP/filing fee payment."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "GeoWorks Platform – Municipality of Milan (Emergency Intervention Section).",
+        "verifiche_preliminari": [
+          "Legitimate use rule: heavy fines apply if Emergency track is abused for planned connections to bypass the 30-day wait. Must photograph broken pipe BEFORE backfilling.",
+          "Immediate Local Police alert if emergency pit affects traffic lanes or ATM transit."
+        ],
+        "allegati_tecnici": [
+          "Geolocated, timestamped before/after pipe-repair photo dossier + 1:200 dimensioned trench plan + surety deposit."
+        ],
+        "tempi_criticita": "Immediate start for hazard control; full regularization within 5 working days. Typical Milan pitfall: leaving temporary backfill past deadlines without final milling and hot-mix resurfacing."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes urgent activation + complete technical regularization on GeoWorks within 5 working days."
+      }
+    },
+    "#42": {
+      "titolo": "Public Sewer Connection & Stormwater Discharge (MM Spa / GeoWorks)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Public Sewer Connection Application & Hydraulic Compatibility Verification (Integrated Water Service – MM Spa & Municipality of Milan).",
+        "cos_e": "Technical procedure to connect building wastewater (new builds, plumbing renovations, unit splits, or separated drains) to the public sewer managed by MM Spa, including stormwater retention (Hydraulic Invariance).",
+        "ordine_cronologico": [
+          "Survey municipal sewer invert elevations along the street (request delivery points/depths from MM Spa).",
+          "Design separated internal drainage (foul wastewater vs rainwater), Firenze-type trap, boundary inspection pit, and backflow valve.",
+          "Submit technical application to MM Spa and concurrent GeoWorks excavation application for street lateral.",
+          "Execute connection, pass camera inspection, and receive connection certificate."
+        ],
+        "documenti_necessari": [
+          "General sewer layout (1:100 plans & longitudinal elevation profiles with slopes, pipe diameters, pits, and trap).",
+          "Hydraulic technical report (including Lombardy R.R. 7/2017 Hydraulic Invariance study for new builds/major works).",
+          "Cadastral map extract, building permit reference (CILA/SCIA/PdC), and owner/condo ID."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "MM Spa Portal – Integrated Water Service (Sewer Connections) + GeoWorks for street trenching.",
+        "verifiche_preliminari": [
+          "ATO Milan Water Regulation: separate internal foul/stormwater lines up to boundary pit, backflow valve, and accessible sampling pit.",
+          "Hydraulic Invariance (Lombardy R.R. 7/2017): Milan is Area A (high hydraulic criticality) -> mandatory stormwater detention tanks (max discharge 10 l/s per impermeable hectare)."
+        ],
+        "allegati_tecnici": [
+          "1:100 sewer layout & 1:50 elevation profiles (.p7m) + certified hydraulic invariance report + GeoWorks street-lateral application."
+        ],
+        "tempi_criticita": "30–45 days for MM Spa technical opinion & quote + GeoWorks timeline. Typical Milan pitfall: discharging groundwater dewatering or water-source heat-pump effluent into public sewers without ATO/MM derogation."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes separated sewer layout, elevation profiles, and Hydraulic Invariance report (R.R. 7/2017)."
+      }
+    },
+    "#43": {
+      "titolo": "Road Restoration Inspection & Surety Bond Release (GeoWorks)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Notice of Final Road Restoration Completion, Technical Inspection Request & Surety/Deposit Release Application (GeoWorks).",
+        "cos_e": "Essential closing step after finishing a street excavation in Milan: proves to the City that asphalt or sidewalk paving has been properly restored, unlocking refund of your cash deposit or cancellation of your bank/insurance surety bond.",
+        "ordine_cronologico": [
+          "Complete final hot-mix resurfacing and road markings after trench settlement period.",
+          "Upload Final Restoration Notice on GeoWorks with post-work photos.",
+          "Municipal technician inspection (typically after statutory warranty window).",
+          "Obtain release clearance and refund/cancellation of bond."
+        ],
+        "documenti_necessari": [
+          "GeoWorks file number and original excavation concession.",
+          "Color post-restoration photos (surface & repainted road markings).",
+          "Certificate of Proper Restoration Execution signed by Site Supervisor / contractor.",
+          "Cash deposit receipt or surety bond copy + IBAN for refund."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "GeoWorks Platform – Municipality of Milan (Works Closure / Bond Release).",
+        "verifiche_preliminari": [
+          "Verify compliance with Milan Excavation milling/resurfacing widths (half carriageway or full sidewalk width if <1.00 m remains), hot-bitumen joint sealing, and repainted markings.",
+          "Check zero settlement or depressions around manholes."
+        ],
+        "allegati_tecnici": [
+          "Geolocated post-restoration photo dossier + digitally signed restoration completion cert + bond release petition."
+        ],
+        "tempi_criticita": "30–90 days from final restoration notice. Typical Milan pitfall: forgetting to upload final restoration completion on GeoWorks, resulting in years of unnecessary surety bond premiums."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes post-restoration site visit, photo dossier, regular execution certificate, and bond release request."
+      }
+    },
+    "#44": {
+      "titolo": "Driveway Crossing Concession (New Opening, Regularization, or Transfer)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Concession Application for new opening, regularization (flush driveway), transfer, or cessation of a Driveway Crossing (Art. 22 Highway Code & Milan CUP Rules).",
+        "cos_e": "Authorization required to create vehicle access from a public road into a private garage, courtyard, or loading bay, or to enforce 24/7 no-parking in front of an existing access. Required to display the official numbered municipal 'Passo Carrabile' sign.",
+        "ordine_cronologico": [
+          "Verify technical minimums (at least 12 m distance from street intersections and clear sightlines).",
+          "If lowering sidewalk curb or altering walls: concurrently file CILA/SCIA and GeoWorks trenching permit.",
+          "Submit online application to Milan Mobility / Driveway Crossings Office.",
+          "Receive concession, pay annual CUP tax, and display official numbered sign."
+        ],
+        "documenti_necessari": [
+          "1:100/1:200 dimensioned access plan showing gate width (m), sidewalk, and distance to nearest intersection.",
+          "Color photos of access and left/right street view.",
+          "Building record proving internal area is legally designated for vehicle parking/garage.",
+          "Condominium resolution (if applicable) or deed, ID, stamps, and filing fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Milan Online Services Portal – Mobility / Driveway Crossings (or SUAP for businesses/garages).",
+        "verifiche_preliminari": [
+          "Highway Code Art. 46: min 12.00 m from road intersections; automated remote gate opener if gate is flush with street (unless >=5 m private setback apron exists); legal garage/parking use inside.",
+          "Street obstacles: verify clearance from trees, streetlights, ATM stops, crosswalks, or protected bike lanes."
+        ],
+        "allegati_tecnici": [
+          "Technician-signed (.p7m) pack: 1:1000 locator, 1:100 gate/courtyard plan, sidewalk section, turning radius & >=12 m intersection check + photo dossier + deed/minutes + €16.00 stamps."
+        ],
+        "tempi_criticita": "30–60 days standard (90 days if moving parking bays/racks). Typical Milan pitfall: hanging hardware-store 'No Parking' signs lacking a municipal concession number (Art. 38/45 CdS fine)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes 12 m intersection distance & turning-radius drawing. (€ 220–350 for simple name transfer)."
+      }
+    },
+    "#45": {
+      "titolo": "Transit / Operational Parking Permits for Area C, Area B & ZTL/Pedestrian Zones",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for temporary/permanent vehicle transit and operational stop derogation in Area C, Area B, ZTL, and Pedestrian Zones (APU).",
+        "cos_e": "Authorizes construction trucks, maintenance vans, moving vans, or restricted Euro-class vehicles to enter Milan's electronic toll/emission zones (Area C, Area B) or pedestrian streets (ZTL/APU) for work purposes without receiving automatic camera fines.",
+        "ordine_cronologico": [
+          "Check vehicle Euro emission class and target zone restrictions (Area B, Area C, ZTL, APU).",
+          "Identify applicable exemption (emergency utility maintenance vans, construction vehicles linked to valid permit, authorized moves).",
+          "Register license plates and submit derogation on Area B / Area C / Local Police portal BEFORE passing cameras."
+        ],
+        "documenti_necessari": [
+          "Vehicle registration certificate (Carta di Circolazione) for each plate.",
+          "Supporting work justification (CILA/SCIA copy, OSP site/moving permit, service contract, or delivery note).",
+          "Company Visura Camerale and legal representative ID."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Area B / Area C / ZTL Portal (AMAT Milan) & Local Police Portal for Pedestrian Zones (APU).",
+        "verifiche_preliminari": [
+          "Distinguish Area C (freight ban 08:00–10:00 weekdays unless exempt + ticket), Area B (Euro rules + blind-spot sensors for heavy M2/M3, N2/N3 vehicles), and APU Pedestrian Zones (24/7 ban -> requires plate-specific Local Police permit).",
+          "Check remaining annual exemption days before activating extraordinary permits."
+        ],
+        "allegati_tecnici": [
+          "PDF vehicle registration front/back + OSP / CILA / SCIA or work-order reference + revenue stamp (for multi-day APU permits)."
+        ],
+        "tempi_criticita": "Immediate online activation for Area B/C; 5–10 working days for Local Police ZTL/APU permits. Typical Milan pitfall: assuming an OSP site permit auto-whitelists plates under APU cameras (separate plate registration is always required)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Handles construction/maintenance derogations and nominal Local Police petitions for Pedestrian Zones."
+      }
+    },
+    "#46": {
+      "titolo": "Oversized / Heavy Transport & Urban Mobile Crane Authorization",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Circulation Permit Application for Exceptional Vehicles, Heavy Loads & Mobile Cranes (Art. 10 Highway Code).",
+        "cos_e": "Mandatory permit to drive vehicles exceeding Highway Code size or weight limits on Milan streets (length >16.50 m, width >2.55 m, height >4.00 m, gross weight >44 t), such as heavy mobile cranes or modular/industrial flatbeds.",
+        "ordine_cronologico": [
+          "Map exact urban route from highway tollgate/city limit to site, checking low bridges, weight-limited decks, and tight turns.",
+          "Submit online request to Milan Mobility / Heavy Transport Desk (or Lombardy TE Online) 15–30 days ahead.",
+          "Receive permit with conditions (night transit, technical escort, or Local Police escort)."
+        ],
+        "documenti_necessari": [
+          "Dimensioned load diagram of truck/convoy (L x W x H, overhangs, axle spacing & per-axle weight).",
+          "Truck & trailer registration certificates + technical annex.",
+          "Outbound/return urban route map & engineering check of bridges/underpasses.",
+          "Oversized-load insurance endorsement, stamps, filing fees, and road-wear indemnity."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "TE Online Portal Lombardy / Heavy Transport Desk Municipality of Milan.",
+        "verifiche_preliminari": [
+          "ATM overhead wire clearance (trams/trolleybuses at 4.80–5.50 m): heights >4.30–4.50 m require advance ATM Spa clearance (and wire-lifting crew if needed).",
+          "Check slab load ratings over Metro stations/underground garages and coordinate with OSP (#19) at staging location."
+        ],
+        "allegati_tecnici": [
+          "Load/dimension diagram + street-by-street route + registration copies + RCA heavy-transport insurance + road-wear fee receipt."
+        ],
+        "tempi_criticita": "15–30 working days. Typical Milan pitfall: convoy stopped at city entry due to missing advance ATM overhead-wire clearance."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes urban route check, structure load review, and ATM overhead-line clearance coordination."
+      }
+    },
+    "#47": {
+      "titolo": "Temporary Traffic Ordinance Petition (Road Closure / No-Parking)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for Temporary Traffic Ordinance for roadworks, building sites, tree pruning, moves, or events (Arts. 6 & 7 Highway Code).",
+        "cos_e": "Administrative decree temporarily altering Milan street traffic (full road closure, alternating one-way, lane narrowing, or tow-away no-parking) to safely carry out works or events.",
+        "ordine_cronologico": [
+          "Secure prerequisite permit (OSP, GeoWorks excavation, or SUEV event permit).",
+          "Draft temporary traffic signage plan and detour routes for cars, pedestrians, and transit.",
+          "Submit application to Milan Mobility / Traffic Regulations Office at least 15–20 days prior.",
+          "Receive Ordinance, install physical signage 48h prior (for no-parking), and file installation confirmation with Local Police."
+        ],
+        "documenti_necessari": [
+          "Dimensioned street plan showing DM 10/07/2002 temporary signs and detour routes.",
+          "Reference to underlying OSP, GeoWorks, or event permit.",
+          "Exact schedule of work phases (dates and hours).",
+          "Signage contractor details, ID, and revenue stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Mobility Area – Traffic Regulations Office / OSP-GeoWorks Portal Municipality of Milan.",
+        "verifiche_preliminari": [
+          "ATM bus/tram rerouting: closures affecting transit streets require advance technical alignment with ATM Spa & AMAT (20–30 days ahead).",
+          "Maintain emergency vehicle lane (>= 3.00–3.50 m or flaggers) and send 48h signage-placement notice to Local Police for tow-away authority."
+        ],
+        "allegati_tecnici": [
+          "Technician-signed 1:200/1:500 DM 10/07/2002 signage layout + copy of prerequisite title (OSP / GeoWorks / SUEV)."
+        ],
+        "tempi_criticita": "15–20 days (30 days if ATM transit lines affected). Typical Milan pitfall: failing to submit the 48h signage installation confirmation to Local Police, preventing towing of parked cars."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes DM 10/07/2002 temporary signage plan and ATM transit detour coordination."
+      }
+    },
+    "#48": {
+      "titolo": "Acoustic Impact Assessment (VPIA) or DPR 227/2011 Declaration",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Acoustic Impact Documentation (Predictive Acoustic Impact Study per L. 447/1995 & L.R. 13/2001) or Self-Declaration (D.P.R. 227/2011).",
+        "cos_e": "Mandatory environmental filing when opening/modifying businesses, bars, restaurants, gyms, or installing noisy MEP equipment (outdoor AC condensers, kitchen exhaust fans, chillers) in Milan, proving compliance with municipal Acoustic Zoning limits.",
+        "ordine_cronologico": [
+          "Determine if eligible for simplified Self-Declaration (zero music, zero noisy outdoor equipment) or full acoustic study.",
+          "If music or outdoor units exist: site survey by an ENTECA-registered Qualified Acoustic Technician (TCAA) with background readings & receiver calculations.",
+          "Design mitigation measures if needed (acoustic barriers, flue silencers, audio limiters).",
+          "Attach report or declaration to SUAP or SUE filing."
+        ],
+        "documenti_necessari": [
+          "Predictive Acoustic Impact Report signed by ENTECA-listed TCAA (or DPR 227/2011 declaration if exempt).",
+          "Site plan locating noise sources (machinery, speakers, flues) and nearest sensitive receivers (homes, schools, hospitals).",
+          "Equipment acoustic datasheets (Lw / Lp levels in dBA)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) / GECA (SUE Milan) / Environment Portal Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Distinguish DPR 227/2011 Art. 4 Self-Declaration (strictly no music & no noisy external units) vs mandatory TCAA Report.",
+          "Key Milan hurdle – Differential Limit (DPCM 14/11/1997) measured inside adjacent apartments with open windows: +5 dB(A) daytime (06:00–22:00) and +3 dB(A) night (22:00–06:00)."
+        ],
+        "allegati_tecnici": [
+          "TCAA report (.p7m) with Milan Acoustic Zoning, pre-work baseline readings + sound-meter calibration cert, receiver simulation, and differential limit check."
+        ],
+        "tempi_criticita": "Immediate effect with SCIA (ARPA Lombardia enforces upon neighbor complaints). Typical Milan pitfall: AC/fridge condensers placed in inner lightwells/courtyards violating the +3 dB night limit, triggering shut-down orders."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Signed by Qualified Acoustic Technician (TCAA) with sound measurements (€ 150–250 if exempt self-declaration only)."
+      }
+    },
+    "#49": {
+      "titolo": "Authorization in Derogation of Acoustic Limits (Construction Sites / Events)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Application for Temporary Noise Limit Derogation – Construction/Road Sites or Temporary Events/Shows (Art. 6 L. 447/1995 & Milan Acoustic Rules).",
+        "cos_e": "Special temporary permit allowing controlled exceedance of normal zone noise caps during noisy demolition/construction (jackhammers, excavators, concrete saws) or outdoor concerts and events in Milan.",
+        "ordine_cronologico": [
+          "Estimate expected noise levels and duration of noisy works/performances.",
+          "For construction sites: check if works fit simplified daytime derogation windows (08:00–13:00 and 14:00–19:00 weekdays) or require ordinary derogation (night/holiday/high noise).",
+          "File online application with Milan Environment / SUAP / SUEV before noisy activity starts (15–30 days prior for ordinary derogations)."
+        ],
+        "documenti_necessari": [
+          "TCAA technical report detailing machinery/PA audio, estimated levels at nearest receivers, duration, and mitigation.",
+          "Detailed schedule of days and exact exceedance hours.",
+          "Building permit reference (CILA/SCIA/PdC/GeoWorks) or SUEV event application.",
+          "ID, revenue stamps, and PagoPA fees."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Environment Portal / Impresainungiorno (SUAP / SUEV) Municipality of Milan.",
+        "verifiche_preliminari": [
+          "Milan Acoustic Regulation: standard site hours 08:00–13:00 & 14:00–19:00; night works or proximity to hospitals/RSA/schools require ordinary derogation with ARPA Lombardia review.",
+          "Temporary Event Derogations: annual cap on derogated days per venue and music curfew at 23:00 / 24:00."
+        ],
+        "allegati_tecnici": [
+          "TCAA technical report (.p7m) with 1:500 source/receiver plan, facade dB calculations, work schedule, two stamps, and PagoPA receipt."
+        ],
+        "tempi_criticita": "15 days simplified; 30 days ordinary (ARPA opinion). Typical Milan pitfall: interior condo demolitions carried out without derogation or during the protected 13:00–14:00 lunch break."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes TCAA predictive report, time-slot schedule, and ARPA opinion workflow."
+      }
+    },
+    "#50": {
+      "titolo": "Single Environmental Authorization (AUA – Industrial Wastewater & Air Emissions)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Single Environmental Authorization Application (AUA – D.P.R. 59/2013) via Milan SUAP & Metropolitan City of Milan.",
+        "cos_e": "Unified 15-year environmental permit consolidating up to 7 environmental clearances for SMEs: industrial/stormwater discharges, atmospheric emissions (spray booths, industrial hoods, welding, printing), acoustic impact, and simplified waste recovery.",
+        "ordine_cronologico": [
+          "Environmental audit of production process (wastewater types, emission stacks, noise sources).",
+          "Draft sectoral technical modules (hydraulic/treatment report, emission balance, TCAA acoustic study).",
+          "Submit AUA via Milan SUAP, routed to Competent Authority (Metropolitan City of Milan) and technical bodies (MM/ATO, ARPA).",
+          "Receive AUA decree from Metropolitan City incorporated into SUAP single title."
+        ],
+        "documenti_necessari": [
+          "General production cycle and raw materials technical report.",
+          "Sectoral AUA technical sheets (Wastewater, Air Emissions, Acoustics) signed by licensed engineers.",
+          "Facility site plans showing sewer lines, emission stacks, and noise sources.",
+          "Lease/deed, Visura Camerale, ID, stamp, and fees (SUAP + Metropolitan City / ATO)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "Impresainungiorno (SUAP Milan) – AUA Single Procedure (DPR 59/2013) led by Metropolitan City of Milan.",
+        "verifiche_preliminari": [
+          "Wastewater (D.Lgs. 152/2006 Part III): domestic-equivalent discharges (bars/restaurants/shops under R.R. 6/2019) are AUA-exempt; AUA is mandatory for car washes, industrial laundries, parts-washing workshops, and first-flush yard runoff (R.R. 4/2006).",
+          "Air Emissions (D.Lgs. 152/2006 Part V): check Art. 272 c. 2 general authorizations (AVG Lombardy) vs Art. 269 ordinary procedure."
+        ],
+        "allegati_tecnici": [
+          "National AUA form + .p7m sectoral certified reports + 1:100/1:200 drainage & stack plans + PagoPA receipts (Metropolitan City, ATO/MM, SUAP)."
+        ],
+        "tempi_criticita": "90–120 days (150 days with Services Conference). Typical Milan pitfall: opening body shops, woodshops, coffee roasters, or car washes prior to AUA issuance (environmental criminal liability under D.Lgs. 152/2006)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Multidisciplinary 15-year environmental permit across Metropolitan City / ATO / ARPA."
+      }
+    },
+    "#51": {
+      "titolo": "Excavated Earth & Rock Management Plan / Site Remediation (DPR 120/2017)",
+      "complessita": "Complessa",
+      "livello_1": {
+        "nomenclatura_ufficiale": "By-Product Earth & Rock Utilization Declaration (D.P.R. 120/2017) or Contaminated Site Remediation Procedure (Art. 242 D.Lgs. 152/2006 – Milan Remediation Office).",
+        "cos_e": "Mandatory environmental procedure for Milan construction sites involving earthworks/excavations (basements, garages, foundations, tank removals) or brownfield redevelopments, proving excavated soil is uncontaminated and reusable as a by-product rather than costly hazardous waste.",
+        "ordine_cronologico": [
+          "Preliminary environmental soil sampling (boreholes and accredited lab chemical testing) before digging.",
+          "If parameters meet CSC thresholds (Table 1 Annex 5 Part IV D.Lgs. 152/2006): file By-Product Declaration with ARPA Lombardia & Milan at least 15 days before digging.",
+          "If CSC thresholds are exceeded (contaminated soil): mandatory 24h emergency notice (Art. 242/245) to Milan Remediation Office, Metropolitan City, ARPA, and ATS."
+        ],
+        "documenti_necessari": [
+          "Environmental soil characterization report with borehole map and chemist-signed lab certificates.",
+          "Notarized By-Product Declaration (Annex 6 DPR 120/2017) stating volume (mc), origin site, and destination site.",
+          "Building permit reference (PdC / SCIA) and applicant/contractor ID."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Pro Plan € 59/month",
+        "portale_riferimento": "ARPA Lombardia Portal (Earth & Rock App) + Milan Remediation Office / SUE (Title V D.Lgs. 152/2006).",
+        "verifiche_preliminari": [
+          "Site environmental history (Milan PGT Constraints & Environmental Susceptibility): beware historic fill soils (PAHs, hydrocarbons, heavy metals) and decommissioned heating-oil tanks.",
+          "Small Sites (<= 6,000 mc: Art. 21 DPR 120/2017, declaration 15 days ahead) vs Large Sites (> 6,000 mc in EIA/IPPC: Utilization Plan 90 days ahead)."
+        ],
+        "allegati_tecnici": [
+          "DPR 120/2017 Declaration + lab test report + origin & destination site plans (.p7m) + transport DDT & end-of-use DAU."
+        ],
+        "tempi_criticita": "15 days prior to excavation (<=6,000 mc). Typical Milan pitfall: digging before filing the declaration, forcing all soil to be classified and hauled as waste under FIR manifests."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes ARPA/Municipal declaration (excludes laboratory chemical analyses and drilling/boreholes)."
+      }
+    },
+    "#52": {
+      "titolo": "Chamber of Commerce / Artisan Register Filing (ComUnica / DIRE)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Unified Business Notification (ComUnica – D.L. 7/2007) at Milan Monza Brianza Lodi Chamber of Commerce (Business Register / REA / Artisan Register).",
+        "cos_e": "Mandatory electronic filing reporting actual business start at HQ or a new store/office/lab (opening a Local Unit / Unità Locale), ATECO activity changes, relocation, or closure so the business shows as 'Active' on the Visura Camerale.",
+        "ordine_cronologico": [
+          "Obtain/file municipal title first (SUAP SCIA or authorization) if activity is regulated (retail, F&B, crafts, MEP trades).",
+          "Prepare digital filing via DIRE (national Chamber of Commerce portal) within 30 days of actual start (late REA filing incurs fines).",
+          "Submit digitally signed dossier with concurrent Revenue Agency (VAT), INPS, and INAIL updates as needed."
+        ],
+        "documenti_necessari": [
+          "SUAP SCIA/authorization protocol number and date (for municipal-regulated activities).",
+          "Updated Visura Camerale and exact ATECO business code.",
+          "Premises availability deed (registered lease or ownership) for opening Local Units.",
+          "Owner/director digital signature (or special power of attorney) and Telemaco balance for Chamber fees/stamps."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "DIRE Platform – Chamber of Commerce Milan Monza Brianza Lodi (integrated with SUAP / ComUnica).",
+        "verifiche_preliminari": [
+          "Verify alignment between Company Corporate Purpose (Oggetto Sociale), ATECO Code, and REA activity description (mismatch requires notarial bylaw amendment).",
+          "Regulated Trades (MEP Installers DM 37/08, Auto Mechanics L. 122/92, Cleaning Firms L. 82/94, Brokers): file regulated SCIA directly inside DIRE with Technical Manager qualifications."
+        ],
+        "allegati_tecnici": [
+          "Fedra/DIRE summary (.p7m) + regulated SCIA if applicable + Technical Manager credentials + SUAP filing receipt + Chamber fees (€18/30) & stamp (€17.50/59/65)."
+        ],
+        "tempi_criticita": "Processed by Milan Chamber of Commerce in 3–7 working days. Typical Milan pitfall: filing SUAP SCIA while forgetting the 30-day REA notice (automatic administrative fine from day 31)."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Upper bracket applies to Local Unit openings requiring regulated-trade SCIA (MEP installers / auto repair)."
+      }
+    },
+    "#53": {
+      "titolo": "TARI Waste Tax Declaration (Activation, Floor-Area Change, Closure)",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "TARI Municipal Waste Tax Declaration for Non-Domestic (shops, offices, restaurants, labs, warehouses) or Domestic (homes) users – Milan Tax Area.",
+        "cos_e": "Mandatory tax filing submitted directly to the Municipality of Milan Finance / Tax Office whenever you occupy, vacate, or change the surface area of a Milan property. Important: opening/closing VAT or SUAP does NOT automatically start or stop TARI.",
+        "ordine_cronologico": [
+          "Sign lease/purchase deed (for activation) or return keys / close business (for cessation).",
+          "Calculate net walkable floor area (excluding perimeter and partition walls) split by functional use (e.g., dining vs kitchen vs warehouse).",
+          "Submit TARI declaration via Citizen File / Milan Tax Portal within 90 days of occupation start, change, or release."
+        ],
+        "documenti_necessari": [
+          "Registered lease, purchase deed, or signed key-return handover protocol (for closures).",
+          "Dimensioned/cadastral floor plan calculating net walkable sqm per room + full cadastral IDs (Foglio, Mappale, Subalterno).",
+          "Visura Camerale (for business users) and declarant ID."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Milan Online Services – Citizen File (Fascicolo del Cittadino) / Tax Area – TARI Declarations.",
+        "verifiche_preliminari": [
+          "Correct TARI Rate Category (DPR 158/1999 – 30 non-domestic classes): always carve out pure storage/warehouse zones from restaurant/produce zones to avoid inflated tariff multipliers.",
+          "Special Waste / Recycling Reductions (D.Lgs. 116/2020): annual petition backed by FIR waste manifests for labs/workshops/clinics.",
+          "For closures: attach indisputable proof of premises release (tax-registered lease termination or signed key handover + utility shutoff)."
+        ],
+        "allegati_tecnici": [
+          "Milan TARI form + floor plan with net walkable area breakdown table + lease/deed/termination + cadastral extract."
+        ],
+        "tempi_criticita": "File within 90 days of event (omission/inaccuracy penalties 100%–200%). Typical Milan pitfall: forgetting TARI cessation after SUAP/CCIAA closure, accruing years of enforceable tax bills."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes floor-area carving by tariff class (storage vs sales) or special-waste reduction filing."
+      }
+    },
+    "#54": {
+      "titolo": "Canone Unico Patrimoniale (CUP) Calculation, Relief Petition, or Refund",
+      "complessita": "Standard",
+      "livello_1": {
+        "nomenclatura_ufficiale": "Tax Account Review / Petition for Rectification, Installment Plan, or Refund of Canone Unico Patrimoniale (CUP – L. 160/2019 & Milan CUP Rules).",
+        "cos_e": "CUP unified former taxes on Public Space (COSAP), Advertising/Signs (ICP), and Posters. This procedure audits annual Milan CUP bills for outdoor seating, driveways, awnings, or signs, requests installment plans, or obtains cancellation/refunds for closed or exempt items.",
+        "ordine_cronologico": [
+          "Audit Milan PagoPA payment notice (check taxed sqm, Milan street zone class, period, and statutory exemptions like total shop sign area <= 5 sqm).",
+          "If errors appear (double billing, wrong sqm, or already-closed concession): submit self-review cancellation/rectification or refund petition to Milan Finance/Revenue Office.",
+          "If correct and above threshold: request installment plan before payment due date."
+        ],
+        "documenti_necessari": [
+          "Copy of Milan PagoPA payment notice or enforcement order.",
+          "Copies of OSP, Advertising, or Driveway concessions and timestamped closure/variation receipts.",
+          "Recalculated sqm breakdown and owner/representative ID (or authorization)."
+        ]
+      },
+      "livello_2": {
+        "piano_consigliato": "Base Plan € 29/month",
+        "portale_riferimento": "Tax Portal / Citizen File Municipality of Milan – Finance & Revenue Office (CUP Desk) / Revenue PEC.",
+        "verifiche_preliminari": [
+          "Verify <=5 sqm Shop Sign Exemption (Art. 1 c. 833 lett. l L. 160/2019): full exemption if combined shop signs total <= 5.00 sqm.",
+          "Verify Milan Street Classification (Special vs Normal Category) and rounding rules (next full sqm for OSP, next half-sqm for signs)."
+        ],
+        "allegati_tecnici": [
+          "Reasoned self-review rectification or refund petition (.p7m) + comparative calculation sheet + PagoPA notice + permits/closure receipts."
+        ],
+        "tempi_criticita": "30–90 days for administrative review. Typical Milan pitfall: chronic sync gaps between technical portals (SUAP / Advertising / OSP) and the Finance billing database."
+      },
+      "livello_3": {
+        "nota_tariffaria": "Includes <= 5 sqm sign exemption check, street-zone rate audit, and Finance self-review petition."
+      }
+    }
+  }
+}

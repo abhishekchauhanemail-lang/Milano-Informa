@@ -1,16 +1,19 @@
-# cosa serve Milano (c ti S) — Pacchetto Tecnico Completo
+# cosa serve Milano (c ti S) — Catalogo 54 Pratiche & Listino 3 Livelli
 
-Brand definitivo: **cosa serve Milano** — *orientamento & consulenza diretta*
-Architettura scalabile per replicare il format su tutti i capoluoghi di regione italiani (Torino, Bologna, Roma, Napoli, ecc.) mantenendo il monogramma centrale **c ti S** e personalizzando città, stemma e colori locali.
+Brand: **cosa serve Milano** — *orientamento & consulenza diretta*
+Catalogo completo delle **54 procedure (`#01`–`#54`)** attraverso gli **11 portali/verticali** del Comune di Milano, strutturato secondo l'**Architettura Tariffaria Ibrida a 3 Livelli**.
 
-## Modello Operativo (2-Step)
-1. **Step 1 (Gratuito — Orientamento Strutturato):** L'utente seleziona cosa deve fare a Milano e consulta la scheda informativa generica con portale comunale di riferimento, credenziali e requisiti di base.
-2. **Step 2 (A Pagamento — Contatto & Consulenza Diretta):** L'utente inserisce i dettagli specifici del proprio caso (via, metratura, capienza, vincoli, date) e attiva il contatto diretto per ricevere una consulenza mirata personalizzata (esclusa la compilazione/invio telematico delle istanze).
+## Architettura a 3 Livelli
+1. **Livello 1 – Info Free (`0 €`)**: Guida orientativa pubblica sempre accessibile su tutte le 54 pratiche (nomenclatura ufficiale, cos'è e come funziona, ordine cronologico delle attività, documenti necessari di base).
+2. **Livello 2 – Dettaglio Procedurale**:
+   - **Livello 2A – Scheda Singola On-Demand (`19 €` Standard / `39 €` Complessa)**: Sblocco una tantum per singola pratica con portale di riferimento, verifiche preliminari Due Diligence, allegati tecnici obbligatori e formati (`.p7m`, CAD, asseverazioni), tempi e criticità Milano, checklist operativa esecutiva, modulistica procure/deleghe e pre-check documentale.
+   - **Livello 2B – Abbonamento Base (`29 €/mese`)**: Accesso illimitato a tutte le 54 checklist operative avanzate, alert scadenze (`CUP, TARI, rinnovi OSP/insegne`) e sconto `10%` sugli incarichi.
+   - **Livello 2C – Abbonamento Pro (`59 €/mese`)**: Tutto il Piano Base + `2 pre-verifiche documentali mensili` incluse, modulistica tecnica editabile e corsia prioritaria preventivi.
+3. **Livello 3 – Incarico Procedurale (`Preventivo su misura`)**: Forbice previsionale indicativa del solo onorario professionale e form dedicato *"Richiedi Preventivo su Misura"* per la presa in carico integrale (escluse spese vive enti terzi PagoPA/ATS/bolli/VV.F./ARPA/CUP/SUE, Cassa Previdenziale 4%/5% e IVA 22%).
 
-## Contenuto dell'Archivio (`Cosa_Serve_Milano_Handover_Codice.zip`)
-- `assets/logo_cosa_serve_milano.jpg`: Logo ufficiale definitivo con monogramma **c ti S**, scudo di Milano, sfondo grigio chiaro arrotondato e payoff *orientamento & consulenza diretta*.
-- `web/index.html`: Interfaccia Web responsive con palette Milano (rosso `#C8102E`, bianco, grigio antracite `#3A3D42` e grigio morbido `#A6A9AE`), 54 schede filtrabili per obiettivo, finestra modale a 2 step e Mappa Eventi Milano.
-- `admin/admin_prezzi.html`: Pannello Amministratore per modificare autonomamente prezzi e livelli di consulenza.
-- `mobile/CosaServeMilanoApp.jsx`: Schermata React Native / Expo con badge monogramma **c ti S** e catalogo sincronizzato.
-- `data/pratiche_cosa_serve_milano.json` e `data/config_prezzi.json`: Database master con le 54 schede e regole tariffarie.
-- `docs/cosa_serve_milano_catalogo_pratiche.xlsx`: Foglio Excel master con catalogo completo, formattazione condizionale e menu a tendina.
+## Struttura del Progetto
+- `web/index.html`: Portale Web pubblico con 54 schede, filtri per i 11 portali e complessità (`Standard` / `Complessa`), modale a 3 schede, vista Piani & Abbonamenti, Mappa Eventi Milano e popup Admin Login (`Andrea` / `Villa`).
+- `admin/admin_prezzi.html`: Pannello Amministratore protetto per la gestione live di complessità, tariffe Livello 2, forbici min-max Livello 3 e note tariffarie.
+- `mobile/CosaServeMilanoApp.jsx`: Componente React Native / Expo sincronizzato con il catalogo a 3 livelli.
+- `data/pratiche_cosa_serve_milano.json` e `data/config_prezzi.json`: Master data JSON delle 54 pratiche, 11 portali e listino a 3 livelli.
+- `server.js` / `scripts/build.mjs` / `vercel.json`: Server Express 5 (porta `3000`) e build statica in `public/` compatibile Vercel.

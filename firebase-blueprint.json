@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII profile for an authenticated user (email, display name, auth provider).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified or provider email address of the user.",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google or Apple.",
+          "maxLength": 120
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Identity provider identifier (e.g., google.com, apple.com).",
+          "enum": ["google.com", "apple.com"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile sync."
+        }
+      },
+      "required": ["uid", "email", "displayName", "providerId", "updatedAt"]
+    },
+    "UserAccessState": {
+      "title": "UserAccessState",
+      "description": "Authenticated user's subscription tier, unlocked single procedures, deadline alerts, and checklist progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "plan": {
+          "type": "string",
+          "description": "Active access tier.",
+          "enum": ["free", "base", "pro"]
+        },
+        "unlocked": {
+          "type": "array",
+          "description": "Bounded list of unlocked single procedure IDs (#01-#54)."
+        },
+        "alerts": {
+          "type": "array",
+          "description": "Bounded list of procedure IDs with deadline alerts enabled."
+        },
+        "prechecksUsed": {
+          "type": "integer",
+          "description": "Monthly Pro document pre-checks consumed."
+        },
+        "checklist": {
+          "type": "object",
+          "description": "Per-procedure interactive checklist completion map."
+        },
+        "singlePrechecksUsed": {
+          "type": "object",
+          "description": "Map of single-card pre-checks already redeemed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last access state update."
+        }
+      },
+      "required": ["uid", "plan", "unlocked", "alerts", "prechecksUsed", "checklist", "singlePrechecksUsed", "updatedAt"]
+    },
+    "UserPrecheckLog": {
+      "title": "UserPrecheckLog",
+      "description": "Immutable record of a document pre-check request submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "procId": {
+          "type": "string",
+          "description": "Target procedure ID (#01-#54).",
+          "minLength": 3,
+          "maxLength": 8,
+          "pattern": "^#[0-9]{2}$"
+        },
+        "mode": {
+          "type": "string",
+          "description": "Pre-check entitlement channel.",
+          "enum": ["Pro", "Single", "On-Demand"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pre-check was logged."
+        }
+      },
+      "required": ["uid", "procId", "mode", "createdAt"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Level 3 custom procedural engagement quote request submitted by a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Submitter Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ref": {
+          "type": "string",
+          "description": "Human-readable quote reference code.",
+          "minLength": 5,
+          "maxLength": 24,
+          "pattern": "^PREV-[0-9]{6}$"
+        },
+        "procId": {
+          "type": "string",
+          "description": "Target procedure ID (#01-#54).",
+          "minLength": 3,
+          "maxLength": 8,
+          "pattern": "^#[0-9]{2}$"
+        },
+        "titolo": {
+          "type": "string",
+          "description": "Procedure title at submission time.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "description": "Client full name or company name.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "contact": {
+          "type": "string",
+          "description": "Client email or phone number.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "address": {
+          "type": "string",
+          "description": "Milan premises address or Municipio district.",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "metrics": {
+          "type": "string",
+          "description": "Optional floor area, cadastral category, or attendee capacity.",
+          "maxLength": 200
+        },
+        "readiness": {
+          "type": "string",
+          "description": "Document readiness and urgency status.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "notes": {
+          "type": "string",
+          "description": "Case notes and constraints.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "plan": {
+          "type": "string",
+          "description": "User's active plan at submission time.",
+          "enum": ["free", "base", "pro"]
+        },
+        "forbice": {
+          "type": "string",
+          "description": "Indicative Level 3 fee range shown to the user.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow status of the quote request.",
+          "enum": ["submitted", "reviewed", "quoted", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of quote submission."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest status update."
+        }
+      },
+      "required": ["uid", "ref", "procId", "titolo", "name", "contact", "address", "metrics", "readiness", "notes", "plan", "forbice", "status", "createdAt", "updatedAt"]
+    },
+    "PublicTariffConfig": {
+      "title": "PublicTariffConfig",
+      "description": "Admin-published global tariff overrides applied to the 54 procedures catalog.",
+      "type": "object",
+      "properties": {
+        "overrides": {
+          "type": "object",
+          "description": "Map of procedure ID overrides (#01-#54)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the administrator who published the tariff update.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when tariffs were published."
+        }
+      },
+      "required": ["overrides", "updatedBy", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Designated administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin email address.",
+          "maxLength": 254
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated PII profile accessible only to the owning user or verified admin."
+    },
+    "/users/{userId}/state/access": {
+      "schema": { "$ref": "#/entities/UserAccessState" },
+      "description": "User subscription tier, unlocked single procedures, alerts, and checklist progress."
+    },
+    "/users/{userId}/prechecks/{precheckId}": {
+      "schema": { "$ref": "#/entities/UserPrecheckLog" },
+      "description": "Append-only document pre-check audit log per user."
+    },
+    "/quoteRequests/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Level 3 custom quote requests scoped strictly to submitter UID or verified admin."
+    },
+    "/publicConfig/tariffs": {
+      "schema": { "$ref": "#/entities/PublicTariffConfig" },
+      "description": "Publicly readable, admin-only writable global catalog tariff overrides."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Server/Console-managed admin allowlist."
+    }
+  }
+}
