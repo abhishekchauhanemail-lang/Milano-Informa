@@ -217,7 +217,7 @@
         minMaxWarn: (id) => `Adjusted ${id}: Fee Min cannot exceed Fee Max (clamped Max = Min).`,
         resetMsg: 'Restored official default tariffs (54 procedures).',
         loginBadge: 'Restricted Admin Area',
-        loginHeading: 'Admin Pricing Panel Login',
+        loginHeading: 'Admin Login',
         loginDesc: 'Protected access. Enter administrator username and password to manage pricing.',
         lblUser: 'Username',
         phUser: 'Enter username',
@@ -633,9 +633,12 @@
         }
       } catch (err) {
         if (err && err.code === 'auth/popup-closed-by-user') return;
-        const msg = (err && (err.code === 'APPLE_NOT_CONFIGURED' || err.message === 'APPLE_NOT_CONFIGURED'))
-          ? 'Sign in with Apple must be enabled in Firebase Console with Apple Developer Services ID & .p8 key.'
-          : (err?.message || 'Sign-in failed.');
+        let msg = (err?.message || 'Sign-in failed.');
+        if (err && (err.code === 'APPLE_NOT_CONFIGURED' || err.message === 'APPLE_NOT_CONFIGURED')) {
+          msg = 'Sign in with Apple must be enabled in Firebase Console with Apple Developer Services ID & .p8 key.';
+        } else if (err && err.code === 'auth/unauthorized-domain') {
+          msg = `Domain "${window.location.hostname}" is not authorized for Firebase Auth yet. Add "${window.location.hostname}" in Firebase Console → Authentication → Settings → Authorized domains.`;
+        }
         if (document.getElementById('adminLoginModal').style.display === 'flex') {
           errEl.textContent = msg;
           errEl.style.display = 'block';

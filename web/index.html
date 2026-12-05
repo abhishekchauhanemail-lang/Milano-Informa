@@ -881,7 +881,7 @@
         navCatalog: '54 Procedures Catalog',
         navPlans: 'Plans & Subscriptions',
         navWizard: 'Milan Event Mapper',
-        navAdmin: 'Admin Pricing',
+        navAdmin: 'Admin Login',
         navSignIn: 'User Login',
         signOut: 'Sign Out',
         welcomeUser: (name) => `Welcome, ${name || 'user'}`,
@@ -1061,7 +1061,7 @@
         wizExcl: 'Excludes PagoPA/ATS/ARPA fees, €16.00 revenue stamps, CUP occupation tax, Pension Fund (4%/5%), and VAT (22%).',
         wizCta: 'Request Custom Event Quote',
         adminBadge: 'Restricted Admin Area',
-        adminHeading: 'Admin Pricing Panel Login',
+        adminHeading: 'Admin Login',
         adminDesc: 'Enter administrator credentials to manage Level 2 pricing, Level 3 ranges, and tariff notes.',
         lblAdminUser: 'Username',
         phAdminUser: 'Enter username',
@@ -2603,7 +2603,11 @@
       } catch (err) {
         if (err && err.code === 'auth/popup-closed-by-user') return;
         if (errBox) {
-          errBox.textContent = (err && err.message) ? err.message : 'Google sign-in failed.';
+          if (err && err.code === 'auth/unauthorized-domain') {
+            errBox.textContent = `Domain "${window.location.hostname}" is not authorized for Firebase Auth yet. Add "${window.location.hostname}" in Firebase Console → Authentication → Settings → Authorized domains.`;
+          } else {
+            errBox.textContent = (err && err.message) ? err.message : 'Google sign-in failed.';
+          }
           errBox.style.display = 'block';
         }
       }
