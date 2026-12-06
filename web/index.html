@@ -2061,6 +2061,11 @@
       const access = getAccessState();
       if (!access.unlocked.includes(id)) access.unlocked.push(id);
       saveAccessState(access);
+      if (window.FirebaseBridge) {
+        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+          unlockedProcId: id
+        }).catch(() => {});
+      }
       const subEl = document.getElementById('tab2SubLabel');
       if (subEl) subEl.textContent = t('tab2SubActive');
       renderCatalog();
@@ -2076,6 +2081,12 @@
       const access = getAccessState();
       access.plan = plan;
       saveAccessState(access);
+      if (window.FirebaseBridge) {
+        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+          plan,
+          activeProcId: activeProcedureId || ''
+        }).catch(() => {});
+      }
       renderCatalog();
       renderPlansView();
       runEventWizard();
@@ -2117,6 +2128,13 @@
       const doneCount = Object.values(access.checklist[procId]).filter(Boolean).length;
       const heading = document.getElementById('checklistProgressCount');
       if (heading) heading.textContent = t('l2Checklist', doneCount, totalCount);
+      if (AUTH_STATE.user && window.FirebaseBridge) {
+        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+          activeProcId: procId,
+          checklistDoneCount: doneCount,
+          checklistTotalCount: totalCount
+        }).catch(() => {});
+      }
     }
 
     function toggleDeadlineAlert(procId) {
@@ -2247,6 +2265,12 @@
       a.download = `template_${item.id.replace('#', '')}_milano_${currentLang}.txt`;
       a.click();
       URL.revokeObjectURL(url);
+
+      if (AUTH_STATE.user && window.FirebaseBridge) {
+        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+          downloadedProcId: item.id
+        }).catch(() => {});
+      }
     }
 
     function submitCustomQuote(event, procId) {
@@ -2702,7 +2726,9 @@
         AUTH_STATE = state;
         updateAuthHeaderUI();
         if (state.user) {
-          await window.FirebaseBridge.ensureUserTrackingSynced(state.user);
+          if (state.userSyncResult && !state.userSyncResult.ok) {
+            console.warn('User Firestore tracking sync failed:', state.userSyncResult.error);
+          }
           await syncCloudAccountData(state.user);
         } else {
           CLOUD_QUOTES = [];

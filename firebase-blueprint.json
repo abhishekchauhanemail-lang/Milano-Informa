@@ -249,7 +249,7 @@
     },
     "UserTrackingRecord": {
       "title": "UserTrackingRecord",
-      "description": "Two-level admin tracking record stored in users/{userId} with role ('client' or 'admin'), current phase (1-6), status flag, and all 54 procedures initialized as 'not_started'.",
+      "description": "Two-level admin tracking record stored in users/{userId} with role ('client' or 'admin'), current phase (1-6), status flag, downloadedTemplates, activatedLevels, and all 54 procedures initialized as 'not_started'.",
       "type": "object",
       "properties": {
         "uid": {
@@ -265,7 +265,7 @@
           "description": "User email address.",
           "maxLength": 254
         },
-        "name": {
+        "displayName": {
           "type": "string",
           "description": "User display name or client company name.",
           "minLength": 1,
@@ -294,6 +294,14 @@
           "description": "Overall tracking status flag.",
           "enum": ["Active", "Blocked", "Completed"]
         },
+        "downloadedTemplates": {
+          "type": "array",
+          "description": "Bounded list of procedure IDs (#01-#54) whose templates the user has downloaded."
+        },
+        "activatedLevels": {
+          "type": "array",
+          "description": "Bounded list of Level 2 activations (e.g. 'base', 'pro', 'single:#01')."
+        },
         "procedures": {
           "type": "object",
           "description": "Map of all 54 procedure IDs (#01-#54) to { status ('not_started'|'in_progress'|'blocked'|'completed'), note } objects."
@@ -303,10 +311,10 @@
           "format": "date-time",
           "description": "Server timestamp when user tracking record was created."
         },
-        "updatedAt": {
+        "lastUpdated": {
           "type": "string",
           "format": "date-time",
-          "description": "Server timestamp of the latest tracking update."
+          "description": "Server timestamp of the latest tracking or progress update."
         },
         "updatedBy": {
           "type": "string",
@@ -316,7 +324,7 @@
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         }
       },
-      "required": ["uid", "email", "name", "photoURL", "role", "currentPhase", "completedCount", "statusFlag", "procedures", "createdAt", "updatedAt", "updatedBy"]
+      "required": ["uid", "email", "displayName", "photoURL", "role", "currentPhase", "completedCount", "statusFlag", "downloadedTemplates", "activatedLevels", "procedures", "createdAt", "lastUpdated", "updatedBy"]
     }
   },
   "firestore": {

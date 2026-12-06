@@ -1644,6 +1644,7 @@
 
     let USER_RECORDS = [];
     let QUOTE_RECORDS = [];
+    let userDirectoryUnsub = null;
     let selectedUserUid = null;
     let drawerDraft = null;
     let drawerOpenPhases = { 1: true };
@@ -1685,7 +1686,7 @@
         groupAdmins: (n) => `Admins (${n})`,
         completedFrac: (c) => `${c}/54 completed`,
         userEmptyTitle: 'No users match your filters',
-        userEmptyDesc: 'Users appear automatically when they sign in with Google, or you can add a client record manually.',
+        userEmptyDesc: 'Connect your Admin Google account above for live Firestore sync. Signed-in Google users appear here automatically.',
         masterPageTitle: 'Procedures Master (54 Core Procedures)',
         masterPageSub: 'View, search, and edit the 54 core procedures independently from user records.',
         stats: (act, tot, std, cmp) => `Active: ${act}/${tot} • Standard: ${std} • Complex: ${cmp}`,
@@ -1713,8 +1714,8 @@
         btnLoginSubmit: 'Sign In',
         orDivider: '— OR —',
         btnGoogleAdmin: 'Continue with Google (Admin)',
-        cloudConnected: (email) => `Cloud Sync Active (${email}): User directory, 54-procedure progress, and Master tariffs sync live with Firestore.`,
-        cloudLocalOnly: 'Local Mode: Connect your verified Admin Google account to sync user directory & procedure progress with Firestore.',
+        cloudConnected: (email) => `Live Firestore Sync Active (${email}): Real-time User Directory, 54-procedure tracking, template downloads, and Master tariffs.`,
+        cloudLocalOnly: 'Google Admin Not Connected: Click "Continue with Google (Admin)" to subscribe to real-time Firestore users & save changes to the shared database.',
         quotesTitle: 'Incoming Client Quote Requests',
         quotesSub: 'Level 3 custom procedural engagement requests submitted via the public portal.',
         quotesCols: ['Ref', 'Procedure', 'Client', 'Contact', 'Location', 'Range', 'Status'],
@@ -1726,10 +1727,18 @@
         drawerClose: 'Close',
         drawerSave: 'Save User Progress',
         drawerDirty: 'Unsaved changes',
-        drawerClean: 'Up to date',
+        drawerClean: 'Synced with Firestore',
         userSavedCloud: (name) => `Saved progress for ${name} to Firestore.`,
-        userSavedLocal: (name) => `Saved locally for ${name}. Sign in with Google Admin to sync with Firestore.`,
-        userCloudReadErr: 'Could not read users from Firestore. Ensure Google Admin is signed in and Firestore rules are published.',
+        userRequiresGoogleAdmin: 'Sign in with Google Admin to create or save users in Firestore.',
+        userCloudWriteErr: (name) => `Firestore write failed for ${name}. Check Google Admin session and Firestore Security Rules.`,
+        userCloudReadErr: 'Could not read users from Firestore. Ensure Google Admin is signed in and Firestore rules are published in cosatiserve-milano.',
+        templatesCount: (n) => `${n} template${n === 1 ? '' : 's'}`,
+        levelLabel: (lvls) => {
+          if (!lvls || !lvls.length) return '';
+          if (lvls.includes('level2_pro')) return 'Level 2 Pro';
+          if (lvls.includes('level2_base')) return 'Level 2 Base';
+          return `Level 2 (${lvls.length})`;
+        },
         roleLabels: {
           client: 'Client',
           admin: 'Admin'
@@ -1785,7 +1794,7 @@
         groupAdmins: (n) => `Admin (${n})`,
         completedFrac: (c) => `${c}/54 completate`,
         userEmptyTitle: 'Nessun utente trovato',
-        userEmptyDesc: 'Gli utenti compaiono automaticamente dopo l\'accesso con Google oppure puoi aggiungere un cliente.',
+        userEmptyDesc: 'Connetti l\'account Google Admin qui sopra per sincronizzare in tempo reale con Firestore. Gli utenti Google compaiono automaticamente.',
         masterPageTitle: 'Master Pratiche (54 Pratiche Core)',
         masterPageSub: 'Visualizza, cerca e modifica le 54 pratiche core indipendentemente dai fascicoli utente.',
         stats: (act, tot, std, cmp) => `Attive: ${act}/${tot} • Standard: ${std} • Complesse: ${cmp}`,
@@ -1813,8 +1822,8 @@
         btnLoginSubmit: 'Accedi',
         orDivider: '— OPPURE —',
         btnGoogleAdmin: 'Continua con Google (Admin)',
-        cloudConnected: (email) => `Sincronizzazione Cloud Attiva (${email}): Directory utenti, avanzamento e listino Master sincronizzati su Firestore.`,
-        cloudLocalOnly: 'Modalità Locale: Connetti l\'account Google Admin verificato per sincronizzare utenti e avanzamento con Firestore.',
+        cloudConnected: (email) => `Sync Real-Time Firestore Attivo (${email}): Directory utenti live, 54 pratiche, modulistica e listino Master.`,
+        cloudLocalOnly: 'Google Admin Non Connesso: Clicca "Continua con Google (Admin)" per vedere gli utenti in tempo reale da Firestore e salvare modifiche.',
         quotesTitle: 'Richieste Preventivo Clienti',
         quotesSub: 'Richieste di incarico procedurale Livello 3 inviate dal portale pubblico.',
         quotesCols: ['Rif', 'Pratica', 'Cliente', 'Contatto', 'Zona', 'Forbice', 'Stato'],
@@ -1826,10 +1835,18 @@
         drawerClose: 'Chiudi',
         drawerSave: 'Salva Avanzamento',
         drawerDirty: 'Modifiche non salvate',
-        drawerClean: 'Aggiornato',
+        drawerClean: 'Sincronizzato con Firestore',
         userSavedCloud: (name) => `Avanzamento salvato su Firestore per ${name}.`,
-        userSavedLocal: (name) => `Salvato localmente per ${name}. Connetti Google Admin per sincronizzare su Firestore.`,
+        userRequiresGoogleAdmin: 'Accedi con Google Admin per creare o salvare utenti su Firestore.',
+        userCloudWriteErr: (name) => `Scrittura su Firestore non riuscita per ${name}. Verifica sessione Google Admin e regole Firestore.`,
         userCloudReadErr: 'Impossibile leggere la raccolta users da Firestore. Verifica l\'accesso Google Admin e le regole Firestore.',
+        templatesCount: (n) => `${n} modul${n === 1 ? 'o' : 'i'}`,
+        levelLabel: (lvls) => {
+          if (!lvls || !lvls.length) return '';
+          if (lvls.includes('level2_pro')) return 'Livello 2 Pro';
+          if (lvls.includes('level2_base')) return 'Livello 2 Base';
+          return `Livello 2 (${lvls.length})`;
+        },
         roleLabels: {
           client: 'Client',
           admin: 'Admin'
@@ -1989,35 +2006,35 @@
       const procedures = buildLocal54Procedures(src.procedures);
       const roleRaw = String(src.role || '').trim().toLowerCase();
       const role = roleRaw === 'admin' ? 'admin' : 'client';
-      const resolvedName = String(src.name || src.displayName || src.email || 'User').trim() || 'User';
+      const resolvedName = String(src.displayName || src.name || src.email || 'User').trim() || 'User';
+      const downloadedTemplates = Array.isArray(src.downloadedTemplates)
+        ? src.downloadedTemplates.filter(x => /^#[0-9]{2}$/.test(String(x || '')))
+        : [];
+      const activatedLevels = Array.isArray(src.activatedLevels)
+        ? src.activatedLevels.map(x => String(x || '').trim()).filter(Boolean)
+        : [];
       const rec = {
         uid: String(src.uid || src.docId || ''),
         email: String(src.email || ''),
+        displayName: resolvedName,
         name: resolvedName,
         photoURL: String(src.photoURL || ''),
         role,
         currentPhase: Math.max(1, Math.min(6, Number(src.currentPhase) || 1)),
         statusFlag: ['Active', 'Blocked', 'Completed'].includes(src.statusFlag) ? src.statusFlag : 'Active',
+        downloadedTemplates,
+        activatedLevels,
         procedures,
-        updatedAt: src.updatedAt || new Date().toISOString()
+        lastUpdated: src.lastUpdated || src.updatedAt || new Date().toISOString()
       };
       const m = computeUserMetrics(rec);
       rec.completedCount = m.completedCount;
       return rec;
     }
 
-    function loadLocalUserRecords() {
+    function clearLegacyLocalUserRecords() {
       try {
-        const arr = JSON.parse(localStorage.getItem(TRACKING_LOCAL_KEY) || '[]');
-        return Array.isArray(arr) ? arr.map(normalizeUserRecord) : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveLocalUserRecords(list) {
-      try {
-        localStorage.setItem(TRACKING_LOCAL_KEY, JSON.stringify(list));
+        localStorage.removeItem(TRACKING_LOCAL_KEY);
       } catch (_) {}
     }
 
@@ -2187,34 +2204,71 @@
       populatePortals();
       populatePhaseFilters();
       renderTable();
-      await refreshUserDirectory();
+      clearLegacyLocalUserRecords();
       if (ADMIN_AUTH.isAdmin) {
+        if (!userDirectoryUnsub) {
+          await startUserDirectorySubscription();
+        }
         await renderAdminQuotes();
+      } else {
+        renderUserDirectory();
+      }
+    }
+
+    function stopUserDirectorySubscription() {
+      if (typeof userDirectoryUnsub === 'function') {
+        try { userDirectoryUnsub(); } catch (_) {}
+      }
+      userDirectoryUnsub = null;
+    }
+
+    function applyCloudUserSnapshot(cloudUsers) {
+      USER_RECORDS = (Array.isArray(cloudUsers) ? cloudUsers : []).map(normalizeUserRecord);
+      renderUserDirectory();
+      if (selectedUserUid && !drawerDirty) {
+        const latest = USER_RECORDS.find(u => u.uid === selectedUserUid);
+        if (latest) {
+          drawerDraft = normalizeUserRecord(latest);
+          renderDrawerContents();
+        }
+      }
+    }
+
+    async function startUserDirectorySubscription() {
+      stopUserDirectorySubscription();
+      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+        USER_RECORDS = [];
+        renderUserDirectory();
+        return;
+      }
+      try {
+        userDirectoryUnsub = await window.FirebaseBridge.subscribeAdminUserDirectory(
+          (rows) => {
+            applyCloudUserSnapshot(rows);
+          },
+          () => {
+            showToast(t('userCloudReadErr'), true);
+          }
+        );
+      } catch (err) {
+        showToast(t('userCloudReadErr'), true);
       }
     }
 
     async function refreshUserDirectory() {
-      const localList = loadLocalUserRecords();
+      clearLegacyLocalUserRecords();
       if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
         try {
           const cloudUsers = await window.FirebaseBridge.loadAdminUserDirectory();
-          const map = new Map();
-          cloudUsers.forEach(u => {
-            const norm = normalizeUserRecord(u);
-            map.set(norm.uid, norm);
-          });
-          localList.forEach(lu => {
-            if (!map.has(lu.uid)) map.set(lu.uid, lu);
-          });
-          USER_RECORDS = Array.from(map.values());
+          applyCloudUserSnapshot(cloudUsers);
         } catch (err) {
-          USER_RECORDS = localList;
           showToast(t('userCloudReadErr'), true);
         }
       } else {
-        USER_RECORDS = localList;
+        USER_RECORDS = [];
+        renderUserDirectory();
+        showToast(t('userRequiresGoogleAdmin'), true);
       }
-      renderUserDirectory();
     }
 
     function setStatusFilter(filter) {
@@ -2266,7 +2320,7 @@
         if (roleFilter !== 'all' && u.role !== roleFilter) return false;
         if (phaseVal && String(u.currentPhase) !== phaseVal) return false;
         if (q) {
-          const hay = `${u.name} ${u.email} ${u.uid} ${u.role}`.toLowerCase();
+          const hay = `${u.displayName} ${u.email} ${u.uid} ${u.role}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2288,7 +2342,7 @@
       const renderRowHtml = (u) => {
         const ph = PHASES.find(p => p.num === u.currentPhase) || PHASES[0];
         const pct = Math.round((u.completedCount / 54) * 100);
-        const fallback = getFallbackAvatarSvg(u.name);
+        const fallback = getFallbackAvatarSvg(u.displayName);
         const avatarSrc = u.photoURL ? escapeHtml(u.photoURL) : fallback;
         const fillCls = u.statusFlag === 'Completed' ? 'progress-fill done' : (u.statusFlag === 'Blocked' ? 'progress-fill blocked' : 'progress-fill');
         const flagIcon = u.statusFlag === 'Blocked'
@@ -2296,18 +2350,21 @@
           : (u.statusFlag === 'Completed'
             ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>'
             : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/></svg>');
+        const lvlText = t('levelLabel')(u.activatedLevels);
+        const tplText = (u.downloadedTemplates && u.downloadedTemplates.length) ? t('templatesCount', u.downloadedTemplates.length) : '';
+        const metaExtra = [u.email || u.uid, lvlText, tplText].filter(Boolean).join(' · ');
 
         return `
           <tr class="user-row ${selectedUserUid === u.uid ? 'selected' : ''}" data-uid="${escapeHtml(u.uid)}" onclick="openUserDrawer(this.dataset.uid)">
             <td>
               <div class="user-info-cell">
-                <img class="user-avatar" src="${avatarSrc}" referrerpolicy="no-referrer" onerror="this.src='${fallback}'" alt="${escapeHtml(u.name)}" />
+                <img class="user-avatar" src="${avatarSrc}" referrerpolicy="no-referrer" onerror="this.src='${fallback}'" alt="${escapeHtml(u.displayName)}" />
                 <div>
                   <div class="user-name-line">
-                    <span>${escapeHtml(u.name)}</span>
+                    <span>${escapeHtml(u.displayName)}</span>
                     <span class="role-tag ${u.role === 'admin' ? 'admin' : 'client'}">${escapeHtml(t('roleLabels')[u.role] || u.role)}</span>
                   </div>
-                  <div class="user-meta-line">${escapeHtml(u.email || u.uid)}</div>
+                  <div class="user-meta-line">${escapeHtml(metaExtra)}</div>
                 </div>
               </div>
             </td>
@@ -2331,7 +2388,7 @@
               </span>
             </td>
             <td class="mono" style="font-size:0.78rem; color:var(--text-secondary);">
-              ${escapeHtml(formatTimestamp(u.updatedAt))}
+              ${escapeHtml(formatTimestamp(u.lastUpdated))}
             </td>
           </tr>
         `;
@@ -2376,13 +2433,19 @@
       const m = computeUserMetrics(drawerDraft);
       drawerDraft.completedCount = m.completedCount;
 
-      const fallback = getFallbackAvatarSvg(drawerDraft.name);
+      const fallback = getFallbackAvatarSvg(drawerDraft.displayName);
       const avEl = document.getElementById('drawerAvatar');
       avEl.onerror = () => { avEl.src = fallback; };
       avEl.src = drawerDraft.photoURL || fallback;
 
-      document.getElementById('drawerUserName').textContent = drawerDraft.name;
-      document.getElementById('drawerUserEmail').textContent = drawerDraft.email || drawerDraft.uid;
+      const dLvl = t('levelLabel')(drawerDraft.activatedLevels);
+      const dTpl = (drawerDraft.downloadedTemplates && drawerDraft.downloadedTemplates.length)
+        ? `${t('templatesCount', drawerDraft.downloadedTemplates.length)} (${drawerDraft.downloadedTemplates.join(', ')})`
+        : '';
+      const drawerSub = [drawerDraft.email || drawerDraft.uid, dLvl, dTpl].filter(Boolean).join(' · ');
+
+      document.getElementById('drawerUserName').textContent = drawerDraft.displayName;
+      document.getElementById('drawerUserEmail').textContent = drawerSub;
 
       document.getElementById('drawerRoleSelect').value = drawerDraft.role;
       document.getElementById('drawerFlagSelect').value = m.statusFlag;
@@ -2556,6 +2619,12 @@
 
     async function saveDrawerUser(opts = {}) {
       if (!drawerDraft) return;
+      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+        if (!opts.silentLocal) {
+          showToast(t('userRequiresGoogleAdmin'), true);
+        }
+        return;
+      }
       if (drawerSaveInFlight) {
         drawerSaveQueued = true;
         return;
@@ -2563,41 +2632,22 @@
       drawerSaveInFlight = true;
       const snapshot = normalizeUserRecord({
         ...drawerDraft,
-        updatedAt: new Date().toISOString()
+        lastUpdated: new Date().toISOString()
       });
 
-      const idx = USER_RECORDS.findIndex(u => u.uid === snapshot.uid);
-      if (idx >= 0) {
-        USER_RECORDS[idx] = snapshot;
-      } else {
-        USER_RECORDS.unshift(snapshot);
-      }
-      saveLocalUserRecords(USER_RECORDS);
-
       try {
-        if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
-          try {
-            await window.FirebaseBridge.saveAdminUserTrackingRecord(snapshot);
-            if (drawerDraft && drawerDraft.uid === snapshot.uid && !drawerSaveQueued) {
-              drawerDirty = false;
-              document.getElementById('drawerDirtyHint').textContent = t('drawerClean');
-            }
-            renderUserDirectory();
-            showToast(t('userSavedCloud', snapshot.name));
-          } catch (err) {
-            showToast(t('userSavedLocal', snapshot.name), true);
-            renderUserDirectory();
-          }
-        } else {
-          if (!opts.silentLocal) {
-            showToast(t('userSavedLocal', snapshot.name), true);
-          }
-          if (drawerDraft && drawerDraft.uid === snapshot.uid) {
-            drawerDirty = false;
-            document.getElementById('drawerDirtyHint').textContent = t('drawerClean');
-          }
-          renderUserDirectory();
+        await window.FirebaseBridge.saveAdminUserTrackingRecord(snapshot);
+        const idx = USER_RECORDS.findIndex(u => u.uid === snapshot.uid);
+        if (idx >= 0) USER_RECORDS[idx] = snapshot;
+        else USER_RECORDS.unshift(snapshot);
+        if (drawerDraft && drawerDraft.uid === snapshot.uid && !drawerSaveQueued) {
+          drawerDirty = false;
+          document.getElementById('drawerDirtyHint').textContent = t('drawerClean');
         }
+        renderUserDirectory();
+        showToast(t('userSavedCloud', snapshot.displayName));
+      } catch (err) {
+        showToast(t('userCloudWriteErr', snapshot.displayName), true);
       } finally {
         drawerSaveInFlight = false;
         if (drawerSaveQueued) {
@@ -2609,6 +2659,10 @@
 
     /* Add Client Modal */
     function openAddClientModal() {
+      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+        showToast(t('userRequiresGoogleAdmin'), true);
+        return;
+      }
       document.getElementById('newClientName').value = '';
       document.getElementById('newClientEmail').value = '';
       document.getElementById('newClientRole').value = 'client';
@@ -2623,41 +2677,43 @@
 
     async function submitAddClient(event) {
       event.preventDefault();
-      const name = document.getElementById('newClientName').value.trim();
+      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+        showToast(t('userRequiresGoogleAdmin'), true);
+        return;
+      }
+      const displayName = document.getElementById('newClientName').value.trim();
       const email = document.getElementById('newClientEmail').value.trim();
       const role = String(document.getElementById('newClientRole').value || '').toLowerCase() === 'admin' ? 'admin' : 'client';
       const phase = Math.max(1, Math.min(6, Number(document.getElementById('newClientPhase').value) || 1));
-      if (!name || !email) return;
+      if (!displayName || !email) return;
 
       const uid = `client_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       const rec = normalizeUserRecord({
         uid,
-        name,
+        displayName,
         email,
         photoURL: '',
         role,
         currentPhase: phase,
         statusFlag: 'Active',
+        downloadedTemplates: [],
+        activatedLevels: [],
         procedures: buildLocal54Procedures({}),
-        updatedAt: new Date().toISOString()
+        lastUpdated: new Date().toISOString()
       });
 
-      USER_RECORDS.unshift(rec);
-      saveLocalUserRecords(USER_RECORDS);
       closeAddClientModal();
 
-      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
-        try {
-          await window.FirebaseBridge.saveAdminUserTrackingRecord(rec);
-          showToast(t('userSavedCloud', rec.name));
-        } catch (_) {
-          showToast(t('userSavedLocal', rec.name), true);
-        }
-      } else {
-        showToast(t('userSavedLocal', rec.name), true);
+      try {
+        await window.FirebaseBridge.saveAdminUserTrackingRecord(rec);
+        const exists = USER_RECORDS.some(u => u.uid === rec.uid);
+        if (!exists) USER_RECORDS.unshift(rec);
+        showToast(t('userSavedCloud', rec.displayName));
+        renderUserDirectory();
+        openUserDrawer(rec.uid);
+      } catch (err) {
+        showToast(t('userCloudWriteErr', rec.displayName), true);
       }
-      renderUserDirectory();
-      openUserDrawer(rec.uid);
     }
 
     /* Master Procedures Editor */
@@ -2883,10 +2939,15 @@
       if (isAuthed) {
         if (!BASE_DATA.length) loadCatalog();
         else {
-          refreshUserDirectory();
+          if (ADMIN_AUTH.isAdmin && !userDirectoryUnsub) {
+            startUserDirectorySubscription();
+          } else {
+            renderUserDirectory();
+          }
           renderAdminQuotes();
         }
       } else {
+        stopUserDirectorySubscription();
         setTimeout(() => document.getElementById('adminUser').focus(), 50);
       }
     }
@@ -2905,10 +2966,12 @@
     }
 
     async function logoutAdmin() {
+      stopUserDirectorySubscription();
       sessionStorage.removeItem('adminAuthenticated');
       if (ADMIN_AUTH.user && window.FirebaseBridge) {
         await window.FirebaseBridge.signOutUser();
       }
+      USER_RECORDS = [];
       checkAdminAuth();
     }
 
@@ -3017,16 +3080,19 @@
       window.FirebaseBridge.subscribeAuthState(async (state) => {
         ADMIN_AUTH = state;
         updateCloudStatusBar();
-        if (state.user) {
-          await window.FirebaseBridge.ensureUserTrackingSynced(state.user);
-        }
         if (state.user && !state.isAdmin) {
+          stopUserDirectorySubscription();
+          USER_RECORDS = [];
           showToast(t('notAuthorizedAdmin'), true);
         }
         checkAdminAuth();
         if (state.isAdmin) {
-          await refreshUserDirectory();
+          await startUserDirectorySubscription();
           await renderAdminQuotes();
+        } else {
+          stopUserDirectorySubscription();
+          USER_RECORDS = [];
+          renderUserDirectory();
         }
       });
     };

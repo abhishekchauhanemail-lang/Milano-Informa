@@ -20,6 +20,7 @@ import {
   where,
   orderBy,
   limit,
+  onSnapshot,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
@@ -149,50 +150,185 @@ export function buildAll54Procedures(existingMap = {}) {
   return clean;
 }
 
+function sanitizeDownloadedTemplates(list) {
+  if (!Array.isArray(list)) return [];
+  const valid = list
+    .map((x) => String(x || '').trim())
+    .filter((x) => /^#[0-9]{2}$/.test(x));
+  return [...new Set(valid)].slice(0, 54);
+}
+
+function sanitizeActivatedLevels(list) {
+  if (!Array.isArray(list)) return [];
+  const valid = list
+    .map((x) => String(x || '').trim().slice(0, 32))
+    .filter(Boolean);
+  return [...new Set(valid)].slice(0, 60);
+}
+
+function getPhaseFromProcId(procId) {
+  const num = Number.parseInt(String(procId || '').replace('#', ''), 10);
+  if (!Number.isFinite(num) || num < 1) return 1;
+  return Math.max(1, Math.min(6, Math.ceil(num / 9)));
+}
+
+const trackingSyncInFlight = new Map();
+
 export async function ensureUserTrackingSynced(user) {
   if (!db || !user || !user.uid) return { ok: false, error: 'Missing user' };
-  const path = `users/${user.uid}`;
-  try {
-    const ref = doc(db, 'users', user.uid);
-    const snap = await getDoc(ref);
-    const email = String(user.email || '').slice(0, 254);
-    const name = (String(user.displayName || user.email || 'User').trim() || 'User').slice(0, 120);
-    const photoURL = String(user.photoURL || '').slice(0, 512);
-    const admin = await isCurrentUserAdmin(user);
+  const uid = String(user.uid).slice(0, 128);
+  if (trackingSyncInFlight.has(uid)) {
+    return trackingSyncInFlight.get(uid);
+  }
+  const path = `users/${uid}`;
+  const run = (async () => {
+    try {
+      const ref = doc(db, 'users', uid);
+      const snap = await getDoc(ref);
+      const email = String(user.email || '').slice(0, 254);
+      const displayName = (String(user.displayName || user.email || 'User').trim() || 'User').slice(0, 120);
+      const photoURL = String(user.photoURL || '').slice(0, 512);
+      const admin = await isCurrentUserAdmin(user);
 
-    if (!snap.exists()) {
-      await setDoc(ref, {
-        uid: String(user.uid).slice(0, 128),
-        email,
-        name,
-        photoURL,
-        role: admin ? 'admin' : 'client',
-        currentPhase: 1,
-        completedCount: 0,
-        statusFlag: 'Active',
-        procedures: buildAll54Procedures({}),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-        updatedBy: String(user.uid).slice(0, 128)
-      });
-    } else {
-      const data = snap.data() || {};
-      const patch = {
-        email,
-        name,
-        photoURL,
-        updatedAt: serverTimestamp(),
-        updatedBy: String(user.uid).slice(0, 128)
-      };
-      if (admin && data.role !== 'admin') {
-        patch.role = 'admin';
+      if (!snap.exists()) {
+        await setDoc(ref, {
+          uid,
+          email,
+          displayName,
+          photoURL,
+          role: admin ? 'admin' : 'client',
+          currentPhase: 1,
+          completedCount: 0,
+          statusFlag: 'Active',
+          downloadedTemplates: [],
+          activatedLevels: [],
+          procedures: buildAll54Procedures({}),
+          createdAt: serverTimestamp(),
+          lastUpdated: serverTimestamp(),
+          updatedBy: uid
+        });
+      } else {
+        const data = snap.data() || {};
+        const patch = {
+          email,
+          displayName,
+          photoURL,
+          lastUpdated: serverTimestamp(),
+          updatedBy: uid
+        };
+        if (admin && data.role !== 'admin') {
+          patch.role = 'admin';
+        }
+        await updateDoc(ref, patch);
       }
-      await updateDoc(ref, patch);
+      return { ok: true };
+    } catch (err) {
+      try {
+        handleFirestoreError(err, OperationType.WRITE, path);
+      } catch (wrapped) {
+        return { ok: false, error: wrapped };
+      }
+    } finally {
+      trackingSyncInFlight.delete(uid);
     }
-    return { ok: true };
+  })();
+
+  trackingSyncInFlight.set(uid, run);
+  return run;
+}
+
+export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
+  await initFirebase();
+  if (!db || !uid) return { ok: false, error: 'Missing user' };
+  const safeUid = String(uid).slice(0, 128);
+  const path = `users/${safeUid}`;
+  try {
+    const ref = doc(db, 'users', safeUid);
+    let snap = await getDoc(ref);
+    if (!snap.exists() && auth?.currentUser?.uid === safeUid) {
+      await ensureUserTrackingSynced(auth.currentUser);
+      snap = await getDoc(ref);
+    }
+    if (!snap.exists()) return { ok: false, error: 'User profile not found in Firestore' };
+
+    const data = snap.data() || {};
+    const procedures = buildAll54Procedures(data.procedures);
+    const downloadedTemplates = sanitizeDownloadedTemplates(data.downloadedTemplates);
+    const activatedLevels = sanitizeActivatedLevels(data.activatedLevels);
+
+    const unlockedProcId = /^#[0-9]{2}$/.test(String(opts.unlockedProcId || '')) ? String(opts.unlockedProcId) : '';
+    const downloadedProcId = /^#[0-9]{2}$/.test(String(opts.downloadedProcId || '')) ? String(opts.downloadedProcId) : '';
+    const activeProcId = /^#[0-9]{2}$/.test(String(opts.activeProcId || '')) ? String(opts.activeProcId) : '';
+    const plan = String(opts.plan || '').trim().toLowerCase();
+
+    if (plan === 'base' || plan === 'pro') {
+      const levelKey = `level2_${plan}`;
+      if (!activatedLevels.includes(levelKey)) activatedLevels.push(levelKey);
+    }
+    if (unlockedProcId) {
+      const singleKey = `level2_single:${unlockedProcId}`;
+      if (!activatedLevels.includes(singleKey)) activatedLevels.push(singleKey);
+      if (procedures[unlockedProcId].status === 'not_started') {
+        procedures[unlockedProcId].status = 'in_progress';
+      }
+    }
+    if (downloadedProcId) {
+      if (!downloadedTemplates.includes(downloadedProcId)) {
+        downloadedTemplates.push(downloadedProcId);
+      }
+      if (procedures[downloadedProcId].status !== 'blocked') {
+        procedures[downloadedProcId].status = 'completed';
+      }
+    }
+    if (activeProcId && Number(opts.checklistTotalCount) > 0) {
+      const done = Number(opts.checklistDoneCount) || 0;
+      const total = Number(opts.checklistTotalCount) || 0;
+      if (done >= total && procedures[activeProcId].status !== 'blocked') {
+        procedures[activeProcId].status = 'completed';
+      } else if (done > 0 && procedures[activeProcId].status === 'not_started') {
+        procedures[activeProcId].status = 'in_progress';
+      }
+    }
+
+    const completedCount = Object.values(procedures).filter((v) => v.status === 'completed').length;
+    const hasBlocked = Object.values(procedures).some((v) => v.status === 'blocked');
+    const statusFlag = hasBlocked ? 'Blocked' : (completedCount >= 54 ? 'Completed' : 'Active');
+
+    const focusProcId = downloadedProcId || unlockedProcId || activeProcId;
+    let currentPhase = Math.max(1, Math.min(6, Math.trunc(Number(data.currentPhase) || 1)));
+    if (focusProcId) {
+      currentPhase = getPhaseFromProcId(focusProcId);
+    }
+
+    const currentUser = auth?.currentUser;
+    const email = String(currentUser?.email || data.email || '').slice(0, 254);
+    const displayName = (String(currentUser?.displayName || data.displayName || data.name || email || 'User').trim() || 'User').slice(0, 120);
+    const photoURL = String(currentUser?.photoURL || data.photoURL || '').slice(0, 512);
+
+    await updateDoc(ref, {
+      email,
+      displayName,
+      photoURL,
+      currentPhase,
+      completedCount,
+      statusFlag,
+      downloadedTemplates: sanitizeDownloadedTemplates(downloadedTemplates),
+      activatedLevels: sanitizeActivatedLevels(activatedLevels),
+      procedures,
+      lastUpdated: serverTimestamp(),
+      updatedBy: safeUid
+    });
+    return {
+      ok: true,
+      currentPhase,
+      completedCount,
+      statusFlag,
+      downloadedTemplates,
+      activatedLevels
+    };
   } catch (err) {
     try {
-      handleFirestoreError(err, OperationType.WRITE, path);
+      handleFirestoreError(err, OperationType.UPDATE, path);
     } catch (wrapped) {
       return { ok: false, error: wrapped };
     }
@@ -244,7 +380,11 @@ export async function subscribeAuthState(callback) {
   await initFirebase();
   return onAuthStateChanged(auth, async (user) => {
     const admin = await isCurrentUserAdmin(user);
-    callback({ authReady: true, user, isAdmin: admin });
+    let userSyncResult = { ok: true };
+    if (user) {
+      userSyncResult = await ensureUserTrackingSynced(user);
+    }
+    callback({ authReady: true, user, isAdmin: admin, userSyncResult });
   });
 }
 
@@ -485,18 +625,44 @@ export async function publishPublicTariffs(overrides) {
   }
 }
 
+function sortUsersByLatest(rows) {
+  return rows.sort((a, b) => {
+    const aSec = a.lastUpdated?.seconds || a.updatedAt?.seconds || 0;
+    const bSec = b.lastUpdated?.seconds || b.updatedAt?.seconds || 0;
+    return bSec - aSec;
+  });
+}
+
 export async function loadAdminUserDirectory() {
   await initFirebase();
   const path = 'users';
   try {
     const q = query(collection(db, 'users'), limit(100));
     const snap = await getDocs(q);
-    return snap.docs
-      .map((d) => ({ docId: d.id, ...d.data() }))
-      .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+    return sortUsersByLatest(snap.docs.map((d) => ({ docId: d.id, ...d.data() })));
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, path);
   }
+}
+
+export async function subscribeAdminUserDirectory(onData, onError) {
+  await initFirebase();
+  const path = 'users';
+  const q = query(collection(db, 'users'), limit(100));
+  return onSnapshot(
+    q,
+    (snap) => {
+      const rows = sortUsersByLatest(snap.docs.map((d) => ({ docId: d.id, ...d.data() })));
+      if (typeof onData === 'function') onData(rows);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, path);
+      } catch (wrapped) {
+        if (typeof onError === 'function') onError(wrapped);
+      }
+    }
+  );
 }
 
 export async function saveAdminUserTrackingRecord(record) {
@@ -516,8 +682,10 @@ export async function saveAdminUserTrackingRecord(record) {
   const roleRaw = String(record.role || '').trim().toLowerCase();
   const role = roleRaw === 'admin' ? 'admin' : 'client';
   const email = String(record.email || '').trim().slice(0, 254);
-  const name = (String(record.name || record.displayName || email || 'Client').trim() || 'Client').slice(0, 120);
+  const displayName = (String(record.displayName || record.name || email || 'Client').trim() || 'Client').slice(0, 120);
   const photoURL = String(record.photoURL || '').trim().slice(0, 512);
+  const downloadedTemplates = sanitizeDownloadedTemplates(record.downloadedTemplates);
+  const activatedLevels = sanitizeActivatedLevels(record.activatedLevels);
 
   try {
     const ref = doc(db, 'users', rawUid);
@@ -526,40 +694,46 @@ export async function saveAdminUserTrackingRecord(record) {
       await setDoc(ref, {
         uid: rawUid,
         email,
-        name,
+        displayName,
         photoURL,
         role,
         currentPhase,
         completedCount,
         statusFlag,
+        downloadedTemplates,
+        activatedLevels,
         procedures: cleanProcedures,
         createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        lastUpdated: serverTimestamp(),
         updatedBy: String(actorUid).slice(0, 128)
       });
     } else {
       await updateDoc(ref, {
         email,
-        name,
+        displayName,
         photoURL,
         role,
         currentPhase,
         completedCount,
         statusFlag,
+        downloadedTemplates,
+        activatedLevels,
         procedures: cleanProcedures,
-        updatedAt: serverTimestamp(),
+        lastUpdated: serverTimestamp(),
         updatedBy: String(actorUid).slice(0, 128)
       });
     }
     return {
       uid: rawUid,
       email,
-      name,
+      displayName,
       photoURL,
       role,
       currentPhase,
       completedCount,
       statusFlag,
+      downloadedTemplates,
+      activatedLevels,
       procedures: cleanProcedures
     };
   } catch (err) {

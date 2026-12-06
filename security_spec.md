@@ -7,7 +7,7 @@
 4. **Immutable Ownership & Timestamps**: `uid` and `createdAt` cannot be altered after creation; `createdAt` and `updatedAt` must equal `request.time`.
 5. **Quote State Integrity**: Users can only create `quoteRequests` in status `'submitted'` and cannot self-escalate status to `'quoted'` or `'closed'`; only verified admins can transition quote status or publish `publicConfig/tariffs`.
 6. **Bounded Payloads**: Every string, array (`<= 54`), and map (`<= 54`) has explicit `.size()` limits, and all document IDs match `^[a-zA-Z0-9_\-]+$`.
-7. **User Directory Role & Progress Isolation**: Only verified admins (`isAdmin()`) may list `users`, assign `role: 'admin'`, or update `statusFlag`, `currentPhase`, `completedCount`, and `procedures`. Standard users can only bootstrap their own `'client'` record in `users/{uid}` and refresh their own display identity.
+7. **User Directory Role & Progress Isolation**: Only verified admins (`isAdmin()`) may list `users` or assign `role: 'admin'`. Standard users can bootstrap their own `'client'` record in `users/{uid}` and update their own display identity, `currentPhase`, `completedCount`, `statusFlag`, `downloadedTemplates`, `activatedLevels`, `procedures`, and `lastUpdated` without ever changing `role`, `uid`, or `createdAt`.
 
 ## 2. "Dirty Dozen" Adversarial Payloads
 1. **Unauthenticated Write**: Create `quoteRequests/q1` without `request.auth` -> `PERMISSION_DENIED`.
@@ -19,6 +19,6 @@
 7. **Unscoped List Scraping**: User B calling `list` on `/quoteRequests` without `where('uid', '==', userB)` or calling `list` on `/users` -> `PERMISSION_DENIED`.
 8. **ID Poisoning**: Creating `quoteRequests/` with a 300-character invalid document ID containing `/` or spaces -> `PERMISSION_DENIED`.
 9. **Resource Exhaustion (1MB String)**: Creating `QuoteRequest` with `notes.size() > 2000` -> `PERMISSION_DENIED`.
-10. **Array Overflow**: Writing `UserAccessState.unlocked` with 100 entries (`> 54`) -> `PERMISSION_DENIED`.
-11. **Backdated Timestamp Forgery**: Creating `QuoteRequest` or `UserTrackingRecord` with client-supplied `createdAt` different from `request.time` -> `PERMISSION_DENIED`.
-12. **Self-Assigned Admin Role**: Standard user creating or updating `/users/{uid}` with `role: 'admin'` or mutating `procedures` -> `PERMISSION_DENIED`.
+10. **Array Overflow**: Writing `UserAccessState.unlocked` or `downloadedTemplates` with 100 entries (`> 54`) -> `PERMISSION_DENIED`.
+11. **Backdated Timestamp Forgery**: Creating `QuoteRequest` or `UserTrackingRecord` with client-supplied `createdAt` or `lastUpdated` different from `request.time` -> `PERMISSION_DENIED`.
+12. **Self-Assigned Admin Role**: Standard user creating or updating `/users/{uid}` with `role: 'admin'` -> `PERMISSION_DENIED`.
