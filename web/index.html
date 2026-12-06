@@ -2605,6 +2605,8 @@
         if (errBox) {
           if (err && err.code === 'auth/unauthorized-domain') {
             errBox.textContent = `Domain "${window.location.hostname}" is not authorized for Firebase Auth yet. Add "${window.location.hostname}" in Firebase Console → Authentication → Settings → Authorized domains.`;
+          } else if (err && String(err.message || '').includes('Missing or insufficient permissions')) {
+            errBox.textContent = 'Google Auth succeeded, but Firestore blocked access ("Missing or insufficient permissions"). Publish firestore.rules in Firebase Console → Cloud Firestore → Security for database ai-studio-milanoinforma-3f638e0a-3238-406c-b5f6-0e580b2c7534.';
           } else {
             errBox.textContent = (err && err.message) ? err.message : 'Google sign-in failed.';
           }

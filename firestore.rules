@@ -158,7 +158,6 @@ service cloud.firestore {
             && incoming().currentPhase == existing().currentPhase
             && incoming().completedCount == existing().completedCount
             && incoming().statusFlag == existing().statusFlag
-            && incoming().procedures == existing().procedures
             && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'name', 'photoURL', 'updatedAt', 'updatedBy'])
           )
         );
