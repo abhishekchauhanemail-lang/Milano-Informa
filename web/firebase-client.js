@@ -1,4 +1,4 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
 import {
   getAuth,
   GoogleAuthProvider,
@@ -34,12 +34,17 @@ export const OperationType = Object.freeze({
 });
 
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'abhishekchauhanemail@gmail.com';
+const ADMIN_API_TOKEN_KEY = 'adminApiToken';
 
 let app = null;
 let auth = null;
 let db = null;
+let adminApp = null;
+let adminAuth = null;
+let adminDb = null;
 let firebaseConfig = null;
 let initPromise = null;
+let adminInitPromise = null;
 
 export function handleFirestoreError(error, operationType, path) {
   const user = auth?.currentUser || null;
@@ -94,6 +99,24 @@ export async function initFirebase() {
   return initPromise;
 }
 
+export async function initAdminPanelFirebase() {
+  if (adminInitPromise) return adminInitPromise;
+  adminInitPromise = (async () => {
+    try {
+      await initFirebase();
+      const existing = getApps().find((a) => a.name === 'adminPanel');
+      adminApp = existing || initializeApp(firebaseConfig, 'adminPanel');
+      adminDb = getFirestore(adminApp, firebaseConfig.firestoreDatabaseId);
+      adminAuth = getAuth(adminApp);
+      return { app: adminApp, auth: adminAuth, db: adminDb, firebaseConfig };
+    } catch (err) {
+      adminInitPromise = null;
+      throw err;
+    }
+  })();
+  return adminInitPromise;
+}
+
 export function getAuthInstance() {
   return auth;
 }
@@ -102,16 +125,53 @@ export function getFirebaseProjectInfo() {
   return firebaseConfig;
 }
 
-export async function isCurrentUserAdmin(user) {
+export async function isCurrentUserAdmin(user, targetDb = db) {
   if (!user || !user.emailVerified) return false;
   if (user.email === BOOTSTRAPPED_ADMIN_EMAIL) return true;
-  if (!db) return false;
-  const path = `admins/${user.uid}`;
+  if (!targetDb) return false;
   try {
-    const snap = await getDoc(doc(db, 'admins', user.uid));
+    const snap = await getDoc(doc(targetDb, 'admins', user.uid));
     return snap.exists();
   } catch (err) {
     return false;
+  }
+}
+
+async function postTrackingSnapshotToServer(user, snapshot) {
+  if (!user || typeof user.getIdToken !== 'function') return { ok: false };
+  try {
+    const idToken = await user.getIdToken();
+    const res = await fetch('/api/tracking/sync', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`
+      },
+      body: JSON.stringify(snapshot || {})
+    });
+    if (!res.ok) return { ok: false };
+    return await res.json();
+  } catch (_) {
+    return { ok: false };
+  }
+}
+
+async function postQuoteSnapshotToServer(user, quotePayload) {
+  if (!user || typeof user.getIdToken !== 'function') return { ok: false };
+  try {
+    const idToken = await user.getIdToken();
+    const res = await fetch('/api/quotes/sync', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`
+      },
+      body: JSON.stringify(quotePayload || {})
+    });
+    if (!res.ok) return { ok: false };
+    return await res.json();
+  } catch (_) {
+    return { ok: false };
   }
 }
 
@@ -187,27 +247,31 @@ export async function ensureUserTrackingSynced(user) {
   }
   const path = `users/${uid}`;
   const run = (async () => {
+    const email = String(user.email || '').slice(0, 254);
+    const displayName = (String(user.displayName || user.email || 'User').trim() || 'User').slice(0, 120);
+    const photoURL = String(user.photoURL || '').slice(0, 512);
+    const admin = await isCurrentUserAdmin(user);
+    let serverSnapshot = {
+      uid,
+      email,
+      displayName,
+      photoURL,
+      role: admin ? 'admin' : 'client',
+      currentPhase: 1,
+      completedCount: 0,
+      statusFlag: 'Active',
+      downloadedTemplates: [],
+      activatedLevels: [],
+      procedures: buildAll54Procedures({})
+    };
+
     try {
       const ref = doc(db, 'users', uid);
       const snap = await getDoc(ref);
-      const email = String(user.email || '').slice(0, 254);
-      const displayName = (String(user.displayName || user.email || 'User').trim() || 'User').slice(0, 120);
-      const photoURL = String(user.photoURL || '').slice(0, 512);
-      const admin = await isCurrentUserAdmin(user);
 
       if (!snap.exists()) {
         await setDoc(ref, {
-          uid,
-          email,
-          displayName,
-          photoURL,
-          role: admin ? 'admin' : 'client',
-          currentPhase: 1,
-          completedCount: 0,
-          statusFlag: 'Active',
-          downloadedTemplates: [],
-          activatedLevels: [],
-          procedures: buildAll54Procedures({}),
+          ...serverSnapshot,
           createdAt: serverTimestamp(),
           lastUpdated: serverTimestamp(),
           updatedBy: uid
@@ -225,9 +289,24 @@ export async function ensureUserTrackingSynced(user) {
           patch.role = 'admin';
         }
         await updateDoc(ref, patch);
+        serverSnapshot = {
+          uid,
+          email,
+          displayName,
+          photoURL,
+          role: admin ? 'admin' : (data.role === 'admin' ? 'admin' : 'client'),
+          currentPhase: Math.max(1, Math.min(6, Math.trunc(Number(data.currentPhase) || 1))),
+          completedCount: Math.max(0, Math.min(54, Math.trunc(Number(data.completedCount) || 0))),
+          statusFlag: ['Active', 'Blocked', 'Completed'].includes(data.statusFlag) ? data.statusFlag : 'Active',
+          downloadedTemplates: sanitizeDownloadedTemplates(data.downloadedTemplates),
+          activatedLevels: sanitizeActivatedLevels(data.activatedLevels),
+          procedures: buildAll54Procedures(data.procedures)
+        };
       }
+      await postTrackingSnapshotToServer(user, serverSnapshot);
       return { ok: true };
     } catch (err) {
+      await postTrackingSnapshotToServer(user, serverSnapshot);
       try {
         handleFirestoreError(err, OperationType.WRITE, path);
       } catch (wrapped) {
@@ -323,6 +402,20 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
       lastUpdated: serverTimestamp(),
       updatedBy: safeUid
     });
+    if (currentUser && currentUser.uid === safeUid) {
+      await postTrackingSnapshotToServer(currentUser, {
+        uid: safeUid,
+        email,
+        displayName,
+        photoURL,
+        currentPhase,
+        completedCount,
+        statusFlag,
+        downloadedTemplates: sanitizeDownloadedTemplates(downloadedTemplates),
+        activatedLevels: sanitizeActivatedLevels(activatedLevels),
+        procedures
+      });
+    }
     return {
       ok: true,
       currentPhase,
@@ -332,6 +425,37 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
       activatedLevels
     };
   } catch (err) {
+    const currentUser = auth?.currentUser;
+    if (currentUser && currentUser.uid === safeUid) {
+      const unlockedProcId = /^#[0-9]{2}$/.test(String(opts.unlockedProcId || '')) ? String(opts.unlockedProcId) : '';
+      const downloadedProcId = /^#[0-9]{2}$/.test(String(opts.downloadedProcId || '')) ? String(opts.downloadedProcId) : '';
+      const activeProcId = /^#[0-9]{2}$/.test(String(opts.activeProcId || '')) ? String(opts.activeProcId) : '';
+      const plan = String(opts.plan || '').trim().toLowerCase();
+      const activatedLevels = [];
+      if (plan === 'base' || plan === 'pro') activatedLevels.push(`level2_${plan}`);
+      if (unlockedProcId) activatedLevels.push(`level2_single:${unlockedProcId}`);
+      const downloadedTemplates = downloadedProcId ? [downloadedProcId] : [];
+      const procedures = {};
+      if (unlockedProcId) procedures[unlockedProcId] = { status: 'in_progress', note: '' };
+      if (downloadedProcId) procedures[downloadedProcId] = { status: 'completed', note: '' };
+      if (activeProcId && Number(opts.checklistTotalCount) > 0) {
+        const done = Number(opts.checklistDoneCount) || 0;
+        const total = Number(opts.checklistTotalCount) || 0;
+        if (done >= total) procedures[activeProcId] = { status: 'completed', note: '' };
+        else if (done > 0) procedures[activeProcId] = { status: 'in_progress', note: '' };
+      }
+      const focusProcId = downloadedProcId || unlockedProcId || activeProcId;
+      await postTrackingSnapshotToServer(currentUser, {
+        uid: safeUid,
+        email: String(currentUser.email || ''),
+        displayName: String(currentUser.displayName || currentUser.email || 'User'),
+        photoURL: String(currentUser.photoURL || ''),
+        currentPhase: focusProcId ? getPhaseFromProcId(focusProcId) : 1,
+        downloadedTemplates,
+        activatedLevels,
+        procedures
+      });
+    }
     try {
       handleFirestoreError(err, OperationType.UPDATE, path);
     } catch (wrapped) {
@@ -534,8 +658,14 @@ export async function submitUserQuoteRequest(uid, raw) {
   };
   try {
     await setDoc(doc(db, 'quoteRequests', docId), payload);
+    if (auth?.currentUser && auth.currentUser.uid === payload.uid) {
+      await postQuoteSnapshotToServer(auth.currentUser, { docId, ...payload });
+    }
     return { docId, ...payload };
   } catch (err) {
+    if (auth?.currentUser && auth.currentUser.uid === payload.uid) {
+      await postQuoteSnapshotToServer(auth.currentUser, { docId, ...payload });
+    }
     handleFirestoreError(err, OperationType.CREATE, path);
   }
 }
@@ -560,10 +690,11 @@ export async function loadUserQuoteRequests(uid) {
 }
 
 export async function loadAdminQuoteRequests() {
-  await initFirebase();
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
   const path = 'quoteRequests';
   try {
-    const q = query(collection(db, 'quoteRequests'), limit(50));
+    const q = query(collection(targetDb, 'quoteRequests'), limit(50));
     const snap = await getDocs(q);
     return snap.docs
       .map((d) => ({ docId: d.id, ...d.data() }))
@@ -574,11 +705,12 @@ export async function loadAdminQuoteRequests() {
 }
 
 export async function updateAdminQuoteStatus(quoteId, status) {
-  await initFirebase();
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
   const safeStatus = ['submitted', 'reviewed', 'quoted', 'closed'].includes(status) ? status : 'reviewed';
   const path = `quoteRequests/${quoteId}`;
   try {
-    await updateDoc(doc(db, 'quoteRequests', quoteId), {
+    await updateDoc(doc(targetDb, 'quoteRequests', quoteId), {
       status: safeStatus,
       updatedAt: serverTimestamp()
     });
@@ -589,19 +721,18 @@ export async function updateAdminQuoteStatus(quoteId, status) {
 
 export async function loadPublicTariffs() {
   await initFirebase();
-  const path = 'publicConfig/tariffs';
   try {
     const snap = await getDoc(doc(db, 'publicConfig', 'tariffs'));
-    if (!snap.exists()) return null;
-    return snap.data()?.overrides || null;
-  } catch (err) {
-    return null;
-  }
+    if (snap.exists()) return snap.data()?.overrides || null;
+  } catch (_) {}
+  return loadPublicTariffsFromApi();
 }
 
 export async function publishPublicTariffs(overrides) {
-  await initFirebase();
-  const uid = auth?.currentUser?.uid;
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
+  const targetAuth = adminAuth || auth;
+  const uid = targetAuth?.currentUser?.uid;
   if (!uid) throw new Error('Admin Firebase authentication required');
   const path = 'publicConfig/tariffs';
   const cleanOverrides = {};
@@ -624,7 +755,7 @@ export async function publishPublicTariffs(overrides) {
       };
     });
   try {
-    await setDoc(doc(db, 'publicConfig', 'tariffs'), {
+    await setDoc(doc(targetDb, 'publicConfig', 'tariffs'), {
       overrides: cleanOverrides,
       updatedBy: String(uid).slice(0, 128),
       updatedAt: serverTimestamp()
@@ -636,17 +767,18 @@ export async function publishPublicTariffs(overrides) {
 
 function sortUsersByLatest(rows) {
   return rows.sort((a, b) => {
-    const aSec = a.lastUpdated?.seconds || a.updatedAt?.seconds || 0;
-    const bSec = b.lastUpdated?.seconds || b.updatedAt?.seconds || 0;
+    const aSec = a.lastUpdated?.seconds || (a.lastUpdated ? new Date(a.lastUpdated).getTime() / 1000 : 0) || a.updatedAt?.seconds || 0;
+    const bSec = b.lastUpdated?.seconds || (b.lastUpdated ? new Date(b.lastUpdated).getTime() / 1000 : 0) || b.updatedAt?.seconds || 0;
     return bSec - aSec;
   });
 }
 
 export async function loadAdminUserDirectory() {
-  await initFirebase();
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
   const path = 'users';
   try {
-    const q = query(collection(db, 'users'), limit(100));
+    const q = query(collection(targetDb, 'users'), limit(100));
     const snap = await getDocs(q);
     return sortUsersByLatest(snap.docs.map((d) => ({ docId: d.id, ...d.data() })));
   } catch (err) {
@@ -655,9 +787,10 @@ export async function loadAdminUserDirectory() {
 }
 
 export async function subscribeAdminUserDirectory(onData, onError) {
-  await initFirebase();
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
   const path = 'users';
-  const q = query(collection(db, 'users'), limit(100));
+  const q = query(collection(targetDb, 'users'), limit(100));
   return onSnapshot(
     q,
     (snap) => {
@@ -675,8 +808,10 @@ export async function subscribeAdminUserDirectory(onData, onError) {
 }
 
 export async function saveAdminUserTrackingRecord(record) {
-  await initFirebase();
-  const actorUid = auth?.currentUser?.uid;
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
+  const targetAuth = adminAuth || auth;
+  const actorUid = targetAuth?.currentUser?.uid;
   if (!actorUid) throw new Error('Admin Firebase authentication required');
   const rawUid = String(record?.uid || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
   if (!rawUid) throw new Error('Invalid user ID');
@@ -697,7 +832,7 @@ export async function saveAdminUserTrackingRecord(record) {
   const activatedLevels = sanitizeActivatedLevels(record.activatedLevels);
 
   try {
-    const ref = doc(db, 'users', rawUid);
+    const ref = doc(targetDb, 'users', rawUid);
     const snap = await getDoc(ref);
     if (!snap.exists()) {
       await setDoc(ref, {
@@ -747,5 +882,146 @@ export async function saveAdminUserTrackingRecord(record) {
     };
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function signInAdminPanelWithGoogle() {
+  if (!adminAuth) {
+    await initAdminPanelFirebase();
+  }
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  const cred = await signInWithPopup(adminAuth, provider);
+  return cred.user;
+}
+
+export async function signOutAdminPanel() {
+  await initAdminPanelFirebase();
+  await signOut(adminAuth);
+}
+
+export async function subscribeAdminPanelAuthState(callback) {
+  await initAdminPanelFirebase();
+  return onAuthStateChanged(adminAuth, async (user) => {
+    const admin = await isCurrentUserAdmin(user, adminDb);
+    callback({ authReady: true, user, isAdmin: admin });
+  });
+}
+
+function getAdminApiHeaders(extra = {}) {
+  const token = sessionStorage.getItem(ADMIN_API_TOKEN_KEY) || '';
+  return {
+    ...extra,
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  };
+}
+
+export async function adminLoginWithCredentials(username, password) {
+  const res = await fetch('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ username, password })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || 'Invalid credentials');
+  }
+  if (data.token) {
+    sessionStorage.setItem(ADMIN_API_TOKEN_KEY, data.token);
+  }
+  sessionStorage.setItem('adminAuthenticated', 'true');
+  return data;
+}
+
+export async function checkAdminApiSession() {
+  try {
+    const res = await fetch('/api/admin/session', {
+      headers: getAdminApiHeaders(),
+      credentials: 'include'
+    });
+    if (!res.ok) return { ok: false, authenticated: false };
+    return await res.json();
+  } catch (_) {
+    return { ok: false, authenticated: false };
+  }
+}
+
+export async function adminLogoutApi() {
+  sessionStorage.removeItem(ADMIN_API_TOKEN_KEY);
+  sessionStorage.removeItem('adminAuthenticated');
+  try {
+    await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
+  } catch (_) {}
+}
+
+export async function loadAdminUsersFromApi() {
+  const res = await fetch('/api/admin/users', {
+    headers: getAdminApiHeaders(),
+    credentials: 'include'
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to load admin users');
+  return data.users || [];
+}
+
+export async function saveAdminUserToApi(record, isCreate = false) {
+  const uid = encodeURIComponent(String(record?.uid || '').trim());
+  const url = isCreate || !uid ? '/api/admin/users' : `/api/admin/users/${uid}`;
+  const method = isCreate || !uid ? 'POST' : 'PUT';
+  const res = await fetch(url, {
+    method,
+    headers: getAdminApiHeaders({ 'Content-Type': 'application/json' }),
+    credentials: 'include',
+    body: JSON.stringify(record || {})
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to save admin user');
+  return data.user;
+}
+
+export async function loadAdminQuotesFromApi() {
+  const res = await fetch('/api/admin/quotes', {
+    headers: getAdminApiHeaders(),
+    credentials: 'include'
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to load admin quotes');
+  return data.quotes || [];
+}
+
+export async function updateAdminQuoteStatusApi(docId, status) {
+  const res = await fetch(`/api/admin/quotes/${encodeURIComponent(docId)}`, {
+    method: 'PUT',
+    headers: getAdminApiHeaders({ 'Content-Type': 'application/json' }),
+    credentials: 'include',
+    body: JSON.stringify({ status })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to update quote status');
+  return data.quote;
+}
+
+export async function publishPublicTariffsToApi(overrides) {
+  const res = await fetch('/api/admin/tariffs', {
+    method: 'PUT',
+    headers: getAdminApiHeaders({ 'Content-Type': 'application/json' }),
+    credentials: 'include',
+    body: JSON.stringify({ overrides })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to save tariffs');
+  return data.overrides;
+}
+
+export async function loadPublicTariffsFromApi() {
+  try {
+    const res = await fetch('/api/public/tariffs');
+    if (!res.ok) return null;
+    const data = await res.json();
+    const ov = data?.overrides;
+    return ov && Object.keys(ov).length ? ov : null;
+  } catch (_) {
+    return null;
   }
 }

@@ -2530,7 +2530,7 @@
     }
 
     function openAdminLoginModal() {
-      if (sessionStorage.getItem('adminAuthenticated') === 'true') {
+      if (sessionStorage.getItem('adminApiToken')) {
         window.location.href = '/admin/admin_prezzi.html';
         return;
       }
@@ -2545,15 +2545,30 @@
       document.getElementById('adminLoginModal').style.display = 'none';
     }
 
-    function submitAdminLogin(event) {
+    async function submitAdminLogin(event) {
       event.preventDefault();
+      const errEl = document.getElementById('adminLoginError');
+      errEl.style.display = 'none';
       const user = document.getElementById('adminUser').value.trim();
       const pass = document.getElementById('adminPass').value;
-      if (user === 'Andrea' && pass === 'Villa') {
-        sessionStorage.setItem('adminAuthenticated', 'true');
+      try {
+        if (window.FirebaseBridge && typeof window.FirebaseBridge.adminLoginWithCredentials === 'function') {
+          await window.FirebaseBridge.adminLoginWithCredentials(user, pass);
+        } else {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ username: user, password: pass })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Invalid credentials');
+          if (data.token) sessionStorage.setItem('adminApiToken', data.token);
+          sessionStorage.setItem('adminAuthenticated', 'true');
+        }
         window.location.href = '/admin/admin_prezzi.html';
-      } else {
-        document.getElementById('adminLoginError').style.display = 'block';
+      } catch (err) {
+        errEl.style.display = 'block';
       }
     }
 

@@ -657,6 +657,12 @@
       border-color: var(--status-blue-border);
     }
 
+    .role-tag.level2 {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+
     .phase-badge {
       display: inline-flex;
       align-items: center;
@@ -1379,7 +1385,11 @@
             <div id="userDirEmpty" class="empty-state" style="display:none;">
               <h4 id="userEmptyTitle">No users match your filters</h4>
               <p id="userEmptyDesc">Users appear automatically when they sign in with Google, or you can add a client record manually.</p>
-              <button type="button" class="btn btn-primary" onclick="openAddClientModal()" id="btnEmptyAddClient">+ Add Client</button>
+              <div style="display:flex; justify-content:center; gap:0.55rem; flex-wrap:wrap; margin-top:0.5rem;">
+                <button type="button" class="btn btn-primary" onclick="loginAdminFirebase('google')" id="btnEmptyGoogleAdmin" style="display:none;"></button>
+                <button type="button" class="btn btn-secondary" onclick="setRoleFilter('all')" id="btnEmptyShowAll" style="display:none;"></button>
+                <button type="button" class="btn btn-primary" onclick="openAddClientModal()" id="btnEmptyAddClient">+ Add Client</button>
+              </div>
             </div>
           </div>
         </section>
@@ -1641,11 +1651,19 @@
     let WORKING_OVERRIDES = {};
     let CLOUD_TARIFFS = null;
     let ADMIN_AUTH = { authReady: false, user: null, isAdmin: false };
+    let ADMIN_API_AUTHED = Boolean(sessionStorage.getItem('adminApiToken'));
 
     let USER_RECORDS = [];
+    let API_USER_RECORDS = [];
+    let CLOUD_USER_RECORDS = [];
     let QUOTE_RECORDS = [];
     let userDirectoryUnsub = null;
+    let adminApiPollTimer = null;
     let selectedUserUid = null;
+
+    function hasAdminAccess() {
+      return Boolean(ADMIN_API_AUTHED || ADMIN_AUTH.isAdmin);
+    }
     let drawerDraft = null;
     let drawerOpenPhases = { 1: true };
     let drawerFocusedPhase = 1;
@@ -1686,7 +1704,13 @@
         groupAdmins: (n) => `Admins (${n})`,
         completedFrac: (c) => `${c}/54 completed`,
         userEmptyTitle: 'No users match your filters',
-        userEmptyDesc: 'Connect your Admin Google account above for live Firestore sync. Signed-in Google users appear here automatically.',
+        userEmptyDesc: 'Signed-in Google users appear here automatically, or you can add a client record manually.',
+        userGateTitle: 'Connect Google Admin to Load Live Users',
+        userGateLocalDesc: 'You logged in with local Admin credentials (Andrea/Villa). Click below to sign in with your Admin Google account (abhishekchauhanemail@gmail.com) so Firestore loads all registered clients.',
+        userGateWrongEmailDesc: (email) => `Currently signed in as ${email} (Client role). Firestore only allows Admin Google accounts to list all clients — click below to switch to abhishekchauhanemail@gmail.com.`,
+        userClientsOnlyEmptyTitle: 'No Client-Role Accounts Yet',
+        userClientsOnlyEmptyDesc: (adminCount) => `There are ${adminCount} Admin account(s) (abhishekchauhanemail@gmail.com defaults to Admin role). Switch to "All Roles" to view them, sign in with another Google account as a Client, or add a client manually.`,
+        btnShowAllRoles: 'Show All Roles',
         masterPageTitle: 'Procedures Master (54 Core Procedures)',
         masterPageSub: 'View, search, and edit the 54 core procedures independently from user records.',
         stats: (act, tot, std, cmp) => `Active: ${act}/${tot} • Standard: ${std} • Complex: ${cmp}`,
@@ -1715,11 +1739,13 @@
         orDivider: '— OR —',
         btnGoogleAdmin: 'Continue with Google (Admin)',
         cloudConnected: (email) => `Live Firestore Sync Active (${email}): Real-time User Directory, 54-procedure tracking, template downloads, and Master tariffs.`,
-        cloudLocalOnly: 'Google Admin Not Connected: Click "Continue with Google (Admin)" to subscribe to real-time Firestore users & save changes to the shared database.',
+        cloudApiConnected: 'Admin Session Active (Andrea): Shared backend User Directory, 54-procedure tracking, quotes & Master tariffs active.',
+        cloudLocalOnly: 'Google Admin Optional: Signed in locally. Click "Continue with Google (Admin)" if you also want direct Firestore sync.',
+        cloudWrongUser: (email) => `Admin Google tab signed in as ${email} (Client role). Click "Continue with Google (Admin)" to switch to abhishekchauhanemail@gmail.com.`,
         quotesTitle: 'Incoming Client Quote Requests',
         quotesSub: 'Level 3 custom procedural engagement requests submitted via the public portal.',
         quotesCols: ['Ref', 'Procedure', 'Client', 'Contact', 'Location', 'Range', 'Status'],
-        notAuthorizedAdmin: 'Signed-in account does not have Admin Firestore permissions.',
+        notAuthorizedAdmin: 'Signed-in Google account is a Client account, not an Admin. Click "Continue with Google (Admin)" to sign in as abhishekchauhanemail@gmail.com.',
         drawerRole: 'Role:',
         drawerFlag: 'Status Flag:',
         drawerStepperTitle: '6-Phase Procedural Roadmap (click phase to inspect or set current)',
@@ -1794,7 +1820,13 @@
         groupAdmins: (n) => `Admin (${n})`,
         completedFrac: (c) => `${c}/54 completate`,
         userEmptyTitle: 'Nessun utente trovato',
-        userEmptyDesc: 'Connetti l\'account Google Admin qui sopra per sincronizzare in tempo reale con Firestore. Gli utenti Google compaiono automaticamente.',
+        userEmptyDesc: 'Gli utenti Google compaiono automaticamente qui, oppure puoi aggiungere manualmente un cliente.',
+        userGateTitle: 'Connetti Google Admin per caricare gli Utenti Live',
+        userGateLocalDesc: 'Hai effettuato l\'accesso locale (Andrea/Villa). Clicca qui sotto per connettere l\'account Google Admin (abhishekchauhanemail@gmail.com) e caricare i clienti da Firestore.',
+        userGateWrongEmailDesc: (email) => `Attualmente connesso come ${email} (ruolo Client). Solo un account Google Admin può elencare tutti i clienti su Firestore — clicca qui sotto per accedere come abhishekchauhanemail@gmail.com.`,
+        userClientsOnlyEmptyTitle: 'Nessun account con ruolo Client al momento',
+        userClientsOnlyEmptyDesc: (adminCount) => `Sono presenti ${adminCount} account Admin (abhishekchauhanemail@gmail.com ha ruolo Admin di default). Seleziona "Tutti i Ruoli" per vederli, accedi con un altro account Google come Client, oppure aggiungi un cliente manualmente.`,
+        btnShowAllRoles: 'Mostra Tutti i Ruoli',
         masterPageTitle: 'Master Pratiche (54 Pratiche Core)',
         masterPageSub: 'Visualizza, cerca e modifica le 54 pratiche core indipendentemente dai fascicoli utente.',
         stats: (act, tot, std, cmp) => `Attive: ${act}/${tot} • Standard: ${std} • Complesse: ${cmp}`,
@@ -1823,11 +1855,13 @@
         orDivider: '— OPPURE —',
         btnGoogleAdmin: 'Continua con Google (Admin)',
         cloudConnected: (email) => `Sync Real-Time Firestore Attivo (${email}): Directory utenti live, 54 pratiche, modulistica e listino Master.`,
-        cloudLocalOnly: 'Google Admin Non Connesso: Clicca "Continua con Google (Admin)" per vedere gli utenti in tempo reale da Firestore e salvare modifiche.',
+        cloudApiConnected: 'Sessione Admin Attiva (Andrea): Directory utenti condivisa, tracciamento 54 pratiche, preventivi e listino Master attivi.',
+        cloudLocalOnly: 'Google Admin Opzionale: Connesso come Andrea. Clicca "Continua con Google (Admin)" per sincronizzazione diretta Firestore.',
+        cloudWrongUser: (email) => `Sessione Google Admin connessa come ${email} (ruolo Client). Clicca "Continua con Google (Admin)" per passare ad abhishekchauhanemail@gmail.com.`,
         quotesTitle: 'Richieste Preventivo Clienti',
         quotesSub: 'Richieste di incarico procedurale Livello 3 inviate dal portale pubblico.',
         quotesCols: ['Rif', 'Pratica', 'Cliente', 'Contatto', 'Zona', 'Forbice', 'Stato'],
-        notAuthorizedAdmin: 'L\'account connesso non dispone dei permessi Admin su Firestore.',
+        notAuthorizedAdmin: 'L\'account Google connesso ha ruolo Client e non Admin. Clicca "Continua con Google (Admin)" per accedere con abhishekchauhanemail@gmail.com.',
         drawerRole: 'Ruolo:',
         drawerFlag: 'Stato:',
         drawerStepperTitle: 'Roadmap 6 Fasi (clicca una fase per espandere o impostare come attuale)',
@@ -2205,8 +2239,8 @@
       populatePhaseFilters();
       renderTable();
       clearLegacyLocalUserRecords();
-      if (ADMIN_AUTH.isAdmin) {
-        if (!userDirectoryUnsub) {
+      if (hasAdminAccess()) {
+        if (!userDirectoryUnsub && !adminApiPollTimer) {
           await startUserDirectorySubscription();
         }
         await renderAdminQuotes();
@@ -2220,10 +2254,43 @@
         try { userDirectoryUnsub(); } catch (_) {}
       }
       userDirectoryUnsub = null;
+      if (adminApiPollTimer) {
+        clearInterval(adminApiPollTimer);
+        adminApiPollTimer = null;
+      }
     }
 
-    function applyCloudUserSnapshot(cloudUsers) {
-      USER_RECORDS = (Array.isArray(cloudUsers) ? cloudUsers : []).map(normalizeUserRecord);
+    function toMillisTs(ts) {
+      if (!ts) return 0;
+      if (typeof ts.seconds === 'number') return ts.seconds * 1000;
+      const ms = new Date(ts).getTime();
+      return Number.isFinite(ms) ? ms : 0;
+    }
+
+    function rebuildMergedUsers() {
+      const byUid = new Map();
+      const ingest = (list) => {
+        (Array.isArray(list) ? list : []).forEach((raw) => {
+          const norm = normalizeUserRecord(raw);
+          if (!norm.uid) return;
+          const prev = byUid.get(norm.uid);
+          if (!prev) {
+            byUid.set(norm.uid, norm);
+          } else {
+            const newer = toMillisTs(norm.lastUpdated) >= toMillisTs(prev.lastUpdated) ? norm : prev;
+            const older = newer === norm ? prev : norm;
+            byUid.set(norm.uid, {
+              ...older,
+              ...newer,
+              downloadedTemplates: [...new Set([...(older.downloadedTemplates || []), ...(newer.downloadedTemplates || [])])].slice(0, 54),
+              activatedLevels: [...new Set([...(older.activatedLevels || []), ...(newer.activatedLevels || [])])].slice(0, 60)
+            });
+          }
+        });
+      };
+      ingest(CLOUD_USER_RECORDS);
+      ingest(API_USER_RECORDS);
+      USER_RECORDS = [...byUid.values()].sort((a, b) => toMillisTs(b.lastUpdated) - toMillisTs(a.lastUpdated));
       renderUserDirectory();
       if (selectedUserUid && !drawerDirty) {
         const latest = USER_RECORDS.find(u => u.uid === selectedUserUid);
@@ -2234,37 +2301,67 @@
       }
     }
 
+    async function fetchAdminApiUsersQuiet() {
+      if (!ADMIN_API_AUTHED || !window.FirebaseBridge) return;
+      try {
+        API_USER_RECORDS = await window.FirebaseBridge.loadAdminUsersFromApi();
+        rebuildMergedUsers();
+      } catch (err) {
+        if (String(err?.message || '').toLowerCase().includes('authentication')) {
+          ADMIN_API_AUTHED = false;
+          sessionStorage.removeItem('adminApiToken');
+          sessionStorage.removeItem('adminAuthenticated');
+        }
+      }
+    }
+
     async function startUserDirectorySubscription() {
       stopUserDirectorySubscription();
-      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+      if (!hasAdminAccess() || !window.FirebaseBridge) {
+        API_USER_RECORDS = [];
+        CLOUD_USER_RECORDS = [];
         USER_RECORDS = [];
         renderUserDirectory();
         return;
       }
-      try {
-        userDirectoryUnsub = await window.FirebaseBridge.subscribeAdminUserDirectory(
-          (rows) => {
-            applyCloudUserSnapshot(rows);
-          },
-          () => {
-            showToast(t('userCloudReadErr'), true);
-          }
-        );
-      } catch (err) {
-        showToast(t('userCloudReadErr'), true);
+      if (ADMIN_API_AUTHED) {
+        await fetchAdminApiUsersQuiet();
+        adminApiPollTimer = setInterval(fetchAdminApiUsersQuiet, 5000);
+      }
+      if (ADMIN_AUTH.isAdmin) {
+        try {
+          userDirectoryUnsub = await window.FirebaseBridge.subscribeAdminUserDirectory(
+            (rows) => {
+              CLOUD_USER_RECORDS = rows || [];
+              rebuildMergedUsers();
+            },
+            () => {
+              if (!ADMIN_API_AUTHED) showToast(t('userCloudReadErr'), true);
+            }
+          );
+        } catch (err) {
+          if (!ADMIN_API_AUTHED) showToast(t('userCloudReadErr'), true);
+        }
       }
     }
 
     async function refreshUserDirectory() {
       clearLegacyLocalUserRecords();
-      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+      if (hasAdminAccess() && window.FirebaseBridge) {
         try {
-          const cloudUsers = await window.FirebaseBridge.loadAdminUserDirectory();
-          applyCloudUserSnapshot(cloudUsers);
+          if (ADMIN_API_AUTHED) {
+            API_USER_RECORDS = await window.FirebaseBridge.loadAdminUsersFromApi();
+          }
+          if (ADMIN_AUTH.isAdmin) {
+            CLOUD_USER_RECORDS = await window.FirebaseBridge.loadAdminUserDirectory();
+          }
+          rebuildMergedUsers();
         } catch (err) {
           showToast(t('userCloudReadErr'), true);
         }
       } else {
+        API_USER_RECORDS = [];
+        CLOUD_USER_RECORDS = [];
         USER_RECORDS = [];
         renderUserDirectory();
         showToast(t('userRequiresGoogleAdmin'), true);
@@ -2328,9 +2425,41 @@
 
       const tbody = document.getElementById('userDirBody');
       const emptyEl = document.getElementById('userDirEmpty');
+      const emptyTitleEl = document.getElementById('userEmptyTitle');
+      const emptyDescEl = document.getElementById('userEmptyDesc');
+      const btnEmptyGoogleAdmin = document.getElementById('btnEmptyGoogleAdmin');
+      const btnEmptyShowAll = document.getElementById('btnEmptyShowAll');
+      const btnEmptyAddClient = document.getElementById('btnEmptyAddClient');
 
       if (!filtered.length) {
         tbody.innerHTML = '';
+        if (!hasAdminAccess()) {
+          emptyTitleEl.textContent = t('userGateTitle');
+          emptyDescEl.textContent = ADMIN_AUTH.user
+            ? t('userGateWrongEmailDesc', ADMIN_AUTH.user.email || 'user')
+            : t('userGateLocalDesc');
+          if (btnEmptyGoogleAdmin) {
+            btnEmptyGoogleAdmin.textContent = t('btnGoogleAdmin');
+            btnEmptyGoogleAdmin.style.display = 'inline-flex';
+          }
+          if (btnEmptyShowAll) btnEmptyShowAll.style.display = 'none';
+          if (btnEmptyAddClient) btnEmptyAddClient.style.display = 'none';
+        } else if (roleFilter === 'client' && USER_RECORDS.length > 0 && admins.length > 0) {
+          emptyTitleEl.textContent = t('userClientsOnlyEmptyTitle');
+          emptyDescEl.textContent = t('userClientsOnlyEmptyDesc', admins.length);
+          if (btnEmptyGoogleAdmin) btnEmptyGoogleAdmin.style.display = 'none';
+          if (btnEmptyShowAll) {
+            btnEmptyShowAll.textContent = t('btnShowAllRoles');
+            btnEmptyShowAll.style.display = 'inline-flex';
+          }
+          if (btnEmptyAddClient) btnEmptyAddClient.style.display = 'inline-flex';
+        } else {
+          emptyTitleEl.textContent = t('userEmptyTitle');
+          emptyDescEl.textContent = t('userEmptyDesc');
+          if (btnEmptyGoogleAdmin) btnEmptyGoogleAdmin.style.display = 'none';
+          if (btnEmptyShowAll) btnEmptyShowAll.style.display = 'none';
+          if (btnEmptyAddClient) btnEmptyAddClient.style.display = 'inline-flex';
+        }
         emptyEl.style.display = 'block';
         return;
       }
@@ -2350,9 +2479,9 @@
           : (u.statusFlag === 'Completed'
             ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>'
             : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/></svg>');
-        const lvlText = t('levelLabel')(u.activatedLevels);
+        const lvlText = t('levelLabel', u.activatedLevels);
         const tplText = (u.downloadedTemplates && u.downloadedTemplates.length) ? t('templatesCount', u.downloadedTemplates.length) : '';
-        const metaExtra = [u.email || u.uid, lvlText, tplText].filter(Boolean).join(' · ');
+        const metaExtra = [u.email || u.uid, tplText].filter(Boolean).join(' · ');
 
         return `
           <tr class="user-row ${selectedUserUid === u.uid ? 'selected' : ''}" data-uid="${escapeHtml(u.uid)}" onclick="openUserDrawer(this.dataset.uid)">
@@ -2363,6 +2492,7 @@
                   <div class="user-name-line">
                     <span>${escapeHtml(u.displayName)}</span>
                     <span class="role-tag ${u.role === 'admin' ? 'admin' : 'client'}">${escapeHtml(t('roleLabels')[u.role] || u.role)}</span>
+                    ${lvlText ? `<span class="role-tag level2">${escapeHtml(lvlText)}</span>` : ''}
                   </div>
                   <div class="user-meta-line">${escapeHtml(metaExtra)}</div>
                 </div>
@@ -2438,7 +2568,7 @@
       avEl.onerror = () => { avEl.src = fallback; };
       avEl.src = drawerDraft.photoURL || fallback;
 
-      const dLvl = t('levelLabel')(drawerDraft.activatedLevels);
+      const dLvl = t('levelLabel', drawerDraft.activatedLevels);
       const dTpl = (drawerDraft.downloadedTemplates && drawerDraft.downloadedTemplates.length)
         ? `${t('templatesCount', drawerDraft.downloadedTemplates.length)} (${drawerDraft.downloadedTemplates.join(', ')})`
         : '';
@@ -2593,7 +2723,7 @@
       drawerDirty = true;
       renderDrawerContents();
 
-      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+      if (hasAdminAccess() && window.FirebaseBridge) {
         saveDrawerUser({ silentLocal: true });
       }
     }
@@ -2609,7 +2739,7 @@
 
     function flushDrawerNoteSave() {
       if (!drawerDraft || !drawerDirty) return;
-      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+      if (hasAdminAccess() && window.FirebaseBridge) {
         saveDrawerUser({ silentLocal: true });
       }
     }
@@ -2619,7 +2749,7 @@
 
     async function saveDrawerUser(opts = {}) {
       if (!drawerDraft) return;
-      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+      if (!hasAdminAccess() || !window.FirebaseBridge) {
         if (!opts.silentLocal) {
           showToast(t('userRequiresGoogleAdmin'), true);
         }
@@ -2636,15 +2766,27 @@
       });
 
       try {
-        await window.FirebaseBridge.saveAdminUserTrackingRecord(snapshot);
-        const idx = USER_RECORDS.findIndex(u => u.uid === snapshot.uid);
-        if (idx >= 0) USER_RECORDS[idx] = snapshot;
-        else USER_RECORDS.unshift(snapshot);
+        let savedAny = false;
+        if (ADMIN_API_AUTHED) {
+          const apiSaved = await window.FirebaseBridge.saveAdminUserToApi(snapshot, false);
+          const idxApi = API_USER_RECORDS.findIndex(u => u.uid === snapshot.uid);
+          if (idxApi >= 0) API_USER_RECORDS[idxApi] = apiSaved || snapshot;
+          else API_USER_RECORDS.unshift(apiSaved || snapshot);
+          savedAny = true;
+        }
+        if (ADMIN_AUTH.isAdmin) {
+          await window.FirebaseBridge.saveAdminUserTrackingRecord(snapshot);
+          const idxCloud = CLOUD_USER_RECORDS.findIndex(u => u.uid === snapshot.uid);
+          if (idxCloud >= 0) CLOUD_USER_RECORDS[idxCloud] = snapshot;
+          else CLOUD_USER_RECORDS.unshift(snapshot);
+          savedAny = true;
+        }
+        if (!savedAny) throw new Error('No admin persistence available');
+        rebuildMergedUsers();
         if (drawerDraft && drawerDraft.uid === snapshot.uid && !drawerSaveQueued) {
           drawerDirty = false;
           document.getElementById('drawerDirtyHint').textContent = t('drawerClean');
         }
-        renderUserDirectory();
         showToast(t('userSavedCloud', snapshot.displayName));
       } catch (err) {
         showToast(t('userCloudWriteErr', snapshot.displayName), true);
@@ -2659,7 +2801,7 @@
 
     /* Add Client Modal */
     function openAddClientModal() {
-      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+      if (!hasAdminAccess() || !window.FirebaseBridge) {
         showToast(t('userRequiresGoogleAdmin'), true);
         return;
       }
@@ -2677,7 +2819,7 @@
 
     async function submitAddClient(event) {
       event.preventDefault();
-      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+      if (!hasAdminAccess() || !window.FirebaseBridge) {
         showToast(t('userRequiresGoogleAdmin'), true);
         return;
       }
@@ -2705,11 +2847,16 @@
       closeAddClientModal();
 
       try {
-        await window.FirebaseBridge.saveAdminUserTrackingRecord(rec);
-        const exists = USER_RECORDS.some(u => u.uid === rec.uid);
-        if (!exists) USER_RECORDS.unshift(rec);
+        if (ADMIN_API_AUTHED) {
+          const apiSaved = await window.FirebaseBridge.saveAdminUserToApi(rec, true);
+          API_USER_RECORDS.unshift(apiSaved || rec);
+        }
+        if (ADMIN_AUTH.isAdmin) {
+          await window.FirebaseBridge.saveAdminUserTrackingRecord(rec);
+          CLOUD_USER_RECORDS.unshift(rec);
+        }
+        rebuildMergedUsers();
         showToast(t('userSavedCloud', rec.displayName));
-        renderUserDirectory();
         openUserDrawer(rec.uid);
       } catch (err) {
         showToast(t('userCloudWriteErr', rec.displayName), true);
@@ -2868,9 +3015,14 @@
         cleanToSave[item.id] = ov;
       });
       localStorage.setItem(PRICE_STORAGE_KEY, JSON.stringify(cleanToSave));
-      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+      if (hasAdminAccess() && window.FirebaseBridge) {
         try {
-          await window.FirebaseBridge.publishPublicTariffs(cleanToSave);
+          if (ADMIN_API_AUTHED) {
+            await window.FirebaseBridge.publishPublicTariffsToApi(cleanToSave);
+          }
+          if (ADMIN_AUTH.isAdmin) {
+            await window.FirebaseBridge.publishPublicTariffs(cleanToSave);
+          }
           showToast(t('savedCloudMsg'));
           return;
         } catch (err) {
@@ -2933,13 +3085,14 @@
     /* Admin Authentication & Quotes */
     function checkAdminAuth() {
       applyChrome();
-      const isAuthed = sessionStorage.getItem('adminAuthenticated') === 'true' || Boolean(ADMIN_AUTH.isAdmin);
+      updateCloudStatusBar();
+      const isAuthed = hasAdminAccess();
       document.getElementById('adminShell').style.display = isAuthed ? 'flex' : 'none';
       document.getElementById('adminLoginModal').style.display = isAuthed ? 'none' : 'flex';
       if (isAuthed) {
         if (!BASE_DATA.length) loadCatalog();
         else {
-          if (ADMIN_AUTH.isAdmin && !userDirectoryUnsub) {
+          if (!userDirectoryUnsub && !adminApiPollTimer) {
             startUserDirectorySubscription();
           } else {
             renderUserDirectory();
@@ -2952,25 +3105,48 @@
       }
     }
 
-    function submitAdminLogin(event) {
+    async function submitAdminLogin(event) {
       event.preventDefault();
+      const errEl = document.getElementById('adminLoginError');
+      errEl.style.display = 'none';
       const user = document.getElementById('adminUser').value.trim();
       const pass = document.getElementById('adminPass').value;
-      if (user === 'Andrea' && pass === 'Villa') {
-        sessionStorage.setItem('adminAuthenticated', 'true');
-        document.getElementById('adminLoginError').style.display = 'none';
+      try {
+        if (window.FirebaseBridge && typeof window.FirebaseBridge.adminLoginWithCredentials === 'function') {
+          await window.FirebaseBridge.adminLoginWithCredentials(user, pass);
+        } else {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ username: user, password: pass })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Invalid credentials');
+          if (data.token) sessionStorage.setItem('adminApiToken', data.token);
+          sessionStorage.setItem('adminAuthenticated', 'true');
+        }
+        ADMIN_API_AUTHED = true;
         checkAdminAuth();
-      } else {
-        document.getElementById('adminLoginError').style.display = 'block';
+      } catch (err) {
+        errEl.style.display = 'block';
       }
     }
 
     async function logoutAdmin() {
       stopUserDirectorySubscription();
-      sessionStorage.removeItem('adminAuthenticated');
-      if (ADMIN_AUTH.user && window.FirebaseBridge) {
-        await window.FirebaseBridge.signOutUser();
+      ADMIN_API_AUTHED = false;
+      if (window.FirebaseBridge) {
+        await window.FirebaseBridge.adminLogoutApi();
+        if (ADMIN_AUTH.user) {
+          await window.FirebaseBridge.signOutAdminPanel();
+        }
+      } else {
+        sessionStorage.removeItem('adminApiToken');
+        sessionStorage.removeItem('adminAuthenticated');
       }
+      API_USER_RECORDS = [];
+      CLOUD_USER_RECORDS = [];
       USER_RECORDS = [];
       checkAdminAuth();
     }
@@ -2982,6 +3158,12 @@
       if (ADMIN_AUTH.isAdmin && ADMIN_AUTH.user) {
         statusEl.textContent = t('cloudConnected', ADMIN_AUTH.user.email || 'Admin');
         gBtn.style.display = 'none';
+      } else if (ADMIN_API_AUTHED) {
+        statusEl.textContent = t('cloudApiConnected');
+        gBtn.style.display = 'inline-flex';
+      } else if (ADMIN_AUTH.user) {
+        statusEl.textContent = t('cloudWrongUser', ADMIN_AUTH.user.email || 'Client');
+        gBtn.style.display = 'inline-flex';
       } else {
         statusEl.textContent = t('cloudLocalOnly');
         gBtn.style.display = 'inline-flex';
@@ -2992,12 +3174,14 @@
       const errEl = document.getElementById('adminLoginError');
       if (!window.FirebaseBridge) return;
       try {
-        await window.FirebaseBridge.signInWithGoogle();
+        await window.FirebaseBridge.signInAdminPanelWithGoogle();
       } catch (err) {
         if (err && err.code === 'auth/popup-closed-by-user') return;
         let msg = (err?.message || 'Sign-in failed.');
         if (err && err.code === 'auth/unauthorized-domain') {
           msg = `Domain "${window.location.hostname}" is not authorized for Firebase Auth yet. Add "${window.location.hostname}" in Firebase Console → Authentication → Settings → Authorized domains.`;
+        } else if (err && err.code === 'auth/popup-blocked') {
+          msg = 'Browser blocked the Google sign-in popup. Allow popups for this site and try again.';
         }
         if (document.getElementById('adminLoginModal').style.display === 'flex') {
           errEl.textContent = msg;
@@ -3010,17 +3194,32 @@
 
     async function renderAdminQuotes() {
       const body = document.getElementById('adminQuotesBody');
-      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
+      if (!hasAdminAccess() || !window.FirebaseBridge) {
         document.getElementById('navCountQuotes').textContent = '0';
-        body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Connect your verified Admin Google account to view Firestore quote requests.</td></tr>';
+        body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Sign in as Admin to view client quote requests.</td></tr>';
         return;
       }
       try {
-        const quotes = await window.FirebaseBridge.loadAdminQuoteRequests();
+        let quotes = [];
+        if (ADMIN_API_AUTHED) {
+          try {
+            quotes = await window.FirebaseBridge.loadAdminQuotesFromApi();
+          } catch (_) {}
+        }
+        if (ADMIN_AUTH.isAdmin) {
+          try {
+            const cloudQuotes = await window.FirebaseBridge.loadAdminQuoteRequests();
+            const map = new Map();
+            [...(cloudQuotes || []), ...(quotes || [])].forEach((q) => {
+              if (q && (q.docId || q.ref)) map.set(q.docId || q.ref, q);
+            });
+            quotes = [...map.values()];
+          } catch (_) {}
+        }
         QUOTE_RECORDS = quotes || [];
         document.getElementById('navCountQuotes').textContent = String(QUOTE_RECORDS.length);
         if (!QUOTE_RECORDS.length) {
-          body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">No client quote requests in Firestore yet.</td></tr>';
+          body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">No client quote requests yet.</td></tr>';
           return;
         }
         body.innerHTML = QUOTE_RECORDS.map(q => `
@@ -3042,14 +3241,19 @@
           </tr>
         `).join('');
       } catch (e) {
-        body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Unable to load quote requests from Firestore.</td></tr>';
+        body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Unable to load quote requests.</td></tr>';
       }
     }
 
     async function changeQuoteStatus(docId, status) {
       if (!window.FirebaseBridge) return;
       try {
-        await window.FirebaseBridge.updateAdminQuoteStatus(docId, status);
+        if (ADMIN_API_AUTHED) {
+          await window.FirebaseBridge.updateAdminQuoteStatusApi(docId, status);
+        }
+        if (ADMIN_AUTH.isAdmin) {
+          await window.FirebaseBridge.updateAdminQuoteStatus(docId, status);
+        }
         showToast(`Quote ${docId} -> ${status}`);
       } catch (e) {
         showToast('Unable to update quote status.', true);
@@ -3070,6 +3274,17 @@
     window.onAdminFirebaseReady = async function () {
       if (!window.FirebaseBridge) return;
       try {
+        const sess = await window.FirebaseBridge.checkAdminApiSession();
+        if (sess && sess.authenticated) {
+          ADMIN_API_AUTHED = true;
+        } else if (sessionStorage.getItem('adminApiToken')) {
+          ADMIN_API_AUTHED = false;
+          sessionStorage.removeItem('adminApiToken');
+          sessionStorage.removeItem('adminAuthenticated');
+        }
+      } catch (_) {}
+
+      try {
         CLOUD_TARIFFS = await window.FirebaseBridge.loadPublicTariffs();
         if (BASE_DATA.length) {
           loadWorkingOverrides();
@@ -3077,20 +3292,22 @@
         }
       } catch (e) {}
 
-      window.FirebaseBridge.subscribeAuthState(async (state) => {
+      checkAdminAuth();
+
+      window.FirebaseBridge.subscribeAdminPanelAuthState(async (state) => {
         ADMIN_AUTH = state;
         updateCloudStatusBar();
-        if (state.user && !state.isAdmin) {
-          stopUserDirectorySubscription();
-          USER_RECORDS = [];
+        if (state.user && !state.isAdmin && !ADMIN_API_AUTHED) {
           showToast(t('notAuthorizedAdmin'), true);
         }
         checkAdminAuth();
-        if (state.isAdmin) {
+        if (hasAdminAccess()) {
           await startUserDirectorySubscription();
           await renderAdminQuotes();
         } else {
           stopUserDirectorySubscription();
+          API_USER_RECORDS = [];
+          CLOUD_USER_RECORDS = [];
           USER_RECORDS = [];
           renderUserDirectory();
         }
@@ -3102,9 +3319,13 @@
   <script type="module">
     import * as FirebaseBridge from '/web/firebase-client.js';
     window.FirebaseBridge = FirebaseBridge;
-    await FirebaseBridge.initFirebase();
-    if (typeof window.onAdminFirebaseReady === 'function') {
-      window.onAdminFirebaseReady();
+    try {
+      await FirebaseBridge.initAdminPanelFirebase();
+      if (typeof window.onAdminFirebaseReady === 'function') {
+        window.onAdminFirebaseReady();
+      }
+    } catch (err) {
+      console.error('Admin Firebase initialization failed:', err);
     }
   </script>
 </body>
