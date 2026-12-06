@@ -42,6 +42,22 @@ service cloud.firestore {
       return pid is string && pid.size() >= 3 && pid.size() <= 8 && pid.matches('^#[0-9]{2}$');
     }
 
+    function isValidUserDirectoryRecord(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'name', 'photoURL', 'role', 'currentPhase', 'completedCount', 'statusFlag', 'procedures', 'createdAt', 'updatedAt', 'updatedBy'])
+        && data.keys().hasOnly(['uid', 'email', 'name', 'photoURL', 'role', 'currentPhase', 'completedCount', 'statusFlag', 'procedures', 'createdAt', 'updatedAt', 'updatedBy'])
+        && data.uid is string && data.uid == userId && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() <= 254
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.photoURL is string && data.photoURL.size() <= 512
+        && data.role in ['admin', 'client']
+        && data.currentPhase is int && data.currentPhase >= 1 && data.currentPhase <= 6
+        && data.completedCount is int && data.completedCount >= 0 && data.completedCount <= 54
+        && data.statusFlag in ['Active', 'Blocked', 'Completed']
+        && data.procedures is map && data.procedures.size() <= 54
+        && data.updatedBy is string && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
     function isValidUserPrivateProfile(data, userId) {
       return data.keys().hasAll(['uid', 'email', 'displayName', 'providerId', 'updatedAt'])
         && data.keys().hasOnly(['uid', 'email', 'displayName', 'providerId', 'updatedAt'])
@@ -103,26 +119,50 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
-    function isValidUserTracking(data, userId) {
-      return data.keys().hasAll(['uid', 'email', 'displayName', 'photoURL', 'role', 'currentPhase', 'completedCount', 'statusFlag', 'procedures', 'createdAt', 'updatedAt', 'updatedBy'])
-        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'role', 'currentPhase', 'completedCount', 'statusFlag', 'procedures', 'createdAt', 'updatedAt', 'updatedBy'])
-        && data.uid is string && data.uid == userId && data.uid.size() >= 1 && data.uid.size() <= 128
-        && data.email is string && data.email.size() <= 254
-        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
-        && data.photoURL is string && data.photoURL.size() <= 512
-        && data.role in ['Admin', 'Client']
-        && data.currentPhase is int && data.currentPhase >= 1 && data.currentPhase <= 6
-        && data.completedCount is int && data.completedCount >= 0 && data.completedCount <= 54
-        && data.statusFlag in ['Active', 'Blocked', 'Completed']
-        && data.procedures is map && data.procedures.size() <= 54
-        && data.updatedBy is string && data.updatedBy == request.auth.uid
-        && data.updatedAt == request.time;
-    }
-
     // Health check document used at startup to detect offline configuration issues
     match /test/connection {
       allow get: if true;
       allow list, write: if false;
+    }
+
+    // Top-level User Directory & 54-procedure tracking records
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(userId) && isValidUserDirectoryRecord(incoming(), userId)
+        && incoming().createdAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == 'client'
+            && incoming().currentPhase == 1
+            && incoming().completedCount == 0
+            && incoming().statusFlag == 'Active'
+            && incoming().procedures.size() == 54
+          )
+        );
+      allow update: if isVerifiedUser() && isValidId(userId) && isValidUserDirectoryRecord(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'email', 'name', 'photoURL', 'role', 'currentPhase',
+              'completedCount', 'statusFlag', 'procedures', 'updatedAt', 'updatedBy'
+            ])
+          ) || (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().currentPhase == existing().currentPhase
+            && incoming().completedCount == existing().completedCount
+            && incoming().statusFlag == existing().statusFlag
+            && incoming().procedures == existing().procedures
+            && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'name', 'photoURL', 'updatedAt', 'updatedBy'])
+          )
+        );
+      allow delete: if false;
     }
 
     // Isolated user PII profile
@@ -182,46 +222,6 @@ service cloud.firestore {
       allow update: if isAdmin()
         && isValidPublicTariffConfig(incoming())
         && incoming().diff(existing()).affectedKeys().hasOnly(['overrides', 'updatedBy', 'updatedAt']);
-      allow delete: if false;
-    }
-
-    // Two-level admin user & 54-procedure tracking records
-    match /userTracking/{userId} {
-      allow get: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
-      allow list: if isAdmin();
-      allow create: if isVerifiedUser() && isValidId(userId) && isValidUserTracking(incoming(), userId)
-        && incoming().createdAt == request.time
-        && (
-          isAdmin() ||
-          (
-            isOwner(userId)
-            && incoming().role == 'Client'
-            && incoming().currentPhase == 1
-            && incoming().completedCount == 0
-            && incoming().statusFlag == 'Active'
-            && incoming().procedures.size() == 0
-          )
-        );
-      allow update: if isVerifiedUser() && isValidId(userId) && isValidUserTracking(incoming(), userId)
-        && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
-        && (
-          (
-            isAdmin()
-            && incoming().diff(existing()).affectedKeys().hasOnly([
-              'email', 'displayName', 'photoURL', 'role', 'currentPhase',
-              'completedCount', 'statusFlag', 'procedures', 'updatedAt', 'updatedBy'
-            ])
-          ) || (
-            isOwner(userId)
-            && incoming().role == existing().role
-            && incoming().currentPhase == existing().currentPhase
-            && incoming().completedCount == existing().completedCount
-            && incoming().statusFlag == existing().statusFlag
-            && incoming().procedures == existing().procedures
-            && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'photoURL', 'updatedAt', 'updatedBy'])
-          )
-        );
       allow delete: if false;
     }
 

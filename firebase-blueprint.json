@@ -249,7 +249,7 @@
     },
     "UserTrackingRecord": {
       "title": "UserTrackingRecord",
-      "description": "Two-level admin tracking record storing user role, current phase (1-6), status flag, and per-procedure statuses/notes across all 54 procedures.",
+      "description": "Two-level admin tracking record stored in users/{userId} with role ('client' or 'admin'), current phase (1-6), status flag, and all 54 procedures initialized as 'not_started'.",
       "type": "object",
       "properties": {
         "uid": {
@@ -265,9 +265,9 @@
           "description": "User email address.",
           "maxLength": 254
         },
-        "displayName": {
+        "name": {
           "type": "string",
-          "description": "User display name or company name.",
+          "description": "User display name or client company name.",
           "minLength": 1,
           "maxLength": 120
         },
@@ -279,7 +279,7 @@
         "role": {
           "type": "string",
           "description": "Segregated platform role.",
-          "enum": ["Admin", "Client"]
+          "enum": ["admin", "client"]
         },
         "currentPhase": {
           "type": "integer",
@@ -296,12 +296,12 @@
         },
         "procedures": {
           "type": "object",
-          "description": "Map of procedure IDs (#01-#54) to { status, note } objects."
+          "description": "Map of all 54 procedure IDs (#01-#54) to { status ('not_started'|'in_progress'|'blocked'|'completed'), note } objects."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Server timestamp when tracking record was created."
+          "description": "Server timestamp when user tracking record was created."
         },
         "updatedAt": {
           "type": "string",
@@ -316,10 +316,14 @@
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         }
       },
-      "required": ["uid", "email", "displayName", "photoURL", "role", "currentPhase", "completedCount", "statusFlag", "procedures", "createdAt", "updatedAt", "updatedBy"]
+      "required": ["uid", "email", "name", "photoURL", "role", "currentPhase", "completedCount", "statusFlag", "procedures", "createdAt", "updatedAt", "updatedBy"]
     }
   },
   "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserTrackingRecord" },
+      "description": "Top-level user directory and 54-procedure tracking record segregated by role ('client' or 'admin')."
+    },
     "/users/{userId}/private/profile": {
       "schema": { "$ref": "#/entities/UserPrivateProfile" },
       "description": "Isolated PII profile accessible only to the owning user or verified admin."
@@ -343,10 +347,6 @@
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Server/Console-managed admin allowlist."
-    },
-    "/userTracking/{userId}": {
-      "schema": { "$ref": "#/entities/UserTrackingRecord" },
-      "description": "Two-level admin directory and 54-procedure tracking records segregated by role."
     }
   }
 }

@@ -127,45 +127,74 @@ export async function syncPrivateProfile(user, explicitProviderId = '') {
   }
 }
 
+function normalizeProcedureStatus(raw) {
+  const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '_');
+  if (s === 'in_progress') return 'in_progress';
+  if (s === 'blocked') return 'blocked';
+  if (s === 'completed') return 'completed';
+  return 'not_started';
+}
+
+export function buildAll54Procedures(existingMap = {}) {
+  const clean = {};
+  const src = (existingMap && typeof existingMap === 'object' && !Array.isArray(existingMap)) ? existingMap : {};
+  for (let i = 1; i <= 54; i++) {
+    const procId = '#' + String(i).padStart(2, '0');
+    const entry = src[procId] || {};
+    clean[procId] = {
+      status: normalizeProcedureStatus(entry.status),
+      note: String(entry.note || '').trim().slice(0, 500)
+    };
+  }
+  return clean;
+}
+
 export async function ensureUserTrackingSynced(user) {
-  if (!db || !user || !user.uid) return;
-  const path = `userTracking/${user.uid}`;
+  if (!db || !user || !user.uid) return { ok: false, error: 'Missing user' };
+  const path = `users/${user.uid}`;
   try {
-    const ref = doc(db, 'userTracking', user.uid);
+    const ref = doc(db, 'users', user.uid);
     const snap = await getDoc(ref);
     const email = String(user.email || '').slice(0, 254);
-    const displayName = (String(user.displayName || user.email || 'User').trim() || 'User').slice(0, 120);
+    const name = (String(user.displayName || user.email || 'User').trim() || 'User').slice(0, 120);
     const photoURL = String(user.photoURL || '').slice(0, 512);
+    const admin = await isCurrentUserAdmin(user);
+
     if (!snap.exists()) {
-      const admin = await isCurrentUserAdmin(user);
       await setDoc(ref, {
         uid: String(user.uid).slice(0, 128),
         email,
-        displayName,
+        name,
         photoURL,
-        role: admin ? 'Admin' : 'Client',
+        role: admin ? 'admin' : 'client',
         currentPhase: 1,
         completedCount: 0,
         statusFlag: 'Active',
-        procedures: {},
+        procedures: buildAll54Procedures({}),
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
         updatedBy: String(user.uid).slice(0, 128)
       });
     } else {
-      await updateDoc(ref, {
+      const data = snap.data() || {};
+      const patch = {
         email,
-        displayName,
+        name,
         photoURL,
         updatedAt: serverTimestamp(),
         updatedBy: String(user.uid).slice(0, 128)
-      });
+      };
+      if (admin && data.role !== 'admin') {
+        patch.role = 'admin';
+      }
+      await updateDoc(ref, patch);
     }
+    return { ok: true };
   } catch (err) {
     try {
       handleFirestoreError(err, OperationType.WRITE, path);
-    } catch (_) {
-      // Allow login flow to complete if userTracking rules are pending manual console deploy
+    } catch (wrapped) {
+      return { ok: false, error: wrapped };
     }
   }
 }
@@ -456,30 +485,11 @@ export async function publishPublicTariffs(overrides) {
   }
 }
 
-function sanitizeTrackingProcedures(procMap) {
-  const clean = {};
-  if (!procMap || typeof procMap !== 'object' || Array.isArray(procMap)) return clean;
-  Object.keys(procMap)
-    .filter((k) => /^#[0-9]{2}$/.test(k))
-    .slice(0, 54)
-    .forEach((procId) => {
-      const entry = procMap[procId] || {};
-      const status = ['Not Started', 'In Progress', 'Blocked', 'Completed'].includes(entry.status)
-        ? entry.status
-        : 'Not Started';
-      const note = String(entry.note || '').trim().slice(0, 500);
-      if (status !== 'Not Started' || note.length > 0) {
-        clean[procId] = { status, note };
-      }
-    });
-  return clean;
-}
-
 export async function loadAdminUserDirectory() {
   await initFirebase();
-  const path = 'userTracking';
+  const path = 'users';
   try {
-    const q = query(collection(db, 'userTracking'), limit(100));
+    const q = query(collection(db, 'users'), limit(100));
     const snap = await getDocs(q);
     return snap.docs
       .map((d) => ({ docId: d.id, ...d.data() }))
@@ -495,27 +505,28 @@ export async function saveAdminUserTrackingRecord(record) {
   if (!actorUid) throw new Error('Admin Firebase authentication required');
   const rawUid = String(record?.uid || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
   if (!rawUid) throw new Error('Invalid user ID');
-  const path = `userTracking/${rawUid}`;
-  const cleanProcedures = sanitizeTrackingProcedures(record.procedures);
-  const completedCount = Object.values(cleanProcedures).filter((v) => v.status === 'Completed').length;
-  const hasBlocked = Object.values(cleanProcedures).some((v) => v.status === 'Blocked');
+  const path = `users/${rawUid}`;
+  const cleanProcedures = buildAll54Procedures(record.procedures);
+  const completedCount = Object.values(cleanProcedures).filter((v) => v.status === 'completed').length;
+  const hasBlocked = Object.values(cleanProcedures).some((v) => v.status === 'blocked');
   const statusFlag = ['Active', 'Blocked', 'Completed'].includes(record.statusFlag)
     ? record.statusFlag
     : (hasBlocked ? 'Blocked' : (completedCount >= 54 ? 'Completed' : 'Active'));
   const currentPhase = Math.max(1, Math.min(6, Math.trunc(Number(record.currentPhase) || 1)));
-  const role = record.role === 'Admin' ? 'Admin' : 'Client';
+  const roleRaw = String(record.role || '').trim().toLowerCase();
+  const role = roleRaw === 'admin' ? 'admin' : 'client';
   const email = String(record.email || '').trim().slice(0, 254);
-  const displayName = (String(record.displayName || email || 'Client').trim() || 'Client').slice(0, 120);
+  const name = (String(record.name || record.displayName || email || 'Client').trim() || 'Client').slice(0, 120);
   const photoURL = String(record.photoURL || '').trim().slice(0, 512);
 
   try {
-    const ref = doc(db, 'userTracking', rawUid);
+    const ref = doc(db, 'users', rawUid);
     const snap = await getDoc(ref);
     if (!snap.exists()) {
       await setDoc(ref, {
         uid: rawUid,
         email,
-        displayName,
+        name,
         photoURL,
         role,
         currentPhase,
@@ -529,7 +540,7 @@ export async function saveAdminUserTrackingRecord(record) {
     } else {
       await updateDoc(ref, {
         email,
-        displayName,
+        name,
         photoURL,
         role,
         currentPhase,
@@ -543,7 +554,7 @@ export async function saveAdminUserTrackingRecord(record) {
     return {
       uid: rawUid,
       email,
-      displayName,
+      name,
       photoURL,
       role,
       currentPhase,

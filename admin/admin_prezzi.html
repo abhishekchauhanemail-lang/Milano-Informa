@@ -1047,18 +1047,21 @@
       color: var(--text-primary);
     }
 
+    .proc-status-select.st-completed,
     .proc-status-select.st-Completed {
       border-color: var(--status-green-border);
       background: var(--status-green-bg);
       color: var(--status-green);
     }
 
+    .proc-status-select.st-blocked,
     .proc-status-select.st-Blocked {
       border-color: var(--status-red-border);
       background: var(--status-red-bg);
       color: var(--status-red);
     }
 
+    .proc-status-select.st-in_progress,
     .proc-status-select.st-InProgress {
       border-color: var(--status-amber-border);
       background: var(--status-amber-bg);
@@ -1354,8 +1357,8 @@
 
                 <div class="segmented-group" role="tablist" aria-label="Role segregation">
                   <button type="button" id="roleFilterAll" class="seg-btn active" onclick="setRoleFilter('all')">All Roles</button>
-                  <button type="button" id="roleFilterClient" class="seg-btn" onclick="setRoleFilter('Client')">Clients</button>
-                  <button type="button" id="roleFilterAdmin" class="seg-btn" onclick="setRoleFilter('Admin')">Admins</button>
+                  <button type="button" id="roleFilterClient" class="seg-btn" onclick="setRoleFilter('client')">Clients</button>
+                  <button type="button" id="roleFilterAdmin" class="seg-btn" onclick="setRoleFilter('admin')">Admins</button>
                 </div>
               </div>
 
@@ -1460,8 +1463,8 @@
           <label class="inline-field">
             <span id="lblDrawerRole">Role:</span>
             <select id="drawerRoleSelect" onchange="onDrawerRoleChange(this.value)">
-              <option value="Client">Client</option>
-              <option value="Admin">Admin</option>
+              <option value="client">Client</option>
+              <option value="admin">Admin</option>
             </select>
           </label>
           <label class="inline-field">
@@ -1518,8 +1521,8 @@
         <div class="form-field">
           <label for="newClientRole" id="lblNewClientRole">Role</label>
           <select id="newClientRole">
-            <option value="Client">Client</option>
-            <option value="Admin">Admin</option>
+            <option value="client">Client</option>
+            <option value="admin">Admin</option>
           </select>
         </div>
         <div class="form-field">
@@ -1624,12 +1627,12 @@
       }
     ];
 
-    const PROC_STATUS_VALUES = ['Not Started', 'In Progress', 'Blocked', 'Completed'];
+    const PROC_STATUS_VALUES = ['not_started', 'in_progress', 'blocked', 'completed'];
 
     let currentLang = (localStorage.getItem(LANG_STORAGE_KEY) || 'en') === 'it' ? 'it' : 'en';
     let activeAdminView = 'users'; // 'users' | 'master' | 'quotes'
     let statusFilter = 'all'; // 'all' | 'blocked'
-    let roleFilter = 'all'; // 'all' | 'Client' | 'Admin'
+    let roleFilter = 'all'; // 'all' | 'client' | 'admin'
 
     let CATALOG_IT = null;
     let CATALOG_EN = null;
@@ -1725,21 +1728,26 @@
         drawerDirty: 'Unsaved changes',
         drawerClean: 'Up to date',
         userSavedCloud: (name) => `Saved progress for ${name} to Firestore.`,
-        userSavedLocal: (name) => `Saved progress for ${name} locally.`,
+        userSavedLocal: (name) => `Saved locally for ${name}. Sign in with Google Admin to sync with Firestore.`,
+        userCloudReadErr: 'Could not read users from Firestore. Ensure Google Admin is signed in and Firestore rules are published.',
+        roleLabels: {
+          client: 'Client',
+          admin: 'Admin'
+        },
         stepDone: 'Completed',
         stepCurrent: 'Current',
         stepUpcoming: 'Upcoming',
         stepBlocked: 'Blocked',
         statusLabels: {
-          'Not Started': 'Not Started',
-          'In Progress': 'In Progress',
-          'Blocked': 'Blocked',
-          'Completed': 'Completed'
+          not_started: 'Not Started',
+          in_progress: 'In Progress',
+          blocked: 'Blocked',
+          completed: 'Completed'
         },
         flagLabels: {
-          'Active': 'Active',
-          'Blocked': 'Blocked',
-          'Completed': 'Completed'
+          Active: 'Active',
+          Blocked: 'Blocked',
+          Completed: 'Completed'
         },
         notePlaceholder: 'Add admin note...'
       },
@@ -1820,21 +1828,26 @@
         drawerDirty: 'Modifiche non salvate',
         drawerClean: 'Aggiornato',
         userSavedCloud: (name) => `Avanzamento salvato su Firestore per ${name}.`,
-        userSavedLocal: (name) => `Avanzamento salvato localmente per ${name}.`,
+        userSavedLocal: (name) => `Salvato localmente per ${name}. Connetti Google Admin per sincronizzare su Firestore.`,
+        userCloudReadErr: 'Impossibile leggere la raccolta users da Firestore. Verifica l\'accesso Google Admin e le regole Firestore.',
+        roleLabels: {
+          client: 'Client',
+          admin: 'Admin'
+        },
         stepDone: 'Completata',
         stepCurrent: 'Attuale',
         stepUpcoming: 'Prossima',
         stepBlocked: 'Bloccata',
         statusLabels: {
-          'Not Started': 'Non Iniziata',
-          'In Progress': 'In Corso',
-          'Blocked': 'Bloccata',
-          'Completed': 'Completata'
+          not_started: 'Non Iniziata',
+          in_progress: 'In Corso',
+          blocked: 'Bloccata',
+          completed: 'Completata'
         },
         flagLabels: {
-          'Active': 'Attivo',
-          'Blocked': 'Bloccato',
-          'Completed': 'Completato'
+          Active: 'Attivo',
+          Blocked: 'Bloccato',
+          Completed: 'Completato'
         },
         notePlaceholder: 'Nota admin...'
       }
@@ -1902,6 +1915,28 @@
       });
     }
 
+    function normalizeProcStatus(raw) {
+      const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '_');
+      if (s === 'in_progress') return 'in_progress';
+      if (s === 'blocked') return 'blocked';
+      if (s === 'completed') return 'completed';
+      return 'not_started';
+    }
+
+    function buildLocal54Procedures(existingMap) {
+      const src = (existingMap && typeof existingMap === 'object' && !Array.isArray(existingMap)) ? existingMap : {};
+      const out = {};
+      for (let i = 1; i <= 54; i++) {
+        const procId = '#' + String(i).padStart(2, '0');
+        const entry = src[procId] || {};
+        out[procId] = {
+          status: normalizeProcStatus(entry.status),
+          note: String(entry.note || '').trim().slice(0, 500)
+        };
+      }
+      return out;
+    }
+
     function computeUserMetrics(record) {
       const procs = record.procedures || {};
       let completed = 0;
@@ -1912,14 +1947,14 @@
         let pProg = 0;
         for (let n = ph.minId; n <= ph.maxId; n++) {
           const id = '#' + String(n).padStart(2, '0');
-          const st = (procs[id] && procs[id].status) || 'Not Started';
-          if (st === 'Completed') {
+          const st = normalizeProcStatus(procs[id] && procs[id].status);
+          if (st === 'completed') {
             pComp++;
             completed++;
-          } else if (st === 'Blocked') {
+          } else if (st === 'blocked') {
             pBlock++;
             blocked++;
-          } else if (st === 'In Progress') {
+          } else if (st === 'in_progress') {
             pProg++;
           }
         }
@@ -1950,17 +1985,21 @@
     }
 
     function normalizeUserRecord(raw) {
-      const procedures = (raw && raw.procedures && typeof raw.procedures === 'object') ? JSON.parse(JSON.stringify(raw.procedures)) : {};
+      const src = raw && typeof raw === 'object' ? raw : {};
+      const procedures = buildLocal54Procedures(src.procedures);
+      const roleRaw = String(src.role || '').trim().toLowerCase();
+      const role = roleRaw === 'admin' ? 'admin' : 'client';
+      const resolvedName = String(src.name || src.displayName || src.email || 'User').trim() || 'User';
       const rec = {
-        uid: String(raw.uid || raw.docId || ''),
-        email: String(raw.email || ''),
-        displayName: String(raw.displayName || raw.email || 'User'),
-        photoURL: String(raw.photoURL || ''),
-        role: raw.role === 'Admin' ? 'Admin' : 'Client',
-        currentPhase: Math.max(1, Math.min(6, Number(raw.currentPhase) || 1)),
-        statusFlag: ['Active', 'Blocked', 'Completed'].includes(raw.statusFlag) ? raw.statusFlag : 'Active',
+        uid: String(src.uid || src.docId || ''),
+        email: String(src.email || ''),
+        name: resolvedName,
+        photoURL: String(src.photoURL || ''),
+        role,
+        currentPhase: Math.max(1, Math.min(6, Number(src.currentPhase) || 1)),
+        statusFlag: ['Active', 'Blocked', 'Completed'].includes(src.statusFlag) ? src.statusFlag : 'Active',
         procedures,
-        updatedAt: raw.updatedAt || new Date().toISOString()
+        updatedAt: src.updatedAt || new Date().toISOString()
       };
       const m = computeUserMetrics(rec);
       rec.completedCount = m.completedCount;
@@ -2170,6 +2209,7 @@
           USER_RECORDS = Array.from(map.values());
         } catch (err) {
           USER_RECORDS = localList;
+          showToast(t('userCloudReadErr'), true);
         }
       } else {
         USER_RECORDS = localList;
@@ -2183,7 +2223,8 @@
     }
 
     function setRoleFilter(role) {
-      roleFilter = ['Client', 'Admin'].includes(role) ? role : 'all';
+      const r = String(role || '').trim().toLowerCase();
+      roleFilter = ['client', 'admin'].includes(r) ? r : 'all';
       renderUserDirectory();
     }
 
@@ -2193,8 +2234,8 @@
         return { ...u, ...m };
       });
 
-      const clients = enriched.filter(u => u.role === 'Client');
-      const admins = enriched.filter(u => u.role === 'Admin');
+      const clients = enriched.filter(u => u.role === 'client');
+      const admins = enriched.filter(u => u.role === 'admin');
       const blockedUsers = enriched.filter(u => u.statusFlag === 'Blocked' || u.blockedCount > 0);
       const avgDone = clients.length
         ? Math.round(clients.reduce((s, c) => s + c.completedCount, 0) / clients.length)
@@ -2214,8 +2255,8 @@
       tabBlk.className = statusFilter === 'blocked' ? 'seg-btn active-alert' : 'seg-btn';
 
       document.getElementById('roleFilterAll').className = roleFilter === 'all' ? 'seg-btn active' : 'seg-btn';
-      document.getElementById('roleFilterClient').className = roleFilter === 'Client' ? 'seg-btn active' : 'seg-btn';
-      document.getElementById('roleFilterAdmin').className = roleFilter === 'Admin' ? 'seg-btn active' : 'seg-btn';
+      document.getElementById('roleFilterClient').className = roleFilter === 'client' ? 'seg-btn active' : 'seg-btn';
+      document.getElementById('roleFilterAdmin').className = roleFilter === 'admin' ? 'seg-btn active' : 'seg-btn';
 
       const phaseVal = document.getElementById('userPhaseFilter').value;
       const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase();
@@ -2225,7 +2266,7 @@
         if (roleFilter !== 'all' && u.role !== roleFilter) return false;
         if (phaseVal && String(u.currentPhase) !== phaseVal) return false;
         if (q) {
-          const hay = `${u.displayName} ${u.email} ${u.uid} ${u.role}`.toLowerCase();
+          const hay = `${u.name} ${u.email} ${u.uid} ${u.role}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2241,13 +2282,13 @@
       }
       emptyEl.style.display = 'none';
 
-      const clientRows = filtered.filter(u => u.role === 'Client');
-      const adminRows = filtered.filter(u => u.role === 'Admin');
+      const clientRows = filtered.filter(u => u.role === 'client');
+      const adminRows = filtered.filter(u => u.role === 'admin');
 
       const renderRowHtml = (u) => {
         const ph = PHASES.find(p => p.num === u.currentPhase) || PHASES[0];
         const pct = Math.round((u.completedCount / 54) * 100);
-        const fallback = getFallbackAvatarSvg(u.displayName);
+        const fallback = getFallbackAvatarSvg(u.name);
         const avatarSrc = u.photoURL ? escapeHtml(u.photoURL) : fallback;
         const fillCls = u.statusFlag === 'Completed' ? 'progress-fill done' : (u.statusFlag === 'Blocked' ? 'progress-fill blocked' : 'progress-fill');
         const flagIcon = u.statusFlag === 'Blocked'
@@ -2257,14 +2298,14 @@
             : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/></svg>');
 
         return `
-          <tr class="user-row ${selectedUserUid === u.uid ? 'selected' : ''}" onclick="openUserDrawer('${escapeHtml(u.uid)}')">
+          <tr class="user-row ${selectedUserUid === u.uid ? 'selected' : ''}" data-uid="${escapeHtml(u.uid)}" onclick="openUserDrawer(this.dataset.uid)">
             <td>
               <div class="user-info-cell">
-                <img class="user-avatar" src="${avatarSrc}" referrerpolicy="no-referrer" onerror="this.src='${fallback}'" alt="${escapeHtml(u.displayName)}" />
+                <img class="user-avatar" src="${avatarSrc}" referrerpolicy="no-referrer" onerror="this.src='${fallback}'" alt="${escapeHtml(u.name)}" />
                 <div>
                   <div class="user-name-line">
-                    <span>${escapeHtml(u.displayName)}</span>
-                    <span class="role-tag ${u.role === 'Admin' ? 'admin' : 'client'}">${escapeHtml(u.role)}</span>
+                    <span>${escapeHtml(u.name)}</span>
+                    <span class="role-tag ${u.role === 'admin' ? 'admin' : 'client'}">${escapeHtml(t('roleLabels')[u.role] || u.role)}</span>
                   </div>
                   <div class="user-meta-line">${escapeHtml(u.email || u.uid)}</div>
                 </div>
@@ -2335,12 +2376,12 @@
       const m = computeUserMetrics(drawerDraft);
       drawerDraft.completedCount = m.completedCount;
 
-      const fallback = getFallbackAvatarSvg(drawerDraft.displayName);
+      const fallback = getFallbackAvatarSvg(drawerDraft.name);
       const avEl = document.getElementById('drawerAvatar');
       avEl.onerror = () => { avEl.src = fallback; };
       avEl.src = drawerDraft.photoURL || fallback;
 
-      document.getElementById('drawerUserName').textContent = drawerDraft.displayName;
+      document.getElementById('drawerUserName').textContent = drawerDraft.name;
       document.getElementById('drawerUserEmail').textContent = drawerDraft.email || drawerDraft.uid;
 
       document.getElementById('drawerRoleSelect').value = drawerDraft.role;
@@ -2402,8 +2443,9 @@
           const portalObj = (baseP && meta && meta.portals) ? meta.portals.find(pt => pt.id === baseP.portale_num) : null;
           const portalLbl = portalObj ? `P${portalObj.id}. ${portalObj.nome}` : (baseP ? `P${baseP.portale_num}` : '');
 
-          const entry = (drawerDraft.procedures && drawerDraft.procedures[procId]) || { status: 'Not Started', note: '' };
-          const stCls = 'proc-status-select st-' + String(entry.status || 'Not Started').replace(/\s+/g, '');
+          const entry = (drawerDraft.procedures && drawerDraft.procedures[procId]) || { status: 'not_started', note: '' };
+          const normStatus = normalizeProcStatus(entry.status);
+          const stCls = 'proc-status-select st-' + normStatus;
 
           rowsHtml += `
             <div class="proc-track-row">
@@ -2411,10 +2453,10 @@
                 <div class="proc-track-title"><span class="mono">${escapeHtml(procId)}</span> · ${escapeHtml(title)}</div>
                 <div class="proc-track-meta">${escapeHtml(portalLbl)}</div>
               </div>
-              <select class="${stCls}" onchange="updateDrawerProcStatus('${procId}', this.value)">
-                ${PROC_STATUS_VALUES.map(sv => `<option value="${sv}" ${entry.status === sv ? 'selected' : ''}>${escapeHtml(t('statusLabels')[sv] || sv)}</option>`).join('')}
+              <select class="${stCls}" data-proc-id="${escapeHtml(procId)}" onchange="updateDrawerProcStatus(this.dataset.procId, this.value)">
+                ${PROC_STATUS_VALUES.map(sv => `<option value="${sv}" ${normStatus === sv ? 'selected' : ''}>${escapeHtml(t('statusLabels')[sv] || sv)}</option>`).join('')}
               </select>
-              <input type="text" class="proc-note-input" maxlength="500" placeholder="${escapeHtml(t('notePlaceholder'))}" value="${escapeHtml(entry.note || '')}" oninput="updateDrawerProcNote('${procId}', this.value)" />
+              <input type="text" class="proc-note-input" maxlength="500" placeholder="${escapeHtml(t('notePlaceholder'))}" value="${escapeHtml(entry.note || '')}" data-proc-id="${escapeHtml(procId)}" oninput="updateDrawerProcNote(this.dataset.procId, this.value)" onchange="flushDrawerNoteSave()" />
             </div>
           `;
         }
@@ -2461,7 +2503,7 @@
 
     function onDrawerRoleChange(role) {
       if (!drawerDraft) return;
-      drawerDraft.role = role === 'Admin' ? 'Admin' : 'Client';
+      drawerDraft.role = String(role || '').toLowerCase() === 'admin' ? 'admin' : 'client';
       drawerDirty = true;
       document.getElementById('drawerDirtyHint').textContent = t('drawerDirty');
     }
@@ -2475,9 +2517,9 @@
 
     function updateDrawerProcStatus(procId, newStatus) {
       if (!drawerDraft) return;
-      if (!drawerDraft.procedures) drawerDraft.procedures = {};
-      const prev = drawerDraft.procedures[procId] || { status: 'Not Started', note: '' };
-      drawerDraft.procedures[procId] = { ...prev, status: newStatus };
+      if (!drawerDraft.procedures) drawerDraft.procedures = buildLocal54Procedures({});
+      const prev = drawerDraft.procedures[procId] || { status: 'not_started', note: '' };
+      drawerDraft.procedures[procId] = { ...prev, status: normalizeProcStatus(newStatus) };
 
       // Auto-recompute flag & current phase based on procedure changes
       const m = computeUserMetrics({ ...drawerDraft, statusFlag: undefined });
@@ -2487,55 +2529,89 @@
       drawerDraft.completedCount = m.completedCount;
       drawerDirty = true;
       renderDrawerContents();
+
+      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
     }
 
     function updateDrawerProcNote(procId, noteVal) {
       if (!drawerDraft) return;
-      if (!drawerDraft.procedures) drawerDraft.procedures = {};
-      const prev = drawerDraft.procedures[procId] || { status: 'Not Started', note: '' };
+      if (!drawerDraft.procedures) drawerDraft.procedures = buildLocal54Procedures({});
+      const prev = drawerDraft.procedures[procId] || { status: 'not_started', note: '' };
       drawerDraft.procedures[procId] = { ...prev, note: String(noteVal || '').slice(0, 500) };
       drawerDirty = true;
       document.getElementById('drawerDirtyHint').textContent = t('drawerDirty');
     }
 
-    async function saveDrawerUser() {
-      if (!drawerDraft) return;
-      drawerDraft.updatedAt = new Date().toISOString();
-      const m = computeUserMetrics(drawerDraft);
-      drawerDraft.completedCount = m.completedCount;
+    function flushDrawerNoteSave() {
+      if (!drawerDraft || !drawerDirty) return;
+      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
+    }
 
-      const idx = USER_RECORDS.findIndex(u => u.uid === drawerDraft.uid);
+    let drawerSaveInFlight = false;
+    let drawerSaveQueued = false;
+
+    async function saveDrawerUser(opts = {}) {
+      if (!drawerDraft) return;
+      if (drawerSaveInFlight) {
+        drawerSaveQueued = true;
+        return;
+      }
+      drawerSaveInFlight = true;
+      const snapshot = normalizeUserRecord({
+        ...drawerDraft,
+        updatedAt: new Date().toISOString()
+      });
+
+      const idx = USER_RECORDS.findIndex(u => u.uid === snapshot.uid);
       if (idx >= 0) {
-        USER_RECORDS[idx] = normalizeUserRecord(drawerDraft);
+        USER_RECORDS[idx] = snapshot;
       } else {
-        USER_RECORDS.unshift(normalizeUserRecord(drawerDraft));
+        USER_RECORDS.unshift(snapshot);
       }
       saveLocalUserRecords(USER_RECORDS);
 
-      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
-        try {
-          await window.FirebaseBridge.saveAdminUserTrackingRecord(drawerDraft);
-          drawerDirty = false;
-          renderDrawerContents();
+      try {
+        if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+          try {
+            await window.FirebaseBridge.saveAdminUserTrackingRecord(snapshot);
+            if (drawerDraft && drawerDraft.uid === snapshot.uid && !drawerSaveQueued) {
+              drawerDirty = false;
+              document.getElementById('drawerDirtyHint').textContent = t('drawerClean');
+            }
+            renderUserDirectory();
+            showToast(t('userSavedCloud', snapshot.name));
+          } catch (err) {
+            showToast(t('userSavedLocal', snapshot.name), true);
+            renderUserDirectory();
+          }
+        } else {
+          if (!opts.silentLocal) {
+            showToast(t('userSavedLocal', snapshot.name), true);
+          }
+          if (drawerDraft && drawerDraft.uid === snapshot.uid) {
+            drawerDirty = false;
+            document.getElementById('drawerDirtyHint').textContent = t('drawerClean');
+          }
           renderUserDirectory();
-          showToast(t('userSavedCloud', drawerDraft.displayName));
-          return;
-        } catch (err) {
-          showToast(t('userSavedLocal', drawerDraft.displayName), true);
         }
-      } else {
-        showToast(t('userSavedLocal', drawerDraft.displayName));
+      } finally {
+        drawerSaveInFlight = false;
+        if (drawerSaveQueued) {
+          drawerSaveQueued = false;
+          saveDrawerUser(opts);
+        }
       }
-      drawerDirty = false;
-      renderDrawerContents();
-      renderUserDirectory();
     }
 
     /* Add Client Modal */
     function openAddClientModal() {
       document.getElementById('newClientName').value = '';
       document.getElementById('newClientEmail').value = '';
-      document.getElementById('newClientRole').value = 'Client';
+      document.getElementById('newClientRole').value = 'client';
       document.getElementById('newClientPhase').value = '1';
       document.getElementById('addClientModal').style.display = 'flex';
       setTimeout(() => document.getElementById('newClientName').focus(), 40);
@@ -2549,20 +2625,20 @@
       event.preventDefault();
       const name = document.getElementById('newClientName').value.trim();
       const email = document.getElementById('newClientEmail').value.trim();
-      const role = document.getElementById('newClientRole').value === 'Admin' ? 'Admin' : 'Client';
+      const role = String(document.getElementById('newClientRole').value || '').toLowerCase() === 'admin' ? 'admin' : 'client';
       const phase = Math.max(1, Math.min(6, Number(document.getElementById('newClientPhase').value) || 1));
       if (!name || !email) return;
 
       const uid = `client_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       const rec = normalizeUserRecord({
         uid,
-        displayName: name,
+        name,
         email,
         photoURL: '',
         role,
         currentPhase: phase,
         statusFlag: 'Active',
-        procedures: {},
+        procedures: buildLocal54Procedures({}),
         updatedAt: new Date().toISOString()
       });
 
@@ -2573,12 +2649,12 @@
       if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
         try {
           await window.FirebaseBridge.saveAdminUserTrackingRecord(rec);
-          showToast(t('userSavedCloud', rec.displayName));
+          showToast(t('userSavedCloud', rec.name));
         } catch (_) {
-          showToast(t('userSavedLocal', rec.displayName), true);
+          showToast(t('userSavedLocal', rec.name), true);
         }
       } else {
-        showToast(t('userSavedLocal', rec.displayName));
+        showToast(t('userSavedLocal', rec.name), true);
       }
       renderUserDirectory();
       openUserDrawer(rec.uid);
