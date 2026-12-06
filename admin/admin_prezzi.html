@@ -3129,6 +3129,7 @@
         ADMIN_API_AUTHED = true;
         checkAdminAuth();
       } catch (err) {
+        errEl.textContent = t('loginErr');
         errEl.style.display = 'block';
       }
     }

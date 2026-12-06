@@ -349,12 +349,13 @@ function sanitizeUserRecord(raw, opts = {}) {
 app.use(express.json({ limit: '512kb' }));
 
 app.post('/api/admin/login', (req, res) => {
-  const expectedUser = process.env.ADMIN_USERNAME || 'Andrea';
+  const rawEnvUser = String(process.env.ADMIN_USERNAME || '').trim();
+  const expectedUser = (!rawEnvUser || rawEnvUser.toLowerCase() === 'andera') ? 'Andrea' : rawEnvUser;
   const expectedPass = process.env.ADMIN_PASSWORD || 'Villa';
   const username = String(req.body?.username || '').trim();
   const password = String(req.body?.password || '');
 
-  if (!safeCompare(username, expectedUser) || !safeCompare(password, expectedPass)) {
+  if (!safeCompare(username.toLowerCase(), expectedUser.toLowerCase()) || !safeCompare(password, expectedPass)) {
     return res.status(401).json({ ok: false, error: 'Invalid admin credentials.' });
   }
 
