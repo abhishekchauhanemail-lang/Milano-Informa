@@ -246,6 +246,77 @@
         }
       },
       "required": ["email"]
+    },
+    "UserTrackingRecord": {
+      "title": "UserTrackingRecord",
+      "description": "Two-level admin tracking record storing user role, current phase (1-6), status flag, and per-procedure statuses/notes across all 54 procedures.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID or admin-created client identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address.",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name or company name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 512
+        },
+        "role": {
+          "type": "string",
+          "description": "Segregated platform role.",
+          "enum": ["Admin", "Client"]
+        },
+        "currentPhase": {
+          "type": "integer",
+          "description": "Active procedural phase (1 to 6)."
+        },
+        "completedCount": {
+          "type": "integer",
+          "description": "Number of completed procedures out of 54."
+        },
+        "statusFlag": {
+          "type": "string",
+          "description": "Overall tracking status flag.",
+          "enum": ["Active", "Blocked", "Completed"]
+        },
+        "procedures": {
+          "type": "object",
+          "description": "Map of procedure IDs (#01-#54) to { status, note } objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when tracking record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest tracking update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID of the actor who made the latest update.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "role", "currentPhase", "completedCount", "statusFlag", "procedures", "createdAt", "updatedAt", "updatedBy"]
     }
   },
   "firestore": {
@@ -272,6 +343,10 @@
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Server/Console-managed admin allowlist."
+    },
+    "/userTracking/{userId}": {
+      "schema": { "$ref": "#/entities/UserTrackingRecord" },
+      "description": "Two-level admin directory and 54-procedure tracking records segregated by role."
     }
   }
 }

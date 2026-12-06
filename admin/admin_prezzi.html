@@ -3,167 +3,1550 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cosa serve Milano — Admin 3-Level Pricing Panel</title>
+  <title>cosa serve Milano — Admin Operations &amp; User Tracking</title>
   <link rel="icon" type="image/png" href="/assets/aistudio/logo_f558f3f7.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-sidebar: #0F172A;
+      --bg-sidebar-hover: #1E293B;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-crimson: #C8102E;
+      --accent-crimson-hover: #A60D26;
+      --accent-crimson-soft: #FEF2F2;
+      --status-green: #16A34A;
+      --status-green-bg: #F0FDF4;
+      --status-green-border: #BBF7D0;
+      --status-amber: #D97706;
+      --status-amber-bg: #FFFBEB;
+      --status-amber-border: #FDE68A;
+      --status-red: #DC2626;
+      --status-red-bg: #FEF2F2;
+      --status-red-border: #FECACA;
+      --status-blue: #2563EB;
+      --status-blue-bg: #EFF6FF;
+      --status-blue-border: #BFDBFE;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
     * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #EBECEF; color: #22252A; margin: 0; }
-    header { background: #3A3D42; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 4px solid #C8102E; }
-    .brand-lockup { display: flex; align-items: center; gap: 0.9rem; }
-    .brand-logo { width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; }
-    .container { max-width: 1320px; margin: 1.75rem auto; padding: 0 1.25rem 2.5rem; }
-    .toolbar { background: #fff; padding: 1rem 1.25rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); flex-wrap: wrap; gap: 1rem; border: 1px solid #D5D8DD; }
-    .filter-row { background: #fff; padding: 0.85rem 1.25rem; border-radius: 10px; display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; border: 1px solid #D5D8DD; align-items: center; }
-    .filter-row input, .filter-row select { padding: 0.5rem 0.75rem; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 0.88rem; }
-    .filter-row input { flex: 1; min-width: 220px; }
-    button { padding: 0.58rem 1rem; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
-    .btn-save { background: #16A34A; color: #fff; }
-    .btn-export { background: #C8102E; color: #fff; }
-    .btn-reset { background: #64748B; color: #fff; }
-    .btn-back { background: #1E293B; color: #fff; }
-    .btn-logout { background: #C8102E; color: #fff; margin-left: 0.5rem; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: var(--bg-sidebar);
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      border-right: 1px solid #1E293B;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sidebar-brand {
+      padding: 1.25rem 1.25rem 1rem;
+      border-bottom: 1px solid #1E293B;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: #94A3B8;
+      margin-top: 0.15rem;
+    }
+
+    .sidebar-nav {
+      padding: 1rem 0.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      overflow-y: auto;
+    }
+
+    .nav-section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #64748B;
+      letter-spacing: 0.04em;
+      padding: 0.5rem 0.75rem 0.35rem;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-sidebar-hover);
+      color: #FFFFFF;
+    }
+
+    .nav-item.active {
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      color: #94A3B8;
+    }
+
+    .nav-item.active .nav-count {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .sidebar-footer {
+      padding: 0.9rem 1rem 1.15rem;
+      border-top: 1px solid #1E293B;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .sidebar-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
     .lang-switch {
       display: inline-flex;
-      background: rgba(0,0,0,0.28);
-      border: 1px solid rgba(255,255,255,0.25);
+      background: #1E293B;
+      border: 1px solid #334155;
       border-radius: 6px;
       overflow: hidden;
-      margin-right: 0.5rem;
     }
+
     .lang-switch button {
       border: none;
-      margin: 0;
-      border-radius: 0;
-      padding: 0.42rem 0.65rem;
-      font-size: 0.78rem;
       background: transparent;
-      color: #D1D5DB;
+      color: #94A3B8;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .lang-switch button.active { background: #C8102E; color: #fff; }
-    .table-wrap { background: #fff; border-radius: 10px; overflow-x: auto; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #D5D8DD; }
-    table { width: 100%; border-collapse: collapse; min-width: 980px; }
-    th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 0.84rem; vertical-align: top; }
-    th { background: #C8102E; color: #fff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
-    td input[type="number"], td select, td input[type="text"] {
-      padding: 0.38rem 0.45rem;
-      border: 1px solid #CBD5E1;
-      border-radius: 4px;
+
+    .lang-switch button.active {
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-sidebar-ghost {
+      width: 100%;
+      padding: 0.52rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-sidebar-ghost:hover {
+      background: #334155;
+    }
+
+    .btn-sidebar-danger {
+      border-color: rgba(200, 16, 46, 0.5);
+      background: rgba(200, 16, 46, 0.15);
+      color: #FCA5A5;
+    }
+
+    .btn-sidebar-danger:hover {
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      margin-left: 260px;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0.9rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .content-viewport {
+      padding: 1.5rem 1.75rem 3rem;
+      max-width: 1440px;
+      width: 100%;
+    }
+
+    /* Buttons */
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: 7px;
       font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    td input[type="number"] { width: 82px; text-align: right; font-weight: 700; }
-    td input[type="text"] { width: 100%; min-width: 210px; }
-    .status-toast { display: none; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; padding: 0.65rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; font-size: 0.88rem; }
-    .status-toast.warn { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(25,28,32,0.78); align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
-    .modal { background: #fff; max-width: 420px; width: 100%; border-radius: 12px; padding: 1.75rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.28); border-top: 5px solid #C8102E; }
-    .modal h3 { margin: 0.5rem 0; color: #22252A; }
-    .badge-admin { background: #F3F4F6; color: #3A3D42; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; border-left: 3px solid #C8102E; display: inline-block; }
-    .form-field { margin-bottom: 0.85rem; }
-    .form-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .form-field input { width: 100%; padding: 0.6rem; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 0.9rem; }
-    .divider-or { text-align: center; font-size: 0.78rem; color: #64748B; margin: 0.85rem 0; position: relative; }
+
+    .btn-primary {
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-crimson-hover);
+    }
+
+    .btn-success {
+      background: var(--status-green);
+      color: #FFFFFF;
+    }
+
+    .btn-success:hover {
+      background: #15803D;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-dark {
+      background: var(--bg-sidebar);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #1E293B;
+    }
+
+    /* Cloud Sync Banner */
+    .cloud-banner {
+      background: var(--status-blue-bg);
+      border: 1px solid var(--status-blue-border);
+      color: #1E3A8A;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      font-size: 0.83rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .status-toast {
+      display: none;
+      background: var(--status-green-bg);
+      color: #166534;
+      border: 1px solid var(--status-green-border);
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.15rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .status-toast.warn {
+      background: var(--status-amber-bg);
+      color: #92400E;
+      border-color: var(--status-amber-border);
+    }
+
+    /* Section Headers & KPI Row */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      margin: 0.25rem 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.25rem;
+    }
+
+    .kpi-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Filter Bar & Segmented Controls */
+    .controls-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.22rem;
+      background: var(--bg-subtle);
+      border-radius: 7px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.42rem 0.8rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .seg-btn.active-alert {
+      background: var(--status-red-bg);
+      color: var(--status-red);
+      box-shadow: 0 1px 2px rgba(220, 38, 38, 0.08);
+    }
+
+    .filter-inputs {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .input-field, .select-field {
+      padding: 0.48rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .input-field:focus, .select-field:focus {
+      outline: 2px solid rgba(200, 16, 46, 0.25);
+      border-color: var(--accent-crimson);
+    }
+
+    .search-input {
+      min-width: 240px;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    /* High-Density Table */
+    .table-surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.84rem;
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+
+    .role-group-row td {
+      background: #F8FAFC;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .user-row {
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .user-row:hover td {
+      background: #F8FAFC;
+    }
+
+    .user-row.selected td {
+      background: var(--accent-crimson-soft);
+    }
+
+    .user-info-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+    }
+
+    .user-name-line {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .user-meta-line {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    .role-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .role-tag.admin {
+      background: #F1F5F9;
+      color: #0F172A;
+      border-color: #CBD5E1;
+    }
+
+    .role-tag.client {
+      background: var(--status-blue-bg);
+      color: #1D4ED8;
+      border-color: var(--status-blue-border);
+    }
+
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .progress-cell {
+      min-width: 170px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-crimson);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .progress-fill.done {
+      background: var(--status-green);
+    }
+
+    .progress-fill.blocked {
+      background: var(--status-amber);
+    }
+
+    .progress-caption {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 0.28rem;
+    }
+
+    .status-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 5px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .status-flag.Active {
+      background: var(--status-blue-bg);
+      color: #1D4ED8;
+      border-color: var(--status-blue-border);
+    }
+
+    .status-flag.Blocked {
+      background: var(--status-red-bg);
+      color: var(--status-red);
+      border-color: var(--status-red-border);
+    }
+
+    .status-flag.Completed {
+      background: var(--status-green-bg);
+      color: var(--status-green);
+      border-color: var(--status-green-border);
+    }
+
+    .empty-state {
+      padding: 2.75rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state h4 {
+      margin: 0 0 0.35rem;
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Slide-Over Detail Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(860px, 100vw);
+      height: 100%;
+      background: var(--bg-canvas);
+      border-left: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(15, 23, 42, 0.16);
+      transform: translateX(0);
+      animation: slideDrawerIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideDrawerIn {
+      from { transform: translateX(28px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer-header {
+      background: var(--bg-surface);
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .drawer-user-summary {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .drawer-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .drawer-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .drawer-meta-bar {
+      background: var(--bg-surface);
+      padding: 0.8rem 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .drawer-meta-fields {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .inline-field {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .inline-field select {
+      padding: 0.32rem 0.55rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    /* 6-Phase Horizontal Stepper */
+    .stepper-wrap {
+      background: var(--bg-surface);
+      padding: 0.95rem 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .stepper-heading {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .phase-stepper {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .step-btn {
+      padding: 0.55rem 0.5rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .step-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .step-btn.completed {
+      background: var(--status-green-bg);
+      border-color: var(--status-green-border);
+    }
+
+    .step-btn.current {
+      background: var(--accent-crimson-soft);
+      border-color: var(--accent-crimson);
+    }
+
+    .step-btn.blocked {
+      background: var(--status-red-bg);
+      border-color: var(--status-red-border);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .step-btn.completed .step-top { color: var(--status-green); }
+    .step-btn.current .step-top { color: var(--accent-crimson); }
+    .step-btn.blocked .step-top { color: var(--status-red); }
+
+    .step-name {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-state {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.15rem 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Phase Collapsible Accordions */
+    .phase-accordion {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .phase-accordion-head {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--bg-surface);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .phase-accordion-head:hover {
+      background: #F8FAFC;
+    }
+
+    .phase-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .phase-acc-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .phase-acc-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+    }
+
+    .phase-accordion-body {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .phase-accordion.open .phase-accordion-body {
+      display: block;
+    }
+
+    .proc-track-row {
+      display: grid;
+      grid-template-columns: 1fr 150px 210px;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.68rem 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .proc-track-row:last-child {
+      border-bottom: none;
+    }
+
+    .proc-track-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .proc-track-meta {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    .proc-status-select {
+      width: 100%;
+      padding: 0.38rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.79rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .proc-status-select.st-Completed {
+      border-color: var(--status-green-border);
+      background: var(--status-green-bg);
+      color: var(--status-green);
+    }
+
+    .proc-status-select.st-Blocked {
+      border-color: var(--status-red-border);
+      background: var(--status-red-bg);
+      color: var(--status-red);
+    }
+
+    .proc-status-select.st-InProgress {
+      border-color: var(--status-amber-border);
+      background: var(--status-amber-bg);
+      color: var(--status-amber);
+    }
+
+    .proc-note-input {
+      width: 100%;
+      padding: 0.38rem 0.55rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 0.79rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .drawer-footer {
+      background: var(--bg-surface);
+      padding: 0.85rem 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Master Procedures Table Inputs */
+    .master-table td input[type="number"],
+    .master-table td select,
+    .master-table td input[type="text"] {
+      padding: 0.36rem 0.45rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    .master-table td input[type="number"] {
+      width: 80px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .master-table td input[type="text"] {
+      width: 100%;
+      min-width: 210px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.74);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      max-width: 430px;
+      width: 100%;
+      border-radius: 10px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid var(--accent-crimson);
+    }
+
+    .modal h3 {
+      margin: 0.45rem 0;
+      color: var(--text-primary);
+      font-size: 1.15rem;
+    }
+
+    .badge-admin {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .form-field {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .divider-or {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0.85rem 0;
+    }
+
     .provider-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.62rem 0.9rem;
+      padding: 0.6rem 0.9rem;
       border-radius: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      margin-bottom: 0.5rem;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
     }
-    .provider-google { background: #fff; color: #1F2937; border: 1px solid #CBD5E1; }
-    .provider-apple { background: #111827; color: #fff; border: 1px solid #111827; }
-    .cloud-banner {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      color: #1E3A8A;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      font-size: 0.84rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+
+    .provider-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .phase-stepper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-area {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .proc-track-row {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+      }
+      .phase-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand-lockup">
-      <img src="/assets/aistudio/logo_f558f3f7.png" alt="cosa serve Milano" class="brand-logo" />
-      <div>
-        <strong id="hdrTitle"></strong>
-        <div id="hdrSub" style="font-size:0.8rem; opacity:0.85;"></div>
+  <div id="adminShell" class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside id="adminSidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/aistudio/logo_f558f3f7.png" alt="cosa serve Milano" class="brand-logo" />
+        <div>
+          <div class="brand-title" id="sidebarBrandTitle">cosa serve Milano</div>
+          <div class="brand-sub" id="sidebarBrandSub">Admin Operations</div>
+        </div>
       </div>
-    </div>
-    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem;">
-      <div class="lang-switch">
-        <button id="langEnBtn" type="button" class="active" onclick="setLanguage('en')">EN</button>
-        <button id="langItBtn" type="button" onclick="setLanguage('it')">IT</button>
+
+      <nav class="sidebar-nav" aria-label="Admin sections">
+        <div class="nav-section-label" id="navSectionLabel">Workspace</div>
+
+        <button type="button" id="navTabUsers" class="nav-item active" onclick="switchAdminView('users')">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="navTabUsersLabel">User Directory</span>
+          </span>
+          <span class="nav-count" id="navCountUsers">0</span>
+        </button>
+
+        <button type="button" id="navTabMaster" class="nav-item" onclick="switchAdminView('master')">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+            <span id="navTabMasterLabel">Procedures Master</span>
+          </span>
+          <span class="nav-count" id="navCountMaster">54</span>
+        </button>
+
+        <button type="button" id="navTabQuotes" class="nav-item" onclick="switchAdminView('quotes')">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span id="navTabQuotesLabel">Quote Requests</span>
+          </span>
+          <span class="nav-count" id="navCountQuotes">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-controls-row">
+          <span style="font-size:0.75rem; color:#94A3B8;" id="lblLangSide">Language</span>
+          <div class="lang-switch">
+            <button id="langEnBtn" type="button" class="active" onclick="setLanguage('en')">EN</button>
+            <button id="langItBtn" type="button" onclick="setLanguage('it')">IT</button>
+          </div>
+        </div>
+        <button id="btnBackSite" type="button" class="btn-sidebar-ghost" onclick="window.location.href='/'">Back to Public Site</button>
+        <button id="btnLogout" type="button" class="btn-sidebar-ghost btn-sidebar-danger" onclick="logoutAdmin()">Sign Out</button>
       </div>
-      <button id="btnBackSite" class="btn-back" onclick="window.location.href='/'"></button>
-      <button id="btnLogout" class="btn-logout" style="display:none;" onclick="logoutAdmin()"></button>
-    </div>
-  </header>
+    </aside>
 
-  <div id="adminContainer" class="container" style="display:none;">
-    <div class="toolbar">
-      <div>
-        <strong id="toolbarTitle"></strong>
-        <div id="toolbarStats" style="font-size:0.84rem; color:#5A5F66; margin-top:0.15rem;"></div>
-      </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button id="btnSave" class="btn-save" onclick="savePrices()"></button>
-        <button id="btnExport" class="btn-export" onclick="exportJson()"></button>
-        <button id="btnReset" class="btn-reset" onclick="resetPrices()"></button>
-      </div>
-    </div>
+    <!-- Main Content Viewport -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb" id="topBreadcrumb">
+            <span>Admin</span>
+            <span>/</span>
+            <strong id="breadcrumbActive">User Directory</strong>
+          </div>
+        </div>
 
-    <div id="cloudAdminBar" class="cloud-banner">
-      <span id="cloudAdminStatus"></span>
-      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-        <button id="btnAdminGoogleSync" type="button" class="btn-back" style="padding:0.4rem 0.75rem; font-size:0.78rem;" onclick="loginAdminFirebase('google')"></button>
-      </div>
-    </div>
+        <div class="topbar-actions" id="topbarActions">
+          <!-- Context-sensitive primary action -->
+          <button id="btnTopAddClient" type="button" class="btn btn-primary" onclick="openAddClientModal()">+ Add Client</button>
+          <button id="btnTopSaveMaster" type="button" class="btn btn-success" style="display:none;" onclick="savePrices()">Save Changes Live</button>
+        </div>
+      </header>
 
-    <div id="statusToast" class="status-toast"></div>
+      <main class="content-viewport">
+        <div id="cloudAdminBar" class="cloud-banner">
+          <span id="cloudAdminStatus"></span>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="btnAdminGoogleSync" type="button" class="btn btn-dark" style="padding:0.38rem 0.75rem; font-size:0.78rem;" onclick="loginAdminFirebase('google')"></button>
+          </div>
+        </div>
 
-    <div class="filter-row">
-      <input type="text" id="adminSearch" oninput="renderTable()" />
-      <select id="adminPortalFilter" onchange="renderTable()"></select>
-    </div>
+        <div id="statusToast" class="status-toast"></div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr id="tableHeadRow"></tr>
-        </thead>
-        <tbody id="adminTableBody"></tbody>
-      </table>
-    </div>
+        <!-- VIEW 1: USER DIRECTORY & TWO-LEVEL TRACKING -->
+        <section id="viewUsers">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="usersPageTitle">User Directory &amp; Procedure Tracking</h1>
+              <p class="page-subtitle" id="usersPageSub">Role-segregated accounts across 6 procedural phases (54 Milan municipal procedures).</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="btnRefreshUsers" type="button" class="btn btn-secondary" onclick="refreshUserDirectory()">Refresh</button>
+            </div>
+          </div>
 
-    <div id="adminQuotesSection" class="table-wrap" style="margin-top:1.5rem; display:none; padding:1rem;">
-      <strong id="adminQuotesTitle" style="display:block; margin-bottom:0.65rem;"></strong>
-      <table>
-        <thead>
-          <tr id="adminQuotesHead"></tr>
-        </thead>
-        <tbody id="adminQuotesBody"></tbody>
-      </table>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiClientLabel">Client Accounts</div>
+              <div class="kpi-value" id="kpiClientVal">0</div>
+              <div class="kpi-meta" id="kpiClientMeta">Active procedural clients</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiAdminLabel">Admin Accounts</div>
+              <div class="kpi-value" id="kpiAdminVal">0</div>
+              <div class="kpi-meta" id="kpiAdminMeta">Operators &amp; consultants</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiBlockedLabel">Action Required / Blocked</div>
+              <div class="kpi-value" id="kpiBlockedVal" style="color:var(--status-red);">0</div>
+              <div class="kpi-meta" id="kpiBlockedMeta">Users with blocked procedures</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiAvgLabel">Avg. Completion</div>
+              <div class="kpi-value" id="kpiAvgVal">0/54</div>
+              <div class="kpi-meta" id="kpiAvgMeta">Across tracked clients</div>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="controls-row">
+              <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="segmented-group" role="tablist" aria-label="Status filter">
+                  <button type="button" id="tabFilterAll" class="seg-btn active" onclick="setStatusFilter('all')">All Users (0)</button>
+                  <button type="button" id="tabFilterBlocked" class="seg-btn" onclick="setStatusFilter('blocked')">Action Required / Blocked (0)</button>
+                </div>
+
+                <div class="segmented-group" role="tablist" aria-label="Role segregation">
+                  <button type="button" id="roleFilterAll" class="seg-btn active" onclick="setRoleFilter('all')">All Roles</button>
+                  <button type="button" id="roleFilterClient" class="seg-btn" onclick="setRoleFilter('Client')">Clients</button>
+                  <button type="button" id="roleFilterAdmin" class="seg-btn" onclick="setRoleFilter('Admin')">Admins</button>
+                </div>
+              </div>
+
+              <div class="filter-inputs">
+                <select id="userPhaseFilter" class="select-field" onchange="renderUserDirectory()"></select>
+                <input type="text" id="userSearchInput" class="input-field search-input" oninput="renderUserDirectory()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="table-surface">
+            <table>
+              <thead>
+                <tr id="userDirHead"></tr>
+              </thead>
+              <tbody id="userDirBody"></tbody>
+            </table>
+            <div id="userDirEmpty" class="empty-state" style="display:none;">
+              <h4 id="userEmptyTitle">No users match your filters</h4>
+              <p id="userEmptyDesc">Users appear automatically when they sign in with Google, or you can add a client record manually.</p>
+              <button type="button" class="btn btn-primary" onclick="openAddClientModal()" id="btnEmptyAddClient">+ Add Client</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PROCEDURES MASTER (54 CORE PROCEDURES) -->
+        <section id="viewMaster" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="masterPageTitle">Procedures Master (54 Core Procedures)</h1>
+              <p class="page-subtitle" id="masterPageSub">View, search, and edit Level 2 pricing, Level 3 fee ranges, complexity tiers, and tariff notes independently from user records.</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="btnExport" type="button" class="btn btn-secondary" onclick="exportJson()">Export Config JSON</button>
+              <button id="btnReset" type="button" class="btn btn-secondary" onclick="resetPrices()">Restore Defaults</button>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="controls-row">
+              <div style="font-size:0.84rem; font-weight:600; color:var(--text-secondary);" id="toolbarStats"></div>
+              <div class="filter-inputs">
+                <select id="adminPhaseFilter" class="select-field" onchange="renderTable()"></select>
+                <select id="adminPortalFilter" class="select-field" onchange="renderTable()"></select>
+                <input type="text" id="adminSearch" class="input-field search-input" oninput="renderTable()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="table-surface">
+            <table class="master-table">
+              <thead>
+                <tr id="tableHeadRow"></tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 3: QUOTE REQUESTS -->
+        <section id="viewQuotes" style="display:none;">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="adminQuotesTitle">Incoming Client Quote Requests</h1>
+              <p class="page-subtitle" id="adminQuotesSub">Level 3 custom procedural engagement requests submitted via the public portal.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="renderAdminQuotes()" id="btnRefreshQuotes">Refresh</button>
+          </div>
+
+          <div class="table-surface">
+            <table>
+              <thead>
+                <tr id="adminQuotesHead"></tr>
+              </thead>
+              <tbody id="adminQuotesBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
+  <!-- SLIDE-OVER USER DETAIL DRAWER -->
+  <div id="userDetailDrawer" class="drawer-backdrop" onclick="if (event.target === this) closeUserDrawer();">
+    <aside class="drawer-panel" aria-label="User procedure progress detail">
+      <div class="drawer-header">
+        <div class="drawer-user-summary">
+          <img id="drawerAvatar" class="drawer-avatar" referrerpolicy="no-referrer" alt="User avatar" />
+          <div>
+            <h2 class="drawer-title" id="drawerUserName">-</h2>
+            <div class="drawer-sub" id="drawerUserEmail">-</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span id="drawerStatusBadge" class="status-flag Active">Active</span>
+          <button type="button" class="btn btn-secondary" style="padding:0.4rem 0.65rem;" onclick="closeUserDrawer()" aria-label="Close drawer">&times;</button>
+        </div>
+      </div>
+
+      <div class="drawer-meta-bar">
+        <div class="drawer-meta-fields">
+          <label class="inline-field">
+            <span id="lblDrawerRole">Role:</span>
+            <select id="drawerRoleSelect" onchange="onDrawerRoleChange(this.value)">
+              <option value="Client">Client</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </label>
+          <label class="inline-field">
+            <span id="lblDrawerFlag">Status Flag:</span>
+            <select id="drawerFlagSelect" onchange="onDrawerFlagChange(this.value)">
+              <option value="Active">Active</option>
+              <option value="Blocked">Blocked</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </label>
+          <div class="inline-field mono" id="drawerProgressText">0/54 completed</div>
+        </div>
+        <div class="progress-track" style="width:180px;">
+          <div id="drawerProgressBar" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <!-- 6-Phase Clickable Horizontal Stepper -->
+      <div class="stepper-wrap">
+        <div class="stepper-heading">
+          <span id="lblStepperTitle">6-Phase Procedural Roadmap (click phase to inspect or set current)</span>
+          <span class="mono" id="drawerCurrentPhaseLabel">Phase 1 of 6</span>
+        </div>
+        <div class="phase-stepper" id="drawerPhaseStepper"></div>
+      </div>
+
+      <!-- 6 Collapsible Accordions (9 Procedures Each) -->
+      <div class="drawer-body" id="drawerAccordions"></div>
+
+      <div class="drawer-footer">
+        <span id="drawerDirtyHint" style="font-size:0.78rem; color:var(--text-muted);"></span>
+        <div style="display:flex; gap:0.55rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeUserDrawer()" id="btnDrawerClose">Close</button>
+          <button type="button" class="btn btn-primary" onclick="saveDrawerUser()" id="btnDrawerSave">Save User Progress</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ADD CLIENT MODAL -->
+  <div id="addClientModal" class="modal-backdrop" onclick="if (event.target === this) closeAddClientModal();">
+    <div class="modal">
+      <span class="badge-admin" id="addClientBadge">New Tracking Record</span>
+      <h3 id="addClientHeading">Add Client to Directory</h3>
+      <form onsubmit="submitAddClient(event)">
+        <div class="form-field">
+          <label for="newClientName" id="lblNewClientName">Full Name / Company *</label>
+          <input type="text" id="newClientName" required maxlength="120" placeholder="e.g. Rossi Bistrot S.r.l." />
+        </div>
+        <div class="form-field">
+          <label for="newClientEmail" id="lblNewClientEmail">Email Address *</label>
+          <input type="email" id="newClientEmail" required maxlength="254" placeholder="e.g. info@rossibistrot.it" />
+        </div>
+        <div class="form-field">
+          <label for="newClientRole" id="lblNewClientRole">Role</label>
+          <select id="newClientRole">
+            <option value="Client">Client</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="newClientPhase" id="lblNewClientPhase">Starting Phase</label>
+          <select id="newClientPhase">
+            <option value="1">Phase 1 (#01–#09)</option>
+            <option value="2">Phase 2 (#10–#18)</option>
+            <option value="3">Phase 3 (#19–#27)</option>
+            <option value="4">Phase 4 (#28–#36)</option>
+            <option value="5">Phase 5 (#37–#45)</option>
+            <option value="6">Phase 6 (#46–#54)</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.55rem; margin-top:1rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeAddClientModal()" id="btnCancelAddClient">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitAddClient">Create Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
   <div id="adminLoginModal" class="modal-backdrop">
     <div class="modal">
       <span id="loginBadge" class="badge-admin"></span>
       <h3 id="loginHeading"></h3>
-      <p id="loginDesc" style="font-size:0.88rem; color:#5A5F66; margin:0 0 1rem;"></p>
+      <p id="loginDesc" style="font-size:0.86rem; color:#475569; margin:0 0 1rem;"></p>
       <form onsubmit="submitAdminLogin(event)">
         <div class="form-field">
           <label for="adminUser" id="lblUser"></label>
@@ -173,22 +1556,81 @@
           <label for="adminPass" id="lblPass"></label>
           <input type="password" id="adminPass" required autocomplete="current-password" />
         </div>
-        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.85rem; font-weight:600; margin-bottom:0.85rem;"></p>
+        <p id="adminLoginError" style="display:none; color:#C8102E; font-size:0.83rem; font-weight:600; margin-bottom:0.85rem;"></p>
         <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
-          <button type="button" id="btnLoginBack" class="btn-back" onclick="window.location.href='/'"></button>
-          <button type="submit" id="btnLoginSubmit" class="btn-export"></button>
+          <button type="button" id="btnLoginBack" class="btn btn-secondary" onclick="window.location.href='/'"></button>
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary"></button>
         </div>
       </form>
       <div class="divider-or" id="orDividerText"></div>
-      <button type="button" class="provider-btn provider-google" onclick="loginAdminFirebase('google')" id="btnModalGoogleAdmin"></button>
+      <button type="button" class="provider-btn" onclick="loginAdminFirebase('google')" id="btnModalGoogleAdmin"></button>
     </div>
   </div>
 
   <script>
     const PRICE_STORAGE_KEY = 'cosa_serve_milano_v3_prices';
     const LANG_STORAGE_KEY = 'cosa_serve_milano_lang';
+    const TRACKING_LOCAL_KEY = 'cosa_serve_milano_admin_user_tracking_v1';
+
+    // 6 Logical Phases x 9 Procedures = 54 Core Procedures
+    const PHASES = [
+      {
+        num: 1,
+        range: '#01–#09',
+        minId: 1,
+        maxId: 9,
+        en: 'Retail & Hospitality Intake',
+        it: 'Avvio Commercio & Somministrazione'
+      },
+      {
+        num: 2,
+        range: '#10–#18',
+        minId: 10,
+        maxId: 18,
+        en: 'F&B Expansion, Crafts & Dehors',
+        it: 'Ampliamenti, Artigianato & Dehors'
+      },
+      {
+        num: 3,
+        range: '#19–#27',
+        minId: 19,
+        maxId: 27,
+        en: 'Public Space, Signage & Branding',
+        it: 'Suolo Pubblico & Pubblicità'
+      },
+      {
+        num: 4,
+        range: '#28–#36',
+        minId: 28,
+        maxId: 36,
+        en: 'Events, Shows & Building Permits',
+        it: 'Eventi, Spettacoli & Edilizia'
+      },
+      {
+        num: 5,
+        range: '#37–#45',
+        minId: 37,
+        maxId: 45,
+        en: 'Compliance, Excavations & Mobility',
+        it: 'Agibilità, Scavi & Mobilità'
+      },
+      {
+        num: 6,
+        range: '#46–#54',
+        minId: 46,
+        maxId: 54,
+        en: 'Logistics, Environment & Taxes',
+        it: 'Trasporti, Ambiente & Tributi'
+      }
+    ];
+
+    const PROC_STATUS_VALUES = ['Not Started', 'In Progress', 'Blocked', 'Completed'];
 
     let currentLang = (localStorage.getItem(LANG_STORAGE_KEY) || 'en') === 'it' ? 'it' : 'en';
+    let activeAdminView = 'users'; // 'users' | 'master' | 'quotes'
+    let statusFilter = 'all'; // 'all' | 'blocked'
+    let roleFilter = 'all'; // 'all' | 'Client' | 'Admin'
+
     let CATALOG_IT = null;
     let CATALOG_EN = null;
     let CONFIG_DEFAULTS = null;
@@ -197,28 +1639,68 @@
     let CLOUD_TARIFFS = null;
     let ADMIN_AUTH = { authReady: false, user: null, isAdmin: false };
 
+    let USER_RECORDS = [];
+    let QUOTE_RECORDS = [];
+    let selectedUserUid = null;
+    let drawerDraft = null;
+    let drawerOpenPhases = { 1: true };
+    let drawerFocusedPhase = 1;
+    let drawerDirty = false;
+
     const TXT = {
       en: {
-        hdrTitle: 'cosa serve Milano — ADMIN 3-LEVEL PRICING',
-        hdrSub: 'Level 1 Info Free (€ 0) • Level 2 Detail (€ 19/39 or Base € 29/Pro € 59) • Level 3 Fee Ranges',
+        sidebarBrandSub: 'Admin Operations',
+        navSectionLabel: 'Workspace',
+        navUsers: 'User Directory',
+        navMaster: 'Procedures Master',
+        navQuotes: 'Quote Requests',
+        lblLangSide: 'Language',
         btnBackSite: 'Back to Public Site',
         btnLogout: 'Sign Out',
-        toolbarTitle: '54 Procedures • 11 Portals — Live Tariff Editor',
+        usersPageTitle: 'User Directory & Procedure Tracking',
+        usersPageSub: 'Role-segregated accounts across 6 procedural phases (54 Milan municipal procedures).',
+        btnRefresh: 'Refresh',
+        btnAddClient: '+ Add Client',
+        kpiClientLabel: 'Client Accounts',
+        kpiClientMeta: 'Tracked client dossiers',
+        kpiAdminLabel: 'Admin Accounts',
+        kpiAdminMeta: 'Operators & consultants',
+        kpiBlockedLabel: 'Action Required / Blocked',
+        kpiBlockedMeta: 'Users with blocked items',
+        kpiAvgLabel: 'Avg. Completion',
+        kpiAvgMeta: 'Across client accounts',
+        tabAllUsers: (n) => `All Users (${n})`,
+        tabBlocked: (n) => `Action Required / Blocked (${n})`,
+        roleAll: 'All Roles',
+        roleClient: 'Clients',
+        roleAdmin: 'Admins',
+        allPhasesOpt: 'All Phases (1–6)',
+        phaseOpt: (p) => `Phase ${p.num} · ${p.en} (${p.range})`,
+        userSearchPh: 'Search user by name, email, or UID...',
+        userCols: ['User Info', 'Current Phase Badge', 'Progress Bar', 'Status Flag', 'Last Updated'],
+        groupClients: (n) => `Clients (${n})`,
+        groupAdmins: (n) => `Admins (${n})`,
+        completedFrac: (c) => `${c}/54 completed`,
+        userEmptyTitle: 'No users match your filters',
+        userEmptyDesc: 'Users appear automatically when they sign in with Google, or you can add a client record manually.',
+        masterPageTitle: 'Procedures Master (54 Core Procedures)',
+        masterPageSub: 'View, search, and edit the 54 core procedures independently from user records.',
         stats: (act, tot, std, cmp) => `Active: ${act}/${tot} • Standard: ${std} • Complex: ${cmp}`,
         btnSave: 'Save Changes Live',
         btnExport: 'Export Config JSON',
         btnReset: 'Restore Defaults',
         searchPh: 'Search by #ID, title, or tariff note...',
         allPortals: 'All 11 Portals (54)',
-        cols: ['#ID', 'Portal', 'Procedure', 'Complexity', 'Lvl 2 Detail (€)', 'Fee Min (€)', 'Fee Max (€)', '+', 'Tariff Note & Variables', 'Active'],
+        cols: ['#ID', 'Phase / Portal', 'Procedure', 'Complexity', 'Lvl 2 Detail (€)', 'Fee Min (€)', 'Fee Max (€)', '+', 'Tariff Note & Variables', 'Active'],
         stdOpt: 'Standard',
         cmpOpt: 'Complex',
-        savedMsg: '3-level pricing saved to localStorage! Changes are immediately live on the public portal.',
+        savedMsg: '3-level pricing saved locally! Connect Google Admin to publish globally.',
+        savedCloudMsg: '3-level pricing saved locally and published globally to Firestore!',
         minMaxWarn: (id) => `Adjusted ${id}: Fee Min cannot exceed Fee Max (clamped Max = Min).`,
         resetMsg: 'Restored official default tariffs (54 procedures).',
         loginBadge: 'Restricted Admin Area',
         loginHeading: 'Admin Login',
-        loginDesc: 'Protected access. Enter administrator username and password to manage pricing.',
+        loginDesc: 'Protected access. Enter administrator username and password to manage users and procedures.',
         lblUser: 'Username',
         phUser: 'Enter username',
         lblPass: 'Password',
@@ -228,35 +1710,92 @@
         btnLoginSubmit: 'Sign In',
         orDivider: '— OR —',
         btnGoogleAdmin: 'Continue with Google (Admin)',
-        btnAppleAdmin: 'Continue with Apple (Admin)',
-        cloudConnected: (email) => `Cloud Sync Active (${email}): "Save Changes Live" publishes tariffs globally via Firestore.`,
-        cloudLocalOnly: 'Local Mode: Connect your verified Admin Google/Apple account to publish tariff updates globally to all users.',
-        savedCloudMsg: '3-level pricing saved locally and published globally to Firestore!',
-        quotesTitle: 'Incoming Client Quote Requests (Firestore)',
+        cloudConnected: (email) => `Cloud Sync Active (${email}): User directory, 54-procedure progress, and Master tariffs sync live with Firestore.`,
+        cloudLocalOnly: 'Local Mode: Connect your verified Admin Google account to sync user directory & procedure progress with Firestore.',
+        quotesTitle: 'Incoming Client Quote Requests',
+        quotesSub: 'Level 3 custom procedural engagement requests submitted via the public portal.',
         quotesCols: ['Ref', 'Procedure', 'Client', 'Contact', 'Location', 'Range', 'Status'],
-        notAuthorizedAdmin: 'Signed-in account does not have Admin Firestore permissions.'
+        notAuthorizedAdmin: 'Signed-in account does not have Admin Firestore permissions.',
+        drawerRole: 'Role:',
+        drawerFlag: 'Status Flag:',
+        drawerStepperTitle: '6-Phase Procedural Roadmap (click phase to inspect or set current)',
+        drawerPhaseOf: (n) => `Phase ${n} of 6`,
+        drawerClose: 'Close',
+        drawerSave: 'Save User Progress',
+        drawerDirty: 'Unsaved changes',
+        drawerClean: 'Up to date',
+        userSavedCloud: (name) => `Saved progress for ${name} to Firestore.`,
+        userSavedLocal: (name) => `Saved progress for ${name} locally.`,
+        stepDone: 'Completed',
+        stepCurrent: 'Current',
+        stepUpcoming: 'Upcoming',
+        stepBlocked: 'Blocked',
+        statusLabels: {
+          'Not Started': 'Not Started',
+          'In Progress': 'In Progress',
+          'Blocked': 'Blocked',
+          'Completed': 'Completed'
+        },
+        flagLabels: {
+          'Active': 'Active',
+          'Blocked': 'Blocked',
+          'Completed': 'Completed'
+        },
+        notePlaceholder: 'Add admin note...'
       },
       it: {
-        hdrTitle: 'cosa serve Milano — ADMIN LISTINO 3 LIVELLI',
-        hdrSub: 'Livello 1 Info Free (0 €) • Livello 2 Dettaglio (19/39 € o Base 29 €/Pro 59 €) • Livello 3 Forbice Incarichi',
+        sidebarBrandSub: 'Operazioni Admin',
+        navSectionLabel: 'Area di Lavoro',
+        navUsers: 'Elenco Utenti',
+        navMaster: 'Master Pratiche',
+        navQuotes: 'Richieste Preventivo',
+        lblLangSide: 'Lingua',
         btnBackSite: 'Torna al Sito Pubblico',
         btnLogout: 'Esci',
-        toolbarTitle: 'Catalogo 54 Pratiche • 11 Portali',
+        usersPageTitle: 'Elenco Utenti & Avanzamento Pratiche',
+        usersPageSub: 'Account separati per ruolo su 6 fasi procedurali (54 pratiche Comune di Milano).',
+        btnRefresh: 'Aggiorna',
+        btnAddClient: '+ Aggiungi Cliente',
+        kpiClientLabel: 'Account Clienti',
+        kpiClientMeta: 'Fascicoli clienti tracciati',
+        kpiAdminLabel: 'Account Admin',
+        kpiAdminMeta: 'Operatori e consulenti',
+        kpiBlockedLabel: 'Azione Richiesta / Bloccati',
+        kpiBlockedMeta: 'Utenti con pratiche bloccate',
+        kpiAvgLabel: 'Completamento Medio',
+        kpiAvgMeta: 'Tra i clienti tracciati',
+        tabAllUsers: (n) => `Tutti gli Utenti (${n})`,
+        tabBlocked: (n) => `Azione Richiesta / Bloccati (${n})`,
+        roleAll: 'Tutti i Ruoli',
+        roleClient: 'Clienti',
+        roleAdmin: 'Admin',
+        allPhasesOpt: 'Tutte le Fasi (1–6)',
+        phaseOpt: (p) => `Fase ${p.num} · ${p.it} (${p.range})`,
+        userSearchPh: 'Cerca utente per nome, email o UID...',
+        userCols: ['Info Utente', 'Badge Fase Attuale', 'Avanzamento', 'Stato', 'Ultimo Aggiornamento'],
+        groupClients: (n) => `Clienti (${n})`,
+        groupAdmins: (n) => `Admin (${n})`,
+        completedFrac: (c) => `${c}/54 completate`,
+        userEmptyTitle: 'Nessun utente trovato',
+        userEmptyDesc: 'Gli utenti compaiono automaticamente dopo l\'accesso con Google oppure puoi aggiungere un cliente.',
+        masterPageTitle: 'Master Pratiche (54 Pratiche Core)',
+        masterPageSub: 'Visualizza, cerca e modifica le 54 pratiche core indipendentemente dai fascicoli utente.',
         stats: (act, tot, std, cmp) => `Attive: ${act}/${tot} • Standard: ${std} • Complesse: ${cmp}`,
         btnSave: 'Salva Modifiche Live',
         btnExport: 'Esporta JSON Config',
         btnReset: 'Ripristina Default',
         searchPh: 'Cerca per #ID, titolo o nota...',
         allPortals: 'Tutti gli 11 Portali (54)',
-        cols: ['#ID', 'Portale', 'Pratica Amministrativa', 'Complessità', 'Dettaglio Liv. 2 (€)', 'Incarico Min (€)', 'Incarico Max (€)', '+', 'Nota Tariffaria & Variabili', 'Attiva'],
+        cols: ['#ID', 'Fase / Portale', 'Pratica Amministrativa', 'Complessità', 'Dettaglio Liv. 2 (€)', 'Incarico Min (€)', 'Incarico Max (€)', '+', 'Nota Tariffaria & Variabili', 'Attiva'],
         stdOpt: 'Standard',
         cmpOpt: 'Complessa',
-        savedMsg: 'Listino a 3 livelli salvato in localStorage! Le modifiche sono attive sul sito pubblico.',
+        savedMsg: 'Listino salvato localmente! Connetti Google Admin per pubblicare su Firestore.',
+        savedCloudMsg: 'Listino salvato localmente e pubblicato globalmente su Firestore!',
         minMaxWarn: (id) => `Aggiornato ${id}: Incarico Min non può superare Incarico Max (adeguato Max = Min).`,
         resetMsg: 'Ripristinate le tariffe ufficiali predefinite (54 pratiche).',
         loginBadge: 'Area Riservata Admin',
-        loginHeading: 'Accesso Pannello Admin Prezzi',
-        loginDesc: 'Accesso protetto. Inserisci username e password per gestire il listino.',
+        loginHeading: 'Accesso Admin',
+        loginDesc: 'Accesso protetto. Inserisci username e password amministratore.',
         lblUser: 'Username',
         phUser: 'Inserisci username',
         lblPass: 'Password',
@@ -266,27 +1805,44 @@
         btnLoginSubmit: 'Accedi',
         orDivider: '— OPPURE —',
         btnGoogleAdmin: 'Continua con Google (Admin)',
-        btnAppleAdmin: 'Continua con Apple (Admin)',
-        cloudConnected: (email) => `Sincronizzazione Cloud Attiva (${email}): "Salva Modifiche Live" pubblica le tariffe globalmente su Firestore.`,
-        cloudLocalOnly: 'Modalità Locale: Connetti l\'account Google/Apple Admin verificato per pubblicare le tariffe globalmente.',
-        savedCloudMsg: 'Listino salvato localmente e pubblicato globalmente su Firestore!',
-        quotesTitle: 'Richieste Preventivo Clienti (Firestore)',
+        cloudConnected: (email) => `Sincronizzazione Cloud Attiva (${email}): Directory utenti, avanzamento e listino Master sincronizzati su Firestore.`,
+        cloudLocalOnly: 'Modalità Locale: Connetti l\'account Google Admin verificato per sincronizzare utenti e avanzamento con Firestore.',
+        quotesTitle: 'Richieste Preventivo Clienti',
+        quotesSub: 'Richieste di incarico procedurale Livello 3 inviate dal portale pubblico.',
         quotesCols: ['Rif', 'Pratica', 'Cliente', 'Contatto', 'Zona', 'Forbice', 'Stato'],
-        notAuthorizedAdmin: 'L\'account connesso non dispone dei permessi Admin su Firestore.'
+        notAuthorizedAdmin: 'L\'account connesso non dispone dei permessi Admin su Firestore.',
+        drawerRole: 'Ruolo:',
+        drawerFlag: 'Stato:',
+        drawerStepperTitle: 'Roadmap 6 Fasi (clicca una fase per espandere o impostare come attuale)',
+        drawerPhaseOf: (n) => `Fase ${n} di 6`,
+        drawerClose: 'Chiudi',
+        drawerSave: 'Salva Avanzamento',
+        drawerDirty: 'Modifiche non salvate',
+        drawerClean: 'Aggiornato',
+        userSavedCloud: (name) => `Avanzamento salvato su Firestore per ${name}.`,
+        userSavedLocal: (name) => `Avanzamento salvato localmente per ${name}.`,
+        stepDone: 'Completata',
+        stepCurrent: 'Attuale',
+        stepUpcoming: 'Prossima',
+        stepBlocked: 'Bloccata',
+        statusLabels: {
+          'Not Started': 'Non Iniziata',
+          'In Progress': 'In Corso',
+          'Blocked': 'Bloccata',
+          'Completed': 'Completata'
+        },
+        flagLabels: {
+          'Active': 'Attivo',
+          'Blocked': 'Bloccato',
+          'Completed': 'Completato'
+        },
+        notePlaceholder: 'Nota admin...'
       }
     };
 
     function t(key, ...args) {
       const val = TXT[currentLang][key];
       return typeof val === 'function' ? val(...args) : val;
-    }
-
-    function showToast(msg, isWarn = false) {
-      const el = document.getElementById('statusToast');
-      el.textContent = msg;
-      el.className = isWarn ? 'status-toast warn' : 'status-toast';
-      el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 4000);
     }
 
     function escapeHtml(str) {
@@ -297,13 +1853,176 @@
         .replace(/"/g, '&quot;');
     }
 
+    function showToast(msg, isWarn = false) {
+      const el = document.getElementById('statusToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isWarn ? 'status-toast warn' : 'status-toast';
+      el.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 4200);
+    }
+
+    function getPhaseForProcNum(num) {
+      return PHASES.find(ph => num >= ph.minId && num <= ph.maxId) || PHASES[0];
+    }
+
+    function getPhaseTitle(phaseObj) {
+      return currentLang === 'it' ? phaseObj.it : phaseObj.en;
+    }
+
+    function getFallbackAvatarSvg(name) {
+      const initials = String(name || 'U')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0] ? w[0].toUpperCase() : '')
+        .join('') || 'U';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#0F172A"/><text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="22" font-weight="700">${escapeHtml(initials)}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return '—';
+      let d = null;
+      if (typeof ts === 'string' || typeof ts === 'number') {
+        d = new Date(ts);
+      } else if (ts.seconds) {
+        d = new Date(ts.seconds * 1000);
+      } else if (typeof ts.toDate === 'function') {
+        d = ts.toDate();
+      }
+      if (!d || Number.isNaN(d.getTime())) return '—';
+      return d.toLocaleString(currentLang === 'it' ? 'it-IT' : 'en-GB', {
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function computeUserMetrics(record) {
+      const procs = record.procedures || {};
+      let completed = 0;
+      let blocked = 0;
+      const phaseStats = PHASES.map(ph => {
+        let pComp = 0;
+        let pBlock = 0;
+        let pProg = 0;
+        for (let n = ph.minId; n <= ph.maxId; n++) {
+          const id = '#' + String(n).padStart(2, '0');
+          const st = (procs[id] && procs[id].status) || 'Not Started';
+          if (st === 'Completed') {
+            pComp++;
+            completed++;
+          } else if (st === 'Blocked') {
+            pBlock++;
+            blocked++;
+          } else if (st === 'In Progress') {
+            pProg++;
+          }
+        }
+        return {
+          num: ph.num,
+          completed: pComp,
+          blocked: pBlock,
+          inProgress: pProg,
+          total: 9
+        };
+      });
+
+      const firstIncomplete = phaseStats.find(ps => ps.completed < 9);
+      const derivedPhase = firstIncomplete ? firstIncomplete.num : 6;
+      const currentPhase = Math.max(1, Math.min(6, Number(record.currentPhase) || derivedPhase));
+      const derivedFlag = blocked > 0 ? 'Blocked' : (completed >= 54 ? 'Completed' : 'Active');
+      const statusFlag = ['Active', 'Blocked', 'Completed'].includes(record.statusFlag)
+        ? record.statusFlag
+        : derivedFlag;
+
+      return {
+        completedCount: completed,
+        blockedCount: blocked,
+        currentPhase,
+        statusFlag,
+        phaseStats
+      };
+    }
+
+    function normalizeUserRecord(raw) {
+      const procedures = (raw && raw.procedures && typeof raw.procedures === 'object') ? JSON.parse(JSON.stringify(raw.procedures)) : {};
+      const rec = {
+        uid: String(raw.uid || raw.docId || ''),
+        email: String(raw.email || ''),
+        displayName: String(raw.displayName || raw.email || 'User'),
+        photoURL: String(raw.photoURL || ''),
+        role: raw.role === 'Admin' ? 'Admin' : 'Client',
+        currentPhase: Math.max(1, Math.min(6, Number(raw.currentPhase) || 1)),
+        statusFlag: ['Active', 'Blocked', 'Completed'].includes(raw.statusFlag) ? raw.statusFlag : 'Active',
+        procedures,
+        updatedAt: raw.updatedAt || new Date().toISOString()
+      };
+      const m = computeUserMetrics(rec);
+      rec.completedCount = m.completedCount;
+      return rec;
+    }
+
+    function loadLocalUserRecords() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(TRACKING_LOCAL_KEY) || '[]');
+        return Array.isArray(arr) ? arr.map(normalizeUserRecord) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalUserRecords(list) {
+      try {
+        localStorage.setItem(TRACKING_LOCAL_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
     function setLanguage(lang) {
       currentLang = lang === 'it' ? 'it' : 'en';
       localStorage.setItem(LANG_STORAGE_KEY, currentLang);
       applyChrome();
       if (BASE_DATA.length) {
         populatePortals();
+        populatePhaseFilters();
+        renderUserDirectory();
         renderTable();
+        if (drawerDraft) renderDrawerContents();
+      }
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('adminSidebar').classList.toggle('open');
+    }
+
+    function switchAdminView(view) {
+      activeAdminView = ['users', 'master', 'quotes'].includes(view) ? view : 'users';
+      document.getElementById('adminSidebar').classList.remove('open');
+
+      document.getElementById('navTabUsers').classList.toggle('active', activeAdminView === 'users');
+      document.getElementById('navTabMaster').classList.toggle('active', activeAdminView === 'master');
+      document.getElementById('navTabQuotes').classList.toggle('active', activeAdminView === 'quotes');
+
+      document.getElementById('viewUsers').style.display = activeAdminView === 'users' ? 'block' : 'none';
+      document.getElementById('viewMaster').style.display = activeAdminView === 'master' ? 'block' : 'none';
+      document.getElementById('viewQuotes').style.display = activeAdminView === 'quotes' ? 'block' : 'none';
+
+      document.getElementById('btnTopAddClient').style.display = activeAdminView === 'users' ? 'inline-flex' : 'none';
+      document.getElementById('btnTopSaveMaster').style.display = activeAdminView === 'master' ? 'inline-flex' : 'none';
+
+      const bcMap = {
+        users: t('navUsers'),
+        master: t('navMaster'),
+        quotes: t('navQuotes')
+      };
+      document.getElementById('breadcrumbActive').textContent = bcMap[activeAdminView];
+
+      if (activeAdminView === 'quotes') {
+        renderAdminQuotes();
       }
     }
 
@@ -312,16 +2031,57 @@
       document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
       document.getElementById('langItBtn').classList.toggle('active', currentLang === 'it');
 
-      document.getElementById('hdrTitle').textContent = t('hdrTitle');
-      document.getElementById('hdrSub').textContent = t('hdrSub');
+      document.getElementById('sidebarBrandSub').textContent = t('sidebarBrandSub');
+      document.getElementById('navSectionLabel').textContent = t('navSectionLabel');
+      document.getElementById('navTabUsersLabel').textContent = t('navUsers');
+      document.getElementById('navTabMasterLabel').textContent = t('navMaster');
+      document.getElementById('navTabQuotesLabel').textContent = t('navQuotes');
+      document.getElementById('lblLangSide').textContent = t('lblLangSide');
       document.getElementById('btnBackSite').textContent = t('btnBackSite');
       document.getElementById('btnLogout').textContent = t('btnLogout');
-      document.getElementById('toolbarTitle').textContent = t('toolbarTitle');
-      document.getElementById('btnSave').textContent = t('btnSave');
+
+      document.getElementById('btnTopAddClient').textContent = t('btnAddClient');
+      document.getElementById('btnEmptyAddClient').textContent = t('btnAddClient');
+      document.getElementById('btnTopSaveMaster').textContent = t('btnSave');
+
+      document.getElementById('usersPageTitle').textContent = t('usersPageTitle');
+      document.getElementById('usersPageSub').textContent = t('usersPageSub');
+      document.getElementById('btnRefreshUsers').textContent = t('btnRefresh');
+      document.getElementById('btnRefreshQuotes').textContent = t('btnRefresh');
+
+      document.getElementById('kpiClientLabel').textContent = t('kpiClientLabel');
+      document.getElementById('kpiClientMeta').textContent = t('kpiClientMeta');
+      document.getElementById('kpiAdminLabel').textContent = t('kpiAdminLabel');
+      document.getElementById('kpiAdminMeta').textContent = t('kpiAdminMeta');
+      document.getElementById('kpiBlockedLabel').textContent = t('kpiBlockedLabel');
+      document.getElementById('kpiBlockedMeta').textContent = t('kpiBlockedMeta');
+      document.getElementById('kpiAvgLabel').textContent = t('kpiAvgLabel');
+      document.getElementById('kpiAvgMeta').textContent = t('kpiAvgMeta');
+
+      document.getElementById('roleFilterAll').textContent = t('roleAll');
+      document.getElementById('roleFilterClient').textContent = t('roleClient');
+      document.getElementById('roleFilterAdmin').textContent = t('roleAdmin');
+      document.getElementById('userSearchInput').placeholder = t('userSearchPh');
+      document.getElementById('userDirHead').innerHTML = t('userCols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
+      document.getElementById('userEmptyTitle').textContent = t('userEmptyTitle');
+      document.getElementById('userEmptyDesc').textContent = t('userEmptyDesc');
+
+      document.getElementById('masterPageTitle').textContent = t('masterPageTitle');
+      document.getElementById('masterPageSub').textContent = t('masterPageSub');
       document.getElementById('btnExport').textContent = t('btnExport');
       document.getElementById('btnReset').textContent = t('btnReset');
       document.getElementById('adminSearch').placeholder = t('searchPh');
       document.getElementById('tableHeadRow').innerHTML = t('cols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
+
+      document.getElementById('adminQuotesTitle').textContent = t('quotesTitle');
+      document.getElementById('adminQuotesSub').textContent = t('quotesSub');
+      document.getElementById('adminQuotesHead').innerHTML = t('quotesCols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
+
+      document.getElementById('lblDrawerRole').textContent = t('drawerRole');
+      document.getElementById('lblDrawerFlag').textContent = t('drawerFlag');
+      document.getElementById('lblStepperTitle').textContent = t('drawerStepperTitle');
+      document.getElementById('btnDrawerClose').textContent = t('drawerClose');
+      document.getElementById('btnDrawerSave').textContent = t('drawerSave');
 
       document.getElementById('loginBadge').textContent = t('loginBadge');
       document.getElementById('loginHeading').textContent = t('loginHeading');
@@ -336,25 +2096,27 @@
       document.getElementById('orDividerText').textContent = t('orDivider');
       document.getElementById('btnModalGoogleAdmin').textContent = t('btnGoogleAdmin');
       document.getElementById('btnAdminGoogleSync').textContent = t('btnGoogleAdmin');
-      document.getElementById('adminQuotesTitle').textContent = t('quotesTitle');
-      document.getElementById('adminQuotesHead').innerHTML = t('quotesCols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
+
+      const bcMap = { users: t('navUsers'), master: t('navMaster'), quotes: t('navQuotes') };
+      document.getElementById('breadcrumbActive').textContent = bcMap[activeAdminView];
+
       updateCloudStatusBar();
     }
 
-    async function loadCatalog() {
-      const [resIt, resEn, resCfg] = await Promise.all([
-        fetch('/data/pratiche_cosa_serve_milano.json'),
-        fetch('/data/pratiche_cosa_serve_milano_en.json'),
-        fetch('/data/config_prezzi.json')
-      ]);
-      if (!resIt.ok) throw new Error('Failed to load catalog.');
-      CATALOG_IT = await resIt.json();
-      CATALOG_EN = resEn.ok ? await resEn.json() : null;
-      CONFIG_DEFAULTS = resCfg.ok ? await resCfg.json() : null;
-      BASE_DATA = CATALOG_IT.procedures || [];
-      loadWorkingOverrides();
-      populatePortals();
-      renderTable();
+    function populatePhaseFilters() {
+      const opts = [`<option value="">${escapeHtml(t('allPhasesOpt'))}</option>`]
+        .concat(PHASES.map(p => `<option value="${p.num}">${escapeHtml(t('phaseOpt', p))}</option>`))
+        .join('');
+
+      const uSel = document.getElementById('userPhaseFilter');
+      const uPrev = uSel.value;
+      uSel.innerHTML = opts;
+      uSel.value = uPrev;
+
+      const mSel = document.getElementById('adminPhaseFilter');
+      const mPrev = mSel.value;
+      mSel.innerHTML = opts;
+      mSel.value = mPrev;
     }
 
     function populatePortals() {
@@ -371,6 +2133,458 @@
       sel.value = prev;
     }
 
+    async function loadCatalog() {
+      const [resIt, resEn, resCfg] = await Promise.all([
+        fetch('/data/pratiche_cosa_serve_milano.json'),
+        fetch('/data/pratiche_cosa_serve_milano_en.json'),
+        fetch('/data/config_prezzi.json')
+      ]);
+      if (!resIt.ok) throw new Error('Failed to load catalog.');
+      CATALOG_IT = await resIt.json();
+      CATALOG_EN = resEn.ok ? await resEn.json() : null;
+      CONFIG_DEFAULTS = resCfg.ok ? await resCfg.json() : null;
+      BASE_DATA = CATALOG_IT.procedures || [];
+      loadWorkingOverrides();
+      populatePortals();
+      populatePhaseFilters();
+      renderTable();
+      await refreshUserDirectory();
+      if (ADMIN_AUTH.isAdmin) {
+        await renderAdminQuotes();
+      }
+    }
+
+    async function refreshUserDirectory() {
+      const localList = loadLocalUserRecords();
+      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+        try {
+          const cloudUsers = await window.FirebaseBridge.loadAdminUserDirectory();
+          const map = new Map();
+          cloudUsers.forEach(u => {
+            const norm = normalizeUserRecord(u);
+            map.set(norm.uid, norm);
+          });
+          localList.forEach(lu => {
+            if (!map.has(lu.uid)) map.set(lu.uid, lu);
+          });
+          USER_RECORDS = Array.from(map.values());
+        } catch (err) {
+          USER_RECORDS = localList;
+        }
+      } else {
+        USER_RECORDS = localList;
+      }
+      renderUserDirectory();
+    }
+
+    function setStatusFilter(filter) {
+      statusFilter = filter === 'blocked' ? 'blocked' : 'all';
+      renderUserDirectory();
+    }
+
+    function setRoleFilter(role) {
+      roleFilter = ['Client', 'Admin'].includes(role) ? role : 'all';
+      renderUserDirectory();
+    }
+
+    function renderUserDirectory() {
+      const enriched = USER_RECORDS.map(u => {
+        const m = computeUserMetrics(u);
+        return { ...u, ...m };
+      });
+
+      const clients = enriched.filter(u => u.role === 'Client');
+      const admins = enriched.filter(u => u.role === 'Admin');
+      const blockedUsers = enriched.filter(u => u.statusFlag === 'Blocked' || u.blockedCount > 0);
+      const avgDone = clients.length
+        ? Math.round(clients.reduce((s, c) => s + c.completedCount, 0) / clients.length)
+        : 0;
+
+      document.getElementById('navCountUsers').textContent = String(enriched.length);
+      document.getElementById('kpiClientVal').textContent = String(clients.length);
+      document.getElementById('kpiAdminVal').textContent = String(admins.length);
+      document.getElementById('kpiBlockedVal').textContent = String(blockedUsers.length);
+      document.getElementById('kpiAvgVal').textContent = `${avgDone}/54`;
+
+      const tabAll = document.getElementById('tabFilterAll');
+      const tabBlk = document.getElementById('tabFilterBlocked');
+      tabAll.textContent = t('tabAllUsers', enriched.length);
+      tabBlk.textContent = t('tabBlocked', blockedUsers.length);
+      tabAll.className = statusFilter === 'all' ? 'seg-btn active' : 'seg-btn';
+      tabBlk.className = statusFilter === 'blocked' ? 'seg-btn active-alert' : 'seg-btn';
+
+      document.getElementById('roleFilterAll').className = roleFilter === 'all' ? 'seg-btn active' : 'seg-btn';
+      document.getElementById('roleFilterClient').className = roleFilter === 'Client' ? 'seg-btn active' : 'seg-btn';
+      document.getElementById('roleFilterAdmin').className = roleFilter === 'Admin' ? 'seg-btn active' : 'seg-btn';
+
+      const phaseVal = document.getElementById('userPhaseFilter').value;
+      const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = enriched.filter(u => {
+        if (statusFilter === 'blocked' && !(u.statusFlag === 'Blocked' || u.blockedCount > 0)) return false;
+        if (roleFilter !== 'all' && u.role !== roleFilter) return false;
+        if (phaseVal && String(u.currentPhase) !== phaseVal) return false;
+        if (q) {
+          const hay = `${u.displayName} ${u.email} ${u.uid} ${u.role}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('userDirBody');
+      const emptyEl = document.getElementById('userDirEmpty');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        emptyEl.style.display = 'block';
+        return;
+      }
+      emptyEl.style.display = 'none';
+
+      const clientRows = filtered.filter(u => u.role === 'Client');
+      const adminRows = filtered.filter(u => u.role === 'Admin');
+
+      const renderRowHtml = (u) => {
+        const ph = PHASES.find(p => p.num === u.currentPhase) || PHASES[0];
+        const pct = Math.round((u.completedCount / 54) * 100);
+        const fallback = getFallbackAvatarSvg(u.displayName);
+        const avatarSrc = u.photoURL ? escapeHtml(u.photoURL) : fallback;
+        const fillCls = u.statusFlag === 'Completed' ? 'progress-fill done' : (u.statusFlag === 'Blocked' ? 'progress-fill blocked' : 'progress-fill');
+        const flagIcon = u.statusFlag === 'Blocked'
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+          : (u.statusFlag === 'Completed'
+            ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>'
+            : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/></svg>');
+
+        return `
+          <tr class="user-row ${selectedUserUid === u.uid ? 'selected' : ''}" onclick="openUserDrawer('${escapeHtml(u.uid)}')">
+            <td>
+              <div class="user-info-cell">
+                <img class="user-avatar" src="${avatarSrc}" referrerpolicy="no-referrer" onerror="this.src='${fallback}'" alt="${escapeHtml(u.displayName)}" />
+                <div>
+                  <div class="user-name-line">
+                    <span>${escapeHtml(u.displayName)}</span>
+                    <span class="role-tag ${u.role === 'Admin' ? 'admin' : 'client'}">${escapeHtml(u.role)}</span>
+                  </div>
+                  <div class="user-meta-line">${escapeHtml(u.email || u.uid)}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="phase-badge">
+                <span class="mono">P${ph.num}</span>
+                <span>·</span>
+                <span>${escapeHtml(getPhaseTitle(ph))}</span>
+              </span>
+            </td>
+            <td class="progress-cell">
+              <div class="progress-track">
+                <div class="${fillCls}" style="width:${pct}%"></div>
+              </div>
+              <div class="progress-caption">${escapeHtml(t('completedFrac', u.completedCount))} (${pct}%)</div>
+            </td>
+            <td>
+              <span class="status-flag ${escapeHtml(u.statusFlag)}">
+                ${flagIcon}
+                <span>${escapeHtml(t('flagLabels')[u.statusFlag] || u.statusFlag)}</span>
+              </span>
+            </td>
+            <td class="mono" style="font-size:0.78rem; color:var(--text-secondary);">
+              ${escapeHtml(formatTimestamp(u.updatedAt))}
+            </td>
+          </tr>
+        `;
+      };
+
+      let html = '';
+      if (clientRows.length) {
+        html += `<tr class="role-group-row"><td colspan="5">${escapeHtml(t('groupClients', clientRows.length))}</td></tr>`;
+        html += clientRows.map(renderRowHtml).join('');
+      }
+      if (adminRows.length) {
+        html += `<tr class="role-group-row"><td colspan="5">${escapeHtml(t('groupAdmins', adminRows.length))}</td></tr>`;
+        html += adminRows.map(renderRowHtml).join('');
+      }
+      tbody.innerHTML = html;
+    }
+
+    /* Slide-Over Detail Drawer */
+    function openUserDrawer(uid) {
+      const found = USER_RECORDS.find(u => u.uid === uid);
+      if (!found) return;
+      selectedUserUid = uid;
+      drawerDraft = normalizeUserRecord(found);
+      drawerFocusedPhase = drawerDraft.currentPhase || 1;
+      drawerOpenPhases = { [drawerFocusedPhase]: true };
+      drawerDirty = false;
+      renderUserDirectory();
+      renderDrawerContents();
+      document.getElementById('userDetailDrawer').classList.add('open');
+    }
+
+    function closeUserDrawer() {
+      document.getElementById('userDetailDrawer').classList.remove('open');
+      selectedUserUid = null;
+      drawerDraft = null;
+      drawerDirty = false;
+      renderUserDirectory();
+    }
+
+    function renderDrawerContents() {
+      if (!drawerDraft) return;
+      const m = computeUserMetrics(drawerDraft);
+      drawerDraft.completedCount = m.completedCount;
+
+      const fallback = getFallbackAvatarSvg(drawerDraft.displayName);
+      const avEl = document.getElementById('drawerAvatar');
+      avEl.onerror = () => { avEl.src = fallback; };
+      avEl.src = drawerDraft.photoURL || fallback;
+
+      document.getElementById('drawerUserName').textContent = drawerDraft.displayName;
+      document.getElementById('drawerUserEmail').textContent = drawerDraft.email || drawerDraft.uid;
+
+      document.getElementById('drawerRoleSelect').value = drawerDraft.role;
+      document.getElementById('drawerFlagSelect').value = m.statusFlag;
+
+      const badge = document.getElementById('drawerStatusBadge');
+      badge.className = `status-flag ${m.statusFlag}`;
+      badge.textContent = t('flagLabels')[m.statusFlag] || m.statusFlag;
+
+      const pct = Math.round((m.completedCount / 54) * 100);
+      document.getElementById('drawerProgressText').textContent = `${t('completedFrac', m.completedCount)} (${pct}%)`;
+      const pBar = document.getElementById('drawerProgressBar');
+      pBar.style.width = `${pct}%`;
+      pBar.className = m.statusFlag === 'Completed' ? 'progress-fill done' : (m.statusFlag === 'Blocked' ? 'progress-fill blocked' : 'progress-fill');
+
+      document.getElementById('drawerCurrentPhaseLabel').textContent = t('drawerPhaseOf', drawerDraft.currentPhase);
+      document.getElementById('drawerDirtyHint').textContent = drawerDirty ? t('drawerDirty') : t('drawerClean');
+
+      // 6-Phase Horizontal Stepper
+      const stepperHtml = PHASES.map((ph, idx) => {
+        const ps = m.phaseStats[idx];
+        let cls = 'step-btn';
+        let stateTxt = t('stepUpcoming');
+        if (ps.blocked > 0) {
+          cls += ' blocked';
+          stateTxt = `${ps.blocked} ${t('stepBlocked')}`;
+        } else if (ps.completed === 9) {
+          cls += ' completed';
+          stateTxt = t('stepDone');
+        } else if (ph.num === drawerDraft.currentPhase) {
+          cls += ' current';
+          stateTxt = t('stepCurrent');
+        }
+        return `
+          <button type="button" class="${cls}" onclick="selectDrawerPhase(${ph.num})">
+            <div class="step-top">
+              <span>P${ph.num}</span>
+              <span>${ps.completed}/9</span>
+            </div>
+            <div class="step-name">${escapeHtml(getPhaseTitle(ph))}</div>
+            <div class="step-state">${escapeHtml(stateTxt)}</div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('drawerPhaseStepper').innerHTML = stepperHtml;
+
+      // 6 Collapsible Accordions (9 Procedures Each)
+      const accHtml = PHASES.map((ph, idx) => {
+        const ps = m.phaseStats[idx];
+        const isOpen = Boolean(drawerOpenPhases[ph.num]);
+        const meta = (currentLang === 'en' && CATALOG_EN) ? CATALOG_EN.app_metadata : (CATALOG_IT ? CATALOG_IT.app_metadata : null);
+
+        let rowsHtml = '';
+        for (let n = ph.minId; n <= ph.maxId; n++) {
+          const procId = '#' + String(n).padStart(2, '0');
+          const baseP = BASE_DATA.find(item => item.id === procId);
+          const enP = (currentLang === 'en' && CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[procId] : null;
+          const title = enP ? enP.titolo : (baseP ? baseP.titolo : procId);
+          const portalObj = (baseP && meta && meta.portals) ? meta.portals.find(pt => pt.id === baseP.portale_num) : null;
+          const portalLbl = portalObj ? `P${portalObj.id}. ${portalObj.nome}` : (baseP ? `P${baseP.portale_num}` : '');
+
+          const entry = (drawerDraft.procedures && drawerDraft.procedures[procId]) || { status: 'Not Started', note: '' };
+          const stCls = 'proc-status-select st-' + String(entry.status || 'Not Started').replace(/\s+/g, '');
+
+          rowsHtml += `
+            <div class="proc-track-row">
+              <div>
+                <div class="proc-track-title"><span class="mono">${escapeHtml(procId)}</span> · ${escapeHtml(title)}</div>
+                <div class="proc-track-meta">${escapeHtml(portalLbl)}</div>
+              </div>
+              <select class="${stCls}" onchange="updateDrawerProcStatus('${procId}', this.value)">
+                ${PROC_STATUS_VALUES.map(sv => `<option value="${sv}" ${entry.status === sv ? 'selected' : ''}>${escapeHtml(t('statusLabels')[sv] || sv)}</option>`).join('')}
+              </select>
+              <input type="text" class="proc-note-input" maxlength="500" placeholder="${escapeHtml(t('notePlaceholder'))}" value="${escapeHtml(entry.note || '')}" oninput="updateDrawerProcNote('${procId}', this.value)" />
+            </div>
+          `;
+        }
+
+        const blockBadge = ps.blocked > 0
+          ? `<span class="status-flag Blocked" style="padding:0.12rem 0.45rem; font-size:0.71rem;">${ps.blocked} ${escapeHtml(t('stepBlocked'))}</span>`
+          : '';
+
+        return `
+          <div id="accPhase_${ph.num}" class="phase-accordion ${isOpen ? 'open' : ''}">
+            <button type="button" class="phase-accordion-head" onclick="togglePhaseAccordion(${ph.num})">
+              <div class="phase-acc-left">
+                <span class="phase-badge mono">P${ph.num} · ${ph.range}</span>
+                <span class="phase-acc-title">${escapeHtml(getPhaseTitle(ph))}</span>
+              </div>
+              <div class="phase-acc-right">
+                ${blockBadge}
+                <span class="mono">${ps.completed}/9</span>
+                <span>${isOpen ? '▾' : '▸'}</span>
+              </div>
+            </button>
+            <div class="phase-accordion-body">${rowsHtml}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('drawerAccordions').innerHTML = accHtml;
+    }
+
+    function selectDrawerPhase(phaseNum) {
+      if (!drawerDraft) return;
+      drawerDraft.currentPhase = phaseNum;
+      drawerFocusedPhase = phaseNum;
+      drawerOpenPhases[phaseNum] = true;
+      drawerDirty = true;
+      renderDrawerContents();
+      const el = document.getElementById(`accPhase_${phaseNum}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function togglePhaseAccordion(phaseNum) {
+      drawerOpenPhases[phaseNum] = !drawerOpenPhases[phaseNum];
+      renderDrawerContents();
+    }
+
+    function onDrawerRoleChange(role) {
+      if (!drawerDraft) return;
+      drawerDraft.role = role === 'Admin' ? 'Admin' : 'Client';
+      drawerDirty = true;
+      document.getElementById('drawerDirtyHint').textContent = t('drawerDirty');
+    }
+
+    function onDrawerFlagChange(flag) {
+      if (!drawerDraft) return;
+      drawerDraft.statusFlag = ['Active', 'Blocked', 'Completed'].includes(flag) ? flag : 'Active';
+      drawerDirty = true;
+      renderDrawerContents();
+    }
+
+    function updateDrawerProcStatus(procId, newStatus) {
+      if (!drawerDraft) return;
+      if (!drawerDraft.procedures) drawerDraft.procedures = {};
+      const prev = drawerDraft.procedures[procId] || { status: 'Not Started', note: '' };
+      drawerDraft.procedures[procId] = { ...prev, status: newStatus };
+
+      // Auto-recompute flag & current phase based on procedure changes
+      const m = computeUserMetrics({ ...drawerDraft, statusFlag: undefined });
+      const firstInc = m.phaseStats.find(ps => ps.completed < 9);
+      drawerDraft.currentPhase = firstInc ? firstInc.num : 6;
+      drawerDraft.statusFlag = m.blockedCount > 0 ? 'Blocked' : (m.completedCount >= 54 ? 'Completed' : 'Active');
+      drawerDraft.completedCount = m.completedCount;
+      drawerDirty = true;
+      renderDrawerContents();
+    }
+
+    function updateDrawerProcNote(procId, noteVal) {
+      if (!drawerDraft) return;
+      if (!drawerDraft.procedures) drawerDraft.procedures = {};
+      const prev = drawerDraft.procedures[procId] || { status: 'Not Started', note: '' };
+      drawerDraft.procedures[procId] = { ...prev, note: String(noteVal || '').slice(0, 500) };
+      drawerDirty = true;
+      document.getElementById('drawerDirtyHint').textContent = t('drawerDirty');
+    }
+
+    async function saveDrawerUser() {
+      if (!drawerDraft) return;
+      drawerDraft.updatedAt = new Date().toISOString();
+      const m = computeUserMetrics(drawerDraft);
+      drawerDraft.completedCount = m.completedCount;
+
+      const idx = USER_RECORDS.findIndex(u => u.uid === drawerDraft.uid);
+      if (idx >= 0) {
+        USER_RECORDS[idx] = normalizeUserRecord(drawerDraft);
+      } else {
+        USER_RECORDS.unshift(normalizeUserRecord(drawerDraft));
+      }
+      saveLocalUserRecords(USER_RECORDS);
+
+      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+        try {
+          await window.FirebaseBridge.saveAdminUserTrackingRecord(drawerDraft);
+          drawerDirty = false;
+          renderDrawerContents();
+          renderUserDirectory();
+          showToast(t('userSavedCloud', drawerDraft.displayName));
+          return;
+        } catch (err) {
+          showToast(t('userSavedLocal', drawerDraft.displayName), true);
+        }
+      } else {
+        showToast(t('userSavedLocal', drawerDraft.displayName));
+      }
+      drawerDirty = false;
+      renderDrawerContents();
+      renderUserDirectory();
+    }
+
+    /* Add Client Modal */
+    function openAddClientModal() {
+      document.getElementById('newClientName').value = '';
+      document.getElementById('newClientEmail').value = '';
+      document.getElementById('newClientRole').value = 'Client';
+      document.getElementById('newClientPhase').value = '1';
+      document.getElementById('addClientModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('newClientName').focus(), 40);
+    }
+
+    function closeAddClientModal() {
+      document.getElementById('addClientModal').style.display = 'none';
+    }
+
+    async function submitAddClient(event) {
+      event.preventDefault();
+      const name = document.getElementById('newClientName').value.trim();
+      const email = document.getElementById('newClientEmail').value.trim();
+      const role = document.getElementById('newClientRole').value === 'Admin' ? 'Admin' : 'Client';
+      const phase = Math.max(1, Math.min(6, Number(document.getElementById('newClientPhase').value) || 1));
+      if (!name || !email) return;
+
+      const uid = `client_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const rec = normalizeUserRecord({
+        uid,
+        displayName: name,
+        email,
+        photoURL: '',
+        role,
+        currentPhase: phase,
+        statusFlag: 'Active',
+        procedures: {},
+        updatedAt: new Date().toISOString()
+      });
+
+      USER_RECORDS.unshift(rec);
+      saveLocalUserRecords(USER_RECORDS);
+      closeAddClientModal();
+
+      if (ADMIN_AUTH.isAdmin && window.FirebaseBridge) {
+        try {
+          await window.FirebaseBridge.saveAdminUserTrackingRecord(rec);
+          showToast(t('userSavedCloud', rec.displayName));
+        } catch (_) {
+          showToast(t('userSavedLocal', rec.displayName), true);
+        }
+      } else {
+        showToast(t('userSavedLocal', rec.displayName));
+      }
+      renderUserDirectory();
+      openUserDrawer(rec.uid);
+    }
+
+    /* Master Procedures Editor */
     function loadWorkingOverrides() {
       const baseCfg = Object.assign(
         {},
@@ -402,41 +2616,6 @@
       });
     }
 
-    function checkAdminAuth() {
-      applyChrome();
-      const isAuthed = sessionStorage.getItem('adminAuthenticated') === 'true' || Boolean(ADMIN_AUTH.isAdmin);
-      document.getElementById('adminContainer').style.display = isAuthed ? 'block' : 'none';
-      document.getElementById('btnLogout').style.display = isAuthed ? 'inline-block' : 'none';
-      document.getElementById('adminLoginModal').style.display = isAuthed ? 'none' : 'flex';
-      if (isAuthed) {
-        if (!BASE_DATA.length) loadCatalog();
-        else renderAdminQuotes();
-      } else {
-        setTimeout(() => document.getElementById('adminUser').focus(), 50);
-      }
-    }
-
-    function submitAdminLogin(event) {
-      event.preventDefault();
-      const user = document.getElementById('adminUser').value.trim();
-      const pass = document.getElementById('adminPass').value;
-      if (user === 'Andrea' && pass === 'Villa') {
-        sessionStorage.setItem('adminAuthenticated', 'true');
-        document.getElementById('adminLoginError').style.display = 'none';
-        checkAdminAuth();
-      } else {
-        document.getElementById('adminLoginError').style.display = 'block';
-      }
-    }
-
-    async function logoutAdmin() {
-      sessionStorage.removeItem('adminAuthenticated');
-      if (ADMIN_AUTH.user && window.FirebaseBridge) {
-        await window.FirebaseBridge.signOutUser();
-      }
-      checkAdminAuth();
-    }
-
     function updateField(id, field, value) {
       if (!WORKING_OVERRIDES[id]) return;
       WORKING_OVERRIDES[id][field] = value;
@@ -464,15 +2643,19 @@
       const std = vals.filter(v => v.complessita === 'Standard').length;
       const cmp = vals.filter(v => v.complessita === 'Complessa').length;
       document.getElementById('toolbarStats').textContent = t('stats', act, vals.length, std, cmp);
+      document.getElementById('navCountMaster').textContent = String(vals.length || 54);
     }
 
     function renderTable() {
       const q = (document.getElementById('adminSearch').value || '').trim().toLowerCase();
       const pNum = document.getElementById('adminPortalFilter').value;
+      const phNum = document.getElementById('adminPhaseFilter').value;
       const meta = (currentLang === 'en' && CATALOG_EN) ? CATALOG_EN.app_metadata : CATALOG_IT.app_metadata;
 
       const filtered = BASE_DATA.filter(item => {
         if (pNum && String(item.portale_num) !== pNum) return false;
+        const phObj = getPhaseForProcNum(item.num);
+        if (phNum && String(phObj.num) !== phNum) return false;
         if (!q) return true;
         const enP = (CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[item.id] : null;
         const ov = WORKING_OVERRIDES[item.id];
@@ -486,6 +2669,8 @@
           enP ? enP.titolo : '',
           item.portale,
           enPortal,
+          phObj.en,
+          phObj.it,
           ov.nota_tariffaria || '',
           item.livello_3.nota_tariffaria,
           enP ? enP.livello_3.nota_tariffaria : ''
@@ -504,11 +2689,15 @@
         const displayNote = ov.nota_tariffaria !== undefined
           ? ov.nota_tariffaria
           : (enP ? enP.livello_3.nota_tariffaria : item.livello_3.nota_tariffaria);
+        const phObj = getPhaseForProcNum(item.num);
 
         return `
           <tr>
-            <td><strong>${escapeHtml(item.id)}</strong></td>
-            <td style="max-width:190px;">P${item.portale_num}. ${escapeHtml(displayPortal)}</td>
+            <td class="mono"><strong>${escapeHtml(item.id)}</strong></td>
+            <td style="max-width:210px;">
+              <div style="font-weight:600; font-size:0.78rem; color:var(--accent-crimson);">Phase ${phObj.num} · ${escapeHtml(getPhaseTitle(phObj))}</div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.15rem;">P${item.portale_num}. ${escapeHtml(displayPortal)}</div>
+            </td>
             <td style="min-width:210px;"><strong>${escapeHtml(displayTitle)}</strong></td>
             <td>
               <select onchange="updateField('${item.id}', 'complessita', this.value)">
@@ -553,7 +2742,7 @@
           showToast(t('savedCloudMsg'));
           return;
         } catch (err) {
-          showToast(t('savedMsg'));
+          showToast(t('savedMsg'), true);
           return;
         }
       }
@@ -609,6 +2798,44 @@
       URL.revokeObjectURL(url);
     }
 
+    /* Admin Authentication & Quotes */
+    function checkAdminAuth() {
+      applyChrome();
+      const isAuthed = sessionStorage.getItem('adminAuthenticated') === 'true' || Boolean(ADMIN_AUTH.isAdmin);
+      document.getElementById('adminShell').style.display = isAuthed ? 'flex' : 'none';
+      document.getElementById('adminLoginModal').style.display = isAuthed ? 'none' : 'flex';
+      if (isAuthed) {
+        if (!BASE_DATA.length) loadCatalog();
+        else {
+          refreshUserDirectory();
+          renderAdminQuotes();
+        }
+      } else {
+        setTimeout(() => document.getElementById('adminUser').focus(), 50);
+      }
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if (user === 'Andrea' && pass === 'Villa') {
+        sessionStorage.setItem('adminAuthenticated', 'true');
+        document.getElementById('adminLoginError').style.display = 'none';
+        checkAdminAuth();
+      } else {
+        document.getElementById('adminLoginError').style.display = 'block';
+      }
+    }
+
+    async function logoutAdmin() {
+      sessionStorage.removeItem('adminAuthenticated');
+      if (ADMIN_AUTH.user && window.FirebaseBridge) {
+        await window.FirebaseBridge.signOutUser();
+      }
+      checkAdminAuth();
+    }
+
     function updateCloudStatusBar() {
       const statusEl = document.getElementById('cloudAdminStatus');
       const gBtn = document.getElementById('btnAdminGoogleSync');
@@ -618,25 +2845,19 @@
         gBtn.style.display = 'none';
       } else {
         statusEl.textContent = t('cloudLocalOnly');
-        gBtn.style.display = 'inline-block';
+        gBtn.style.display = 'inline-flex';
       }
     }
 
-    async function loginAdminFirebase(providerName) {
+    async function loginAdminFirebase() {
       const errEl = document.getElementById('adminLoginError');
       if (!window.FirebaseBridge) return;
       try {
-        if (providerName === 'apple') {
-          await window.FirebaseBridge.signInWithApple();
-        } else {
-          await window.FirebaseBridge.signInWithGoogle();
-        }
+        await window.FirebaseBridge.signInWithGoogle();
       } catch (err) {
         if (err && err.code === 'auth/popup-closed-by-user') return;
         let msg = (err?.message || 'Sign-in failed.');
-        if (err && (err.code === 'APPLE_NOT_CONFIGURED' || err.message === 'APPLE_NOT_CONFIGURED')) {
-          msg = 'Sign in with Apple must be enabled in Firebase Console with Apple Developer Services ID & .p8 key.';
-        } else if (err && err.code === 'auth/unauthorized-domain') {
+        if (err && err.code === 'auth/unauthorized-domain') {
           msg = `Domain "${window.location.hostname}" is not authorized for Firebase Auth yet. Add "${window.location.hostname}" in Firebase Console → Authentication → Settings → Authorized domains.`;
         }
         if (document.getElementById('adminLoginModal').style.display === 'flex') {
@@ -649,29 +2870,30 @@
     }
 
     async function renderAdminQuotes() {
-      const sec = document.getElementById('adminQuotesSection');
+      const body = document.getElementById('adminQuotesBody');
       if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) {
-        sec.style.display = 'none';
+        document.getElementById('navCountQuotes').textContent = '0';
+        body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Connect your verified Admin Google account to view Firestore quote requests.</td></tr>';
         return;
       }
       try {
         const quotes = await window.FirebaseBridge.loadAdminQuoteRequests();
-        sec.style.display = 'block';
-        const body = document.getElementById('adminQuotesBody');
-        if (!quotes.length) {
+        QUOTE_RECORDS = quotes || [];
+        document.getElementById('navCountQuotes').textContent = String(QUOTE_RECORDS.length);
+        if (!QUOTE_RECORDS.length) {
           body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">No client quote requests in Firestore yet.</td></tr>';
           return;
         }
-        body.innerHTML = quotes.map(q => `
+        body.innerHTML = QUOTE_RECORDS.map(q => `
           <tr>
-            <td><strong>${escapeHtml(q.ref)}</strong></td>
-            <td>${escapeHtml(q.procId)} — ${escapeHtml(q.titolo)}</td>
+            <td class="mono"><strong>${escapeHtml(q.ref)}</strong></td>
+            <td><span class="mono">${escapeHtml(q.procId)}</span> — ${escapeHtml(q.titolo)}</td>
             <td>${escapeHtml(q.name)}</td>
             <td>${escapeHtml(q.contact)}</td>
             <td>${escapeHtml(q.address)}</td>
-            <td>${escapeHtml(q.forbice)}</td>
+            <td class="mono">${escapeHtml(q.forbice)}</td>
             <td>
-              <select onchange="changeQuoteStatus('${escapeHtml(q.docId)}', this.value)">
+              <select class="select-field" onchange="changeQuoteStatus('${escapeHtml(q.docId)}', this.value)">
                 <option value="submitted" ${q.status === 'submitted' ? 'selected' : ''}>submitted</option>
                 <option value="reviewed" ${q.status === 'reviewed' ? 'selected' : ''}>reviewed</option>
                 <option value="quoted" ${q.status === 'quoted' ? 'selected' : ''}>quoted</option>
@@ -681,7 +2903,7 @@
           </tr>
         `).join('');
       } catch (e) {
-        sec.style.display = 'none';
+        body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Unable to load quote requests from Firestore.</td></tr>';
       }
     }
 
@@ -694,6 +2916,17 @@
         showToast('Unable to update quote status.', true);
       }
     }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('userDetailDrawer').classList.contains('open')) {
+          closeUserDrawer();
+        }
+        if (document.getElementById('addClientModal').style.display === 'flex') {
+          closeAddClientModal();
+        }
+      }
+    });
 
     window.onAdminFirebaseReady = async function () {
       if (!window.FirebaseBridge) return;
@@ -708,11 +2941,15 @@
       window.FirebaseBridge.subscribeAuthState(async (state) => {
         ADMIN_AUTH = state;
         updateCloudStatusBar();
+        if (state.user) {
+          await window.FirebaseBridge.ensureUserTrackingSynced(state.user);
+        }
         if (state.user && !state.isAdmin) {
           showToast(t('notAuthorizedAdmin'), true);
         }
         checkAdminAuth();
         if (state.isAdmin) {
+          await refreshUserDirectory();
           await renderAdminQuotes();
         }
       });

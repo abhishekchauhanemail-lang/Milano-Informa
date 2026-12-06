@@ -2700,6 +2700,7 @@
         AUTH_STATE = state;
         updateAuthHeaderUI();
         if (state.user) {
+          await window.FirebaseBridge.ensureUserTrackingSynced(state.user);
           await syncCloudAccountData(state.user);
         } else {
           CLOUD_QUOTES = [];

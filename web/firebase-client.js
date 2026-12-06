@@ -127,12 +127,56 @@ export async function syncPrivateProfile(user, explicitProviderId = '') {
   }
 }
 
+export async function ensureUserTrackingSynced(user) {
+  if (!db || !user || !user.uid) return;
+  const path = `userTracking/${user.uid}`;
+  try {
+    const ref = doc(db, 'userTracking', user.uid);
+    const snap = await getDoc(ref);
+    const email = String(user.email || '').slice(0, 254);
+    const displayName = (String(user.displayName || user.email || 'User').trim() || 'User').slice(0, 120);
+    const photoURL = String(user.photoURL || '').slice(0, 512);
+    if (!snap.exists()) {
+      const admin = await isCurrentUserAdmin(user);
+      await setDoc(ref, {
+        uid: String(user.uid).slice(0, 128),
+        email,
+        displayName,
+        photoURL,
+        role: admin ? 'Admin' : 'Client',
+        currentPhase: 1,
+        completedCount: 0,
+        statusFlag: 'Active',
+        procedures: {},
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        updatedBy: String(user.uid).slice(0, 128)
+      });
+    } else {
+      await updateDoc(ref, {
+        email,
+        displayName,
+        photoURL,
+        updatedAt: serverTimestamp(),
+        updatedBy: String(user.uid).slice(0, 128)
+      });
+    }
+  } catch (err) {
+    try {
+      handleFirestoreError(err, OperationType.WRITE, path);
+    } catch (_) {
+      // Allow login flow to complete if userTracking rules are pending manual console deploy
+    }
+  }
+}
+
 export async function signInWithGoogle() {
   await initFirebase();
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   const cred = await signInWithPopup(auth, provider);
   await syncPrivateProfile(cred.user, 'google.com');
+  await ensureUserTrackingSynced(cred.user);
   return cred.user;
 }
 
@@ -144,6 +188,7 @@ export async function signInWithApple() {
   try {
     const cred = await signInWithPopup(auth, provider);
     await syncPrivateProfile(cred.user, 'apple.com');
+    await ensureUserTrackingSynced(cred.user);
     return cred.user;
   } catch (err) {
     const code = err?.code || '';
@@ -406,6 +451,106 @@ export async function publishPublicTariffs(overrides) {
       updatedBy: String(uid).slice(0, 128),
       updatedAt: serverTimestamp()
     });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+function sanitizeTrackingProcedures(procMap) {
+  const clean = {};
+  if (!procMap || typeof procMap !== 'object' || Array.isArray(procMap)) return clean;
+  Object.keys(procMap)
+    .filter((k) => /^#[0-9]{2}$/.test(k))
+    .slice(0, 54)
+    .forEach((procId) => {
+      const entry = procMap[procId] || {};
+      const status = ['Not Started', 'In Progress', 'Blocked', 'Completed'].includes(entry.status)
+        ? entry.status
+        : 'Not Started';
+      const note = String(entry.note || '').trim().slice(0, 500);
+      if (status !== 'Not Started' || note.length > 0) {
+        clean[procId] = { status, note };
+      }
+    });
+  return clean;
+}
+
+export async function loadAdminUserDirectory() {
+  await initFirebase();
+  const path = 'userTracking';
+  try {
+    const q = query(collection(db, 'userTracking'), limit(100));
+    const snap = await getDocs(q);
+    return snap.docs
+      .map((d) => ({ docId: d.id, ...d.data() }))
+      .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, path);
+  }
+}
+
+export async function saveAdminUserTrackingRecord(record) {
+  await initFirebase();
+  const actorUid = auth?.currentUser?.uid;
+  if (!actorUid) throw new Error('Admin Firebase authentication required');
+  const rawUid = String(record?.uid || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+  if (!rawUid) throw new Error('Invalid user ID');
+  const path = `userTracking/${rawUid}`;
+  const cleanProcedures = sanitizeTrackingProcedures(record.procedures);
+  const completedCount = Object.values(cleanProcedures).filter((v) => v.status === 'Completed').length;
+  const hasBlocked = Object.values(cleanProcedures).some((v) => v.status === 'Blocked');
+  const statusFlag = ['Active', 'Blocked', 'Completed'].includes(record.statusFlag)
+    ? record.statusFlag
+    : (hasBlocked ? 'Blocked' : (completedCount >= 54 ? 'Completed' : 'Active'));
+  const currentPhase = Math.max(1, Math.min(6, Math.trunc(Number(record.currentPhase) || 1)));
+  const role = record.role === 'Admin' ? 'Admin' : 'Client';
+  const email = String(record.email || '').trim().slice(0, 254);
+  const displayName = (String(record.displayName || email || 'Client').trim() || 'Client').slice(0, 120);
+  const photoURL = String(record.photoURL || '').trim().slice(0, 512);
+
+  try {
+    const ref = doc(db, 'userTracking', rawUid);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) {
+      await setDoc(ref, {
+        uid: rawUid,
+        email,
+        displayName,
+        photoURL,
+        role,
+        currentPhase,
+        completedCount,
+        statusFlag,
+        procedures: cleanProcedures,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        updatedBy: String(actorUid).slice(0, 128)
+      });
+    } else {
+      await updateDoc(ref, {
+        email,
+        displayName,
+        photoURL,
+        role,
+        currentPhase,
+        completedCount,
+        statusFlag,
+        procedures: cleanProcedures,
+        updatedAt: serverTimestamp(),
+        updatedBy: String(actorUid).slice(0, 128)
+      });
+    }
+    return {
+      uid: rawUid,
+      email,
+      displayName,
+      photoURL,
+      role,
+      currentPhase,
+      completedCount,
+      statusFlag,
+      procedures: cleanProcedures
+    };
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, path);
   }
