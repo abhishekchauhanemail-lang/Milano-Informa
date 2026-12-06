@@ -826,7 +826,7 @@
       <p id="authModalDesc" style="font-size:0.86rem; color:var(--muted); margin-bottom:1rem;"></p>
 
       <div id="authSignedOutPanel">
-        <button type="button" class="provider-btn provider-google" onclick="loginWithGoogle()">
+        <button type="button" class="provider-btn provider-google" onclick="loginWithGoogle(this)">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.47H12v4.68h6.46a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.58-5.15 3.58-8.84z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.87-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/>
@@ -1809,7 +1809,7 @@
         <div class="login-gate-box">
           <h4>${escapeHtml(titleText)}</h4>
           <p>${escapeHtml(descText)}</p>
-          <button type="button" class="provider-btn provider-google" style="max-width:290px; margin:0 auto;" onclick="loginWithGoogle()">
+          <button type="button" class="provider-btn provider-google" style="max-width:290px; margin:0 auto;" onclick="loginWithGoogle(this)">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.47H12v4.68h6.46a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.58-5.15 3.58-8.84z"/>
               <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.87-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/>
@@ -1818,6 +1818,7 @@
             </svg>
             <span>${escapeHtml(t('btnLoginWithGoogleCta'))}</span>
           </button>
+          <div class="auth-notice-box" data-login-gate-error style="margin-top:0.85rem; text-align:left;"></div>
         </div>
       `;
     }
@@ -2611,30 +2612,66 @@
       updateAuthModalPanels();
     }
 
-    async function loginWithGoogle() {
-      const errBox = document.getElementById('authErrorBox');
-      if (errBox) errBox.style.display = 'none';
-      if (!window.FirebaseBridge) {
-        if (errBox) {
-          errBox.textContent = 'Authentication service is still loading. Please try again in a moment.';
-          errBox.style.display = 'block';
+    function setGoogleLoginErrors(msg) {
+      const boxes = [];
+      const modalErr = document.getElementById('authErrorBox');
+      if (modalErr) boxes.push(modalErr);
+      document.querySelectorAll('[data-login-gate-error]').forEach((el) => boxes.push(el));
+      boxes.forEach((box) => {
+        if (!msg) {
+          box.style.display = 'none';
+          box.textContent = '';
+        } else {
+          box.textContent = msg;
+          box.style.display = 'block';
         }
+      });
+    }
+
+    async function loginWithGoogle(triggerBtn) {
+      setGoogleLoginErrors('');
+      if (!window.FirebaseBridge) {
+        setGoogleLoginErrors('Authentication service is still loading. Please try again in a moment.');
         return;
       }
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.style.opacity = '0.7';
+      }
       try {
-        await window.FirebaseBridge.signInWithGoogle();
+        const signInPromise = window.FirebaseBridge.signInWithGoogle();
+        const user = await signInPromise;
+        if (user && !AUTH_STATE.user) {
+          AUTH_STATE.user = user;
+          updateAuthHeaderUI();
+          renderPlansView();
+          if (activeProcedureId && document.getElementById('detailModal').style.display === 'flex') {
+            setModalTab(currentModalTab);
+          }
+        }
         closeAuthModal();
       } catch (err) {
         if (err && err.code === 'auth/popup-closed-by-user') return;
-        if (errBox) {
-          if (err && err.code === 'auth/unauthorized-domain') {
-            errBox.textContent = `Domain "${window.location.hostname}" is not authorized for Firebase Auth yet. Add "${window.location.hostname}" in Firebase Console → Authentication → Settings → Authorized domains.`;
-          } else if (err && String(err.message || '').includes('Missing or insufficient permissions')) {
-            errBox.textContent = 'Google Auth succeeded, but Firestore blocked access ("Missing or insufficient permissions"). Publish firestore.rules in Firebase Console → Cloud Firestore → Security for database ai-studio-milanoinforma-3f638e0a-3238-406c-b5f6-0e580b2c7534.';
-          } else {
-            errBox.textContent = (err && err.message) ? err.message : 'Google sign-in failed.';
-          }
-          errBox.style.display = 'block';
+        let msg = (err && err.message) ? err.message : 'Google sign-in failed.';
+        const code = err && err.code ? String(err.code) : '';
+        if (code === 'auth/unauthorized-domain') {
+          msg = `Domain "${window.location.hostname}" is not authorized for Firebase Auth yet. Add "${window.location.hostname}" in Firebase Console → Authentication → Settings → Authorized domains.`;
+        } else if (code === 'auth/popup-blocked') {
+          msg = 'Your browser blocked the Google sign-in popup. Please allow popups for this site in your browser settings and click the button again.';
+        } else if (code === 'auth/cancelled-popup-request') {
+          msg = 'Another sign-in window is already open or was interrupted. Close any open sign-in popups and click again.';
+        } else if (code === 'auth/operation-not-allowed') {
+          msg = 'Google Sign-In is not enabled in Firebase Console → Authentication → Sign-in method.';
+        } else if (code === 'auth/network-request-failed') {
+          msg = 'Network error while connecting to Google authentication. Check your connection and try again.';
+        } else if (String(err?.message || '').includes('Missing or insufficient permissions')) {
+          msg = 'Google Auth succeeded, but Firestore blocked access ("Missing or insufficient permissions"). Publish firestore.rules in Firebase Console → Cloud Firestore → Security for database ai-studio-milanoinforma-3f638e0a-3238-406c-b5f6-0e580b2c7534.';
+        }
+        setGoogleLoginErrors(msg);
+      } finally {
+        if (triggerBtn && document.body.contains(triggerBtn)) {
+          triggerBtn.disabled = false;
+          triggerBtn.style.opacity = '';
         }
       }
     }
@@ -2749,9 +2786,13 @@
   <script type="module">
     import * as FirebaseBridge from '/web/firebase-client.js';
     window.FirebaseBridge = FirebaseBridge;
-    await FirebaseBridge.initFirebase();
-    if (typeof window.onFirebaseBridgeReady === 'function') {
-      window.onFirebaseBridgeReady();
+    try {
+      await FirebaseBridge.initFirebase();
+      if (typeof window.onFirebaseBridgeReady === 'function') {
+        window.onFirebaseBridgeReady();
+      }
+    } catch (err) {
+      console.error('Firebase initialization failed:', err);
     }
   </script>
 </body>

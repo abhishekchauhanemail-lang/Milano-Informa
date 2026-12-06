@@ -77,14 +77,19 @@ async function testConnection() {
 export async function initFirebase() {
   if (initPromise) return initPromise;
   initPromise = (async () => {
-    const res = await fetch('/firebase-applet-config.json');
-    if (!res.ok) throw new Error('Unable to load firebase-applet-config.json');
-    firebaseConfig = await res.json();
-    app = initializeApp(firebaseConfig);
-    db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-    auth = getAuth(app);
-    await testConnection();
-    return { app, auth, db, firebaseConfig };
+    try {
+      const res = await fetch('/firebase-applet-config.json');
+      if (!res.ok) throw new Error('Unable to load firebase-applet-config.json');
+      firebaseConfig = await res.json();
+      app = initializeApp(firebaseConfig);
+      db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+      auth = getAuth(app);
+      void testConnection();
+      return { app, auth, db, firebaseConfig };
+    } catch (err) {
+      initPromise = null;
+      throw err;
+    }
   })();
   return initPromise;
 }
@@ -336,7 +341,9 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
 }
 
 export async function signInWithGoogle() {
-  await initFirebase();
+  if (!auth) {
+    await initFirebase();
+  }
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   const cred = await signInWithPopup(auth, provider);
@@ -346,7 +353,9 @@ export async function signInWithGoogle() {
 }
 
 export async function signInWithApple() {
-  await initFirebase();
+  if (!auth) {
+    await initFirebase();
+  }
   const provider = new OAuthProvider('apple.com');
   provider.addScope('email');
   provider.addScope('name');
