@@ -208,12 +208,17 @@
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 10px;
       padding: 0.85rem 1.1rem;
-      min-width: 280px;
+      min-width: 295px;
       font-size: 0.84rem;
+    }
+    .plan-status-card.plan-subscribed {
+      background: rgba(200, 16, 46, 0.16);
+      border-color: rgba(255, 117, 137, 0.55);
     }
     .plan-status-card .plan-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: #D1D5DB; }
     .plan-status-card .plan-name { font-size: 1rem; font-weight: 700; color: #fff; margin: 0.15rem 0; }
-    .plan-status-card .plan-meta { font-size: 0.78rem; color: #E5E7EB; margin-bottom: 0.55rem; }
+    .plan-status-card .plan-meta { font-size: 0.78rem; color: #E5E7EB; margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+    .plan-status-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .plan-status-card button {
       background: var(--milan-red);
       color: #fff;
@@ -223,7 +228,13 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .plan-status-card button.btn-hero-secondary {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.34);
+    }
+    .plan-status-card button.btn-hero-secondary:hover { background: rgba(255,255,255,0.26); }
 
     .levels-strip {
       display: grid;
@@ -242,6 +253,137 @@
 
     /* Container & Filters */
     .container { max-width: 1280px; margin: 0 auto; padding: 1.6rem 1.5rem 2.5rem; }
+
+    /* My Plan & Active Cases Workspace */
+    .my-workspace-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .my-workspace-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid #ECEEF2;
+    }
+    .my-workspace-plan-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+    }
+    .my-workspace-plan-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .my-workspace-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .my-workspace-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+    .my-case-row {
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      background: #FAFBFD;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .my-case-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .my-case-title {
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+      line-height: 1.3;
+    }
+    .my-case-meta {
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+    .my-case-meta .status-blocked { color: #991B1B; font-weight: 700; }
+    .my-case-meta .status-admin { color: #B45309; font-weight: 700; }
+    .my-case-meta .status-done { color: #15803D; font-weight: 700; }
+    .my-case-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid #ECEEF2;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .my-workspace-empty {
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Scope Segmented Tabs */
+    .scope-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .scope-tabs {
+      display: inline-flex;
+      background: #E2E5EA;
+      padding: 0.25rem;
+      border-radius: 8px;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .scope-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--charcoal);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.46rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.15s, color 0.15s;
+    }
+    .scope-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--milan-red);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
     .filters {
       display: grid;
       grid-template-columns: 1.6fr 1.2fr 1.2fr auto;
@@ -310,6 +452,10 @@
       border-top: 3px solid var(--charcoal);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
+    .card.card-enrolled {
+      border-color: #93C5FD;
+      border-top-color: var(--blue);
+    }
     .card:hover { border-top-color: var(--milan-red); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.55rem; gap: 0.5rem; }
     .card-id-portal { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -342,6 +488,17 @@
       background: var(--blue-bg);
       color: var(--blue);
     }
+    .badge-regime {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .regime-SCIA { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .regime-COMUNICAZIONE { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .regime-AUTORIZZAZIONE { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
 
     .card h3 { font-size: 1.03rem; color: var(--charcoal-dark); margin-bottom: 0.4rem; line-height: 1.3; }
     .card-desc {
@@ -641,6 +798,145 @@
       font-size: 0.88rem;
     }
 
+    /* Level 2 -> Level 3 Escalation & Quote Proposal Cards */
+    .l2-escalate-card {
+      background: #FFF5F6;
+      border: 1px solid #FECDD3;
+      border-left: 4px solid var(--milan-red);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      margin-top: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .esc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .esc-badge.full { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .esc-badge.partial { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .esc-steps-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 0.7rem;
+    }
+    @media (max-width: 640px) { .esc-steps-box { grid-template-columns: 1fr; } }
+    .esc-steps-col {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 7px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.78rem;
+      max-height: 155px;
+      overflow-y: auto;
+    }
+    .esc-steps-col h5 { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 0.35rem; color: var(--charcoal-dark); }
+    .esc-steps-col ul { padding-left: 1.05rem; }
+    .esc-steps-col li { margin-bottom: 0.25rem; }
+    .quote-status-card {
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+    .quote-status-card.pending {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      border-left: 4px solid var(--amber);
+    }
+    .quote-status-card.ready {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      border-left: 4px solid var(--blue);
+    }
+    .quote-status-card.accepted {
+      background: #ECFDF5;
+      border-color: #86EFAC;
+      border-left: 4px solid var(--green);
+    }
+    .quote-ready-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+    .quote-ready-amt {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--charcoal-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .quote-file-row {
+      background: #FFFFFF;
+      border: 1px solid #D5D8DD;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+    .ws-quote-pill {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.25rem;
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 5px;
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .snapshot-note-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.81rem;
+      color: var(--text);
+      margin-top: 0.5rem;
+    }
+    .snapshot-readonly-details {
+      margin-top: 0.55rem;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      padding: 0.5rem 0.7rem;
+    }
+    .snapshot-readonly-details summary {
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+      user-select: none;
+    }
+    .ws-quote-pill.pending { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .ws-quote-pill.ready { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .ws-quote-pill.accepted { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+
     footer {
       text-align: center;
       padding: 1.75rem 1rem;
@@ -689,7 +985,10 @@
           <div class="plan-label" id="activePlanLabel"></div>
           <div class="plan-name" id="activePlanName"></div>
           <div class="plan-meta" id="activePlanMeta"></div>
-          <button id="managePlanBtn" onclick="switchView('plans')"></button>
+          <div class="plan-status-actions">
+            <button id="viewMyCasesBtn" class="btn-hero-secondary" style="display:none;" onclick="focusMyCases()"></button>
+            <button id="managePlanBtn" onclick="switchView('plans')"></button>
+          </div>
         </div>
       </div>
 
@@ -700,6 +999,15 @@
   <div class="container">
     <!-- CATALOG VIEW -->
     <div id="catalogView">
+      <section id="myWorkspacePanel" class="my-workspace-panel" aria-live="polite"></section>
+
+      <div class="scope-bar">
+        <div class="scope-tabs" role="tablist" aria-label="Catalog view filter">
+          <button id="scopeAllBtn" type="button" class="scope-tab-btn active" onclick="setCatalogScope('all')"></button>
+          <button id="scopeMineBtn" type="button" class="scope-tab-btn" onclick="setCatalogScope('mine')"></button>
+        </div>
+      </div>
+
       <div class="filters">
         <input type="text" id="searchInput" oninput="renderCatalog()" />
         <select id="portalFilter" onchange="renderCatalog()"></select>
@@ -773,6 +1081,7 @@
         <div>
           <span id="mPortalBadge" class="badge-portal"></span>
           <span id="mTierBadge" class="badge-tier" style="margin-left:0.35rem;"></span>
+          <span id="mRegimeBadge" class="badge-regime" style="margin-left:0.35rem;"></span>
         </div>
         <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
       </div>
@@ -785,6 +1094,36 @@
       </div>
 
       <div id="modalTabContent"></div>
+    </div>
+  </div>
+
+  <!-- LEVEL 2 -> LEVEL 3 ESCALATION MODAL -->
+  <div id="escalationModal" class="modal-backdrop" onclick="if(event.target===this) closeEscalationModal()">
+    <div class="modal" style="max-width: 580px;">
+      <div class="modal-header">
+        <span class="badge-portal" id="escModalBadge"></span>
+        <button type="button" class="modal-close" onclick="closeEscalationModal()" aria-label="Close">&times;</button>
+      </div>
+      <h3 id="escModalTitle" style="margin-top:0.65rem; margin-bottom:0.35rem; color:var(--charcoal-dark);"></h3>
+      <p id="escModalDesc" style="font-size:0.86rem; color:var(--muted); margin-bottom:0.85rem;"></p>
+
+      <div id="escSnapshotPreview" class="section-block" style="margin-bottom:0.9rem;"></div>
+
+      <form id="escalationForm" onsubmit="submitEscalationModal(event)">
+        <div class="form-field">
+          <label for="escAddress" id="lblEscAddress"></label>
+          <input type="text" id="escAddress" maxlength="200" />
+        </div>
+        <div class="form-field">
+          <label for="escNote" id="lblEscNote"></label>
+          <textarea id="escNote" rows="3" maxlength="2000"></textarea>
+        </div>
+        <p id="escModalError" style="display:none; color:#C8102E; font-size:0.83rem; font-weight:600; margin-bottom:0.65rem;"></p>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.85rem;">
+          <button type="button" class="btn-outline" id="btnEscCancel" onclick="closeEscalationModal()"></button>
+          <button type="submit" class="btn-primary" id="btnEscSubmit"></button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -874,6 +1213,12 @@
     let AUTH_STATE = { authReady: false, user: null, isAdmin: false };
     let CLOUD_QUOTES = [];
     let CLOUD_PRECHECKS = [];
+    let ENROLLED_PROCEDURES = new Set();
+    let DOWNLOADED_TEMPLATES = new Set();
+    let USER_CASE_MAP = {};
+    let catalogScope = 'all';
+    let escTargetProcId = null;
+    let userSyncPollTimer = null;
 
     const UI = {
       en: {
@@ -928,6 +1273,9 @@
         procLabel: (id, pnum) => `PROCEDURE ${id} • PORTAL ${pnum}`,
         tierBadgeStd: 'Standard',
         tierBadgeCmp: 'Complex',
+        regimeSciaBadge: 'SCIA · Immediate Start',
+        regimeComBadge: 'Comunicazione · Immediate Start',
+        regimeAuthBadge: 'Autorizzazione · Prior Approval',
         badgeIncludedPlan: 'Included in Plan',
         badgeUnlockedSingle: 'Detail Unlocked',
         lvl1CellTitle: 'Lvl 1 Free',
@@ -971,6 +1319,8 @@
         unlockedProBanner: (rem, total) => `Unlocked via Pro Plan (€ 59/mo) — Editable templates + ${rem}/${total} monthly pre-checks left`,
         unlockedBaseBanner: (disc) => `Unlocked via Base Plan (€ 29/mo) — Deadline alerts + -${disc}% on engagements`,
         unlockedSingleBanner: (id, eur) => `Single Procedure ${id} unlocked on-demand (€ ${eur})`,
+        activeCaseBadge: (id) => `✓ Active Case in Tracking (${id})`,
+        startCaseBtn: (id) => `+ Start Case (${id})`,
         l2Portal: 'Reference Portal',
         l2DD: 'Preliminary Checks (Due Diligence)',
         l2Tech: 'Mandatory Technical Attachments & Formats (.p7m / CAD / Certifications)',
@@ -1070,6 +1420,71 @@
         adminErr: 'Invalid credentials. Please check username and password.',
         btnAdminCancel: 'Cancel',
         btnAdminSubmit: 'Sign In',
+        viewMyCasesBtn: (n) => `My Active Cases (${n})`,
+        myWorkspaceTitle: 'My Subscribed Plan & Active Procedures',
+        myPlanSummarySub: (cases, unlocked) => `${cases} active ${cases === 1 ? 'case' : 'cases'} · ${unlocked} single ${unlocked === 1 ? 'unlock' : 'unlocks'}`,
+        myWorkspaceEmpty: 'You have not started a specific procedure case yet. Open any procedure below to enroll at Stage 1, or explore all 54 procedures included in your plan.',
+        myWorkspaceFilterBtn: (n) => `Filter My Procedures (${n})`,
+        myWorkspaceShowAllBtn: 'Show All 54',
+        myCaseOpenBtn: 'Open Case',
+        scopeAllTab: (n) => `All Procedures (${n})`,
+        scopeMineTab: (n) => `My Active & Unlocked (${n})`,
+        scopeMineEmpty: 'No active or unlocked procedures yet. Open any procedure from the 54-item catalog to start tracking it here.',
+        cardStageBadge: (stage) => `Active Case · Stage ${stage}/5`,
+        stageShort1: 'Stage 1/5: Intake & Eligibility',
+        stageShort2: 'Stage 2/5: Document Prep',
+        stageShort3: 'Stage 3/5: Dossier Review',
+        stageShort4: 'Stage 4/5: SUAP Filing',
+        stageShort5: 'Stage 5/5: Closed & Verified',
+        ownerClientShort: 'Waiting on you',
+        ownerAdminShort: 'Consultant review',
+        ownerBlockedShort: 'Blocked · Action needed',
+        ownerCompletedShort: 'Completed',
+        l2EscalateTitle: 'Need Full Consulting Help or Stuck in Level 2?',
+        l2EscalateDesc: 'You can upgrade to a Level 3 custom quote at any stage—even with partial checklist progress. We will attach your completed vs. remaining Level 2 items automatically.',
+        btnEscalateL2ToL3: 'Request Custom Quote (Upgrade to Level 3)',
+        escBadgeText: 'Level 2 → Level 3 Handoff',
+        escModalHeading: (id, titolo) => `Request Custom Quote — ${id} (${titolo})`,
+        escModalDesc: 'Your current Level 2 checklist & template progress will be attached so our Milan consultant only prices the remaining work you need.',
+        escTemplateStepLabel: (id) => `Download Operational Template & Power of Attorney (${id})`,
+        escStatusFull: 'Fully Complete (100%)',
+        escStatusPartial: (done, tot) => `Partially Complete (${done}/${tot} steps done)`,
+        escCompletedCol: (n) => `Completed Steps (${n})`,
+        escRemainingCol: (n) => `Remaining / Skipped (${n})`,
+        escNoneItem: 'None yet',
+        escAddrLabel: 'Milan Location / District (Optional)',
+        escAddrPh: 'e.g., Corso Buenos Aires / Municipio 1 (default: Milano)',
+        escNoteLabel: 'Where did you get stuck or what help do you need? (Optional)',
+        escNotePh: 'Optional: describe any missing technical documents, zoning doubts, or urgent opening deadlines...',
+        escCancelBtn: 'Cancel',
+        escSubmitBtn: 'Submit Custom Quote Request',
+        escSubmitting: 'Submitting...',
+        escSubmitErr: 'Could not submit custom quote right now. Please try again.',
+        qPendingTitle: 'Quote Requested — Admin Reviewing Your Level 2 Progress',
+        qPendingMeta: (ref, statusLbl) => `Ref. ${ref} • Snapshot: ${statusLbl}`,
+        qPendingSub: 'Your Level 2 progress and request note have been received. Your custom proposal and file will appear right here as soon as our consultant uploads them.',
+        qReadyTitle: 'Your Custom Quote is Ready',
+        qAcceptedTitle: 'Quote Accepted ✓',
+        qReadyAmountLabel: 'Custom Quote Fee:',
+        qReadyAmountTbd: 'See attached proposal',
+        qReadyScopeLabel: 'Consultant Scope & Message:',
+        qReadyFileLabel: 'Attached Proposal File',
+        qReadyUploadedOn: (dt) => `Uploaded ${dt}`,
+        btnDownloadCustomQuote: 'Download Custom Quote',
+        btnAcceptQuote: 'Accept Quote',
+        btnAcceptingQuote: 'Accepting...',
+        quoteAcceptedMsg: (dt) => `Accepted on ${dt}. Your consultant will proceed according to the approved proposal.`,
+        quoteDownloadErr: 'Could not download the quote file. Please try again.',
+        qLockedSnapshotBadge: 'Snapshot Locked ✓',
+        qRequestedOn: (dt) => `Submitted ${dt}`,
+        qSubmittedNoteLabel: 'Your Submitted Note (Read-Only):',
+        qStepsBreakdownTitle: (done, tot) => `Frozen Level 2 Snapshot Breakdown (${done}/${tot} completed)`,
+        qCompletedCountLbl: (n) => `Completed (${n})`,
+        qRemainingCountLbl: (n) => `Remaining / Skipped (${n})`,
+        l3SubmitNewNote: 'Submitting this form creates a new locked quote request record without altering your previous requests above.',
+        wsQuoteRequested: 'Quote Requested',
+        wsQuoteSent: 'Your Custom Quote is Ready',
+        wsQuoteAccepted: 'Quote Accepted ✓',
         footerText: '<strong>cosa serve Milano</strong> — 54 Procedures Catalog &bull; 11 Portals &bull; 3-Level Hybrid Pricing Architecture. Private technical-administrative orientation & consulting service, not affiliated with the Municipality of Milan.'
       },
       it: {
@@ -1124,6 +1539,9 @@
         procLabel: (id, pnum) => `PRATICA ${id} • PORTALE ${pnum}`,
         tierBadgeStd: 'Standard',
         tierBadgeCmp: 'Complessa',
+        regimeSciaBadge: 'SCIA · Avvio Immediato',
+        regimeComBadge: 'Comunicazione · Avvio Immediato',
+        regimeAuthBadge: 'Autorizzazione · Rilascio Preventivo',
         badgeIncludedPlan: 'Inclusa nel Piano',
         badgeUnlockedSingle: 'Dettaglio Sbloccato',
         lvl1CellTitle: 'Liv. 1 Free',
@@ -1167,6 +1585,8 @@
         unlockedProBanner: (rem, total) => `Sbloccato con Abbonamento Pro (59 €/mese) — Modulistica editabile + ${rem}/${total} pre-check residui`,
         unlockedBaseBanner: (disc) => `Sbloccato con Abbonamento Base (29 €/mese) — Alert scadenze + -${disc}% sugli incarichi`,
         unlockedSingleBanner: (id, eur) => `Scheda Singola ${id} sbloccata on-demand (${eur} €)`,
+        activeCaseBadge: (id) => `✓ Pratica Attiva nel Tuo Fascicolo (${id})`,
+        startCaseBtn: (id) => `+ Avvia Pratica (${id})`,
         l2Portal: 'Portale di riferimento',
         l2DD: 'Verifiche preliminari (Due Diligence)',
         l2Tech: 'Allegati tecnici obbligatori & formati (.p7m / CAD / Asseverazioni)',
@@ -1266,6 +1686,71 @@
         adminErr: 'Credenziali non valide. Controlla username e password.',
         btnAdminCancel: 'Annulla',
         btnAdminSubmit: 'Accedi',
+        viewMyCasesBtn: (n) => `Le Mie Pratiche (${n})`,
+        myWorkspaceTitle: 'Il Tuo Piano Attivo & Pratiche Avviate',
+        myPlanSummarySub: (cases, unlocked) => `${cases} ${cases === 1 ? 'pratica attiva' : 'pratiche attive'} · ${unlocked} ${unlocked === 1 ? 'sblocco singolo' : 'sblocchi singoli'}`,
+        myWorkspaceEmpty: 'Non hai ancora avviato una pratica specifica. Apri qualsiasi procedura qui sotto per avviarla allo Stage 1, oppure consulta tutte le 54 pratiche incluse nel tuo piano.',
+        myWorkspaceFilterBtn: (n) => `Mostra Solo le Mie (${n})`,
+        myWorkspaceShowAllBtn: 'Mostra Tutte (54)',
+        myCaseOpenBtn: 'Apri Pratica',
+        scopeAllTab: (n) => `Tutte le Pratiche (${n})`,
+        scopeMineTab: (n) => `Le Mie Pratiche & Sblocchi (${n})`,
+        scopeMineEmpty: 'Nessuna pratica attiva o sbloccata ancora. Apri una scheda dal catalogo per avviare il tracciamento qui.',
+        cardStageBadge: (stage) => `Pratica Attiva · Stage ${stage}/5`,
+        stageShort1: 'Stage 1/5: Inquadramento',
+        stageShort2: 'Stage 2/5: Preparazione Documenti',
+        stageShort3: 'Stage 3/5: Verifica Dossier',
+        stageShort4: 'Stage 4/5: Invio SUAP',
+        stageShort5: 'Stage 5/5: Conclusa',
+        ownerClientShort: 'In attesa cliente',
+        ownerAdminShort: 'In revisione consulente',
+        ownerBlockedShort: 'Bloccata · Azione richiesta',
+        ownerCompletedShort: 'Completata',
+        l2EscalateTitle: 'Serve Supporto Professionale o Sei Bloccato al Livello 2?',
+        l2EscalateDesc: 'Puoi richiedere un preventivo Livello 3 in qualsiasi momento—anche con avanzamento parziale. Allegheremo automaticamente i passaggi completati e quelli mancanti.',
+        btnEscalateL2ToL3: 'Richiedi Preventivo su Misura (Passa al Livello 3)',
+        escBadgeText: 'Passaggio Livello 2 → Livello 3',
+        escModalHeading: (id, titolo) => `Richiedi Preventivo su Misura — ${id} (${titolo})`,
+        escModalDesc: 'Il riepilogo della tua checklist Livello 2 e modulistica verrà allegato così il consulente potrà quotare solo l\'attività residua necessaria.',
+        escTemplateStepLabel: (id) => `Download Modello Operativo & Procura Speciale (${id})`,
+        escStatusFull: 'Completato al 100%',
+        escStatusPartial: (done, tot) => `Parzialmente Completato (${done}/${tot} passaggi svolti)`,
+        escCompletedCol: (n) => `Passaggi Completati (${n})`,
+        escRemainingCol: (n) => `Da Completare / Saltati (${n})`,
+        escNoneItem: 'Nessuno al momento',
+        escAddrLabel: 'Indirizzo / Zona a Milano (Opzionale)',
+        escAddrPh: 'Es. Corso Buenos Aires / Municipio 1 (default: Milano)',
+        escNoteLabel: 'Dove hai trovato difficoltà o di quale supporto hai bisogno? (Opzionale)',
+        escNotePh: 'Opzionale: descrivi documenti tecnici mancanti, dubbi urbanistici o scadenze...',
+        escCancelBtn: 'Annulla',
+        escSubmitBtn: 'Invia Richiesta Preventivo',
+        escSubmitting: 'Invio in corso...',
+        escSubmitErr: 'Impossibile inviare la richiesta in questo momento. Riprova.',
+        qPendingTitle: 'Preventivo Richiesto — L\'Admin sta Esaminando il Tuo Avanzamento Livello 2',
+        qPendingMeta: (ref, statusLbl) => `Rif. ${ref} • Riepilogo: ${statusLbl}`,
+        qPendingSub: 'Il tuo avanzamento Livello 2 e le note sono stati inviati. Il preventivo personalizzato e il file compariranno qui appena caricati dal consulente.',
+        qReadyTitle: 'Il Tuo Preventivo su Misura è Pronto',
+        qAcceptedTitle: 'Preventivo Accettato ✓',
+        qReadyAmountLabel: 'Importo Preventivo:',
+        qReadyAmountTbd: 'Vedi file allegato',
+        qReadyScopeLabel: 'Messaggio e Ambito del Consulente:',
+        qReadyFileLabel: 'File Preventivo Allegato',
+        qReadyUploadedOn: (dt) => `Caricato il ${dt}`,
+        btnDownloadCustomQuote: 'Scarica Preventivo su Misura',
+        btnAcceptQuote: 'Accetta Preventivo',
+        btnAcceptingQuote: 'Conferma in corso...',
+        quoteAcceptedMsg: (dt) => `Accettato il ${dt}. Il consulente procederà secondo la proposta approvata.`,
+        quoteDownloadErr: 'Impossibile scaricare il file del preventivo. Riprova.',
+        qLockedSnapshotBadge: 'Snapshot Bloccato ✓',
+        qRequestedOn: (dt) => `Inviata il ${dt}`,
+        qSubmittedNoteLabel: 'Tua Nota Inviata (Sola Lettura):',
+        qStepsBreakdownTitle: (done, tot) => `Dettaglio Snapshot Livello 2 Bloccato (${done}/${tot} completati)`,
+        qCompletedCountLbl: (n) => `Completati (${n})`,
+        qRemainingCountLbl: (n) => `Mancanti / Saltati (${n})`,
+        l3SubmitNewNote: 'L\'invio di questo modulo crea una nuova richiesta di preventivo bloccata senza modificare le richieste precedenti qui sopra.',
+        wsQuoteRequested: 'Preventivo Richiesto',
+        wsQuoteSent: 'Il Tuo Preventivo è Pronto',
+        wsQuoteAccepted: 'Preventivo Accettato ✓',
         footerText: '<strong>cosa serve Milano</strong> — Catalogo 54 Pratiche &bull; 11 Portali &bull; Architettura Tariffaria Ibrida a 3 Livelli. Servizio privato di orientamento tecnico-amministrativo e consulenza professionale non affiliato al Comune di Milano.'
       }
     };
@@ -1381,9 +1866,11 @@
         ? (currentLang === 'en' ? 'Pro Plan € 59/month' : 'Piano Pro 59 €/mese')
         : (currentLang === 'en' ? 'Base Plan € 29/month' : 'Piano Base 29 €/mese');
 
+      const regimeType = (enEntry && enEntry.regimeType) || proc.regimeType || 'SCIA';
       return {
         ...proc,
         _rawIt: proc,
+        regimeType,
         portale: portalObj ? portalObj.nome : proc.portale,
         titolo: enEntry ? enEntry.titolo : proc.titolo,
         complessita: comp,
@@ -1498,6 +1985,7 @@
 
       populateFilters();
       updatePlanHeaderBanner();
+      renderMyWorkspace();
       renderCatalog();
       renderPlansView();
       runEventWizard();
@@ -1575,6 +2063,12 @@
       document.getElementById('evExtra').value = saveVals.ext;
     }
 
+    function getMyProcedureIds() {
+      const access = getAccessState();
+      const set = new Set([...ENROLLED_PROCEDURES, ...(access.unlocked || [])]);
+      return BASE_PRATICHE.map(p => p.id).filter(id => set.has(id));
+    }
+
     function updatePlanHeaderBanner() {
       const access = getAccessState();
       const ctrl = getAdminControls();
@@ -1582,17 +2076,152 @@
       const totalPre = ctrl.pro_monthly_prechecks;
       const nameEl = document.getElementById('activePlanName');
       const metaEl = document.getElementById('activePlanMeta');
+      const cardEl = document.getElementById('planStatusCard');
+      const viewBtn = document.getElementById('viewMyCasesBtn');
+      const myIds = AUTH_STATE.user ? getMyProcedureIds() : [];
+      if (cardEl) {
+        cardEl.classList.toggle('plan-subscribed', Boolean(AUTH_STATE.user && (access.plan === 'base' || access.plan === 'pro')));
+      }
       if (access.plan === 'pro') {
         const rem = Math.max(0, totalPre - (access.prechecksUsed || 0));
         nameEl.textContent = t('tierProName');
-        metaEl.textContent = t('tierProMeta', rem, totalPre, disc);
+        metaEl.textContent = t('tierProMeta', rem, totalPre, disc) + (myIds.length ? ` · ${t('viewMyCasesBtn', myIds.length)}` : '');
       } else if (access.plan === 'base') {
         nameEl.textContent = t('tierBaseName');
-        metaEl.textContent = t('tierBaseMeta', disc);
+        metaEl.textContent = t('tierBaseMeta', disc) + (myIds.length ? ` · ${t('viewMyCasesBtn', myIds.length)}` : '');
       } else {
         nameEl.textContent = t('tierFreeName');
-        metaEl.textContent = t('tierFreeMeta', access.unlocked.length);
+        metaEl.textContent = t('tierFreeMeta', access.unlocked.length) + (ENROLLED_PROCEDURES.size ? ` · ${t('viewMyCasesBtn', ENROLLED_PROCEDURES.size)}` : '');
       }
+      if (viewBtn) {
+        if (AUTH_STATE.user) {
+          viewBtn.style.display = 'inline-block';
+          viewBtn.textContent = t('viewMyCasesBtn', myIds.length);
+        } else {
+          viewBtn.style.display = 'none';
+        }
+      }
+    }
+
+    function getClientStageLabel(stage) {
+      const s = Math.max(1, Math.min(5, Math.trunc(Number(stage) || 1)));
+      return t(`stageShort${s}`);
+    }
+
+    function getClientCaseStatusText(entry) {
+      if (!entry) return t('ownerClientShort');
+      if (entry.blocked || entry.statusFlag === 'Blocked') return t('ownerBlockedShort');
+      if ((entry.stage || 1) >= 5 || entry.statusFlag === 'Completed') return t('ownerCompletedShort');
+      if ((entry.stage || 1) >= 3) return t('ownerAdminShort');
+      return t('ownerClientShort');
+    }
+
+    function renderMyWorkspace() {
+      const panel = document.getElementById('myWorkspacePanel');
+      if (!panel) return;
+      if (!AUTH_STATE.user) {
+        panel.style.display = 'none';
+        panel.innerHTML = '';
+        return;
+      }
+      panel.style.display = 'block';
+      const access = getAccessState();
+      const ctrl = getAdminControls();
+      const disc = ctrl.subscriber_incarico_discount_pct;
+      const totalPre = ctrl.pro_monthly_prechecks;
+      const myIds = getMyProcedureIds();
+      const planTitle = access.plan === 'pro'
+        ? t('tierProName')
+        : (access.plan === 'base' ? t('tierBaseName') : t('tierFreeName'));
+      const planDetail = access.plan === 'pro'
+        ? t('tierProMeta', Math.max(0, totalPre - (access.prechecksUsed || 0)), totalPre, disc)
+        : (access.plan === 'base' ? t('tierBaseMeta', disc) : t('tierFreeMeta', access.unlocked.length));
+
+      const casesHtml = myIds.length
+        ? `<div class="my-workspace-cases">${myIds.map((pid) => {
+            const found = BASE_PRATICHE.find(p => p.id === pid);
+            if (!found) return '';
+            const eff = getEffectiveProcedure(found);
+            const c = USER_CASE_MAP[pid] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false };
+            const statusText = getClientCaseStatusText(c);
+            const statusCls = (c.blocked || c.statusFlag === 'Blocked')
+              ? 'status-blocked'
+              : ((c.stage >= 5 || c.statusFlag === 'Completed') ? 'status-done' : (c.stage >= 3 ? 'status-admin' : ''));
+            const regText = eff.regimeType === 'AUTORIZZAZIONE'
+              ? t('regimeAuthBadge')
+              : (eff.regimeType === 'COMUNICAZIONE' ? t('regimeComBadge') : t('regimeSciaBadge'));
+            const extraRef = c.protocolloNumber
+              ? ` · Prot. ${escapeHtml(c.protocolloNumber)}`
+              : (c.decreeRef ? ` · ${escapeHtml(c.decreeRef)}` : '');
+            const procEsc = getEffectiveProcQuoteState(pid);
+            let quoteInfo = '';
+            if (procEsc) {
+              const qStatus = procEsc.quoteStatus || '';
+              if (qStatus === 'Quote Accepted') {
+                quoteInfo = ` <span class="ws-quote-pill accepted">${escapeHtml(t('wsQuoteAccepted'))}</span>`;
+              } else if (qStatus === 'Quote Sent' || procEsc.status === 'quoted' || procEsc.quoteFile) {
+                quoteInfo = ` <span class="ws-quote-pill ready">${escapeHtml(t('wsQuoteSent'))}</span>`;
+              } else {
+                quoteInfo = ` <span class="ws-quote-pill pending">${escapeHtml(t('wsQuoteRequested'))}</span>`;
+              }
+            }
+            return `
+              <div class="my-case-row">
+                <div>
+                  <div class="my-case-head">
+                    <div class="my-case-title">${escapeHtml(eff.id)} — ${escapeHtml(eff.titolo)}</div>
+                  </div>
+                  <div class="my-case-meta" style="margin-top:0.25rem;">
+                    <span>${escapeHtml(regText)}</span> · <span>${escapeHtml(getClientStageLabel(c.stage || 1))}</span>${extraRef}${quoteInfo}
+                  </div>
+                </div>
+                <div class="my-case-foot">
+                  <span class="${statusCls}">${escapeHtml(statusText)}</span>
+                  <button type="button" class="btn-dark" style="padding:0.32rem 0.65rem;font-size:0.76rem;" onclick="openModal('${escapeHtml(eff.id)}', 2)">${escapeHtml(t('myCaseOpenBtn'))}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}</div>`
+        : `<div class="my-workspace-empty"><span>${escapeHtml(t('myWorkspaceEmpty'))}</span></div>`;
+
+      panel.innerHTML = `
+        <div class="my-workspace-top">
+          <div>
+            <div style="font-size:0.74rem; font-weight:700; color:var(--milan-red); text-transform:uppercase; letter-spacing:0.4px;">${escapeHtml(t('myWorkspaceTitle'))}</div>
+            <div class="my-workspace-plan-title">${escapeHtml(planTitle)}</div>
+            <div class="my-workspace-plan-meta">${escapeHtml(planDetail)} · ${escapeHtml(t('myPlanSummarySub', ENROLLED_PROCEDURES.size, access.unlocked.length))}</div>
+          </div>
+          <div class="my-workspace-actions">
+            ${myIds.length ? `<button type="button" class="btn-outline" onclick="setCatalogScope(catalogScope === 'mine' ? 'all' : 'mine')">${escapeHtml(catalogScope === 'mine' ? t('myWorkspaceShowAllBtn') : t('myWorkspaceFilterBtn', myIds.length))}</button>` : ''}
+            <button type="button" class="btn-primary" onclick="switchView('plans')">${escapeHtml(t('managePlanBtn'))}</button>
+          </div>
+        </div>
+        ${casesHtml}
+      `;
+    }
+
+    function setCatalogScope(scope) {
+      if (scope === 'mine' && !AUTH_STATE.user) {
+        openAuthModal();
+        return;
+      }
+      catalogScope = scope === 'mine' ? 'mine' : 'all';
+      renderMyWorkspace();
+      renderCatalog();
+    }
+
+    function focusMyCases() {
+      if (!AUTH_STATE.user) {
+        openAuthModal();
+        return;
+      }
+      switchView('catalog');
+      const myIds = getMyProcedureIds();
+      catalogScope = myIds.length ? 'mine' : 'all';
+      renderMyWorkspace();
+      renderCatalog();
+      const panel = document.getElementById('myWorkspacePanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function switchView(view) {
@@ -1602,6 +2231,7 @@
       document.getElementById('btnCatalog').classList.toggle('active', view === 'catalog');
       document.getElementById('btnPlans').classList.toggle('active', view === 'plans');
       document.getElementById('btnWizard').classList.toggle('active', view === 'wizard');
+      if (view === 'catalog') { renderMyWorkspace(); renderCatalog(); }
       if (view === 'plans') renderPlansView();
       if (view === 'wizard') runEventWizard();
     }
@@ -1610,6 +2240,8 @@
       document.getElementById('searchInput').value = '';
       document.getElementById('portalFilter').value = '';
       document.getElementById('compFilter').value = '';
+      catalogScope = 'all';
+      renderMyWorkspace();
       renderCatalog();
     }
 
@@ -1624,7 +2256,23 @@
       const isSubscriber = access.plan === 'base' || access.plan === 'pro';
 
       const allActive = BASE_PRATICHE.map(getEffectiveProcedure).filter(item => item.attivo);
+      const myIdsSet = new Set(AUTH_STATE.user ? getMyProcedureIds() : []);
+      if (!AUTH_STATE.user && catalogScope === 'mine') {
+        catalogScope = 'all';
+      }
+      const scopeAllBtn = document.getElementById('scopeAllBtn');
+      const scopeMineBtn = document.getElementById('scopeMineBtn');
+      if (scopeAllBtn) {
+        scopeAllBtn.textContent = t('scopeAllTab', allActive.length);
+        scopeAllBtn.classList.toggle('active', catalogScope === 'all');
+      }
+      if (scopeMineBtn) {
+        scopeMineBtn.textContent = t('scopeMineTab', myIdsSet.size);
+        scopeMineBtn.classList.toggle('active', catalogScope === 'mine');
+      }
+
       const list = allActive.filter(item => {
+        if (catalogScope === 'mine' && !myIdsSet.has(item.id)) return false;
         if (pNum && String(item.portale_num) !== pNum) return false;
         if (comp && item.complessita !== comp) return false;
         if (!q) return true;
@@ -1656,12 +2304,15 @@
 
       const grid = document.getElementById('cardsGrid');
       if (!list.length) {
-        grid.innerHTML = `<div class="section-block" style="grid-column:1/-1;text-align:center;">${escapeHtml(t('noResults'))} <button class="btn-outline" style="margin-left:0.5rem;" onclick="resetFilters()">${escapeHtml(t('showAllBtn'))}</button></div>`;
+        const emptyMsg = catalogScope === 'mine' ? t('scopeMineEmpty') : t('noResults');
+        grid.innerHTML = `<div class="section-block" style="grid-column:1/-1;text-align:center;">${escapeHtml(emptyMsg)} <button class="btn-outline" style="margin-left:0.5rem;" onclick="resetFilters()">${escapeHtml(t('showAllBtn'))}</button></div>`;
         return;
       }
 
       grid.innerHTML = list.map(item => {
         const unlocked = hasLevel2Access(item.id);
+        const activeCase = USER_CASE_MAP[item.id];
+        const isCaseActive = Boolean(activeCase && activeCase.enrolled);
         const factor = 1 - (disc / 100);
         const minDisc = Math.round(item.livello_3.incarico_min_eur * factor);
         const maxDisc = Math.round(item.livello_3.incarico_max_eur * factor);
@@ -1674,8 +2325,11 @@
           .replace(/ Plan /i, ' ')
           .replace('/month', '/mo')
           .replace('/mese', '/m');
+        const regimeBadgeText = item.regimeType === 'AUTORIZZAZIONE'
+          ? t('regimeAuthBadge')
+          : (item.regimeType === 'COMUNICAZIONE' ? t('regimeComBadge') : t('regimeSciaBadge'));
         return `
-          <article class="card">
+          <article class="card ${isCaseActive ? 'card-enrolled' : ''}">
             <div>
               <div class="card-top">
                 <div class="card-id-portal">
@@ -1684,7 +2338,10 @@
                 </div>
                 <div class="badges-right">
                   <span class="badge-tier tier-${escapeHtml(item.complessita)}">${escapeHtml(item.complessita_label)} &bull; ${formatEur(item.livello_2.tariffa_singola_eur)}</span>
-                  ${unlocked ? `<span class="badge-unlocked">${escapeHtml(isSubscriber ? t('badgeIncludedPlan') : t('badgeUnlockedSingle'))}</span>` : ''}
+                  <span class="badge-regime regime-${escapeHtml(item.regimeType || 'SCIA')}">${escapeHtml(regimeBadgeText)}</span>
+                  ${isCaseActive
+                    ? `<span class="badge-unlocked" style="background:#DCFCE7;color:#166534;">${escapeHtml(t('cardStageBadge', activeCase.stage || 1))}</span>`
+                    : (unlocked ? `<span class="badge-unlocked">${escapeHtml(isSubscriber ? t('badgeIncludedPlan') : t('badgeUnlockedSingle'))}</span>` : '')}
                 </div>
               </div>
 
@@ -1738,6 +2395,13 @@
       const tierEl = document.getElementById('mTierBadge');
       tierEl.textContent = `${activeProcedure.complessita_label} • ${t('lvl2CellTitle')} ${formatEur(activeProcedure.livello_2.tariffa_singola_eur)}`;
       tierEl.className = `badge-tier tier-${activeProcedure.complessita}`;
+      const regEl = document.getElementById('mRegimeBadge');
+      if (regEl) {
+        regEl.textContent = activeProcedure.regimeType === 'AUTORIZZAZIONE'
+          ? t('regimeAuthBadge')
+          : (activeProcedure.regimeType === 'COMUNICAZIONE' ? t('regimeComBadge') : t('regimeSciaBadge'));
+        regEl.className = `badge-regime regime-${activeProcedure.regimeType || 'SCIA'}`;
+      }
       document.getElementById('mTitle').textContent = `${activeProcedure.id} — ${activeProcedure.titolo}`;
 
       document.getElementById('tabBtn1').innerHTML = `${escapeHtml(t('tab1Title'))}<span>${escapeHtml(t('tab1Sub'))}</span>`;
@@ -1749,6 +2413,10 @@
 
       document.getElementById('detailModal').style.display = 'flex';
       setModalTab(tab);
+
+      if (AUTH_STATE.user && !ENROLLED_PROCEDURES.has(id)) {
+        startProcedureCase(id, true);
+      }
     }
 
     function closeModal() {
@@ -1898,9 +2566,14 @@
           ? escapeHtml(t('toolPreSingle', isSinglePreUsed))
           : escapeHtml(t('toolPreBase'));
 
+      const isCaseEnrolled = ENROLLED_PROCEDURES.has(item.id) || (access.plan === 'free' && access.unlocked.includes(item.id));
       return `
-        <div style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:600; margin-bottom:0.9rem;">
-          ${escapeHtml(planBadgeText)}
+        <div style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:600; margin-bottom:0.9rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+          <span>${escapeHtml(planBadgeText)}</span>
+          ${isCaseEnrolled
+            ? `<span style="background:#DCFCE7; color:#166534; border:1px solid #BBF7D0; padding:0.2rem 0.55rem; border-radius:5px; font-size:0.76rem; font-weight:700;">${escapeHtml(t('activeCaseBadge', item.id))}</span>`
+            : `<button type="button" class="btn-outline" style="padding:0.28rem 0.65rem; font-size:0.76rem; background:#FFFFFF;" onclick="startProcedureCase('${item.id}')">${escapeHtml(t('startCaseBtn', item.id))}</button>`
+          }
         </div>
 
         <div class="section-block">
@@ -1959,10 +2632,452 @@
 
         ${lastPrecheckBanner ? `<div class="inline-banner">${escapeHtml(lastPrecheckBanner)}</div>` : ''}
 
-        <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
-          <button class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('goLvl3From2'))}</button>
+        <div class="l2-escalate-card">
+          <div style="flex:1; min-width:230px;">
+            <strong style="display:block; font-size:0.88rem; color:var(--charcoal-dark); margin-bottom:0.2rem;">${escapeHtml(t('l2EscalateTitle'))}</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">${escapeHtml(t('l2EscalateDesc'))}</span>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="openEscalationModal('${item.id}')">${escapeHtml(t('btnEscalateL2ToL3'))}</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
+          <button class="btn-outline" onclick="setModalTab(3)">${escapeHtml(t('goLvl3From2'))}</button>
         </div>
       `;
+    }
+
+    function getChecklistRowsForItem(item) {
+      const l2 = item.livello_2;
+      return [
+        ...l2.verifiche_preliminari.map((v, idx) => ({ key: `v_${idx}`, label: `${t('ddPrefix')} ${v}` })),
+        ...l2.allegati_tecnici.map((a, idx) => ({ key: `a_${idx}`, label: `${t('techPrefix')} ${a}` })),
+        ...item.livello_1.ordine_cronologico.map((s, idx) => ({ key: `s_${idx}`, label: `${t('stepPrefix')} ${idx + 1}: ${s}` }))
+      ];
+    }
+
+    function computeLevel2Snapshot(item) {
+      const access = getAccessState();
+      const savedChecks = (access.checklist && access.checklist[item.id]) || {};
+      const rows = getChecklistRowsForItem(item);
+      const tplDone = DOWNLOADED_TEMPLATES.has(item.id);
+      const tplLabel = t('escTemplateStepLabel', item.id);
+
+      const completedSteps = [];
+      const remainingSteps = [];
+      rows.forEach((r) => {
+        if (savedChecks[r.key]) completedSteps.push(r.label);
+        else remainingSteps.push(r.label);
+      });
+      if (tplDone) completedSteps.push(tplLabel);
+      else remainingSteps.push(tplLabel);
+
+      const totalCount = completedSteps.length + remainingSteps.length;
+      const doneCount = completedSteps.length;
+      const isFull = totalCount > 0 && doneCount === totalCount;
+      const level2CompletionStatus = isFull
+        ? 'Fully Complete (100%)'
+        : `Partially Complete (${doneCount}/${totalCount} steps done)`;
+      const displayLabel = isFull
+        ? t('escStatusFull')
+        : t('escStatusPartial', doneCount, totalCount);
+
+      return {
+        isFull,
+        level2CompletionStatus,
+        displayLabel,
+        level2CompletedCount: doneCount,
+        level2TotalCount: totalCount,
+        templateDownloaded: tplDone,
+        completedSteps,
+        remainingSteps
+      };
+    }
+
+    function normalizeProcQuoteRecord(q, caseEsc = null) {
+      const qSnap = q?.level2Snapshot || {};
+      const srcEsc = (caseEsc && (!caseEsc.docId || !q?.docId || caseEsc.docId === q.docId)) ? caseEsc : null;
+      const quoteFile = srcEsc?.quoteFile || q?.quoteFile || qSnap.quoteFile || null;
+      const rawStatus = srcEsc?.quoteStatus || q?.quoteStatus || qSnap.quoteStatus || '';
+      const mappedFromStatus = q?.status === 'quoted'
+        ? 'Quote Sent'
+        : (q?.status === 'reviewed' ? 'Under Review' : (q ? 'Quote Requested' : ''));
+      const rank = (st) => st === 'Quote Accepted' ? 4 : (st === 'Quote Sent' ? 3 : (st === 'Under Review' ? 2 : (st === 'Quote Requested' ? 1 : 0)));
+      const bestStatus = rank(rawStatus) >= rank(mappedFromStatus) ? rawStatus : mappedFromStatus;
+      const completedSteps = (qSnap.completedSteps && qSnap.completedSteps.length) ? qSnap.completedSteps : (srcEsc?.completedSteps || []);
+      const remainingSteps = (qSnap.remainingSteps && qSnap.remainingSteps.length) ? qSnap.remainingSteps : (srcEsc?.remainingSteps || []);
+      return {
+        requested: true,
+        isLocked: Boolean(q?.isLocked || qSnap.isLocked || srcEsc?.isLocked || true),
+        lockedAt: q?.lockedAt || qSnap.lockedAt || srcEsc?.lockedAt || q?.createdAt || srcEsc?.requestedAt || '',
+        docId: q?.docId || srcEsc?.docId || '',
+        ref: q?.ref || srcEsc?.ref || '',
+        status: q?.status || 'submitted',
+        quoteStatus: bestStatus || (quoteFile ? 'Quote Sent' : 'Quote Requested'),
+        quoteAmountEur: q?.quoteAmountEur ?? qSnap.quoteAmountEur ?? srcEsc?.quoteAmountEur ?? null,
+        adminScopeMessage: q?.adminScopeMessage || qSnap.adminScopeMessage || srcEsc?.adminScopeMessage || '',
+        quoteFile,
+        level2CompletionStatus: qSnap.level2CompletionStatus || srcEsc?.level2CompletionStatus || '',
+        level2CompletedCount: qSnap.level2CompletedCount ?? srcEsc?.level2CompletedCount ?? completedSteps.length,
+        level2TotalCount: qSnap.level2TotalCount ?? srcEsc?.level2TotalCount ?? (completedSteps.length + remainingSteps.length),
+        completedSteps,
+        remainingSteps,
+        escalationNote: qSnap.escalationNote || q?.notes || srcEsc?.escalationNote || '',
+        requestedAt: qSnap.requestedAt || q?.createdAt || srcEsc?.requestedAt || '',
+        sentAt: q?.sentAt || qSnap.sentAt || srcEsc?.sentAt || '',
+        acceptedAt: q?.acceptedAt || qSnap.acceptedAt || srcEsc?.acceptedAt || ''
+      };
+    }
+
+    function getAllProcQuoteStates(procId) {
+      const caseEsc = USER_CASE_MAP[procId]?.level3Escalation || null;
+      const matchingQuotes = (CLOUD_QUOTES || []).filter(item => item && item.procId === procId);
+      const result = [];
+      const seenDocIds = new Set();
+      matchingQuotes.forEach((q) => {
+        if (q.docId) seenDocIds.add(q.docId);
+        result.push(normalizeProcQuoteRecord(q, caseEsc));
+      });
+      if (caseEsc && caseEsc.requested && (!caseEsc.docId || !seenDocIds.has(caseEsc.docId))) {
+        result.push(normalizeProcQuoteRecord(null, caseEsc));
+      }
+      result.sort((a, b) => (Date.parse(b.requestedAt || b.lockedAt || '') || 0) - (Date.parse(a.requestedAt || a.lockedAt || '') || 0));
+      return result;
+    }
+
+    function getEffectiveProcQuoteState(procId) {
+      const all = getAllProcQuoteStates(procId);
+      return all[0] || null;
+    }
+
+    function formatShortDate(ts) {
+      if (!ts) return '';
+      let d = null;
+      if (typeof ts === 'string' || typeof ts === 'number') d = new Date(ts);
+      else if (ts.seconds) d = new Date(ts.seconds * 1000);
+      if (!d || Number.isNaN(d.getTime())) return '';
+      return d.toLocaleDateString(currentLang === 'it' ? 'it-IT' : 'en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function renderSnapshotReadonlyDetailsHtml(st) {
+      const doneSteps = Array.isArray(st.completedSteps) ? st.completedSteps : [];
+      const remSteps = Array.isArray(st.remainingSteps) ? st.remainingSteps : [];
+      const doneCnt = st.level2CompletedCount || doneSteps.length;
+      const totCnt = st.level2TotalCount || (doneSteps.length + remSteps.length);
+      const noteHtml = st.escalationNote ? `
+        <div class="snapshot-note-box">
+          <strong style="display:block; font-size:0.74rem; color:var(--muted); margin-bottom:0.2rem;">${escapeHtml(t('qSubmittedNoteLabel'))}</strong>
+          <span>${escapeHtml(st.escalationNote)}</span>
+        </div>
+      ` : '';
+      const breakdownHtml = (doneSteps.length || remSteps.length) ? `
+        <details class="snapshot-readonly-details">
+          <summary>${escapeHtml(t('qStepsBreakdownTitle', doneCnt, totCnt))}</summary>
+          <div class="esc-steps-box">
+            <div class="esc-steps-col">
+              <h5 style="color:#166534;">✓ ${escapeHtml(t('qCompletedCountLbl', doneSteps.length))}</h5>
+              ${doneSteps.length
+                ? `<ul>${doneSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+                : `<p style="color:var(--muted);">${escapeHtml(t('escNoneItem'))}</p>`}
+            </div>
+            <div class="esc-steps-col">
+              <h5 style="color:#92400E;">○ ${escapeHtml(t('qRemainingCountLbl', remSteps.length))}</h5>
+              ${remSteps.length
+                ? `<ul>${remSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+                : `<p style="color:#166534;">${escapeHtml(t('escNoneItem'))}</p>`}
+            </div>
+          </div>
+        </details>
+      ` : '';
+      return `${noteHtml}${breakdownHtml}`;
+    }
+
+    function renderSingleQuoteCardHtml(item, st) {
+      const qStatus = st.quoteStatus;
+      const isFull = String(st.level2CompletionStatus || '').startsWith('Fully');
+      const reqDate = formatShortDate(st.requestedAt || st.lockedAt);
+      const snapshotMetaBar = `
+        <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-top:0.35rem;">
+          <span class="lock-badge">${escapeHtml(t('qLockedSnapshotBadge'))}</span>
+          ${st.level2CompletionStatus ? `<span class="esc-badge ${isFull ? 'full' : 'partial'}">${escapeHtml(st.level2CompletionStatus)}</span>` : ''}
+          ${reqDate ? `<span style="font-size:0.74rem; color:var(--muted);">${escapeHtml(t('qRequestedOn', reqDate))}</span>` : ''}
+        </div>
+      `;
+
+      if (qStatus === 'Quote Sent' || qStatus === 'Quote Accepted' || st.quoteFile) {
+        const isAccepted = qStatus === 'Quote Accepted';
+        const amtText = (st.quoteAmountEur !== null && st.quoteAmountEur !== undefined)
+          ? formatEur(st.quoteAmountEur)
+          : t('qReadyAmountTbd');
+        const qFile = st.quoteFile;
+        const uploadDate = formatShortDate(qFile?.uploadedAt || st.sentAt);
+        const acceptedDate = formatShortDate(st.acceptedAt);
+        return `
+          <div class="quote-status-card ${isAccepted ? 'accepted' : 'ready'}">
+            <div class="quote-ready-top">
+              <div>
+                <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.35px; color:${isAccepted ? '#166534' : '#1E40AF'};">
+                  ${escapeHtml(isAccepted ? t('qAcceptedTitle') : t('qReadyTitle'))}${st.ref ? ` · ${escapeHtml(st.ref)}` : ''}
+                </div>
+                <div class="quote-ready-amt" style="margin-top:0.2rem;">${escapeHtml(t('qReadyAmountLabel'))} ${escapeHtml(amtText)}</div>
+              </div>
+              <span class="esc-badge ${isAccepted ? 'full' : 'partial'}" style="${!isAccepted ? 'background:#DBEAFE;color:#1E40AF;border-color:#93C5FD;' : ''}">
+                ${escapeHtml(isAccepted ? t('qAcceptedTitle') : qStatus)}
+              </span>
+            </div>
+
+            ${snapshotMetaBar}
+            ${renderSnapshotReadonlyDetailsHtml(st)}
+
+            ${st.adminScopeMessage ? `
+              <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:7px; padding:0.65rem 0.8rem; font-size:0.84rem; color:var(--text); margin-top:0.55rem;">
+                <strong style="display:block; font-size:0.75rem; color:var(--muted); margin-bottom:0.2rem;">${escapeHtml(t('qReadyScopeLabel'))}</strong>
+                <span>${escapeHtml(st.adminScopeMessage)}</span>
+              </div>
+            ` : ''}
+
+            ${qFile ? `
+              <div class="quote-file-row">
+                <div>
+                  <div style="font-size:0.82rem; font-weight:700; color:var(--charcoal-dark);">${escapeHtml(qFile.fileName)}</div>
+                  <div style="font-size:0.74rem; color:var(--muted);">${escapeHtml(t('qReadyFileLabel'))}${uploadDate ? ` · ${escapeHtml(t('qReadyUploadedOn', uploadDate))}` : ''}</div>
+                </div>
+                <button type="button" class="btn-dark" onclick="downloadClientQuoteFile('${escapeHtml(qFile.fileId)}', '${escapeHtml(qFile.fileName)}', this)">${escapeHtml(t('btnDownloadCustomQuote'))}</button>
+              </div>
+            ` : ''}
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-top:0.75rem;">
+              ${isAccepted
+                ? `<span style="font-size:0.82rem; font-weight:700; color:#166534;">${escapeHtml(t('quoteAcceptedMsg', acceptedDate || formatShortDate(new Date().toISOString())))}</span>`
+                : `<span></span><button type="button" class="btn-primary" onclick="acceptClientQuote('${escapeHtml(st.docId)}', '${escapeHtml(item.id)}', this)">${escapeHtml(t('btnAcceptQuote'))}</button>`
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="quote-status-card pending">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.2rem;">
+            <strong style="color:#92400E; font-size:0.94rem;">${escapeHtml(t('qPendingTitle'))}</strong>
+            ${st.ref ? `<span class="mono" style="font-size:0.76rem; font-weight:700; color:#78350F;">${escapeHtml(st.ref)}</span>` : ''}
+          </div>
+          ${snapshotMetaBar}
+          <p style="font-size:0.83rem; color:#78350F; margin-top:0.45rem;">${escapeHtml(t('qPendingSub'))}</p>
+          ${renderSnapshotReadonlyDetailsHtml(st)}
+        </div>
+      `;
+    }
+
+    function renderQuoteStatusPanelHtml(item) {
+      const all = getAllProcQuoteStates(item.id);
+      if (!all.length) return '';
+      return all.map((st) => renderSingleQuoteCardHtml(item, st)).join('');
+    }
+
+    function openEscalationModal(procId) {
+      if (!AUTH_STATE.user) {
+        openAuthModal();
+        return;
+      }
+      const found = BASE_PRATICHE.find(p => p.id === procId);
+      if (!found) return;
+      const item = getEffectiveProcedure(found);
+      escTargetProcId = item.id;
+      const snap = computeLevel2Snapshot(item);
+
+      document.getElementById('escModalBadge').textContent = t('escBadgeText');
+      document.getElementById('escModalTitle').textContent = t('escModalHeading', item.id, item.titolo);
+      document.getElementById('escModalDesc').textContent = t('escModalDesc');
+      document.getElementById('lblEscAddress').textContent = t('escAddrLabel');
+      document.getElementById('escAddress').placeholder = t('escAddrPh');
+      document.getElementById('escAddress').value = '';
+      document.getElementById('lblEscNote').textContent = t('escNoteLabel');
+      document.getElementById('escNote').placeholder = t('escNotePh');
+      document.getElementById('escNote').value = '';
+      document.getElementById('btnEscCancel').textContent = t('escCancelBtn');
+      const submitBtn = document.getElementById('btnEscSubmit');
+      submitBtn.textContent = t('escSubmitBtn');
+      submitBtn.disabled = false;
+      const errEl = document.getElementById('escModalError');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+
+      document.getElementById('escSnapshotPreview').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="esc-badge ${snap.isFull ? 'full' : 'partial'}">${escapeHtml(snap.level2CompletionStatus)}</span>
+          <span style="font-size:0.78rem; color:var(--muted);">${escapeHtml(snap.displayLabel)}</span>
+        </div>
+        <div class="esc-steps-box">
+          <div class="esc-steps-col">
+            <h5 style="color:#166534;">✓ ${escapeHtml(t('escCompletedCol', snap.completedSteps.length))}</h5>
+            ${snap.completedSteps.length
+              ? `<ul>${snap.completedSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+              : `<p style="color:var(--muted);">${escapeHtml(t('escNoneItem'))}</p>`}
+          </div>
+          <div class="esc-steps-col">
+            <h5 style="color:#92400E;">○ ${escapeHtml(t('escRemainingCol', snap.remainingSteps.length))}</h5>
+            ${snap.remainingSteps.length
+              ? `<ul>${snap.remainingSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+              : `<p style="color:#166534;">${escapeHtml(t('escNoneItem'))}</p>`}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('escalationModal').style.display = 'flex';
+    }
+
+    function closeEscalationModal() {
+      document.getElementById('escalationModal').style.display = 'none';
+      escTargetProcId = null;
+    }
+
+    async function submitEscalationModal(event) {
+      event.preventDefault();
+      if (!escTargetProcId || !AUTH_STATE.user) return;
+      const found = BASE_PRATICHE.find(p => p.id === escTargetProcId);
+      if (!found) return;
+      const eff = getEffectiveProcedure(found);
+      const snap = computeLevel2Snapshot(eff);
+      const access = getAccessState();
+      const noteText = (document.getElementById('escNote').value || '').trim();
+      const addrText = (document.getElementById('escAddress').value || '').trim();
+      const submitBtn = document.getElementById('btnEscSubmit');
+      const errEl = document.getElementById('escModalError');
+      errEl.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = t('escSubmitting');
+
+      const docId = `qt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const refCode = 'PREV-' + Math.floor(100000 + Math.random() * 900000);
+      const nowIso = new Date().toISOString();
+      const userDetails = {
+        uid: AUTH_STATE.user.uid,
+        displayName: AUTH_STATE.user.displayName || AUTH_STATE.user.email || 'Client',
+        email: AUTH_STATE.user.email || '',
+        plan: access.plan
+      };
+      const level2Snapshot = {
+        requested: true,
+        isLocked: true,
+        lockedAt: nowIso,
+        docId,
+        ref: refCode,
+        procId: eff.id,
+        procTitle: eff.titolo,
+        regimeType: eff.regimeType || 'SCIA',
+        userDetails,
+        level2CompletionStatus: snap.level2CompletionStatus,
+        level2CompletedCount: snap.level2CompletedCount,
+        level2TotalCount: snap.level2TotalCount,
+        templateDownloaded: snap.templateDownloaded,
+        completedSteps: snap.completedSteps,
+        remainingSteps: snap.remainingSteps,
+        escalationNote: noteText,
+        requestedAt: nowIso,
+        quoteStatus: 'Quote Requested',
+        updatedAt: nowIso
+      };
+
+      const payload = {
+        docId,
+        ref: refCode,
+        procId: eff.id,
+        titolo: eff.titolo,
+        regimeType: eff.regimeType || 'SCIA',
+        name: userDetails.displayName,
+        contact: AUTH_STATE.user.email || AUTH_STATE.user.uid,
+        address: addrText || 'Milano (via Level 2 Escalation)',
+        metrics: `${snap.level2CompletionStatus}`,
+        readiness: snap.level2CompletionStatus,
+        notes: noteText || `Level 2 Escalation (${snap.level2CompletionStatus})`,
+        plan: access.plan,
+        forbice: eff.livello_3.forbice_label,
+        level2Snapshot,
+        createdAt: nowIso
+      };
+
+      try {
+        ENROLLED_PROCEDURES.add(eff.id);
+        USER_CASE_MAP[eff.id] = {
+          ...(USER_CASE_MAP[eff.id] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false }),
+          enrolled: true,
+          level3Escalation: level2Snapshot
+        };
+
+        if (window.FirebaseBridge) {
+          await window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+            quoteProcId: eff.id,
+            level3Escalation: level2Snapshot
+          }).catch(() => {});
+          const subRes = await window.FirebaseBridge.submitUserQuoteRequest(AUTH_STATE.user.uid, payload);
+          if (subRes && subRes.user) {
+            applySyncedUserProcedures(subRes.user);
+          }
+          const srvQuotes = await window.FirebaseBridge.loadUserServerQuotes();
+          if (srvQuotes && srvQuotes.length) {
+            CLOUD_QUOTES = srvQuotes;
+          } else {
+            const rows = await window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid);
+            CLOUD_QUOTES = rows || [];
+          }
+        }
+        closeEscalationModal();
+        renderMyWorkspace();
+        renderPlansView();
+        if (activeProcedureId === eff.id && document.getElementById('detailModal').style.display === 'flex') {
+          setModalTab(3);
+        }
+      } catch (err) {
+        errEl.textContent = t('escSubmitErr');
+        errEl.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('escSubmitBtn');
+      }
+    }
+
+    async function downloadClientQuoteFile(fileId, fileName, btn) {
+      if (!window.FirebaseBridge) return;
+      if (btn) btn.disabled = true;
+      try {
+        await window.FirebaseBridge.downloadQuoteProposalFile(fileId, fileName, false);
+      } catch (err) {
+        alert(err?.message || t('quoteDownloadErr'));
+      } finally {
+        if (btn && document.body.contains(btn)) btn.disabled = false;
+      }
+    }
+
+    async function acceptClientQuote(docId, procId, btn) {
+      if (!AUTH_STATE.user || !window.FirebaseBridge) return;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = t('btnAcceptingQuote');
+      }
+      try {
+        const existingEsc = getEffectiveProcQuoteState(procId);
+        const res = await window.FirebaseBridge.acceptUserQuoteProposal(docId || 'by-proc', procId, existingEsc);
+        if (res && res.user) {
+          applySyncedUserProcedures(res.user);
+        }
+        const srvQuotes = await window.FirebaseBridge.loadUserServerQuotes();
+        if (srvQuotes && srvQuotes.length) CLOUD_QUOTES = srvQuotes;
+        renderMyWorkspace();
+        renderPlansView();
+        if (activeProcedureId === procId && document.getElementById('detailModal').style.display === 'flex') {
+          setModalTab(3);
+        }
+      } catch (err) {
+        if (btn && document.body.contains(btn)) {
+          btn.disabled = false;
+          btn.textContent = t('btnAcceptQuote');
+        }
+      }
     }
 
     function renderTab3(item) {
@@ -1981,8 +3096,10 @@
       const meta = getActiveMeta();
       const speseList = (meta && meta.spese_vive_escluse) || [];
       const regimeText = (meta && meta.regime_fiscale_previdenziale) || '';
+      const quoteStatusPanelHtml = renderQuoteStatusPanelHtml(item);
 
       return `
+        ${quoteStatusPanelHtml}
         <div class="quote-header-box">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
             <div>
@@ -2006,7 +3123,8 @@
           <p style="margin-top:0.5rem; font-size:0.8rem; color:#78350F;">${escapeHtml(regimeText)}</p>
         </div>
 
-        <h4 style="color:var(--milan-red); margin-bottom:0.65rem;">${escapeHtml(t('l3FormHeading', item.id))}</h4>
+        <h4 style="color:var(--milan-red); margin-bottom:0.35rem;">${escapeHtml(t('l3FormHeading', item.id))}</h4>
+        ${quoteStatusPanelHtml ? `<p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.65rem;">${escapeHtml(t('l3SubmitNewNote'))}</p>` : ''}
         ${!AUTH_STATE.user ? `<p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem;">${escapeHtml(t('authSyncBanner'))} <button type="button" class="btn-outline" style="padding:0.2rem 0.55rem;font-size:0.76rem;margin-left:0.35rem;" onclick="openAuthModal()">${escapeHtml(t('navSignIn'))}</button></p>` : ''}
         <form id="quoteForm" onsubmit="submitCustomQuote(event, '${item.id}')">
           <div class="form-grid-2">
@@ -2054,6 +3172,47 @@
       `;
     }
 
+    function applySyncedUserProcedures(userObj) {
+      if (!userObj || !userObj.procedures) return;
+      ENROLLED_PROCEDURES.clear();
+      USER_CASE_MAP = {};
+      if (Array.isArray(userObj.downloadedTemplates)) {
+        userObj.downloadedTemplates.forEach((pid) => {
+          if (/^#[0-9]{2}$/.test(pid)) DOWNLOADED_TEMPLATES.add(pid);
+        });
+      }
+      Object.entries(userObj.procedures).forEach(([pid, entry]) => {
+        if (entry && entry.enrolled) {
+          ENROLLED_PROCEDURES.add(pid);
+          USER_CASE_MAP[pid] = entry;
+        }
+      });
+      updatePlanHeaderBanner();
+      renderMyWorkspace();
+      renderCatalog();
+    }
+
+    function startProcedureCase(id, silentNoReRender = false) {
+      if (!AUTH_STATE.user) {
+        openAuthModal();
+        return;
+      }
+      ENROLLED_PROCEDURES.add(id);
+      if (!USER_CASE_MAP[id]) {
+        USER_CASE_MAP[id] = { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false };
+      }
+      updatePlanHeaderBanner();
+      renderMyWorkspace();
+      if (window.FirebaseBridge) {
+        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+          selectedProcId: id
+        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
+      }
+      if (!silentNoReRender && activeProcedureId === id && document.getElementById('detailModal').style.display === 'flex') {
+        setModalTab(currentModalTab);
+      }
+    }
+
     function unlockSingleProcedure(id) {
       if (!AUTH_STATE.user) {
         openAuthModal();
@@ -2062,13 +3221,18 @@
       const access = getAccessState();
       if (!access.unlocked.includes(id)) access.unlocked.push(id);
       saveAccessState(access);
+      ENROLLED_PROCEDURES.add(id);
+      if (!USER_CASE_MAP[id]) {
+        USER_CASE_MAP[id] = { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false };
+      }
       if (window.FirebaseBridge) {
         window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
           unlockedProcId: id
-        }).catch(() => {});
+        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
       }
       const subEl = document.getElementById('tab2SubLabel');
       if (subEl) subEl.textContent = t('tab2SubActive');
+      renderMyWorkspace();
       renderCatalog();
       renderPlansView();
       setModalTab(2);
@@ -2082,12 +3246,19 @@
       const access = getAccessState();
       access.plan = plan;
       saveAccessState(access);
+      if (activeProcedureId) {
+        ENROLLED_PROCEDURES.add(activeProcedureId);
+        if (!USER_CASE_MAP[activeProcedureId]) {
+          USER_CASE_MAP[activeProcedureId] = { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false };
+        }
+      }
       if (window.FirebaseBridge) {
         window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
           plan,
           activeProcId: activeProcedureId || ''
-        }).catch(() => {});
+        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
       }
+      renderMyWorkspace();
       renderCatalog();
       renderPlansView();
       runEventWizard();
@@ -2116,6 +3287,7 @@
       }
       lastPrecheckBanner = '';
       updatePlanHeaderBanner();
+      renderMyWorkspace();
       renderCatalog();
       renderPlansView();
       runEventWizard();
@@ -2130,11 +3302,18 @@
       const heading = document.getElementById('checklistProgressCount');
       if (heading) heading.textContent = t('l2Checklist', doneCount, totalCount);
       if (AUTH_STATE.user && window.FirebaseBridge) {
+        if (doneCount > 0) {
+          ENROLLED_PROCEDURES.add(procId);
+          if (!USER_CASE_MAP[procId]) {
+            USER_CASE_MAP[procId] = { enrolled: true, stage: doneCount >= totalCount ? 2 : 1, statusFlag: 'Active', blocked: false };
+          }
+          renderMyWorkspace();
+        }
         window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
           activeProcId: procId,
           checklistDoneCount: doneCount,
           checklistTotalCount: totalCount
-        }).catch(() => {});
+        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
       }
     }
 
@@ -2195,9 +3374,13 @@
 
       saveAccessState(access);
       if (AUTH_STATE.user && window.FirebaseBridge) {
+        ENROLLED_PROCEDURES.add(procId);
         const loggedMode = access.plan === 'pro'
           ? 'Pro'
           : (access.plan === 'free' && access.unlocked.includes(procId) ? 'Single' : 'On-Demand');
+        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+          selectedProcId: procId
+        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
         window.FirebaseBridge.logUserPrecheck(AUTH_STATE.user.uid, procId, loggedMode)
           .then(() => window.FirebaseBridge.loadUserPrechecks(AUTH_STATE.user.uid))
           .then((rows) => { CLOUD_PRECHECKS = rows || []; renderPlansView(); })
@@ -2268,9 +3451,11 @@
       URL.revokeObjectURL(url);
 
       if (AUTH_STATE.user && window.FirebaseBridge) {
+        ENROLLED_PROCEDURES.add(item.id);
+        DOWNLOADED_TEMPLATES.add(item.id);
         window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
           downloadedProcId: item.id
-        }).catch(() => {});
+        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
       }
     }
 
@@ -2283,21 +3468,59 @@
       const ctrl = getAdminControls();
       const disc = ctrl.subscriber_incarico_discount_pct;
       const isSubscriber = access.plan === 'base' || access.plan === 'pro';
+      const docId = `qt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const refCode = 'PREV-' + Math.floor(100000 + Math.random() * 900000);
 
+      const snap = computeLevel2Snapshot(eff);
+      const nowIso = new Date().toISOString();
+      const notesVal = document.getElementById('qNotes').value.trim();
+      const qNameVal = document.getElementById('qName').value.trim();
+      const userDetails = {
+        uid: AUTH_STATE.user?.uid || '',
+        displayName: qNameVal || AUTH_STATE.user?.displayName || AUTH_STATE.user?.email || 'Client',
+        email: AUTH_STATE.user?.email || '',
+        plan: access.plan
+      };
+      const level2Snapshot = {
+        requested: true,
+        isLocked: true,
+        lockedAt: nowIso,
+        docId,
+        ref: refCode,
+        procId: eff.id,
+        procTitle: eff.titolo,
+        regimeType: eff.regimeType || 'SCIA',
+        userDetails,
+        level2CompletionStatus: snap.level2CompletionStatus,
+        level2CompletedCount: snap.level2CompletedCount,
+        level2TotalCount: snap.level2TotalCount,
+        templateDownloaded: snap.templateDownloaded,
+        completedSteps: snap.completedSteps,
+        remainingSteps: snap.remainingSteps,
+        escalationNote: notesVal,
+        requestedAt: nowIso,
+        quoteStatus: 'Quote Requested',
+        updatedAt: nowIso
+      };
+
       const payload = {
+        docId,
         ref: refCode,
         procId: eff.id,
         titolo: eff.titolo,
-        name: document.getElementById('qName').value.trim(),
+        regimeType: eff.regimeType || 'SCIA',
+        name: qNameVal,
         contact: document.getElementById('qContact').value.trim(),
         address: document.getElementById('qAddress').value.trim(),
         metrics: document.getElementById('qMetrics').value.trim(),
         readiness: document.getElementById('qReadiness').value,
-        notes: document.getElementById('qNotes').value.trim(),
+        notes: notesVal,
         plan: access.plan,
         forbice: eff.livello_3.forbice_label,
-        createdAt: new Date().toISOString()
+        level2Snapshot,
+        isLocked: true,
+        lockedAt: nowIso,
+        createdAt: nowIso
       };
 
       try {
@@ -2307,9 +3530,30 @@
       } catch (e) {}
 
       if (AUTH_STATE.user && window.FirebaseBridge) {
+        ENROLLED_PROCEDURES.add(eff.id);
+        USER_CASE_MAP[eff.id] = {
+          ...(USER_CASE_MAP[eff.id] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false }),
+          enrolled: true,
+          level3Escalation: level2Snapshot
+        };
+        CLOUD_QUOTES = [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested' }, ...(CLOUD_QUOTES || [])];
+        renderMyWorkspace();
+        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+          quoteProcId: eff.id,
+          level3Escalation: level2Snapshot
+        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
         window.FirebaseBridge.submitUserQuoteRequest(AUTH_STATE.user.uid, payload)
-          .then(() => window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid))
-          .then((rows) => { CLOUD_QUOTES = rows || []; renderPlansView(); })
+          .then(async (subRes) => {
+            if (subRes && subRes.user) applySyncedUserProcedures(subRes.user);
+            const srvQuotes = await window.FirebaseBridge.loadUserServerQuotes();
+            if (srvQuotes && srvQuotes.length) CLOUD_QUOTES = srvQuotes;
+            else CLOUD_QUOTES = (await window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid)) || [];
+            renderMyWorkspace();
+            renderPlansView();
+            if (activeProcedureId === eff.id && document.getElementById('detailModal').style.display === 'flex' && currentModalTab === 3) {
+              setModalTab(3);
+            }
+          })
           .catch(() => {});
       }
 
@@ -2692,13 +3936,22 @@
     }
 
     async function handleSignOut() {
+      if (userSyncPollTimer) {
+        clearInterval(userSyncPollTimer);
+        userSyncPollTimer = null;
+      }
       if (window.FirebaseBridge) {
         await window.FirebaseBridge.signOutUser();
       }
       CLOUD_QUOTES = [];
       CLOUD_PRECHECKS = [];
+      ENROLLED_PROCEDURES.clear();
+      DOWNLOADED_TEMPLATES.clear();
+      USER_CASE_MAP = {};
+      catalogScope = 'all';
       closeAuthModal();
       updatePlanHeaderBanner();
+      renderMyWorkspace();
       renderCatalog();
       renderPlansView();
       runEventWizard();
@@ -2707,13 +3960,44 @@
       }
     }
 
+    async function refreshUserQuotesQuiet() {
+      if (!AUTH_STATE.user || !window.FirebaseBridge) return;
+      try {
+        const [srvUser, srvQuotes] = await Promise.all([
+          window.FirebaseBridge.loadUserServerTracking(),
+          window.FirebaseBridge.loadUserServerQuotes()
+        ]);
+        if (srvUser) applySyncedUserProcedures(srvUser);
+        if (Array.isArray(srvQuotes) && srvQuotes.length) {
+          CLOUD_QUOTES = srvQuotes;
+        }
+        renderMyWorkspace();
+        renderPlansView();
+        if (activeProcedureId && currentModalTab === 3 && document.getElementById('detailModal').style.display === 'flex') {
+          const activeFormNotes = document.getElementById('qNotes');
+          const userTyping = activeFormNotes && document.activeElement === activeFormNotes;
+          if (!userTyping) {
+            const box = document.getElementById('detailModalBox');
+            const prevTop = box ? box.scrollTop : 0;
+            const found = BASE_PRATICHE.find(p => p.id === activeProcedureId);
+            if (found) {
+              document.getElementById('modalTabContent').innerHTML = renderTab3(getEffectiveProcedure(found));
+              if (box) box.scrollTop = prevTop;
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
     async function syncCloudAccountData(user) {
       if (!user || !window.FirebaseBridge) return;
       try {
-        const [cloudAccess, cloudQuotes, cloudPrechecks] = await Promise.all([
+        const [cloudAccess, cloudQuotes, cloudPrechecks, srvUser, srvQuotes] = await Promise.all([
           window.FirebaseBridge.loadUserAccessState(user.uid),
           window.FirebaseBridge.loadUserQuoteRequests(user.uid),
-          window.FirebaseBridge.loadUserPrechecks(user.uid)
+          window.FirebaseBridge.loadUserPrechecks(user.uid),
+          window.FirebaseBridge.loadUserServerTracking(),
+          window.FirebaseBridge.loadUserServerQuotes()
         ]);
         const key = getAccessStorageKeyForUser(user.uid);
         if (cloudAccess && key) {
@@ -2739,13 +4023,22 @@
           localStorage.setItem(key, JSON.stringify(baseState));
           await window.FirebaseBridge.saveUserAccessState(user.uid, baseState);
         }
-        CLOUD_QUOTES = cloudQuotes || [];
+        if (srvUser) applySyncedUserProcedures(srvUser);
+        const qMap = new Map();
+        [...(cloudQuotes || []), ...(srvQuotes || [])].forEach((q) => {
+          if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+        });
+        CLOUD_QUOTES = [...qMap.values()];
         CLOUD_PRECHECKS = cloudPrechecks || [];
         updatePlanHeaderBanner();
+        renderMyWorkspace();
         renderCatalog();
         renderPlansView();
         runEventWizard();
         if (activeProcedureId && document.getElementById('detailModal').style.display === 'flex') {
+          if (!ENROLLED_PROCEDURES.has(activeProcedureId)) {
+            startProcedureCase(activeProcedureId, true);
+          }
           const found = BASE_PRATICHE.find(p => p.id === activeProcedureId);
           if (found) {
             const eff = getEffectiveProcedure(found);
@@ -2769,6 +4062,7 @@
         if (tariffs) {
           CLOUD_TARIFFS = tariffs;
           populateFilters();
+          renderMyWorkspace();
           renderCatalog();
           runEventWizard();
         }
@@ -2777,15 +4071,28 @@
       window.FirebaseBridge.subscribeAuthState(async (state) => {
         AUTH_STATE = state;
         updateAuthHeaderUI();
+        if (userSyncPollTimer) {
+          clearInterval(userSyncPollTimer);
+          userSyncPollTimer = null;
+        }
         if (state.user) {
+          if (state.userSyncResult && state.userSyncResult.user) {
+            applySyncedUserProcedures(state.userSyncResult.user);
+          }
           if (state.userSyncResult && !state.userSyncResult.ok) {
             console.warn('User Firestore tracking sync failed:', state.userSyncResult.error);
           }
           await syncCloudAccountData(state.user);
+          userSyncPollTimer = setInterval(refreshUserQuotesQuiet, 8000);
         } else {
           CLOUD_QUOTES = [];
           CLOUD_PRECHECKS = [];
+          ENROLLED_PROCEDURES.clear();
+          DOWNLOADED_TEMPLATES.clear();
+          USER_CASE_MAP = {};
+          catalogScope = 'all';
           updatePlanHeaderBanner();
+          renderMyWorkspace();
           renderCatalog();
           renderPlansView();
           runEventWizard();

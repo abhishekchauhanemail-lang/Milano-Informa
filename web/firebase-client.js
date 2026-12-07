@@ -23,6 +23,12 @@ import {
   onSnapshot,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+import {
+  getStorage,
+  ref as storageRef,
+  uploadBytes,
+  getDownloadURL
+} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js';
 
 export const OperationType = Object.freeze({
   CREATE: 'create',
@@ -39,9 +45,11 @@ const ADMIN_API_TOKEN_KEY = 'adminApiToken';
 let app = null;
 let auth = null;
 let db = null;
+let storage = null;
 let adminApp = null;
 let adminAuth = null;
 let adminDb = null;
+let adminStorage = null;
 let firebaseConfig = null;
 let initPromise = null;
 let adminInitPromise = null;
@@ -89,8 +97,9 @@ export async function initFirebase() {
       app = initializeApp(firebaseConfig);
       db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
       auth = getAuth(app);
+      try { storage = getStorage(app); } catch (_) { storage = null; }
       void testConnection();
-      return { app, auth, db, firebaseConfig };
+      return { app, auth, db, storage, firebaseConfig };
     } catch (err) {
       initPromise = null;
       throw err;
@@ -108,7 +117,8 @@ export async function initAdminPanelFirebase() {
       adminApp = existing || initializeApp(firebaseConfig, 'adminPanel');
       adminDb = getFirestore(adminApp, firebaseConfig.firestoreDatabaseId);
       adminAuth = getAuth(adminApp);
-      return { app: adminApp, auth: adminAuth, db: adminDb, firebaseConfig };
+      try { adminStorage = getStorage(adminApp); } catch (_) { adminStorage = null; }
+      return { app: adminApp, auth: adminAuth, db: adminDb, storage: adminStorage, firebaseConfig };
     } catch (err) {
       adminInitPromise = null;
       throw err;
@@ -201,15 +211,179 @@ function normalizeProcedureStatus(raw) {
   return 'not_started';
 }
 
-export function buildAll54Procedures(existingMap = {}) {
+function normalizeProcedureStage(rawStage, legacyStatus) {
+  const n = Math.trunc(Number(rawStage));
+  if (Number.isFinite(n) && n >= 1 && n <= 5) return n;
+  if (legacyStatus === 'completed') return 5;
+  return 1;
+}
+
+function sanitizeUploadedDocuments(list) {
+  if (!Array.isArray(list)) return [];
+  return [...new Set(list.map((x) => String(x || '').trim().slice(0, 180)).filter(Boolean))].slice(0, 20);
+}
+
+function sanitizeFilingDate(raw) {
+  const s = String(raw || '').trim().slice(0, 20);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  return '';
+}
+
+function sanitizeStepLabels(list) {
+  if (!Array.isArray(list)) return [];
+  return [...new Set(list.map((x) => String(x || '').trim().slice(0, 180)).filter(Boolean))].slice(0, 40);
+}
+
+function sanitizeQuoteFileMeta(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const fileId = String(raw.fileId || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 80);
+  const fileName = String(raw.fileName || '').replace(/[\r\n"\\]/g, '').trim().slice(0, 180);
+  if (!fileId || !fileName) return null;
+  const mimeType = String(raw.mimeType || 'application/octet-stream').trim().slice(0, 120);
+  const sizeBytes = Math.max(0, Math.min(8 * 1024 * 1024, Math.trunc(Number(raw.sizeBytes) || 0)));
+  const uploadedAt = String(raw.uploadedAt || '').trim().slice(0, 40) || new Date().toISOString();
+  const downloadUrl = `/api/quotes/file/${encodeURIComponent(fileId)}`;
+  const rawStoragePath = String(raw.storagePath || '').replace(/\.\./g, '').replace(/[\r\n"\\]/g, '').replace(/^\/+/, '').trim().slice(0, 260);
+  const rawFbUrl = String(raw.firebaseDownloadUrl || '').trim().slice(0, 1024);
+  const firebaseDownloadUrl = /^https:\/\/firebasestorage\.googleapis\.com\//i.test(rawFbUrl) ? rawFbUrl : '';
+  return {
+    fileId,
+    fileName,
+    mimeType,
+    sizeBytes,
+    uploadedAt,
+    downloadUrl,
+    ...(rawStoragePath ? { storagePath: rawStoragePath } : {}),
+    ...(firebaseDownloadUrl ? { firebaseDownloadUrl } : {})
+  };
+}
+
+function sanitizeUserDetailsSnapshot(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const uid = String(raw.uid || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+  const displayName = String(raw.displayName || '').trim().slice(0, 120);
+  const email = String(raw.email || '').trim().slice(0, 254);
+  const plan = ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : '';
+  if (!uid && !displayName && !email && !plan) return null;
+  return { uid, displayName, email, plan: plan || 'free' };
+}
+
+export function sanitizeLevel3Escalation(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const requested = Boolean(raw.requested);
+  const quoteStatus = ['Quote Requested', 'Under Review', 'Quote Sent', 'Quote Accepted'].includes(raw.quoteStatus)
+    ? raw.quoteStatus
+    : (requested ? 'Quote Requested' : '');
+  const quoteFile = sanitizeQuoteFileMeta(raw.quoteFile);
+  const hasAmt = raw.quoteAmountEur !== null && raw.quoteAmountEur !== undefined && raw.quoteAmountEur !== '';
+  const numAmt = hasAmt ? Number(raw.quoteAmountEur) : null;
+  const quoteAmountEur = (numAmt !== null && Number.isFinite(numAmt) && numAmt >= 0)
+    ? Math.round(numAmt * 100) / 100
+    : null;
+  const docId = String(raw.docId || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+  const ref = /^PREV-[0-9]{6}$/.test(String(raw.ref || '')) ? String(raw.ref) : '';
+  const procId = /^#[0-9]{2}$/.test(String(raw.procId || '')) ? String(raw.procId) : '';
+  const procTitle = String(raw.procTitle || '').trim().slice(0, 200);
+  const rawReg = String(raw.regimeType || '').trim().toUpperCase();
+  const regimeType = ['SCIA', 'AUTORIZZAZIONE', 'COMUNICAZIONE'].includes(rawReg) ? rawReg : '';
+  const userDetails = sanitizeUserDetailsSnapshot(raw.userDetails);
+  const isLocked = Boolean(raw.isLocked);
+  const lockedAt = String(raw.lockedAt || '').trim().slice(0, 40);
+  const level2TotalCount = Math.max(0, Math.min(60, Math.trunc(Number(raw.level2TotalCount) || 0)));
+  const level2CompletedCount = Math.max(0, Math.min(level2TotalCount || 60, Math.trunc(Number(raw.level2CompletedCount) || 0)));
+  const level2CompletionStatus = String(raw.level2CompletionStatus || '').trim().slice(0, 120);
+  const templateDownloaded = Boolean(raw.templateDownloaded);
+  const completedSteps = sanitizeStepLabels(raw.completedSteps);
+  const remainingSteps = sanitizeStepLabels(raw.remainingSteps);
+  const escalationNote = String(raw.escalationNote || '').trim().slice(0, 2000);
+  const adminScopeMessage = String(raw.adminScopeMessage || '').trim().slice(0, 2000);
+  const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
+  const sentAt = String(raw.sentAt || '').trim().slice(0, 40);
+  const acceptedAt = String(raw.acceptedAt || '').trim().slice(0, 40);
+  const updatedAt = String(raw.updatedAt || '').trim().slice(0, 40) || new Date().toISOString();
+
+  if (!requested && !quoteStatus && !quoteFile && !docId && !escalationNote && !adminScopeMessage) {
+    return null;
+  }
+  return {
+    requested: requested || Boolean(quoteStatus),
+    isLocked,
+    lockedAt: isLocked ? (lockedAt || requestedAt || updatedAt) : lockedAt,
+    docId,
+    ref,
+    procId,
+    procTitle,
+    regimeType,
+    userDetails,
+    level2CompletionStatus,
+    level2CompletedCount,
+    level2TotalCount,
+    templateDownloaded,
+    completedSteps,
+    remainingSteps,
+    escalationNote,
+    requestedAt,
+    quoteStatus: quoteStatus || 'Quote Requested',
+    quoteAmountEur,
+    adminScopeMessage,
+    quoteFile,
+    sentAt,
+    acceptedAt,
+    updatedAt
+  };
+}
+
+export function buildAll54Procedures(existingMap = {}, opts = {}) {
   const clean = {};
   const src = (existingMap && typeof existingMap === 'object' && !Array.isArray(existingMap)) ? existingMap : {};
+  const downloadedSet = new Set(Array.isArray(opts.downloadedTemplates) ? opts.downloadedTemplates : []);
+  const levelsSet = new Set(Array.isArray(opts.activatedLevels) ? opts.activatedLevels : []);
+
   for (let i = 1; i <= 54; i++) {
     const procId = '#' + String(i).padStart(2, '0');
-    const entry = src[procId] || {};
+    const entry = (src[procId] && typeof src[procId] === 'object') ? src[procId] : {};
+    const legacyStatus = normalizeProcedureStatus(entry.status);
+    const note = String(entry.note || '').trim().slice(0, 500);
+    const protocolloNumber = String(entry.protocolloNumber || '').trim().slice(0, 120);
+    const filingDate = sanitizeFilingDate(entry.filingDate);
+    const decreeRef = String(entry.decreeRef || '').trim().slice(0, 300);
+    const uploadedDocuments = sanitizeUploadedDocuments(entry.uploadedDocuments);
+    const level3Escalation = sanitizeLevel3Escalation(entry.level3Escalation);
+    const hasLegacyActivity =
+      legacyStatus !== 'not_started' ||
+      Boolean(note) ||
+      Boolean(protocolloNumber) ||
+      Boolean(filingDate) ||
+      Boolean(decreeRef) ||
+      uploadedDocuments.length > 0 ||
+      Boolean(level3Escalation && level3Escalation.requested) ||
+      downloadedSet.has(procId) ||
+      levelsSet.has(`level2_single:${procId}`);
+    const enrolled = typeof entry.enrolled === 'boolean' ? entry.enrolled : hasLegacyActivity;
+    const rawFlag = ['Active', 'Blocked', 'Completed'].includes(entry.statusFlag) ? entry.statusFlag : '';
+    const blocked = typeof entry.blocked === 'boolean'
+      ? entry.blocked
+      : (enrolled && (rawFlag === 'Blocked' || legacyStatus === 'blocked'));
+    const stage = enrolled ? normalizeProcedureStage(entry.stage, legacyStatus) : 1;
+    const status = !enrolled
+      ? 'not_started'
+      : (blocked ? 'blocked' : (stage >= 5 ? 'completed' : 'in_progress'));
+    const statusFlag = !enrolled
+      ? 'Active'
+      : (blocked ? 'Blocked' : (stage >= 5 || rawFlag === 'Completed' ? 'Completed' : 'Active'));
+
     clean[procId] = {
-      status: normalizeProcedureStatus(entry.status),
-      note: String(entry.note || '').trim().slice(0, 500)
+      enrolled,
+      stage,
+      statusFlag,
+      blocked,
+      status,
+      protocolloNumber,
+      filingDate,
+      decreeRef,
+      uploadedDocuments,
+      note,
+      level3Escalation
     };
   }
   return clean;
@@ -289,6 +463,11 @@ export async function ensureUserTrackingSynced(user) {
           patch.role = 'admin';
         }
         await updateDoc(ref, patch);
+        const downloadedTemplates = sanitizeDownloadedTemplates(data.downloadedTemplates);
+        const activatedLevels = sanitizeActivatedLevels(data.activatedLevels);
+        const procedures = buildAll54Procedures(data.procedures, { downloadedTemplates, activatedLevels });
+        const enrolledEntries = Object.entries(procedures).filter(([, v]) => v.enrolled);
+        const completedCount = enrolledEntries.filter(([, v]) => v.stage >= 5).length;
         serverSnapshot = {
           uid,
           email,
@@ -296,21 +475,21 @@ export async function ensureUserTrackingSynced(user) {
           photoURL,
           role: admin ? 'admin' : (data.role === 'admin' ? 'admin' : 'client'),
           currentPhase: Math.max(1, Math.min(6, Math.trunc(Number(data.currentPhase) || 1))),
-          completedCount: Math.max(0, Math.min(54, Math.trunc(Number(data.completedCount) || 0))),
+          completedCount,
           statusFlag: ['Active', 'Blocked', 'Completed'].includes(data.statusFlag) ? data.statusFlag : 'Active',
-          downloadedTemplates: sanitizeDownloadedTemplates(data.downloadedTemplates),
-          activatedLevels: sanitizeActivatedLevels(data.activatedLevels),
-          procedures: buildAll54Procedures(data.procedures)
+          downloadedTemplates,
+          activatedLevels,
+          procedures
         };
       }
-      await postTrackingSnapshotToServer(user, serverSnapshot);
-      return { ok: true };
+      const srvRes = await postTrackingSnapshotToServer(user, serverSnapshot);
+      return { ok: true, user: srvRes?.user || serverSnapshot };
     } catch (err) {
-      await postTrackingSnapshotToServer(user, serverSnapshot);
+      const srvRes = await postTrackingSnapshotToServer(user, serverSnapshot);
       try {
         handleFirestoreError(err, OperationType.WRITE, path);
       } catch (wrapped) {
-        return { ok: false, error: wrapped };
+        return { ok: false, error: wrapped, user: srvRes?.user || serverSnapshot };
       }
     } finally {
       trackingSyncInFlight.delete(uid);
@@ -326,6 +505,14 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
   if (!db || !uid) return { ok: false, error: 'Missing user' };
   const safeUid = String(uid).slice(0, 128);
   const path = `users/${safeUid}`;
+
+  const unlockedProcId = /^#[0-9]{2}$/.test(String(opts.unlockedProcId || '')) ? String(opts.unlockedProcId) : '';
+  const downloadedProcId = /^#[0-9]{2}$/.test(String(opts.downloadedProcId || '')) ? String(opts.downloadedProcId) : '';
+  const selectedProcId = /^#[0-9]{2}$/.test(String(opts.selectedProcId || '')) ? String(opts.selectedProcId) : '';
+  const quoteProcId = /^#[0-9]{2}$/.test(String(opts.quoteProcId || '')) ? String(opts.quoteProcId) : '';
+  const activeProcId = /^#[0-9]{2}$/.test(String(opts.activeProcId || '')) ? String(opts.activeProcId) : '';
+  const plan = String(opts.plan || '').trim().toLowerCase();
+
   try {
     const ref = doc(db, 'users', safeUid);
     let snap = await getDoc(ref);
@@ -336,49 +523,81 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
     if (!snap.exists()) return { ok: false, error: 'User profile not found in Firestore' };
 
     const data = snap.data() || {};
-    const procedures = buildAll54Procedures(data.procedures);
     const downloadedTemplates = sanitizeDownloadedTemplates(data.downloadedTemplates);
     const activatedLevels = sanitizeActivatedLevels(data.activatedLevels);
+    const procedures = buildAll54Procedures(data.procedures, { downloadedTemplates, activatedLevels });
 
-    const unlockedProcId = /^#[0-9]{2}$/.test(String(opts.unlockedProcId || '')) ? String(opts.unlockedProcId) : '';
-    const downloadedProcId = /^#[0-9]{2}$/.test(String(opts.downloadedProcId || '')) ? String(opts.downloadedProcId) : '';
-    const activeProcId = /^#[0-9]{2}$/.test(String(opts.activeProcId || '')) ? String(opts.activeProcId) : '';
-    const plan = String(opts.plan || '').trim().toLowerCase();
+    const enrollProcedure = (pid, minStage = 1) => {
+      if (!pid || !procedures[pid]) return;
+      const cur = procedures[pid];
+      cur.enrolled = true;
+      cur.stage = Math.max(cur.stage || 1, minStage);
+      cur.status = cur.blocked ? 'blocked' : (cur.stage >= 5 ? 'completed' : 'in_progress');
+      cur.statusFlag = cur.blocked ? 'Blocked' : (cur.stage >= 5 ? 'Completed' : 'Active');
+    };
 
     if (plan === 'base' || plan === 'pro') {
       const levelKey = `level2_${plan}`;
       if (!activatedLevels.includes(levelKey)) activatedLevels.push(levelKey);
+      if (activeProcId) {
+        enrollProcedure(activeProcId, 1);
+      }
     }
     if (unlockedProcId) {
       const singleKey = `level2_single:${unlockedProcId}`;
       if (!activatedLevels.includes(singleKey)) activatedLevels.push(singleKey);
-      if (procedures[unlockedProcId].status === 'not_started') {
-        procedures[unlockedProcId].status = 'in_progress';
-      }
+      enrollProcedure(unlockedProcId, 1);
+    }
+    if (selectedProcId) {
+      enrollProcedure(selectedProcId, 1);
+    }
+    if (quoteProcId) {
+      enrollProcedure(quoteProcId, 1);
     }
     if (downloadedProcId) {
       if (!downloadedTemplates.includes(downloadedProcId)) {
         downloadedTemplates.push(downloadedProcId);
       }
-      if (procedures[downloadedProcId].status !== 'blocked') {
-        procedures[downloadedProcId].status = 'completed';
-      }
+      enrollProcedure(downloadedProcId, 1);
     }
     if (activeProcId && Number(opts.checklistTotalCount) > 0) {
       const done = Number(opts.checklistDoneCount) || 0;
       const total = Number(opts.checklistTotalCount) || 0;
-      if (done >= total && procedures[activeProcId].status !== 'blocked') {
-        procedures[activeProcId].status = 'completed';
-      } else if (done > 0 && procedures[activeProcId].status === 'not_started') {
-        procedures[activeProcId].status = 'in_progress';
+      if (done > 0) {
+        enrollProcedure(activeProcId, done >= total ? 2 : 1);
+      }
+    }
+    if (opts.uploadedDocName && (activeProcId || selectedProcId || quoteProcId)) {
+      const targetDocPid = activeProcId || selectedProcId || quoteProcId;
+      if (procedures[targetDocPid]) {
+        enrollProcedure(targetDocPid, 2);
+        procedures[targetDocPid].uploadedDocuments = sanitizeUploadedDocuments([
+          ...(procedures[targetDocPid].uploadedDocuments || []),
+          String(opts.uploadedDocName)
+        ]);
+      }
+    }
+    if (opts.level3Escalation && (quoteProcId || activeProcId || selectedProcId)) {
+      const targetEscPid = quoteProcId || activeProcId || selectedProcId;
+      if (procedures[targetEscPid]) {
+        enrollProcedure(targetEscPid, 1);
+        const existingEsc = procedures[targetEscPid].level3Escalation || {};
+        procedures[targetEscPid].level3Escalation = sanitizeLevel3Escalation({
+          ...existingEsc,
+          ...opts.level3Escalation,
+          requested: true
+        });
       }
     }
 
-    const completedCount = Object.values(procedures).filter((v) => v.status === 'completed').length;
-    const hasBlocked = Object.values(procedures).some((v) => v.status === 'blocked');
-    const statusFlag = hasBlocked ? 'Blocked' : (completedCount >= 54 ? 'Completed' : 'Active');
+    const enrolledEntries = Object.entries(procedures).filter(([, v]) => v.enrolled);
+    const completedCount = enrolledEntries.filter(([, v]) => v.stage >= 5 || v.statusFlag === 'Completed').length;
+    const hasBlocked = enrolledEntries.some(([, v]) => v.blocked || v.statusFlag === 'Blocked');
+    const statusFlag = hasBlocked
+      ? 'Blocked'
+      : (enrolledEntries.length > 0 && completedCount === enrolledEntries.length ? 'Completed' : 'Active');
 
-    const focusProcId = downloadedProcId || unlockedProcId || activeProcId;
+    const focusProcId = downloadedProcId || unlockedProcId || selectedProcId || quoteProcId || activeProcId || (enrolledEntries[0]?.[0] || '');
     let currentPhase = Math.max(1, Math.min(6, Math.trunc(Number(data.currentPhase) || 1)));
     if (focusProcId) {
       currentPhase = getPhaseFromProcId(focusProcId);
@@ -402,8 +621,9 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
       lastUpdated: serverTimestamp(),
       updatedBy: safeUid
     });
+    let srvRes = null;
     if (currentUser && currentUser.uid === safeUid) {
-      await postTrackingSnapshotToServer(currentUser, {
+      srvRes = await postTrackingSnapshotToServer(currentUser, {
         uid: safeUid,
         email,
         displayName,
@@ -422,30 +642,50 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
       completedCount,
       statusFlag,
       downloadedTemplates,
-      activatedLevels
+      activatedLevels,
+      procedures: srvRes?.user?.procedures || procedures,
+      user: srvRes?.user || null
     };
   } catch (err) {
     const currentUser = auth?.currentUser;
+    let srvRes = null;
     if (currentUser && currentUser.uid === safeUid) {
-      const unlockedProcId = /^#[0-9]{2}$/.test(String(opts.unlockedProcId || '')) ? String(opts.unlockedProcId) : '';
-      const downloadedProcId = /^#[0-9]{2}$/.test(String(opts.downloadedProcId || '')) ? String(opts.downloadedProcId) : '';
-      const activeProcId = /^#[0-9]{2}$/.test(String(opts.activeProcId || '')) ? String(opts.activeProcId) : '';
-      const plan = String(opts.plan || '').trim().toLowerCase();
       const activatedLevels = [];
       if (plan === 'base' || plan === 'pro') activatedLevels.push(`level2_${plan}`);
       if (unlockedProcId) activatedLevels.push(`level2_single:${unlockedProcId}`);
       const downloadedTemplates = downloadedProcId ? [downloadedProcId] : [];
       const procedures = {};
-      if (unlockedProcId) procedures[unlockedProcId] = { status: 'in_progress', note: '' };
-      if (downloadedProcId) procedures[downloadedProcId] = { status: 'completed', note: '' };
+      const markDelta = (pid, stage, extraEsc = null) => {
+        if (!pid) return;
+        const prevStage = procedures[pid]?.stage || 1;
+        const nextStage = Math.max(prevStage, stage);
+        procedures[pid] = {
+          enrolled: true,
+          stage: nextStage,
+          statusFlag: nextStage >= 5 ? 'Completed' : 'Active',
+          blocked: false,
+          status: nextStage >= 5 ? 'completed' : 'in_progress',
+          protocolloNumber: '',
+          filingDate: '',
+          decreeRef: '',
+          uploadedDocuments: [],
+          note: '',
+          level3Escalation: extraEsc ? sanitizeLevel3Escalation(extraEsc) : (procedures[pid]?.level3Escalation || null)
+        };
+      };
+      if (unlockedProcId) markDelta(unlockedProcId, 1);
+      if (selectedProcId) markDelta(selectedProcId, 1);
+      if (quoteProcId) markDelta(quoteProcId, 1, opts.level3Escalation || null);
+      if (plan && activeProcId) markDelta(activeProcId, 1);
+      if (downloadedProcId) markDelta(downloadedProcId, 1);
+      if (activeProcId && opts.level3Escalation && !quoteProcId) markDelta(activeProcId, 1, opts.level3Escalation);
       if (activeProcId && Number(opts.checklistTotalCount) > 0) {
         const done = Number(opts.checklistDoneCount) || 0;
         const total = Number(opts.checklistTotalCount) || 0;
-        if (done >= total) procedures[activeProcId] = { status: 'completed', note: '' };
-        else if (done > 0) procedures[activeProcId] = { status: 'in_progress', note: '' };
+        if (done > 0) markDelta(activeProcId, done >= total ? 2 : 1);
       }
-      const focusProcId = downloadedProcId || unlockedProcId || activeProcId;
-      await postTrackingSnapshotToServer(currentUser, {
+      const focusProcId = downloadedProcId || unlockedProcId || selectedProcId || quoteProcId || activeProcId;
+      srvRes = await postTrackingSnapshotToServer(currentUser, {
         uid: safeUid,
         email: String(currentUser.email || ''),
         displayName: String(currentUser.displayName || currentUser.email || 'User'),
@@ -459,7 +699,7 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
     try {
       handleFirestoreError(err, OperationType.UPDATE, path);
     } catch (wrapped) {
-      return { ok: false, error: wrapped };
+      return { ok: Boolean(srvRes?.ok), error: wrapped, user: srvRes?.user || null };
     }
   }
 }
@@ -637,37 +877,181 @@ export async function submitUserQuoteRequest(uid, raw) {
   const safeRef = /^PREV-[0-9]{6}$/.test(raw.ref)
     ? raw.ref
     : `PREV-${Math.floor(100000 + Math.random() * 900000)}`;
-  const docId = `qt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const docId = String(raw.docId || `qt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`)
+    .replace(/[^a-zA-Z0-9_\-]/g, '_')
+    .slice(0, 128);
   const path = `quoteRequests/${docId}`;
+  const rawName = String(raw.name || auth?.currentUser?.displayName || auth?.currentUser?.email || 'Client').trim().slice(0, 140) || 'Client';
+  const rawContact = String(raw.contact || auth?.currentUser?.email || 'portal-user').trim().slice(0, 160) || 'portal-user';
+  const rawAddr = String(raw.address || '').trim().slice(0, 200);
+  const safeAddress = rawAddr.length >= 2 ? rawAddr : 'Milano (via Level 2 Escalation)';
+  const rawNotes = String(raw.notes || '').trim().slice(0, 2000);
+  const safeNotes = rawNotes.length >= 1 ? rawNotes : 'Requested custom quote directly from Level 2 self-service.';
+  const procId = /^#[0-9]{2}$/.test(raw.procId) ? raw.procId : '#01';
+  const procTitle = String(raw.titolo || raw.procTitle || 'Procedure').trim().slice(0, 200) || 'Procedure';
+  const plan = ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : 'free';
+  const nowIso = new Date().toISOString();
+
   const payload = {
     uid: String(uid).slice(0, 128),
     ref: safeRef,
-    procId: /^#[0-9]{2}$/.test(raw.procId) ? raw.procId : '#01',
-    titolo: String(raw.titolo || 'Procedure').trim().slice(0, 200) || 'Procedure',
-    name: String(raw.name || '').trim().slice(0, 140),
-    contact: String(raw.contact || '').trim().slice(0, 160),
-    address: String(raw.address || '').trim().slice(0, 200),
+    procId,
+    titolo: procTitle,
+    name: rawName,
+    contact: rawContact.length >= 3 ? rawContact : `${rawContact}--`,
+    address: safeAddress,
     metrics: String(raw.metrics || '').trim().slice(0, 200),
     readiness: String(raw.readiness || 'Standard').trim().slice(0, 140) || 'Standard',
-    notes: String(raw.notes || '').trim().slice(0, 2000),
-    plan: ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : 'free',
+    notes: safeNotes,
+    plan,
     forbice: String(raw.forbice || '-').trim().slice(0, 80) || '-',
     status: 'submitted',
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp()
   };
+
+  const serverPayload = {
+    docId,
+    ...payload,
+    regimeType: raw.regimeType || raw.level2Snapshot?.regimeType || 'SCIA',
+    level2Snapshot: sanitizeLevel3Escalation({
+      ...(raw.level2Snapshot || {}),
+      docId,
+      ref: safeRef,
+      procId,
+      procTitle,
+      regimeType: raw.regimeType || raw.level2Snapshot?.regimeType || 'SCIA',
+      userDetails: raw.level2Snapshot?.userDetails || {
+        uid: String(uid).slice(0, 128),
+        displayName: rawName,
+        email: String(auth?.currentUser?.email || rawContact || '').slice(0, 254),
+        plan
+      },
+      isLocked: true,
+      lockedAt: raw.level2Snapshot?.lockedAt || nowIso,
+      requestedAt: raw.level2Snapshot?.requestedAt || raw.createdAt || nowIso,
+      requested: true
+    })
+  };
+
   try {
     await setDoc(doc(db, 'quoteRequests', docId), payload);
+    let srvRes = null;
     if (auth?.currentUser && auth.currentUser.uid === payload.uid) {
-      await postQuoteSnapshotToServer(auth.currentUser, { docId, ...payload });
+      srvRes = await postQuoteSnapshotToServer(auth.currentUser, serverPayload);
     }
-    return { docId, ...payload };
+    return { docId, ...payload, serverQuote: srvRes?.quote || null, user: srvRes?.user || null };
   } catch (err) {
     if (auth?.currentUser && auth.currentUser.uid === payload.uid) {
-      await postQuoteSnapshotToServer(auth.currentUser, { docId, ...payload });
+      const srvRes = await postQuoteSnapshotToServer(auth.currentUser, serverPayload);
+      if (srvRes?.ok) {
+        return { docId, ...payload, serverQuote: srvRes?.quote || null, user: srvRes?.user || null };
+      }
     }
     handleFirestoreError(err, OperationType.CREATE, path);
   }
+}
+
+export async function loadUserServerTracking() {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user || typeof user.getIdToken !== 'function') return null;
+  try {
+    const idToken = await user.getIdToken();
+    const res = await fetch('/api/user/tracking', {
+      headers: { Authorization: `Bearer ${idToken}` }
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.user || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+export async function loadUserServerQuotes() {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user || typeof user.getIdToken !== 'function') return [];
+  try {
+    const idToken = await user.getIdToken();
+    const res = await fetch('/api/user/quotes', {
+      headers: { Authorization: `Bearer ${idToken}` }
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.quotes) ? data.quotes : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+export async function acceptUserQuoteProposal(docId, procId, existingEsc = null) {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user || typeof user.getIdToken !== 'function') {
+    throw new Error('Authentication required');
+  }
+  const idToken = await user.getIdToken();
+  const res = await fetch(`/api/user/quotes/${encodeURIComponent(docId || 'by-proc')}/accept`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${idToken}`
+    },
+    body: JSON.stringify({ procId })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || 'Unable to accept quote');
+  }
+  try {
+    const acceptedEsc = data.user?.procedures?.[procId]?.level3Escalation || {
+      ...(existingEsc || {}),
+      requested: true,
+      docId,
+      quoteStatus: 'Quote Accepted',
+      acceptedAt: new Date().toISOString()
+    };
+    await recordUserLevelOrTemplateProgress(user.uid, {
+      quoteProcId: procId,
+      level3Escalation: acceptedEsc
+    });
+  } catch (_) {}
+  return data;
+}
+
+export async function downloadQuoteProposalFile(fileId, suggestedName = 'custom_quote.pdf', isAdminMode = false) {
+  if (!fileId) throw new Error('Missing file ID');
+  const headers = {};
+  if (isAdminMode) {
+    Object.assign(headers, await getAdminApiHeadersAsync());
+  } else {
+    await initFirebase();
+    const user = auth?.currentUser;
+    if (!user || typeof user.getIdToken !== 'function') {
+      throw new Error('Sign in required to download quote file.');
+    }
+    const idToken = await user.getIdToken();
+    headers.Authorization = `Bearer ${idToken}`;
+  }
+  const res = await fetch(`/api/quotes/file/${encodeURIComponent(fileId)}`, {
+    headers,
+    credentials: isAdminMode ? 'include' : 'same-origin'
+  });
+  if (!res.ok) {
+    const errData = await res.json().catch(() => ({}));
+    throw new Error(errData.error || 'Failed to download quote file');
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = suggestedName || 'custom_quote.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export async function loadUserQuoteRequests(uid) {
@@ -816,20 +1200,22 @@ export async function saveAdminUserTrackingRecord(record) {
   const rawUid = String(record?.uid || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
   if (!rawUid) throw new Error('Invalid user ID');
   const path = `users/${rawUid}`;
-  const cleanProcedures = buildAll54Procedures(record.procedures);
-  const completedCount = Object.values(cleanProcedures).filter((v) => v.status === 'completed').length;
-  const hasBlocked = Object.values(cleanProcedures).some((v) => v.status === 'blocked');
+  const downloadedTemplates = sanitizeDownloadedTemplates(record.downloadedTemplates);
+  const activatedLevels = sanitizeActivatedLevels(record.activatedLevels);
+  const cleanProcedures = buildAll54Procedures(record.procedures, { downloadedTemplates, activatedLevels });
+  const enrolledEntries = Object.entries(cleanProcedures).filter(([, v]) => v.enrolled);
+  const completedCount = enrolledEntries.filter(([, v]) => v.stage >= 5 || v.statusFlag === 'Completed').length;
+  const hasBlocked = enrolledEntries.some(([, v]) => v.blocked || v.statusFlag === 'Blocked');
   const statusFlag = ['Active', 'Blocked', 'Completed'].includes(record.statusFlag)
     ? record.statusFlag
-    : (hasBlocked ? 'Blocked' : (completedCount >= 54 ? 'Completed' : 'Active'));
-  const currentPhase = Math.max(1, Math.min(6, Math.trunc(Number(record.currentPhase) || 1)));
+    : (hasBlocked ? 'Blocked' : (enrolledEntries.length > 0 && completedCount === enrolledEntries.length ? 'Completed' : 'Active'));
+  const fallbackPhase = enrolledEntries.length ? getPhaseFromProcId(enrolledEntries[0][0]) : 1;
+  const currentPhase = Math.max(1, Math.min(6, Math.trunc(Number(record.currentPhase) || fallbackPhase)));
   const roleRaw = String(record.role || '').trim().toLowerCase();
   const role = roleRaw === 'admin' ? 'admin' : 'client';
   const email = String(record.email || '').trim().slice(0, 254);
   const displayName = (String(record.displayName || record.name || email || 'Client').trim() || 'Client').slice(0, 120);
   const photoURL = String(record.photoURL || '').trim().slice(0, 512);
-  const downloadedTemplates = sanitizeDownloadedTemplates(record.downloadedTemplates);
-  const activatedLevels = sanitizeActivatedLevels(record.activatedLevels);
 
   try {
     const ref = doc(targetDb, 'users', rawUid);
@@ -916,6 +1302,20 @@ function getAdminApiHeaders(extra = {}) {
   };
 }
 
+async function getAdminApiHeadersAsync(extra = {}) {
+  const token = sessionStorage.getItem(ADMIN_API_TOKEN_KEY) || '';
+  if (token) {
+    return { ...extra, Authorization: `Bearer ${token}` };
+  }
+  if (adminAuth?.currentUser && typeof adminAuth.currentUser.getIdToken === 'function') {
+    try {
+      const idToken = await adminAuth.currentUser.getIdToken();
+      if (idToken) return { ...extra, Authorization: `Bearer ${idToken}` };
+    } catch (_) {}
+  }
+  return { ...extra };
+}
+
 export async function adminLoginWithCredentials(username, password) {
   const res = await fetch('/api/admin/login', {
     method: 'POST',
@@ -957,7 +1357,7 @@ export async function adminLogoutApi() {
 
 export async function loadAdminUsersFromApi() {
   const res = await fetch('/api/admin/users', {
-    headers: getAdminApiHeaders(),
+    headers: await getAdminApiHeadersAsync(),
     credentials: 'include'
   });
   const data = await res.json().catch(() => ({}));
@@ -971,7 +1371,7 @@ export async function saveAdminUserToApi(record, isCreate = false) {
   const method = isCreate || !uid ? 'POST' : 'PUT';
   const res = await fetch(url, {
     method,
-    headers: getAdminApiHeaders({ 'Content-Type': 'application/json' }),
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
     credentials: 'include',
     body: JSON.stringify(record || {})
   });
@@ -982,7 +1382,7 @@ export async function saveAdminUserToApi(record, isCreate = false) {
 
 export async function loadAdminQuotesFromApi() {
   const res = await fetch('/api/admin/quotes', {
-    headers: getAdminApiHeaders(),
+    headers: await getAdminApiHeadersAsync(),
     credentials: 'include'
   });
   const data = await res.json().catch(() => ({}));
@@ -993,7 +1393,7 @@ export async function loadAdminQuotesFromApi() {
 export async function updateAdminQuoteStatusApi(docId, status) {
   const res = await fetch(`/api/admin/quotes/${encodeURIComponent(docId)}`, {
     method: 'PUT',
-    headers: getAdminApiHeaders({ 'Content-Type': 'application/json' }),
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
     credentials: 'include',
     body: JSON.stringify({ status })
   });
@@ -1005,13 +1405,66 @@ export async function updateAdminQuoteStatusApi(docId, status) {
 export async function publishPublicTariffsToApi(overrides) {
   const res = await fetch('/api/admin/tariffs', {
     method: 'PUT',
-    headers: getAdminApiHeaders({ 'Content-Type': 'application/json' }),
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
     credentials: 'include',
     body: JSON.stringify({ overrides })
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to save tariffs');
   return data.overrides;
+}
+
+export async function uploadAdminQuoteFile({ uid, procId, fileName, mimeType, contentBase64 }) {
+  const res = await fetch('/api/admin/quotes/upload', {
+    method: 'POST',
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
+    credentials: 'include',
+    body: JSON.stringify({ uid, procId, fileName, mimeType, contentBase64 })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || 'Unable to upload quote file');
+  }
+  const uploadedFile = data.file;
+
+  // Attempt parallel upload to Firebase Storage under quotes/{userId}/{procedureId}/{fileName} when Firebase Admin is signed in
+  try {
+    if (adminStorage && adminAuth?.currentUser && contentBase64) {
+      const safeUid = String(uid || 'client').replace(/[^a-zA-Z0-9_\-]/g, '_');
+      const safeProc = String(procId || '#01').replace(/[^a-zA-Z0-9#_\-]/g, '');
+      const safeName = String(uploadedFile?.fileName || fileName || 'custom_quote.pdf').replace(/[\r\n"\\\/]/g, '_');
+      const targetPath = `quotes/${safeUid}/${safeProc}/${safeName}`;
+      const b64Clean = String(contentBase64).replace(/^data:[^;]+;base64,/i, '');
+      const binaryStr = atob(b64Clean);
+      const bytes = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i++) bytes[i] = binaryStr.charCodeAt(i);
+      const fRef = storageRef(adminStorage, targetPath);
+      await uploadBytes(fRef, bytes, { contentType: mimeType || uploadedFile?.mimeType || 'application/pdf' });
+      const fbUrl = await getDownloadURL(fRef);
+      if (fbUrl) {
+        uploadedFile.storagePath = targetPath;
+        uploadedFile.firebaseDownloadUrl = fbUrl;
+      }
+    }
+  } catch (_) {
+    // Server-backed authenticated download remains guaranteed via /api/quotes/file/:fileId
+  }
+
+  return uploadedFile;
+}
+
+export async function sendAdminQuoteProposal({ uid, procId, docId, titolo, quoteAmountEur, adminScopeMessage, quoteFile }) {
+  const res = await fetch('/api/admin/quotes/proposal', {
+    method: 'POST',
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
+    credentials: 'include',
+    body: JSON.stringify({ uid, procId, docId, titolo, quoteAmountEur, adminScopeMessage, quoteFile })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || 'Unable to send quote proposal');
+  }
+  return data;
 }
 
 export async function loadPublicTariffsFromApi() {

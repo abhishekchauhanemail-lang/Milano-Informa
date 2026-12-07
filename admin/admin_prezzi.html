@@ -166,8 +166,22 @@
       color: #94A3B8;
     }
 
+    .nav-count.has-pending {
+      background: #C8102E;
+      color: #FFFFFF;
+      padding: 0.12rem 0.46rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
     .nav-item.active .nav-count {
       color: rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-item.active .nav-count.has-pending {
+      background: #FFFFFF;
+      color: #C8102E;
     }
 
     .sidebar-footer {
@@ -867,89 +881,113 @@
       color: var(--text-primary);
     }
 
-    /* 6-Phase Horizontal Stepper */
-    .stepper-wrap {
-      background: var(--bg-surface);
-      padding: 0.95rem 1.5rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .stepper-heading {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 0.6rem;
+    /* 5-Stage Mini Indicator & Service Badges in Directory */
+    .active-proc-list {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.35rem;
       align-items: center;
     }
 
-    .phase-stepper {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.45rem;
-    }
-
-    .step-btn {
-      padding: 0.55rem 0.5rem;
-      border-radius: 7px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .step-btn:hover {
-      border-color: var(--border-strong);
+    .active-proc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.22rem 0.52rem;
+      border-radius: 5px;
       background: var(--bg-subtle);
-    }
-
-    .step-btn.completed {
-      background: var(--status-green-bg);
-      border-color: var(--status-green-border);
-    }
-
-    .step-btn.current {
-      background: var(--accent-crimson-soft);
-      border-color: var(--accent-crimson);
-    }
-
-    .step-btn.blocked {
-      background: var(--status-red-bg);
-      border-color: var(--status-red-border);
-    }
-
-    .step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .step-btn.completed .step-top { color: var(--status-green); }
-    .step-btn.current .step-top { color: var(--accent-crimson); }
-    .step-btn.blocked .step-top { color: var(--status-red); }
-
-    .step-name {
-      font-size: 0.73rem;
+      border: 1px solid var(--border-strong);
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--text-primary);
+      max-width: 280px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .step-state {
-      font-size: 0.69rem;
+    .active-proc-chip .mono {
+      color: var(--accent-crimson);
+      font-weight: 700;
+    }
+
+    .no-proc-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      background: #F8FAFC;
+      border: 1px dashed var(--border-strong);
+      font-size: 0.76rem;
       color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stage-cell-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      min-width: 175px;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      width: fit-content;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .stage-pill.stage-1 { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+    .stage-pill.stage-2 { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+    .stage-pill.stage-3 { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+    .stage-pill.stage-4 { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+    .stage-pill.stage-5 { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+
+    .stage-mini-dots {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      width: 140px;
+    }
+
+    .stage-mini-dot {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-hairline);
+    }
+
+    .stage-mini-dot.done { background: var(--status-green); }
+    .stage-mini-dot.active { background: var(--accent-crimson); }
+    .stage-mini-dot.blocked { background: var(--status-red); }
+
+    /* Drawer Assign Bar & Active Service Cards */
+    .drawer-assign-bar {
+      background: var(--bg-surface);
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .drawer-assign-bar select {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      background: var(--bg-surface);
+      color: var(--text-primary);
     }
 
     .drawer-body {
@@ -958,130 +996,686 @@
       padding: 1.15rem 1.5rem 2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.9rem;
     }
 
-    /* Phase Collapsible Accordions */
-    .phase-accordion {
+    .case-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 8px;
-      overflow: hidden;
+      border-radius: 9px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
-    .phase-accordion-head {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      background: var(--bg-surface);
-      border: none;
+    .case-card.is-blocked {
+      border-color: var(--status-red-border);
+    }
+
+    .case-card.is-completed {
+      border-color: var(--status-green-border);
+    }
+
+    .case-card-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 0.75rem;
-      cursor: pointer;
-      text-align: left;
+      flex-wrap: wrap;
     }
 
-    .phase-accordion-head:hover {
-      background: #F8FAFC;
-    }
-
-    .phase-acc-left {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .phase-acc-title {
-      font-size: 0.88rem;
+    .case-card-title {
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text-primary);
+      line-height: 1.3;
     }
 
-    .phase-acc-right {
+    .case-card-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .case-card-badges {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      flex-shrink: 0;
-      font-size: 0.77rem;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tpl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 5px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .tpl-badge.downloaded {
+      background: var(--status-green-bg);
+      color: var(--status-green);
+      border-color: var(--status-green-border);
+    }
+
+    .case-block-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 5px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
       color: var(--text-secondary);
     }
 
-    .phase-accordion-body {
-      display: none;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .phase-accordion.open .phase-accordion-body {
-      display: block;
-    }
-
-    .proc-track-row {
-      display: grid;
-      grid-template-columns: 1fr 150px 210px;
-      gap: 0.75rem;
-      align-items: center;
-      padding: 0.68rem 1rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .proc-track-row:last-child {
-      border-bottom: none;
-    }
-
-    .proc-track-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .proc-track-meta {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 0.12rem;
-    }
-
-    .proc-status-select {
-      width: 100%;
-      padding: 0.38rem 0.5rem;
-      border-radius: 5px;
-      border: 1px solid var(--border-strong);
-      font-size: 0.79rem;
-      font-weight: 600;
-      background: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .proc-status-select.st-completed,
-    .proc-status-select.st-Completed {
-      border-color: var(--status-green-border);
-      background: var(--status-green-bg);
-      color: var(--status-green);
-    }
-
-    .proc-status-select.st-blocked,
-    .proc-status-select.st-Blocked {
-      border-color: var(--status-red-border);
+    .case-block-toggle.active {
       background: var(--status-red-bg);
       color: var(--status-red);
+      border-color: var(--status-red-border);
     }
 
-    .proc-status-select.st-in_progress,
-    .proc-status-select.st-InProgress {
-      border-color: var(--status-amber-border);
-      background: var(--status-amber-bg);
-      color: var(--status-amber);
+    .case-remove-btn {
+      padding: 0.2rem 0.48rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .case-remove-btn:hover {
+      background: var(--status-red-bg);
+      color: var(--status-red);
+      border-color: var(--status-red-border);
+    }
+
+    /* 5-Stage Horizontal Service Stepper */
+    .stage-stepper-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .stage-step-btn {
+      padding: 0.5rem 0.48rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .stage-step-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .stage-step-btn.done {
+      background: var(--status-green-bg);
+      border-color: var(--status-green-border);
+    }
+
+    .stage-step-btn.current {
+      background: var(--accent-crimson-soft);
+      border-color: var(--accent-crimson);
+    }
+
+    .stage-step-btn.blocked {
+      background: var(--status-red-bg);
+      border-color: var(--status-red-border);
+    }
+
+    .stage-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stage-step-btn.done .stage-step-num { color: var(--status-green); }
+    .stage-step-btn.current .stage-step-num { color: var(--accent-crimson); }
+    .stage-step-btn.blocked .stage-step-num { color: var(--status-red); }
+
+    .stage-step-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-step-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .case-note-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .case-note-label {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     .proc-note-input {
       width: 100%;
-      padding: 0.38rem 0.55rem;
+      padding: 0.45rem 0.65rem;
       border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      font-size: 0.79rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
       color: var(--text-primary);
       background: var(--bg-surface);
+    }
+
+    .regime-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .regime-tag.SCIA { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .regime-tag.COMUNICAZIONE { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .regime-tag.AUTORIZZAZIONE { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+
+    .owner-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .owner-pill.client { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .owner-pill.admin-review { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .owner-pill.admin-suap { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+    .owner-pill.blocked { background: var(--status-red-bg); color: var(--status-red); border: 1px solid var(--status-red-border); }
+    .owner-pill.completed { background: var(--status-green-bg); color: var(--status-green); border: 1px solid var(--status-green-border); }
+
+    .case-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    @media (max-width: 760px) {
+      .case-controls-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .case-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+    .case-field label {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .case-field input,
+    .case-field select {
+      width: 100%;
+      padding: 0.4rem 0.52rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .regime-callout {
+      border-radius: 7px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.79rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+    }
+    .regime-callout.active-legal {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+    .regime-callout.audit-window {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1E3A8A;
+    }
+    .regime-callout.wait-permit {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+    .regime-callout.decree-issued {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+      color: #14532D;
+    }
+    .do-not-open-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .docs-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .docs-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .doc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.73rem;
+      color: var(--text-primary);
+    }
+    .doc-chip button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0 0.15rem;
+      line-height: 1;
+    }
+    .doc-chip button:hover {
+      color: var(--status-red);
+    }
+    .doc-add-row {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .doc-add-row input {
+      flex: 1;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 0.76rem;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+    .case-l3-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+    .case-l3-badge.sent {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+    }
+    .case-l3-badge.accepted {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+    .case-l3-badge.requested {
+      background: #FEF2F2;
+      color: #991B1B;
+      border-color: #FECACA;
+    }
+    .handover-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .handover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .handover-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .handover-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .handover-pill.full {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .handover-pill.partial {
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FCD34D;
+    }
+    .handover-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    @media (max-width: 720px) {
+      .handover-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+    .handover-col {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+    }
+    .handover-col h5 {
+      margin: 0 0 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .handover-step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+    }
+    .handover-step-list li.done { color: #065F46; }
+    .handover-step-list li.pending { color: #B45309; }
+    .handover-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.77rem;
+      color: #78350F;
+    }
+    .proposal-panel {
+      background: #F8FAFC;
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .proposal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0.6rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .proposal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .proposal-panel textarea {
+      width: 100%;
+      min-height: 66px;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      resize: vertical;
+    }
+    .proposal-file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.77rem;
+    }
+    .proposal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .case-l3-box {
+      background: #FFF5F6;
+      border: 1px solid #FECDD3;
+      border-radius: 7px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .case-l3-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .case-l3-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.35rem 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+    }
+    .drawer-l3-section {
+      margin-top: 0.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .drawer-l3-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .drawer-l3-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .drawer-case-quote-bar {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .drawer-quote-compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      background: #F8FAFC;
+      font-size: 0.78rem;
+    }
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+    .quote-row-clickable {
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .quote-row-clickable:hover td {
+      background: #F8FAFC;
+    }
+    .quote-row-clickable.is-pending td:first-child {
+      box-shadow: inset 3px 0 0 #C8102E;
+    }
+    .quote-detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+    .quote-detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      gap: 1.1rem;
+      align-items: start;
+    }
+    @media (max-width: 1040px) {
+      .quote-detail-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .quote-detail-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .quote-detail-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 1.05rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .quote-detail-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+    }
+    @media (max-width: 640px) {
+      .quote-detail-kv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .quote-kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+    }
+    .quote-kv-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .quote-kv-val {
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .storage-path-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #475569;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 0.32rem 0.5rem;
+      word-break: break-all;
     }
 
     .drawer-footer {
@@ -1206,7 +1800,7 @@
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .phase-stepper {
+      .stage-stepper-5 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
@@ -1224,11 +1818,7 @@
       .mobile-menu-btn {
         display: inline-flex;
       }
-      .proc-track-row {
-        grid-template-columns: 1fr;
-        gap: 0.45rem;
-      }
-      .phase-stepper {
+      .stage-stepper-5 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1347,9 +1937,9 @@
               <div class="kpi-meta" id="kpiBlockedMeta">Users with blocked procedures</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label" id="kpiAvgLabel">Avg. Completion</div>
-              <div class="kpi-value" id="kpiAvgVal">0/54</div>
-              <div class="kpi-meta" id="kpiAvgMeta">Across tracked clients</div>
+              <div class="kpi-label" id="kpiAvgLabel">Active Cases</div>
+              <div class="kpi-value" id="kpiAvgVal">0</div>
+              <div class="kpi-meta" id="kpiAvgMeta">Enrolled client procedures</div>
             </div>
           </div>
 
@@ -1369,7 +1959,7 @@
               </div>
 
               <div class="filter-inputs">
-                <select id="userPhaseFilter" class="select-field" onchange="renderUserDirectory()"></select>
+                <select id="userStageFilter" class="select-field" onchange="renderUserDirectory()"></select>
                 <input type="text" id="userSearchInput" class="input-field search-input" oninput="renderUserDirectory()" />
               </div>
             </div>
@@ -1428,24 +2018,42 @@
           </div>
         </section>
 
-        <!-- VIEW 3: QUOTE REQUESTS -->
+        <!-- VIEW 3: QUOTE REQUESTS (DEDICATED LIST + DETAIL VIEW) -->
         <section id="viewQuotes" style="display:none;">
-          <div class="page-header">
-            <div>
-              <h1 class="page-title" id="adminQuotesTitle">Incoming Client Quote Requests</h1>
-              <p class="page-subtitle" id="adminQuotesSub">Level 3 custom procedural engagement requests submitted via the public portal.</p>
+          <div id="quotesListPane">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title" id="adminQuotesTitle">Incoming Client Quote Requests</h1>
+                <p class="page-subtitle" id="adminQuotesSub">Level 3 custom procedural engagement requests with frozen Level 2 handover snapshots.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="renderAdminQuotes()" id="btnRefreshQuotes">Refresh</button>
             </div>
-            <button type="button" class="btn btn-secondary" onclick="renderAdminQuotes()" id="btnRefreshQuotes">Refresh</button>
+
+            <div class="controls-panel">
+              <div class="controls-row">
+                <div class="segmented-group" role="tablist" aria-label="Quote status filter">
+                  <button type="button" id="qFilterAll" class="seg-btn active" onclick="setQuoteFilter('all')">All (0)</button>
+                  <button type="button" id="qFilterPending" class="seg-btn" onclick="setQuoteFilter('pending')">Pending / Open (0)</button>
+                  <button type="button" id="qFilterSent" class="seg-btn" onclick="setQuoteFilter('sent')">Quote Sent (0)</button>
+                  <button type="button" id="qFilterAccepted" class="seg-btn" onclick="setQuoteFilter('accepted')">Accepted (0)</button>
+                </div>
+                <div class="filter-inputs">
+                  <input type="text" id="quoteSearchInput" class="input-field search-input" oninput="renderQuotesList()" />
+                </div>
+              </div>
+            </div>
+
+            <div class="table-surface">
+              <table>
+                <thead>
+                  <tr id="adminQuotesHead"></tr>
+                </thead>
+                <tbody id="adminQuotesBody"></tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="table-surface">
-            <table>
-              <thead>
-                <tr id="adminQuotesHead"></tr>
-              </thead>
-              <tbody id="adminQuotesBody"></tbody>
-            </table>
-          </div>
+          <div id="quoteDetailPane" style="display:none;"></div>
         </section>
       </main>
     </div>
@@ -1485,24 +2093,18 @@
               <option value="Completed">Completed</option>
             </select>
           </label>
-          <div class="inline-field mono" id="drawerProgressText">0/54 completed</div>
-        </div>
-        <div class="progress-track" style="width:180px;">
-          <div id="drawerProgressBar" class="progress-fill" style="width:0%;"></div>
+          <div class="inline-field mono" id="drawerProgressText">0 active cases</div>
         </div>
       </div>
 
-      <!-- 6-Phase Clickable Horizontal Stepper -->
-      <div class="stepper-wrap">
-        <div class="stepper-heading">
-          <span id="lblStepperTitle">6-Phase Procedural Roadmap (click phase to inspect or set current)</span>
-          <span class="mono" id="drawerCurrentPhaseLabel">Phase 1 of 6</span>
-        </div>
-        <div class="phase-stepper" id="drawerPhaseStepper"></div>
+      <!-- + Assign Procedure from 54-Item Service Catalog -->
+      <div class="drawer-assign-bar">
+        <select id="drawerAssignSelect" aria-label="Select procedure from 54-item service catalog"></select>
+        <button type="button" class="btn btn-primary" onclick="assignProcedureInDrawer()" id="btnDrawerAssign">+ Assign Procedure</button>
       </div>
 
-      <!-- 6 Collapsible Accordions (9 Procedures Each) -->
-      <div class="drawer-body" id="drawerAccordions"></div>
+      <!-- Enrolled Active Service Cases ONLY -->
+      <div class="drawer-body" id="drawerActiveCases"></div>
 
       <div class="drawer-footer">
         <span id="drawerDirtyHint" style="font-size:0.78rem; color:var(--text-muted);"></span>
@@ -1536,15 +2138,8 @@
           </select>
         </div>
         <div class="form-field">
-          <label for="newClientPhase" id="lblNewClientPhase">Starting Phase</label>
-          <select id="newClientPhase">
-            <option value="1">Phase 1 (#01–#09)</option>
-            <option value="2">Phase 2 (#10–#18)</option>
-            <option value="3">Phase 3 (#19–#27)</option>
-            <option value="4">Phase 4 (#28–#36)</option>
-            <option value="5">Phase 5 (#37–#45)</option>
-            <option value="6">Phase 6 (#46–#54)</option>
-          </select>
+          <label for="newClientInitProc" id="lblNewClientInitProc">Assign Initial Procedure (Optional)</label>
+          <select id="newClientInitProc"></select>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:0.55rem; margin-top:1rem;">
           <button type="button" class="btn btn-secondary" onclick="closeAddClientModal()" id="btnCancelAddClient">Cancel</button>
@@ -1637,7 +2232,54 @@
       }
     ];
 
-    const PROC_STATUS_VALUES = ['not_started', 'in_progress', 'blocked', 'completed'];
+    // Universal 5-Stage Milan SUAP Workflow per Enrolled Procedure
+    const SERVICE_STAGES = [
+      {
+        num: 1,
+        owner: 'Client',
+        ownerIt: 'Cliente',
+        shortEn: 'Intake & Eligibility',
+        shortIt: 'Presa in Carico',
+        labelEn: 'Stage 1/5: Intake & Eligibility',
+        labelIt: 'Fase 1/5: Presa in Carico & Idoneità'
+      },
+      {
+        num: 2,
+        owner: 'Client',
+        ownerIt: 'Cliente',
+        shortEn: 'Document Prep',
+        shortIt: 'Doc & Moduli',
+        labelEn: 'Stage 2/5: Document & Template Prep',
+        labelIt: 'Fase 2/5: Preparazione Documenti & Moduli'
+      },
+      {
+        num: 3,
+        owner: 'Admin',
+        ownerIt: 'Admin',
+        shortEn: 'Compliance Review',
+        shortIt: 'Verifica Dossier',
+        labelEn: 'Stage 3/5: Compliance & Dossier Review',
+        labelIt: 'Fase 3/5: Verifica Conformità & Dossier'
+      },
+      {
+        num: 4,
+        owner: 'Admin',
+        ownerIt: 'Admin',
+        shortEn: 'SUAP Filing',
+        shortIt: 'Invio SUAP',
+        labelEn: 'Stage 4/5: SUAP Filing & Protocollo',
+        labelIt: 'Fase 4/5: Invio SUAP & Protocollo'
+      },
+      {
+        num: 5,
+        owner: 'Admin',
+        ownerIt: 'Admin',
+        shortEn: 'Verification & Closed',
+        shortIt: 'Verifica & Chiusa',
+        labelEn: 'Stage 5/5: Municipal Verification & Closed',
+        labelIt: 'Fase 5/5: Verifica Comunale & Chiusa'
+      }
+    ];
 
     let currentLang = (localStorage.getItem(LANG_STORAGE_KEY) || 'en') === 'it' ? 'it' : 'en';
     let activeAdminView = 'users'; // 'users' | 'master' | 'quotes'
@@ -1660,14 +2302,15 @@
     let userDirectoryUnsub = null;
     let adminApiPollTimer = null;
     let selectedUserUid = null;
+    let selectedQuoteDocId = null;
+    let quoteFilter = 'all'; // 'all' | 'pending' | 'sent' | 'accepted'
 
     function hasAdminAccess() {
       return Boolean(ADMIN_API_AUTHED || ADMIN_AUTH.isAdmin);
     }
     let drawerDraft = null;
-    let drawerOpenPhases = { 1: true };
-    let drawerFocusedPhase = 1;
     let drawerDirty = false;
+    let PROPOSAL_FORM_DRAFTS = {};
 
     const TXT = {
       en: {
@@ -1679,18 +2322,18 @@
         lblLangSide: 'Language',
         btnBackSite: 'Back to Public Site',
         btnLogout: 'Sign Out',
-        usersPageTitle: 'User Directory & Procedure Tracking',
-        usersPageSub: 'Role-segregated accounts across 6 procedural phases (54 Milan municipal procedures).',
+        usersPageTitle: 'User Directory & Service Cases',
+        usersPageSub: 'Track enrolled client procedures from the 54-service catalog across 5 execution stages.',
         btnRefresh: 'Refresh',
         btnAddClient: '+ Add Client',
         kpiClientLabel: 'Client Accounts',
-        kpiClientMeta: 'Tracked client dossiers',
+        kpiClientMeta: 'Registered client accounts',
         kpiAdminLabel: 'Admin Accounts',
         kpiAdminMeta: 'Operators & consultants',
         kpiBlockedLabel: 'Action Required / Blocked',
-        kpiBlockedMeta: 'Users with blocked items',
-        kpiAvgLabel: 'Avg. Completion',
-        kpiAvgMeta: 'Across client accounts',
+        kpiBlockedMeta: 'Stage 3 review, quote requests, or blocked',
+        kpiAvgLabel: 'Active Cases',
+        kpiAvgMeta: 'Enrolled client procedures',
         tabAllUsers: (n) => `All Users (${n})`,
         tabBlocked: (n) => `Action Required / Blocked (${n})`,
         roleAll: 'All Roles',
@@ -1698,13 +2341,26 @@
         roleAdmin: 'Admins',
         allPhasesOpt: 'All Phases (1–6)',
         phaseOpt: (p) => `Phase ${p.num} · ${p.en} (${p.range})`,
-        userSearchPh: 'Search user by name, email, or UID...',
-        userCols: ['User Info', 'Current Phase Badge', 'Progress Bar', 'Status Flag', 'Last Updated'],
+        allStagesOpt: 'All Stages (0–5)',
+        stageNoneOpt: 'No Active Procedure',
+        userSearchPh: 'Search user by name, email, or active procedure...',
+        userCols: ['User Info', 'Active Procedure(s)', 'Current Stage & Status', 'Status Flag', 'Last Updated'],
         groupClients: (n) => `Clients (${n})`,
         groupAdmins: (n) => `Admins (${n})`,
-        completedFrac: (c) => `${c}/54 completed`,
+        noActiveProc: 'No active procedure',
+        awaitingSelection: '—',
+        moreProcs: (n) => `+${n} more`,
+        activeCasesCount: (n) => `${n} active ${n === 1 ? 'case' : 'cases'}`,
+        ownerWaitClient: 'Waiting on Client',
+        ownerAdminReview: 'Admin Review Needed',
+        ownerAdminSuap: 'Admin · SUAP Filing',
+        ownerBlocked: 'Blocked',
+        ownerCompleted: 'Completed',
+        regimeSciaBadge: 'SCIA · Immediate Start',
+        regimeComBadge: 'Comunicazione · Immediate Start',
+        regimeAuthBadge: 'Autorizzazione · Prior Approval',
         userEmptyTitle: 'No users match your filters',
-        userEmptyDesc: 'Signed-in Google users appear here automatically, or you can add a client record manually.',
+        userEmptyDesc: 'Signed-in Google users appear here automatically with 0 active cases until they select a service or you assign one.',
         userGateTitle: 'Connect Google Admin to Load Live Users',
         userGateLocalDesc: 'You logged in with local Admin credentials (Andrea/Villa). Click below to sign in with your Admin Google account (abhishekchauhanemail@gmail.com) so Firestore loads all registered clients.',
         userGateWrongEmailDesc: (email) => `Currently signed in as ${email} (Client role). Firestore only allows Admin Google accounts to list all clients — click below to switch to abhishekchauhanemail@gmail.com.`,
@@ -1738,26 +2394,80 @@
         btnLoginSubmit: 'Sign In',
         orDivider: '— OR —',
         btnGoogleAdmin: 'Continue with Google (Admin)',
-        cloudConnected: (email) => `Live Firestore Sync Active (${email}): Real-time User Directory, 54-procedure tracking, template downloads, and Master tariffs.`,
-        cloudApiConnected: 'Admin Session Active (Andrea): Shared backend User Directory, 54-procedure tracking, quotes & Master tariffs active.',
+        cloudConnected: (email) => `Live Firestore Sync Active (${email}): Real-time User Directory, active cases, template downloads, and Master tariffs.`,
+        cloudApiConnected: 'Admin Session Active (Andrea): Shared backend User Directory, active procedure tracking, quotes & Master tariffs active.',
         cloudLocalOnly: 'Google Admin Optional: Signed in locally. Click "Continue with Google (Admin)" if you also want direct Firestore sync.',
         cloudWrongUser: (email) => `Admin Google tab signed in as ${email} (Client role). Click "Continue with Google (Admin)" to switch to abhishekchauhanemail@gmail.com.`,
         quotesTitle: 'Incoming Client Quote Requests',
-        quotesSub: 'Level 3 custom procedural engagement requests submitted via the public portal.',
-        quotesCols: ['Ref', 'Procedure', 'Client', 'Contact', 'Location', 'Range', 'Status'],
+        quotesSub: 'Level 3 custom quote requests with locked Level 2 handover snapshots.',
+        quotesCols: ['Ref & Snapshot', 'Procedure', 'Client', 'Level 2 Handover', 'Quote Status', 'Submitted', 'Action'],
+        quoteFilterAll: (n) => `All (${n})`,
+        quoteFilterPending: (n) => `Pending / Open (${n})`,
+        quoteFilterSent: (n) => `Quote Sent (${n})`,
+        quoteFilterAccepted: (n) => `Accepted (${n})`,
+        quoteSearchPh: 'Search quotes by ref, client, email, or procedure...',
+        quoteViewDetailsBtn: 'View Details →',
+        quoteBackToList: '← Back to Quote Requests',
+        quoteLockedBadge: 'Snapshot Locked ✓',
+        quoteClientProcSummaryTitle: 'Client & Procedure Summary (Read-Only Snapshot)',
+        quoteOpenUserBtn: 'Open User Drawer',
+        quoteLabelClient: 'Client Name',
+        quoteLabelEmail: 'Email / Contact',
+        quoteLabelPlan: 'Subscription Plan',
+        quoteLabelProcedure: 'Procedure',
+        quoteLabelRegime: 'Regime Type',
+        quoteLabelLocation: 'Location & Params',
+        quoteLabelReadiness: 'Document Readiness',
+        quoteLabelSubmittedAt: 'Requested At (Locked)',
+        quoteLabelStorageDest: 'Storage Destination Path',
+        quoteWorkflowStatusLabel: 'Workflow Status',
+        quoteNoRequestsFiltered: 'No quote requests match this filter.',
         notAuthorizedAdmin: 'Signed-in Google account is a Client account, not an Admin. Click "Continue with Google (Admin)" to sign in as abhishekchauhanemail@gmail.com.',
         drawerRole: 'Role:',
         drawerFlag: 'Status Flag:',
-        drawerStepperTitle: '6-Phase Procedural Roadmap (click phase to inspect or set current)',
-        drawerPhaseOf: (n) => `Phase ${n} of 6`,
+        drawerAssignBtn: '+ Assign Procedure',
+        drawerAssignPlaceholder: 'Select procedure from 54-item catalog to assign...',
+        drawerAllAssigned: 'All 54 catalog procedures are already assigned.',
+        drawerEmptyCasesTitle: 'No Active Procedures Selected Yet',
+        drawerEmptyCasesDesc: 'This user starts with 0 active cases. They will appear automatically when the client selects a procedure or downloads a template, or you can assign one above.',
+        tplDownloaded: 'Template Downloaded ✓',
+        tplNotDownloaded: 'No Template Downloaded',
+        caseBlockedBtn: 'Blocked',
+        caseRemoveBtn: 'Remove',
+        caseStageLabel: 'Stage (1–5)',
+        caseFlagLabel: 'Status Flag',
+        caseProtocolloLabel: 'SUAP Protocollo Number',
+        caseProtocolloPh: 'e.g. REP_PROV_MI/MI-SUPRO/...',
+        caseFilingDateLabel: 'Filing Date',
+        caseOwnerTag: (owner) => `Owner: ${owner}`,
+        sciaFiledActiveTitle: 'SUAP Filed — Activity Legally Active',
+        sciaFiledActiveSub: (prot) => `Protocollo ${prot} recorded. Under SCIA/Comunicazione regime, the client can legally operate immediately.`,
+        sciaNeedProtHint: 'Enter the SUAP Protocollo Number above once filed to mark "SUAP Filed — Activity Legally Active".',
+        sciaAuditTitle: '60-Day Post-Filing Audit Window',
+        sciaAuditDate: (targetDate, remDays) => remDays > 0
+          ? `Target Date: ${targetDate} (${remDays} day${remDays === 1 ? '' : 's'} remaining in statutory audit window)`
+          : `Target Date: ${targetDate} (60-day statutory audit window elapsed)`,
+        sciaAuditNoDate: 'Enter the Filing Date above to calculate the 60-day statutory audit target date.',
+        authAwaitTitle: 'SUAP Submitted — Awaiting Municipal Permit',
+        authDoNotOpen: 'Do Not Open Yet',
+        authAwaitDesc: 'Prior municipal authorization is mandatory before opening or installing structures on site.',
+        authDecreeTitle: 'Final Authorization Issued',
+        authDecreeLabel: 'Final Municipal Decree (Number or Link)',
+        authDecreePh: 'e.g. Determinazione Dirigenziale n. 1234 or https://...',
+        authDecreeOpenLink: 'Open Decree ↗',
+        caseDocsTitle: 'Downloaded Templates & Uploaded Documents',
+        caseNoDocs: 'No uploaded documents logged yet.',
+        caseDocAddPh: 'Add document name or URL (e.g. Visura_Camerale.pdf)...',
+        caseDocAddBtn: '+ Add Doc',
+        caseNoteLabel: 'Admin Notes',
         drawerClose: 'Close',
         drawerSave: 'Save User Progress',
         drawerDirty: 'Unsaved changes',
-        drawerClean: 'Synced with Firestore',
-        userSavedCloud: (name) => `Saved progress for ${name} to Firestore.`,
-        userRequiresGoogleAdmin: 'Sign in with Google Admin to create or save users in Firestore.',
-        userCloudWriteErr: (name) => `Firestore write failed for ${name}. Check Google Admin session and Firestore Security Rules.`,
-        userCloudReadErr: 'Could not read users from Firestore. Ensure Google Admin is signed in and Firestore rules are published in cosatiserve-milano.',
+        drawerClean: 'Synced',
+        userSavedCloud: (name) => `Saved progress for ${name}.`,
+        userRequiresGoogleAdmin: 'Sign in with Admin credentials or Google Admin to create or save users.',
+        userCloudWriteErr: (name) => `Save failed for ${name}. Check Admin session and permissions.`,
+        userCloudReadErr: 'Could not read users. Ensure Admin session is active.',
         templatesCount: (n) => `${n} template${n === 1 ? '' : 's'}`,
         levelLabel: (lvls) => {
           if (!lvls || !lvls.length) return '';
@@ -1769,22 +2479,58 @@
           client: 'Client',
           admin: 'Admin'
         },
-        stepDone: 'Completed',
+        stepDone: 'Done',
         stepCurrent: 'Current',
-        stepUpcoming: 'Upcoming',
+        stepUpcoming: 'Pending',
         stepBlocked: 'Blocked',
-        statusLabels: {
-          not_started: 'Not Started',
-          in_progress: 'In Progress',
-          blocked: 'Blocked',
-          completed: 'Completed'
-        },
         flagLabels: {
           Active: 'Active',
           Blocked: 'Blocked',
           Completed: 'Completed'
         },
-        notePlaceholder: 'Add admin note...'
+        addClientBadge: 'New Client Account',
+        addClientHeading: 'Add Client to Directory',
+        lblNewClientName: 'Full Name / Company *',
+        lblNewClientEmail: 'Email Address *',
+        lblNewClientRole: 'Role',
+        lblNewClientInitProc: 'Assign Initial Procedure (Optional)',
+        noInitProcOpt: 'None (0 active cases — Client will select)',
+        btnCancelAddClient: 'Cancel',
+        btnSubmitAddClient: 'Create Record',
+        notePlaceholder: 'Add admin notes for this procedure...',
+        drawerL3Heading: (n) => `Level 3 Service / Quote Requests (${n})`,
+        drawerL3Empty: 'No Level 3 quote requests submitted by this client yet. Incoming Level 3 quotes live in the Quote Requests tab.',
+        drawerL3OpenAll: 'View Quote Requests Tab →',
+        drawerViewQuoteBtn: 'View Quote Request →',
+        caseL3Badge: (ref) => `Level 3 Request · ${ref}`,
+        quoteBadgeRequested: 'Quote Requested',
+        quoteBadgeSent: 'Quote Sent',
+        quoteBadgeAccepted: 'Quote Accepted ✓',
+        quoteLevel3Tag: 'Level 3',
+        handoverTitle: 'Level 2 Handover Summary',
+        handoverFullBadge: (statusText) => `Level 2: ${statusText || 'Fully Complete (100%)'}`,
+        handoverPartialBadge: (done, total) => `Level 2: Partially Complete (${done}/${total} steps done)`,
+        handoverDoneSteps: (n) => `Completed Steps / Templates (${n})`,
+        handoverRemainingSteps: (n) => `Remaining / Skipped Steps (${n})`,
+        handoverNoDone: 'No Level 2 steps completed yet.',
+        handoverAllDone: 'All Level 2 steps & template completed.',
+        handoverNoteLabel: 'Client Escalation Note',
+        proposalPanelTitle: 'Admin Quote Submission',
+        proposalAmountLabel: 'Quote Amount (€, optional)',
+        proposalAmountPh: 'e.g. 850',
+        proposalScopeLabel: 'Admin Scope Summary & Message',
+        proposalScopePh: 'Describe what is included in this custom quote (remaining steps, SUAP filing, timelines)...',
+        proposalFileLabel: 'Upload Quote File (PDF, DOCX, XLSX)',
+        proposalSelectedFile: (name) => `Ready to upload: ${name}`,
+        proposalCurrentFileLabel: 'Attached File Sent to Client',
+        proposalDownloadBtn: 'Download File',
+        proposalSendBtn: 'Send Quote to Client',
+        proposalSendingBtn: 'Sending...',
+        proposalSentSuccess: (procId) => `Custom quote sent to client for ${procId}.`,
+        proposalInvalidFile: 'Please select a .pdf, .docx, or .xlsx file up to 8 MB.',
+        proposalNeedContent: 'Please upload a quote file, enter a quote amount (€), or add a scope message before sending.',
+        proposalError: 'Unable to send custom quote. Check admin session and file format.',
+        proposalAcceptedByClient: 'Accepted by client'
       },
       it: {
         sidebarBrandSub: 'Operazioni Admin',
@@ -1795,18 +2541,18 @@
         lblLangSide: 'Lingua',
         btnBackSite: 'Torna al Sito Pubblico',
         btnLogout: 'Esci',
-        usersPageTitle: 'Elenco Utenti & Avanzamento Pratiche',
-        usersPageSub: 'Account separati per ruolo su 6 fasi procedurali (54 pratiche Comune di Milano).',
+        usersPageTitle: 'Elenco Utenti & Pratiche Attive',
+        usersPageSub: 'Monitora le pratiche avviate dai clienti dal catalogo di 54 servizi su 5 fasi operative.',
         btnRefresh: 'Aggiorna',
         btnAddClient: '+ Aggiungi Cliente',
         kpiClientLabel: 'Account Clienti',
-        kpiClientMeta: 'Fascicoli clienti tracciati',
+        kpiClientMeta: 'Clienti registrati',
         kpiAdminLabel: 'Account Admin',
         kpiAdminMeta: 'Operatori e consulenti',
         kpiBlockedLabel: 'Azione Richiesta / Bloccati',
-        kpiBlockedMeta: 'Utenti con pratiche bloccate',
-        kpiAvgLabel: 'Completamento Medio',
-        kpiAvgMeta: 'Tra i clienti tracciati',
+        kpiBlockedMeta: 'Revisione Fase 3, preventivi o bloccati',
+        kpiAvgLabel: 'Pratiche Attive',
+        kpiAvgMeta: 'Pratiche avviate dai clienti',
         tabAllUsers: (n) => `Tutti gli Utenti (${n})`,
         tabBlocked: (n) => `Azione Richiesta / Bloccati (${n})`,
         roleAll: 'Tutti i Ruoli',
@@ -1814,13 +2560,26 @@
         roleAdmin: 'Admin',
         allPhasesOpt: 'Tutte le Fasi (1–6)',
         phaseOpt: (p) => `Fase ${p.num} · ${p.it} (${p.range})`,
-        userSearchPh: 'Cerca utente per nome, email o UID...',
-        userCols: ['Info Utente', 'Badge Fase Attuale', 'Avanzamento', 'Stato', 'Ultimo Aggiornamento'],
+        allStagesOpt: 'Tutti gli Stadi (0–5)',
+        stageNoneOpt: 'Nessuna Pratica Attiva',
+        userSearchPh: 'Cerca utente per nome, email o pratica attiva...',
+        userCols: ['Info Utente', 'Pratica/e Attiva/e', 'Fase & Stato', 'Stato', 'Ultimo Aggiornamento'],
         groupClients: (n) => `Clienti (${n})`,
         groupAdmins: (n) => `Admin (${n})`,
-        completedFrac: (c) => `${c}/54 completate`,
+        noActiveProc: 'Nessuna pratica attiva',
+        awaitingSelection: '—',
+        moreProcs: (n) => `+altre ${n}`,
+        activeCasesCount: (n) => `${n} pratic${n === 1 ? 'a attiva' : 'he attive'}`,
+        ownerWaitClient: 'In Attesa del Cliente',
+        ownerAdminReview: 'Revisione Admin Richiesta',
+        ownerAdminSuap: 'Admin · Invio SUAP',
+        ownerBlocked: 'Bloccato',
+        ownerCompleted: 'Completato',
+        regimeSciaBadge: 'SCIA · Avvio Immediato',
+        regimeComBadge: 'Comunicazione · Avvio Immediato',
+        regimeAuthBadge: 'Autorizzazione · Rilascio Preventivo',
         userEmptyTitle: 'Nessun utente trovato',
-        userEmptyDesc: 'Gli utenti Google compaiono automaticamente qui, oppure puoi aggiungere manualmente un cliente.',
+        userEmptyDesc: 'Gli utenti Google partono da 0 pratiche attive finché non selezionano un servizio o ne assegni uno.',
         userGateTitle: 'Connetti Google Admin per caricare gli Utenti Live',
         userGateLocalDesc: 'Hai effettuato l\'accesso locale (Andrea/Villa). Clicca qui sotto per connettere l\'account Google Admin (abhishekchauhanemail@gmail.com) e caricare i clienti da Firestore.',
         userGateWrongEmailDesc: (email) => `Attualmente connesso come ${email} (ruolo Client). Solo un account Google Admin può elencare tutti i clienti su Firestore — clicca qui sotto per accedere come abhishekchauhanemail@gmail.com.`,
@@ -1854,26 +2613,80 @@
         btnLoginSubmit: 'Accedi',
         orDivider: '— OPPURE —',
         btnGoogleAdmin: 'Continua con Google (Admin)',
-        cloudConnected: (email) => `Sync Real-Time Firestore Attivo (${email}): Directory utenti live, 54 pratiche, modulistica e listino Master.`,
-        cloudApiConnected: 'Sessione Admin Attiva (Andrea): Directory utenti condivisa, tracciamento 54 pratiche, preventivi e listino Master attivi.',
+        cloudConnected: (email) => `Sync Real-Time Firestore Attivo (${email}): Directory utenti live, pratiche attive, modulistica e listino Master.`,
+        cloudApiConnected: 'Sessione Admin Attiva (Andrea): Directory utenti condivisa, tracciamento pratiche attive, preventivi e listino Master attivi.',
         cloudLocalOnly: 'Google Admin Opzionale: Connesso come Andrea. Clicca "Continua con Google (Admin)" per sincronizzazione diretta Firestore.',
         cloudWrongUser: (email) => `Sessione Google Admin connessa come ${email} (ruolo Client). Clicca "Continua con Google (Admin)" per passare ad abhishekchauhanemail@gmail.com.`,
         quotesTitle: 'Richieste Preventivo Clienti',
-        quotesSub: 'Richieste di incarico procedurale Livello 3 inviate dal portale pubblico.',
-        quotesCols: ['Rif', 'Pratica', 'Cliente', 'Contatto', 'Zona', 'Forbice', 'Stato'],
+        quotesSub: 'Richieste di preventivo personalizzato Livello 3 con snapshot Livello 2 bloccati.',
+        quotesCols: ['Rif & Snapshot', 'Pratica', 'Cliente', 'Passaggio Livello 2', 'Stato Preventivo', 'Inviata il', 'Azione'],
+        quoteFilterAll: (n) => `Tutte (${n})`,
+        quoteFilterPending: (n) => `In Attesa / Aperte (${n})`,
+        quoteFilterSent: (n) => `Inviati (${n})`,
+        quoteFilterAccepted: (n) => `Accettati (${n})`,
+        quoteSearchPh: 'Cerca preventivi per rif, cliente, email o pratica...',
+        quoteViewDetailsBtn: 'Apri Dettagli →',
+        quoteBackToList: '← Torna alle Richieste Preventivo',
+        quoteLockedBadge: 'Snapshot Bloccato ✓',
+        quoteClientProcSummaryTitle: 'Riepilogo Cliente & Pratica (Snapshot Sola Lettura)',
+        quoteOpenUserBtn: 'Apri Fascicolo Utente',
+        quoteLabelClient: 'Nome Cliente',
+        quoteLabelEmail: 'Email / Contatto',
+        quoteLabelPlan: 'Piano Abbonamento',
+        quoteLabelProcedure: 'Pratica',
+        quoteLabelRegime: 'Regime Amministrativo',
+        quoteLabelLocation: 'Indirizzo & Parametri',
+        quoteLabelReadiness: 'Stato Documenti',
+        quoteLabelSubmittedAt: 'Data Invio (Bloccata)',
+        quoteLabelStorageDest: 'Percorso Archiviazione File',
+        quoteWorkflowStatusLabel: 'Stato Lavorazione',
+        quoteNoRequestsFiltered: 'Nessuna richiesta corrisponde al filtro selezionato.',
         notAuthorizedAdmin: 'L\'account Google connesso ha ruolo Client e non Admin. Clicca "Continua con Google (Admin)" per accedere con abhishekchauhanemail@gmail.com.',
         drawerRole: 'Ruolo:',
         drawerFlag: 'Stato:',
-        drawerStepperTitle: 'Roadmap 6 Fasi (clicca una fase per espandere o impostare come attuale)',
-        drawerPhaseOf: (n) => `Fase ${n} di 6`,
+        drawerAssignBtn: '+ Assegna Pratica',
+        drawerAssignPlaceholder: 'Seleziona una pratica dal catalogo (54)...',
+        drawerAllAssigned: 'Tutte le 54 pratiche risultano già assegnate.',
+        drawerEmptyCasesTitle: 'Nessuna Pratica Attiva Selezionata',
+        drawerEmptyCasesDesc: 'L\'utente parte con 0 pratiche attive. Compariranno qui quando il cliente sceglie un servizio o scarica un modello, oppure puoi assegnarne una qui sopra.',
+        tplDownloaded: 'Modello Scaricato ✓',
+        tplNotDownloaded: 'Modello Non Scaricato',
+        caseBlockedBtn: 'Bloccata',
+        caseRemoveBtn: 'Rimuovi',
+        caseStageLabel: 'Fase (1–5)',
+        caseFlagLabel: 'Stato Pratica',
+        caseProtocolloLabel: 'Numero Protocollo SUAP',
+        caseProtocolloPh: 'Es. REP_PROV_MI/MI-SUPRO/...',
+        caseFilingDateLabel: 'Data Invio SUAP',
+        caseOwnerTag: (owner) => `Responsabile: ${owner}`,
+        sciaFiledActiveTitle: 'SUAP Inviato — Attività Legalmente Attiva',
+        sciaFiledActiveSub: (prot) => `Protocollo ${prot} registrato. In regime SCIA/Comunicazione, l'attività può iniziare immediatamente.`,
+        sciaNeedProtHint: 'Inserisci il Numero Protocollo SUAP per confermare "SUAP Inviato — Attività Legalmente Attiva".',
+        sciaAuditTitle: 'Finestra Verifiche Post-Invio (60 Giorni)',
+        sciaAuditDate: (targetDate, remDays) => remDays > 0
+          ? `Scadenza 60gg: ${targetDate} (${remDays} giorn${remDays === 1 ? 'o' : 'i'} residui)`
+          : `Scadenza 60gg: ${targetDate} (finestra 60 giorni conclusa)`,
+        sciaAuditNoDate: 'Inserisci la Data Invio SUAP per calcolare la scadenza dei 60 giorni.',
+        authAwaitTitle: 'SUAP Inviato — In Attesa di Autorizzazione Comunale',
+        authDoNotOpen: 'Non Aprire Ancora',
+        authAwaitDesc: 'Il rilascio formale del titolo autorizzativo comunale è obbligatorio prima dell\'apertura o posa.',
+        authDecreeTitle: 'Autorizzazione Finale Rilasciata',
+        authDecreeLabel: 'Estremi Decreto / Provvedimento Finale (Numero o Link)',
+        authDecreePh: 'Es. Determinazione Dirigenziale n. 1234 o https://...',
+        authDecreeOpenLink: 'Apri Decreto ↗',
+        caseDocsTitle: 'Modelli Scaricati & Documenti Caricati',
+        caseNoDocs: 'Nessun documento caricato registrato.',
+        caseDocAddPh: 'Aggiungi nome file o URL (es. Visura_Camerale.pdf)...',
+        caseDocAddBtn: '+ Aggiungi Doc',
+        caseNoteLabel: 'Note Admin',
         drawerClose: 'Chiudi',
         drawerSave: 'Salva Avanzamento',
         drawerDirty: 'Modifiche non salvate',
-        drawerClean: 'Sincronizzato con Firestore',
-        userSavedCloud: (name) => `Avanzamento salvato su Firestore per ${name}.`,
-        userRequiresGoogleAdmin: 'Accedi con Google Admin per creare o salvare utenti su Firestore.',
-        userCloudWriteErr: (name) => `Scrittura su Firestore non riuscita per ${name}. Verifica sessione Google Admin e regole Firestore.`,
-        userCloudReadErr: 'Impossibile leggere la raccolta users da Firestore. Verifica l\'accesso Google Admin e le regole Firestore.',
+        drawerClean: 'Sincronizzato',
+        userSavedCloud: (name) => `Avanzamento salvato per ${name}.`,
+        userRequiresGoogleAdmin: 'Accedi come Admin o Google Admin per creare o salvare utenti.',
+        userCloudWriteErr: (name) => `Salvataggio non riuscito per ${name}. Verifica la sessione Admin.`,
+        userCloudReadErr: 'Impossibile leggere la raccolta utenti. Verifica l\'accesso Admin.',
         templatesCount: (n) => `${n} modul${n === 1 ? 'o' : 'i'}`,
         levelLabel: (lvls) => {
           if (!lvls || !lvls.length) return '';
@@ -1885,22 +2698,58 @@
           client: 'Client',
           admin: 'Admin'
         },
-        stepDone: 'Completata',
-        stepCurrent: 'Attuale',
-        stepUpcoming: 'Prossima',
+        stepDone: 'Fatto',
+        stepCurrent: 'In Corso',
+        stepUpcoming: 'In Attesa',
         stepBlocked: 'Bloccata',
-        statusLabels: {
-          not_started: 'Non Iniziata',
-          in_progress: 'In Corso',
-          blocked: 'Bloccata',
-          completed: 'Completata'
-        },
         flagLabels: {
           Active: 'Attivo',
           Blocked: 'Bloccato',
           Completed: 'Completato'
         },
-        notePlaceholder: 'Nota admin...'
+        addClientBadge: 'Nuovo Account Cliente',
+        addClientHeading: 'Aggiungi Cliente',
+        lblNewClientName: 'Nome / Ragione Sociale *',
+        lblNewClientEmail: 'Indirizzo Email *',
+        lblNewClientRole: 'Ruolo',
+        lblNewClientInitProc: 'Assegna Pratica Iniziale (Opzionale)',
+        noInitProcOpt: 'Nessuna (0 pratiche attive — Scelta del cliente)',
+        btnCancelAddClient: 'Annulla',
+        btnSubmitAddClient: 'Crea Fascicolo',
+        notePlaceholder: 'Aggiungi note admin per questa pratica...',
+        drawerL3Heading: (n) => `Richieste Incarico Livello 3 (${n})`,
+        drawerL3Empty: 'Nessuna richiesta di preventivo Livello 3 inviata da questo cliente. Le richieste sono gestite nella scheda Richieste Preventivo.',
+        drawerL3OpenAll: 'Apri Scheda Preventivi →',
+        drawerViewQuoteBtn: 'Vedi Richiesta Preventivo →',
+        caseL3Badge: (ref) => `Richiesta Liv. 3 · ${ref}`,
+        quoteBadgeRequested: 'Preventivo Richiesto',
+        quoteBadgeSent: 'Preventivo Inviato',
+        quoteBadgeAccepted: 'Preventivo Accettato ✓',
+        quoteLevel3Tag: 'Livello 3',
+        handoverTitle: 'Riepilogo Passaggio Livello 2',
+        handoverFullBadge: (statusText) => `Livello 2: ${statusText || 'Completato (100%)'}`,
+        handoverPartialBadge: (done, total) => `Livello 2: Parziale (${done}/${total} passaggi completati)`,
+        handoverDoneSteps: (n) => `Passaggi & Moduli Completati (${n})`,
+        handoverRemainingSteps: (n) => `Passaggi Mancanti / Saltati (${n})`,
+        handoverNoDone: 'Nessun passaggio Livello 2 ancora completato.',
+        handoverAllDone: 'Tutti i passaggi e moduli Livello 2 completati.',
+        handoverNoteLabel: 'Nota Cliente (Punto di Blocco)',
+        proposalPanelTitle: 'Invio Preventivo Admin',
+        proposalAmountLabel: 'Importo Preventivo (€, opzionale)',
+        proposalAmountPh: 'Es. 850',
+        proposalScopeLabel: 'Riepilogo Incarico & Messaggio Admin',
+        proposalScopePh: 'Descrivi cosa include il preventivo Livello 3 (passaggi mancanti, invio SUAP, tempistiche)...',
+        proposalFileLabel: 'Carica File Preventivo (PDF, DOCX, XLSX)',
+        proposalSelectedFile: (name) => `Pronto per l'invio: ${name}`,
+        proposalCurrentFileLabel: 'File Allegato Inviato al Cliente',
+        proposalDownloadBtn: 'Scarica File',
+        proposalSendBtn: 'Invia Preventivo al Cliente',
+        proposalSendingBtn: 'Invio in corso...',
+        proposalSentSuccess: (procId) => `Preventivo personalizzato inviato al cliente per ${procId}.`,
+        proposalInvalidFile: 'Seleziona un file .pdf, .docx o .xlsx fino a 8 MB.',
+        proposalNeedContent: 'Allega un file, inserisci un importo (€) o scrivi un messaggio prima di inviare.',
+        proposalError: 'Impossibile inviare il preventivo. Verifica sessione Admin e formato file.',
+        proposalAcceptedByClient: 'Accettato dal cliente'
       }
     };
 
@@ -1974,79 +2823,418 @@
       return 'not_started';
     }
 
-    function buildLocal54Procedures(existingMap) {
+    function normalizeStageNum(rawStage, legacyStatus) {
+      const n = Math.trunc(Number(rawStage));
+      if (Number.isFinite(n) && n >= 1 && n <= 5) return n;
+      if (legacyStatus === 'completed') return 5;
+      return 1;
+    }
+
+    function getStageObj(stageNum) {
+      return SERVICE_STAGES.find(s => s.num === Number(stageNum)) || SERVICE_STAGES[0];
+    }
+
+    function getStageLabel(stageNum) {
+      const s = getStageObj(stageNum);
+      return currentLang === 'it' ? s.labelIt : s.labelEn;
+    }
+
+    function getStageShort(stageNum) {
+      const s = getStageObj(stageNum);
+      return currentLang === 'it' ? s.shortIt : s.shortEn;
+    }
+
+    function getCatalogProcTitle(procId) {
+      const baseP = BASE_DATA.find(item => item.id === procId);
+      const enP = (currentLang === 'en' && CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[procId] : null;
+      return enP ? enP.titolo : (baseP ? baseP.titolo : procId);
+    }
+
+    function getCatalogPortalLabel(procId) {
+      const baseP = BASE_DATA.find(item => item.id === procId);
+      if (!baseP) return '';
+      const meta = (currentLang === 'en' && CATALOG_EN) ? CATALOG_EN.app_metadata : (CATALOG_IT ? CATALOG_IT.app_metadata : null);
+      const portalObj = (meta && meta.portals) ? meta.portals.find(pt => pt.id === baseP.portale_num) : null;
+      return portalObj ? `P${portalObj.id}. ${portalObj.nome}` : `P${baseP.portale_num}`;
+    }
+
+    function getCatalogRegimeType(procId) {
+      const baseP = BASE_DATA.find(item => item.id === procId);
+      const enP = (CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[procId] : null;
+      const raw = (baseP && baseP.regimeType) || (enP && enP.regimeType) || 'SCIA';
+      if (raw === 'AUTORIZZAZIONE' || raw === 'COMUNICAZIONE') return raw;
+      return 'SCIA';
+    }
+
+    function getRegimeBadgeText(regimeType) {
+      if (regimeType === 'AUTORIZZAZIONE') return t('regimeAuthBadge');
+      if (regimeType === 'COMUNICAZIONE') return t('regimeComBadge');
+      return t('regimeSciaBadge');
+    }
+
+    function getStageOwnerInfo(c, userStatusFlag) {
+      if (c.blocked || userStatusFlag === 'Blocked') {
+        return { text: t('ownerBlocked'), cls: 'blocked' };
+      }
+      if (c.stage >= 5 || c.statusFlag === 'Completed') {
+        return { text: t('ownerCompleted'), cls: 'completed' };
+      }
+      if (c.stage === 3) {
+        return { text: t('ownerAdminReview'), cls: 'admin-review' };
+      }
+      if (c.stage === 4) {
+        return { text: t('ownerAdminSuap'), cls: 'admin-suap' };
+      }
+      return { text: t('ownerWaitClient'), cls: 'client' };
+    }
+
+    function computeSixtyDayAuditInfo(filingDateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(filingDateStr || ''))) return null;
+      const [y, m, d] = filingDateStr.split('-').map(Number);
+      const filedUtc = Date.UTC(y, m - 1, d);
+      const targetUtc = filedUtc + 60 * 86400000;
+      const targetIso = new Date(targetUtc).toISOString().slice(0, 10);
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      const remDays = Math.ceil((targetUtc - todayUtc) / 86400000);
+      return { targetDate: targetIso, remDays };
+    }
+
+    function sanitizeStepLabelsLocal(list) {
+      if (!Array.isArray(list)) return [];
+      return [...new Set(list.map(x => String(x || '').trim().slice(0, 180)).filter(Boolean))].slice(0, 40);
+    }
+
+    function sanitizeQuoteFileMetaLocal(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const fileId = String(raw.fileId || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 80);
+      const fileName = String(raw.fileName || '').replace(/[\r\n"\\]/g, '').trim().slice(0, 180);
+      if (!fileId || !fileName) return null;
+      const fbUrl = /^https:\/\//i.test(String(raw.firebaseDownloadUrl || '').trim())
+        ? String(raw.firebaseDownloadUrl).trim().slice(0, 1024)
+        : '';
+      return {
+        fileId,
+        fileName,
+        mimeType: String(raw.mimeType || 'application/octet-stream').trim().slice(0, 120),
+        sizeBytes: Math.max(0, Math.min(8 * 1024 * 1024, Math.trunc(Number(raw.sizeBytes) || 0))),
+        uploadedAt: String(raw.uploadedAt || '').trim().slice(0, 40),
+        storagePath: String(raw.storagePath || '').trim().slice(0, 320),
+        ...(fbUrl ? { firebaseDownloadUrl: fbUrl } : {}),
+        downloadUrl: `/api/quotes/file/${encodeURIComponent(fileId)}`
+      };
+    }
+
+    function sanitizeUserDetailsSnapshotLocal(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const uid = String(raw.uid || '').trim().slice(0, 128);
+      const displayName = String(raw.displayName || '').trim().slice(0, 140);
+      const email = String(raw.email || '').trim().slice(0, 254);
+      const plan = ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : '';
+      if (!uid && !displayName && !email && !plan) return null;
+      return { uid, displayName, email, plan };
+    }
+
+    function getQuoteRankLocal(qs) {
+      if (qs === 'Quote Accepted') return 4;
+      if (qs === 'Quote Sent') return 3;
+      if (qs === 'Under Review') return 2;
+      if (qs === 'Quote Requested') return 1;
+      return 0;
+    }
+
+    function sanitizeLevel3EscalationLocal(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const requested = Boolean(raw.requested);
+      const quoteStatus = ['Quote Requested', 'Under Review', 'Quote Sent', 'Quote Accepted'].includes(raw.quoteStatus)
+        ? raw.quoteStatus
+        : (requested ? 'Quote Requested' : '');
+      const quoteFile = sanitizeQuoteFileMetaLocal(raw.quoteFile);
+      const hasAmt = raw.quoteAmountEur !== null && raw.quoteAmountEur !== undefined && raw.quoteAmountEur !== '';
+      const numAmt = hasAmt ? Number(raw.quoteAmountEur) : null;
+      const quoteAmountEur = (numAmt !== null && Number.isFinite(numAmt) && numAmt >= 0)
+        ? Math.round(numAmt * 100) / 100
+        : null;
+      const docId = String(raw.docId || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+      const ref = /^PREV-[0-9]{6}$/.test(String(raw.ref || '')) ? String(raw.ref) : '';
+      const level2TotalCount = Math.max(0, Math.min(60, Math.trunc(Number(raw.level2TotalCount) || 0)));
+      const level2CompletedCount = Math.max(0, Math.min(level2TotalCount || 60, Math.trunc(Number(raw.level2CompletedCount) || 0)));
+      const level2CompletionStatus = String(raw.level2CompletionStatus || '').trim().slice(0, 120);
+      const templateDownloaded = Boolean(raw.templateDownloaded);
+      const completedSteps = sanitizeStepLabelsLocal(raw.completedSteps);
+      const remainingSteps = sanitizeStepLabelsLocal(raw.remainingSteps);
+      const escalationNote = String(raw.escalationNote || '').trim().slice(0, 2000);
+      const adminScopeMessage = String(raw.adminScopeMessage || '').trim().slice(0, 2000);
+      const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
+      const sentAt = String(raw.sentAt || '').trim().slice(0, 40);
+      const acceptedAt = String(raw.acceptedAt || '').trim().slice(0, 40);
+      const updatedAt = String(raw.updatedAt || '').trim().slice(0, 40);
+      const isLocked = Boolean(raw.isLocked || (requested && (docId || ref || requestedAt)));
+      const lockedAt = String(raw.lockedAt || requestedAt || '').trim().slice(0, 40);
+      const procId = /^#[0-9]{2}$/.test(String(raw.procId || '')) ? String(raw.procId) : '';
+      const procTitle = String(raw.procTitle || '').trim().slice(0, 220);
+      const regimeType = ['SCIA', 'COMUNICAZIONE', 'AUTORIZZAZIONE'].includes(raw.regimeType) ? raw.regimeType : '';
+      const userDetails = sanitizeUserDetailsSnapshotLocal(raw.userDetails);
+
+      if (!requested && !quoteStatus && !quoteFile && !docId && !escalationNote && !adminScopeMessage) {
+        return null;
+      }
+      return {
+        requested: requested || Boolean(quoteStatus),
+        isLocked,
+        lockedAt,
+        docId,
+        ref,
+        ...(procId ? { procId } : {}),
+        ...(procTitle ? { procTitle } : {}),
+        ...(regimeType ? { regimeType } : {}),
+        ...(userDetails ? { userDetails } : {}),
+        level2CompletionStatus,
+        level2CompletedCount,
+        level2TotalCount,
+        templateDownloaded,
+        completedSteps,
+        remainingSteps,
+        escalationNote,
+        requestedAt,
+        quoteStatus: quoteStatus || 'Quote Requested',
+        quoteAmountEur,
+        adminScopeMessage,
+        quoteFile,
+        sentAt,
+        acceptedAt,
+        updatedAt
+      };
+    }
+
+    function mergeLevel3EscalationLocal(baseRaw, incomingRaw) {
+      const a = sanitizeLevel3EscalationLocal(baseRaw);
+      const b = sanitizeLevel3EscalationLocal(incomingRaw);
+      if (!a) return b;
+      if (!b) return a;
+      if (a.isLocked && b.isLocked && a.docId && b.docId && a.docId !== b.docId) {
+        const aTime = toMillisTs(a.requestedAt || a.lockedAt);
+        const bTime = toMillisTs(b.requestedAt || b.lockedAt);
+        return bTime >= aTime ? b : a;
+      }
+      const win = getQuoteRankLocal(b.quoteStatus) >= getQuoteRankLocal(a.quoteStatus) ? b : a;
+      const lose = win === b ? a : b;
+      const lockBase = a.isLocked ? a : (b.isLocked ? b : null);
+      return sanitizeLevel3EscalationLocal({
+        ...lose,
+        ...win,
+        requested: a.requested || b.requested,
+        isLocked: Boolean(a.isLocked || b.isLocked),
+        lockedAt: lockBase ? (lockBase.lockedAt || lockBase.requestedAt) : (win.lockedAt || lose.lockedAt),
+        docId: (lockBase && lockBase.docId) || win.docId || lose.docId,
+        ref: (lockBase && lockBase.ref) || win.ref || lose.ref,
+        procId: (lockBase && lockBase.procId) || win.procId || lose.procId,
+        procTitle: (lockBase && lockBase.procTitle) || win.procTitle || lose.procTitle,
+        regimeType: (lockBase && lockBase.regimeType) || win.regimeType || lose.regimeType,
+        userDetails: (lockBase && lockBase.userDetails) || b.userDetails || a.userDetails,
+        level2CompletionStatus: lockBase ? lockBase.level2CompletionStatus : (b.level2CompletionStatus || a.level2CompletionStatus),
+        level2CompletedCount: lockBase ? lockBase.level2CompletedCount : (b.level2TotalCount ? b.level2CompletedCount : a.level2CompletedCount),
+        level2TotalCount: lockBase ? lockBase.level2TotalCount : (b.level2TotalCount || a.level2TotalCount),
+        completedSteps: lockBase ? lockBase.completedSteps : ((b.completedSteps && b.completedSteps.length) ? b.completedSteps : a.completedSteps),
+        remainingSteps: lockBase ? lockBase.remainingSteps : ((b.remainingSteps && b.remainingSteps.length) ? b.remainingSteps : a.remainingSteps),
+        escalationNote: lockBase ? lockBase.escalationNote : (b.escalationNote || a.escalationNote),
+        quoteAmountEur: win.quoteAmountEur !== null ? win.quoteAmountEur : lose.quoteAmountEur,
+        adminScopeMessage: win.adminScopeMessage || lose.adminScopeMessage,
+        quoteFile: win.quoteFile || lose.quoteFile,
+        requestedAt: (lockBase && lockBase.requestedAt) || a.requestedAt || b.requestedAt,
+        sentAt: win.sentAt || lose.sentAt,
+        acceptedAt: win.acceptedAt || lose.acceptedAt
+      });
+    }
+
+    function buildLocal54Procedures(existingMap, opts = {}) {
       const src = (existingMap && typeof existingMap === 'object' && !Array.isArray(existingMap)) ? existingMap : {};
+      const downloadedSet = new Set(Array.isArray(opts.downloadedTemplates) ? opts.downloadedTemplates : []);
+      const levelsSet = new Set(Array.isArray(opts.activatedLevels) ? opts.activatedLevels : []);
       const out = {};
       for (let i = 1; i <= 54; i++) {
         const procId = '#' + String(i).padStart(2, '0');
-        const entry = src[procId] || {};
+        const entry = (src[procId] && typeof src[procId] === 'object') ? src[procId] : {};
+        const legacyStatus = normalizeProcStatus(entry.status);
+        const note = String(entry.note || '').trim().slice(0, 500);
+        const protocolloNumber = String(entry.protocolloNumber || '').trim().slice(0, 120);
+        const rawDate = String(entry.filingDate || '').trim();
+        const filingDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : '';
+        const decreeRef = String(entry.decreeRef || '').trim().slice(0, 300);
+        const uploadedDocuments = Array.isArray(entry.uploadedDocuments)
+          ? [...new Set(entry.uploadedDocuments.map(x => String(x || '').trim().slice(0, 180)).filter(Boolean))].slice(0, 20)
+          : [];
+        const level3Escalation = sanitizeLevel3EscalationLocal(entry.level3Escalation);
+        const hasLegacyActivity =
+          legacyStatus !== 'not_started' ||
+          Boolean(note) ||
+          Boolean(protocolloNumber) ||
+          Boolean(filingDate) ||
+          Boolean(decreeRef) ||
+          uploadedDocuments.length > 0 ||
+          Boolean(level3Escalation && level3Escalation.requested) ||
+          downloadedSet.has(procId) ||
+          levelsSet.has(`level2_single:${procId}`);
+        const enrolled = typeof entry.enrolled === 'boolean' ? entry.enrolled : hasLegacyActivity;
+        const rawFlag = ['Active', 'Blocked', 'Completed'].includes(entry.statusFlag) ? entry.statusFlag : '';
+        const blocked = typeof entry.blocked === 'boolean'
+          ? entry.blocked
+          : (enrolled && (rawFlag === 'Blocked' || legacyStatus === 'blocked'));
+        const stage = enrolled ? normalizeStageNum(entry.stage, legacyStatus) : 1;
+        const status = !enrolled
+          ? 'not_started'
+          : (blocked ? 'blocked' : (stage >= 5 ? 'completed' : 'in_progress'));
+        const statusFlag = !enrolled
+          ? 'Active'
+          : (blocked ? 'Blocked' : (stage >= 5 || rawFlag === 'Completed' ? 'Completed' : 'Active'));
+
         out[procId] = {
-          status: normalizeProcStatus(entry.status),
-          note: String(entry.note || '').trim().slice(0, 500)
+          enrolled,
+          stage,
+          statusFlag,
+          blocked,
+          status,
+          protocolloNumber,
+          filingDate,
+          decreeRef,
+          uploadedDocuments,
+          note,
+          level3Escalation
         };
       }
       return out;
     }
 
+    function getEffectiveCaseQuoteState(c, procQuotes = []) {
+      const esc = sanitizeLevel3EscalationLocal(c?.level3Escalation);
+      const sortedQuotes = Array.isArray(procQuotes)
+        ? [...procQuotes].sort((x, y) => toMillisTs(y.level2Snapshot?.requestedAt || y.createdAt) - toMillisTs(x.level2Snapshot?.requestedAt || x.createdAt))
+        : [];
+      const q = sortedQuotes.length ? sortedQuotes[0] : null;
+      const snap = q ? sanitizeLevel3EscalationLocal({
+        ...(q.level2Snapshot || {}),
+        requested: true,
+        isLocked: q.level2Snapshot?.isLocked ?? true,
+        lockedAt: q.level2Snapshot?.lockedAt || q.level2Snapshot?.requestedAt || '',
+        docId: q.docId,
+        ref: q.ref,
+        procId: q.procId,
+        procTitle: q.level2Snapshot?.procTitle || q.titolo || '',
+        regimeType: q.regimeType || q.level2Snapshot?.regimeType || '',
+        userDetails: q.level2Snapshot?.userDetails || null,
+        quoteStatus: q.quoteStatus || (q.status === 'quoted' ? 'Quote Sent' : (q.status === 'reviewed' ? 'Under Review' : 'Quote Requested')),
+        quoteAmountEur: q.quoteAmountEur ?? q.level2Snapshot?.quoteAmountEur ?? null,
+        adminScopeMessage: q.adminScopeMessage || q.level2Snapshot?.adminScopeMessage || '',
+        quoteFile: q.quoteFile || q.level2Snapshot?.quoteFile || null,
+        escalationNote: q.level2Snapshot?.escalationNote || q.notes || '',
+        requestedAt: q.level2Snapshot?.requestedAt || q.createdAt || '',
+        sentAt: q.sentAt || q.level2Snapshot?.sentAt || '',
+        acceptedAt: q.acceptedAt || q.level2Snapshot?.acceptedAt || ''
+      }) : null;
+      return mergeLevel3EscalationLocal(esc, snap);
+    }
+
     function computeUserMetrics(record) {
       const procs = record.procedures || {};
+      const userQuotes = getQuotesForUser(record);
+      const activeCases = [];
+      const seenQuoteProcs = new Set();
       let completed = 0;
       let blocked = 0;
-      const phaseStats = PHASES.map(ph => {
-        let pComp = 0;
-        let pBlock = 0;
-        let pProg = 0;
-        for (let n = ph.minId; n <= ph.maxId; n++) {
-          const id = '#' + String(n).padStart(2, '0');
-          const st = normalizeProcStatus(procs[id] && procs[id].status);
-          if (st === 'completed') {
-            pComp++;
-            completed++;
-          } else if (st === 'blocked') {
-            pBlock++;
-            blocked++;
-          } else if (st === 'in_progress') {
-            pProg++;
+      let stage3Count = 0;
+      let pendingQuoteCount = 0;
+      let sentQuoteCount = 0;
+      let acceptedQuoteCount = 0;
+
+      const tallyQuote = (qState) => {
+        if (!qState || !qState.requested) return;
+        const qs = qState.quoteStatus || 'Quote Requested';
+        if (qs === 'Quote Accepted') acceptedQuoteCount++;
+        else if (qs === 'Quote Sent') sentQuoteCount++;
+        else pendingQuoteCount++;
+      };
+
+      for (let i = 1; i <= 54; i++) {
+        const procId = '#' + String(i).padStart(2, '0');
+        const entry = procs[procId];
+        const procQuotes = userQuotes.filter(q => q.procId === procId);
+        if (entry && entry.enrolled) {
+          const stage = normalizeStageNum(entry.stage, entry.status);
+          const isBlocked = Boolean(entry.blocked || entry.status === 'blocked' || entry.statusFlag === 'Blocked');
+          if (stage >= 5 || entry.statusFlag === 'Completed') completed++;
+          if (isBlocked) blocked++;
+          if (stage === 3 && !isBlocked) stage3Count++;
+          const effectiveQuote = getEffectiveCaseQuoteState({ level3Escalation: entry.level3Escalation }, procQuotes);
+          if (effectiveQuote && effectiveQuote.requested) {
+            seenQuoteProcs.add(procId);
+            tallyQuote(effectiveQuote);
           }
+          activeCases.push({
+            procId,
+            num: i,
+            regimeType: getCatalogRegimeType(procId),
+            stage,
+            statusFlag: isBlocked ? 'Blocked' : (stage >= 5 || entry.statusFlag === 'Completed' ? 'Completed' : 'Active'),
+            blocked: isBlocked,
+            protocolloNumber: String(entry.protocolloNumber || ''),
+            filingDate: String(entry.filingDate || ''),
+            decreeRef: String(entry.decreeRef || ''),
+            uploadedDocuments: Array.isArray(entry.uploadedDocuments) ? entry.uploadedDocuments : [],
+            note: entry.note || '',
+            level3Escalation: entry.level3Escalation || null,
+            effectiveQuote
+          });
+        } else if (procQuotes.length) {
+          seenQuoteProcs.add(procId);
+          tallyQuote(getEffectiveCaseQuoteState(null, procQuotes));
         }
-        return {
-          num: ph.num,
-          completed: pComp,
-          blocked: pBlock,
-          inProgress: pProg,
-          total: 9
-        };
+      }
+
+      userQuotes.forEach(q => {
+        if (q.procId && !seenQuoteProcs.has(q.procId)) {
+          seenQuoteProcs.add(q.procId);
+          tallyQuote(getEffectiveCaseQuoteState(null, [q]));
+        }
       });
 
-      const firstIncomplete = phaseStats.find(ps => ps.completed < 9);
-      const derivedPhase = firstIncomplete ? firstIncomplete.num : 6;
-      const currentPhase = Math.max(1, Math.min(6, Number(record.currentPhase) || derivedPhase));
-      const derivedFlag = blocked > 0 ? 'Blocked' : (completed >= 54 ? 'Completed' : 'Active');
+      const primaryCase = activeCases[0] || null;
+      const currentPhase = primaryCase ? Math.max(1, Math.min(6, Math.ceil(primaryCase.num / 9))) : 1;
+      const derivedFlag = blocked > 0
+        ? 'Blocked'
+        : (activeCases.length > 0 && completed === activeCases.length ? 'Completed' : 'Active');
       const statusFlag = ['Active', 'Blocked', 'Completed'].includes(record.statusFlag)
         ? record.statusFlag
         : derivedFlag;
+      const needsActionOrBlocked = statusFlag === 'Blocked' || blocked > 0 || stage3Count > 0 || pendingQuoteCount > 0;
 
       return {
+        activeCases,
+        activeCount: activeCases.length,
+        primaryCase,
         completedCount: completed,
         blockedCount: blocked,
+        stage3Count,
+        pendingQuoteCount,
+        sentQuoteCount,
+        acceptedQuoteCount,
+        needsActionOrBlocked,
         currentPhase,
-        statusFlag,
-        phaseStats
+        statusFlag
       };
     }
 
     function normalizeUserRecord(raw) {
       const src = raw && typeof raw === 'object' ? raw : {};
-      const procedures = buildLocal54Procedures(src.procedures);
-      const roleRaw = String(src.role || '').trim().toLowerCase();
-      const role = roleRaw === 'admin' ? 'admin' : 'client';
-      const resolvedName = String(src.displayName || src.name || src.email || 'User').trim() || 'User';
       const downloadedTemplates = Array.isArray(src.downloadedTemplates)
         ? src.downloadedTemplates.filter(x => /^#[0-9]{2}$/.test(String(x || '')))
         : [];
       const activatedLevels = Array.isArray(src.activatedLevels)
         ? src.activatedLevels.map(x => String(x || '').trim()).filter(Boolean)
         : [];
+      const procedures = buildLocal54Procedures(src.procedures, { downloadedTemplates, activatedLevels });
+      const roleRaw = String(src.role || '').trim().toLowerCase();
+      const role = roleRaw === 'admin' ? 'admin' : 'client';
+      const resolvedName = String(src.displayName || src.name || src.email || 'User').trim() || 'User';
       const rec = {
         uid: String(src.uid || src.docId || ''),
         email: String(src.email || ''),
@@ -2055,14 +3243,16 @@
         photoURL: String(src.photoURL || ''),
         role,
         currentPhase: Math.max(1, Math.min(6, Number(src.currentPhase) || 1)),
-        statusFlag: ['Active', 'Blocked', 'Completed'].includes(src.statusFlag) ? src.statusFlag : 'Active',
+        statusFlag: ['Active', 'Blocked', 'Completed'].includes(src.statusFlag) ? src.statusFlag : undefined,
         downloadedTemplates,
         activatedLevels,
         procedures,
         lastUpdated: src.lastUpdated || src.updatedAt || new Date().toISOString()
       };
       const m = computeUserMetrics(rec);
+      rec.statusFlag = m.statusFlag;
       rec.completedCount = m.completedCount;
+      rec.currentPhase = m.currentPhase;
       return rec;
     }
 
@@ -2082,6 +3272,9 @@
         renderUserDirectory();
         renderTable();
         if (drawerDraft) renderDrawerContents();
+        if (activeAdminView === 'quotes') {
+          renderQuotesTabContent();
+        }
       }
     }
 
@@ -2089,8 +3282,11 @@
       document.getElementById('adminSidebar').classList.toggle('open');
     }
 
-    function switchAdminView(view) {
+    function switchAdminView(view, opts = {}) {
       activeAdminView = ['users', 'master', 'quotes'].includes(view) ? view : 'users';
+      if (activeAdminView === 'quotes' && !opts.keepDetail) {
+        selectedQuoteDocId = null;
+      }
       document.getElementById('adminSidebar').classList.remove('open');
 
       document.getElementById('navTabUsers').classList.toggle('active', activeAdminView === 'users');
@@ -2112,6 +3308,7 @@
       document.getElementById('breadcrumbActive').textContent = bcMap[activeAdminView];
 
       if (activeAdminView === 'quotes') {
+        renderQuotesTabContent();
         renderAdminQuotes();
       }
     }
@@ -2166,12 +3363,23 @@
       document.getElementById('adminQuotesTitle').textContent = t('quotesTitle');
       document.getElementById('adminQuotesSub').textContent = t('quotesSub');
       document.getElementById('adminQuotesHead').innerHTML = t('quotesCols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
+      const qSearchEl = document.getElementById('quoteSearchInput');
+      if (qSearchEl) qSearchEl.placeholder = t('quoteSearchPh');
 
       document.getElementById('lblDrawerRole').textContent = t('drawerRole');
       document.getElementById('lblDrawerFlag').textContent = t('drawerFlag');
-      document.getElementById('lblStepperTitle').textContent = t('drawerStepperTitle');
+      document.getElementById('btnDrawerAssign').textContent = t('drawerAssignBtn');
       document.getElementById('btnDrawerClose').textContent = t('drawerClose');
       document.getElementById('btnDrawerSave').textContent = t('drawerSave');
+
+      document.getElementById('addClientBadge').textContent = t('addClientBadge');
+      document.getElementById('addClientHeading').textContent = t('addClientHeading');
+      document.getElementById('lblNewClientName').textContent = t('lblNewClientName');
+      document.getElementById('lblNewClientEmail').textContent = t('lblNewClientEmail');
+      document.getElementById('lblNewClientRole').textContent = t('lblNewClientRole');
+      document.getElementById('lblNewClientInitProc').textContent = t('lblNewClientInitProc');
+      document.getElementById('btnCancelAddClient').textContent = t('btnCancelAddClient');
+      document.getElementById('btnSubmitAddClient').textContent = t('btnSubmitAddClient');
 
       document.getElementById('loginBadge').textContent = t('loginBadge');
       document.getElementById('loginHeading').textContent = t('loginHeading');
@@ -2194,19 +3402,36 @@
     }
 
     function populatePhaseFilters() {
+      const stageSel = document.getElementById('userStageFilter');
+      if (stageSel) {
+        const sPrev = stageSel.value;
+        const stageOpts = [
+          `<option value="">${escapeHtml(t('allStagesOpt'))}</option>`,
+          `<option value="none">${escapeHtml(t('stageNoneOpt'))}</option>`,
+          ...SERVICE_STAGES.map(s => `<option value="${s.num}">${escapeHtml(currentLang === 'it' ? s.labelIt : s.labelEn)}</option>`)
+        ].join('');
+        stageSel.innerHTML = stageOpts;
+        stageSel.value = sPrev;
+      }
+
       const opts = [`<option value="">${escapeHtml(t('allPhasesOpt'))}</option>`]
         .concat(PHASES.map(p => `<option value="${p.num}">${escapeHtml(t('phaseOpt', p))}</option>`))
         .join('');
-
-      const uSel = document.getElementById('userPhaseFilter');
-      const uPrev = uSel.value;
-      uSel.innerHTML = opts;
-      uSel.value = uPrev;
 
       const mSel = document.getElementById('adminPhaseFilter');
       const mPrev = mSel.value;
       mSel.innerHTML = opts;
       mSel.value = mPrev;
+
+      const initSel = document.getElementById('newClientInitProc');
+      if (initSel) {
+        const iPrev = initSel.value;
+        const catOpts = [`<option value="">${escapeHtml(t('noInitProcOpt'))}</option>`]
+          .concat(BASE_DATA.map(item => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.id)} — ${escapeHtml(getCatalogProcTitle(item.id))}</option>`))
+          .join('');
+        initSel.innerHTML = catOpts;
+        initSel.value = iPrev;
+      }
     }
 
     function populatePortals() {
@@ -2267,6 +3492,45 @@
       return Number.isFinite(ms) ? ms : 0;
     }
 
+    function isDrawerActivelyEditing() {
+      if (drawerDirty) return true;
+      const drawerEl = document.getElementById('userDetailDrawer');
+      if (drawerEl && drawerEl.classList.contains('open')) {
+        const act = document.activeElement;
+        if (act && drawerEl.contains(act) && ['INPUT', 'TEXTAREA', 'SELECT'].includes(act.tagName)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function isQuoteDetailActivelyEditing() {
+      if (activeAdminView !== 'quotes' || !selectedQuoteDocId) return false;
+      const detailEl = document.getElementById('quoteDetailPane');
+      if (!detailEl || detailEl.style.display === 'none') return false;
+      const act = document.activeElement;
+      if (act && detailEl.contains(act) && ['INPUT', 'TEXTAREA', 'SELECT'].includes(act.tagName)) {
+        return true;
+      }
+      const draft = PROPOSAL_FORM_DRAFTS[selectedQuoteDocId];
+      return Boolean(draft && (draft.dirty || draft.pendingFile || draft.sending));
+    }
+
+    function mergeUserProceduresPair(olderProcs, newerProcs) {
+      const out = {};
+      for (let i = 1; i <= 54; i++) {
+        const pid = '#' + String(i).padStart(2, '0');
+        const o = olderProcs?.[pid] || {};
+        const n = newerProcs?.[pid] || {};
+        out[pid] = {
+          ...o,
+          ...n,
+          level3Escalation: mergeLevel3EscalationLocal(o.level3Escalation, n.level3Escalation)
+        };
+      }
+      return out;
+    }
+
     function rebuildMergedUsers() {
       const byUid = new Map();
       const ingest = (list) => {
@@ -2279,12 +3543,14 @@
           } else {
             const newer = toMillisTs(norm.lastUpdated) >= toMillisTs(prev.lastUpdated) ? norm : prev;
             const older = newer === norm ? prev : norm;
-            byUid.set(norm.uid, {
+            const merged = normalizeUserRecord({
               ...older,
               ...newer,
               downloadedTemplates: [...new Set([...(older.downloadedTemplates || []), ...(newer.downloadedTemplates || [])])].slice(0, 54),
-              activatedLevels: [...new Set([...(older.activatedLevels || []), ...(newer.activatedLevels || [])])].slice(0, 60)
+              activatedLevels: [...new Set([...(older.activatedLevels || []), ...(newer.activatedLevels || [])])].slice(0, 60),
+              procedures: mergeUserProceduresPair(older.procedures, newer.procedures)
             });
+            byUid.set(norm.uid, merged);
           }
         });
       };
@@ -2292,7 +3558,7 @@
       ingest(API_USER_RECORDS);
       USER_RECORDS = [...byUid.values()].sort((a, b) => toMillisTs(b.lastUpdated) - toMillisTs(a.lastUpdated));
       renderUserDirectory();
-      if (selectedUserUid && !drawerDirty) {
+      if (selectedUserUid && !isDrawerActivelyEditing()) {
         const latest = USER_RECORDS.find(u => u.uid === selectedUserUid);
         if (latest) {
           drawerDraft = normalizeUserRecord(latest);
@@ -2305,6 +3571,7 @@
       if (!ADMIN_API_AUTHED || !window.FirebaseBridge) return;
       try {
         API_USER_RECORDS = await window.FirebaseBridge.loadAdminUsersFromApi();
+        await renderAdminQuotes();
         rebuildMergedUsers();
       } catch (err) {
         if (String(err?.message || '').toLowerCase().includes('authentication')) {
@@ -2387,21 +3654,19 @@
 
       const clients = enriched.filter(u => u.role === 'client');
       const admins = enriched.filter(u => u.role === 'admin');
-      const blockedUsers = enriched.filter(u => u.statusFlag === 'Blocked' || u.blockedCount > 0);
-      const avgDone = clients.length
-        ? Math.round(clients.reduce((s, c) => s + c.completedCount, 0) / clients.length)
-        : 0;
+      const actionOrBlockedUsers = enriched.filter(u => u.needsActionOrBlocked);
+      const totalActiveClientCases = clients.reduce((s, c) => s + c.activeCount, 0);
 
       document.getElementById('navCountUsers').textContent = String(enriched.length);
       document.getElementById('kpiClientVal').textContent = String(clients.length);
       document.getElementById('kpiAdminVal').textContent = String(admins.length);
-      document.getElementById('kpiBlockedVal').textContent = String(blockedUsers.length);
-      document.getElementById('kpiAvgVal').textContent = `${avgDone}/54`;
+      document.getElementById('kpiBlockedVal').textContent = String(actionOrBlockedUsers.length);
+      document.getElementById('kpiAvgVal').textContent = String(totalActiveClientCases);
 
       const tabAll = document.getElementById('tabFilterAll');
       const tabBlk = document.getElementById('tabFilterBlocked');
       tabAll.textContent = t('tabAllUsers', enriched.length);
-      tabBlk.textContent = t('tabBlocked', blockedUsers.length);
+      tabBlk.textContent = t('tabBlocked', actionOrBlockedUsers.length);
       tabAll.className = statusFilter === 'all' ? 'seg-btn active' : 'seg-btn';
       tabBlk.className = statusFilter === 'blocked' ? 'seg-btn active-alert' : 'seg-btn';
 
@@ -2409,15 +3674,25 @@
       document.getElementById('roleFilterClient').className = roleFilter === 'client' ? 'seg-btn active' : 'seg-btn';
       document.getElementById('roleFilterAdmin').className = roleFilter === 'admin' ? 'seg-btn active' : 'seg-btn';
 
-      const phaseVal = document.getElementById('userPhaseFilter').value;
+      const stageVal = document.getElementById('userStageFilter').value;
       const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase();
 
       const filtered = enriched.filter(u => {
-        if (statusFilter === 'blocked' && !(u.statusFlag === 'Blocked' || u.blockedCount > 0)) return false;
+        if (statusFilter === 'blocked' && !u.needsActionOrBlocked) return false;
         if (roleFilter !== 'all' && u.role !== roleFilter) return false;
-        if (phaseVal && String(u.currentPhase) !== phaseVal) return false;
+        if (stageVal === 'none' && u.activeCount > 0) return false;
+        if (stageVal && stageVal !== 'none') {
+          const targetStage = Number(stageVal);
+          if (!u.activeCases.some(c => c.stage === targetStage)) return false;
+        }
         if (q) {
-          const hay = `${u.displayName} ${u.email} ${u.uid} ${u.role}`.toLowerCase();
+          const activeText = u.activeCases.map(c => `${c.procId} ${c.regimeType} ${getCatalogProcTitle(c.procId)} ${c.effectiveQuote?.quoteStatus || ''} ${c.effectiveQuote?.ref || ''}`).join(' ');
+          const quoteTags = [
+            u.pendingQuoteCount > 0 ? 'quote requested level 3' : '',
+            u.sentQuoteCount > 0 ? 'quote sent level 3' : '',
+            u.acceptedQuoteCount > 0 ? 'quote accepted level 3' : ''
+          ].filter(Boolean).join(' ');
+          const hay = `${u.displayName} ${u.email} ${u.uid} ${u.role} ${activeText} ${quoteTags}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2469,11 +3744,8 @@
       const adminRows = filtered.filter(u => u.role === 'admin');
 
       const renderRowHtml = (u) => {
-        const ph = PHASES.find(p => p.num === u.currentPhase) || PHASES[0];
-        const pct = Math.round((u.completedCount / 54) * 100);
         const fallback = getFallbackAvatarSvg(u.displayName);
         const avatarSrc = u.photoURL ? escapeHtml(u.photoURL) : fallback;
-        const fillCls = u.statusFlag === 'Completed' ? 'progress-fill done' : (u.statusFlag === 'Blocked' ? 'progress-fill blocked' : 'progress-fill');
         const flagIcon = u.statusFlag === 'Blocked'
           ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
           : (u.statusFlag === 'Completed'
@@ -2482,6 +3754,58 @@
         const lvlText = t('levelLabel', u.activatedLevels);
         const tplText = (u.downloadedTemplates && u.downloadedTemplates.length) ? t('templatesCount', u.downloadedTemplates.length) : '';
         const metaExtra = [u.email || u.uid, tplText].filter(Boolean).join(' · ');
+
+        // Active Procedure(s) column
+        let activeProcHtml = `<span class="no-proc-pill">${escapeHtml(t('noActiveProc'))}</span>`;
+        if (u.activeCases.length > 0) {
+          const shown = u.activeCases.slice(0, 2).map(c => {
+            const procTitle = getCatalogProcTitle(c.procId);
+            const rType = c.regimeType || getCatalogRegimeType(c.procId);
+            const shortReg = rType === 'AUTORIZZAZIONE' ? 'AUT' : (rType === 'COMUNICAZIONE' ? 'COM' : 'SCIA');
+            const qSt = c.effectiveQuote?.requested ? (c.effectiveQuote.quoteStatus || 'Quote Requested') : '';
+            const l3Tag = qSt
+              ? `<span class="case-l3-badge ${qSt === 'Quote Accepted' ? 'accepted' : (qSt === 'Quote Sent' ? 'sent' : 'requested')}" style="padding:0.05rem 0.34rem; font-size:0.65rem;">L3</span>`
+              : '';
+            return `<span class="active-proc-chip" title="${escapeHtml(c.procId + ' — ' + procTitle + ' (' + getRegimeBadgeText(rType) + ')')}"><span class="mono">${escapeHtml(c.procId)}</span> <span>${escapeHtml(procTitle)}</span> <span class="regime-tag ${escapeHtml(rType)}" style="padding:0.05rem 0.32rem; font-size:0.65rem;">${escapeHtml(shortReg)}</span>${l3Tag}</span>`;
+          }).join('');
+          const extra = u.activeCases.length > 2
+            ? `<span class="no-proc-pill">${escapeHtml(t('moreProcs', u.activeCases.length - 2))}</span>`
+            : '';
+          activeProcHtml = `<div class="active-proc-list">${shown}${extra}</div>`;
+        }
+
+        const dirQuoteBadgeHtml = u.pendingQuoteCount > 0
+          ? `<span class="case-l3-badge requested">${escapeHtml(t('quoteBadgeRequested'))}</span><span class="role-tag" style="background:#EEF2FF; color:#4338CA; border:1px solid #C7D2FE;">${escapeHtml(t('quoteLevel3Tag'))}</span>`
+          : (u.acceptedQuoteCount > 0
+            ? `<span class="case-l3-badge accepted">${escapeHtml(t('quoteBadgeAccepted'))}</span>`
+            : (u.sentQuoteCount > 0
+              ? `<span class="case-l3-badge sent">${escapeHtml(t('quoteBadgeSent'))}</span>`
+              : ''));
+
+        // Current Stage & Status column
+        let stageHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">${escapeHtml(t('awaitingSelection'))}</span>`;
+        if (u.primaryCase) {
+          const pc = u.activeCases.find(c => c.blocked || c.stage === 3 || (c.effectiveQuote?.requested && !['Quote Sent', 'Quote Accepted'].includes(c.effectiveQuote.quoteStatus))) || u.primaryCase;
+          const stageShortTxt = `Stage ${pc.stage}/5: ${getStageShort(pc.stage)}`;
+          const ownerInfo = getStageOwnerInfo(pc, u.statusFlag);
+          const dots = [1, 2, 3, 4, 5].map(s => {
+            if (pc.blocked && s === pc.stage) return '<span class="stage-mini-dot blocked"></span>';
+            if (s < pc.stage || (pc.stage === 5 && s === 5)) return '<span class="stage-mini-dot done"></span>';
+            if (s === pc.stage) return '<span class="stage-mini-dot active"></span>';
+            return '<span class="stage-mini-dot"></span>';
+          }).join('');
+          const multiNote = u.activeCases.length > 1
+            ? `<span style="font-size:0.72rem; color:var(--text-muted);">(${escapeHtml(pc.procId)} · ${escapeHtml(t('activeCasesCount', u.activeCases.length))})</span>`
+            : '';
+          stageHtml = `
+            <div class="stage-cell-wrap">
+              <span class="stage-pill stage-${pc.stage}">${escapeHtml(stageShortTxt)}</span>
+              <span class="owner-pill ${ownerInfo.cls}">${escapeHtml(ownerInfo.text)}</span>
+              <div class="stage-mini-dots">${dots}</div>
+              ${multiNote}
+            </div>
+          `;
+        }
 
         return `
           <tr class="user-row ${selectedUserUid === u.uid ? 'selected' : ''}" data-uid="${escapeHtml(u.uid)}" onclick="openUserDrawer(this.dataset.uid)">
@@ -2493,24 +3817,14 @@
                     <span>${escapeHtml(u.displayName)}</span>
                     <span class="role-tag ${u.role === 'admin' ? 'admin' : 'client'}">${escapeHtml(t('roleLabels')[u.role] || u.role)}</span>
                     ${lvlText ? `<span class="role-tag level2">${escapeHtml(lvlText)}</span>` : ''}
+                    ${dirQuoteBadgeHtml}
                   </div>
                   <div class="user-meta-line">${escapeHtml(metaExtra)}</div>
                 </div>
               </div>
             </td>
-            <td>
-              <span class="phase-badge">
-                <span class="mono">P${ph.num}</span>
-                <span>·</span>
-                <span>${escapeHtml(getPhaseTitle(ph))}</span>
-              </span>
-            </td>
-            <td class="progress-cell">
-              <div class="progress-track">
-                <div class="${fillCls}" style="width:${pct}%"></div>
-              </div>
-              <div class="progress-caption">${escapeHtml(t('completedFrac', u.completedCount))} (${pct}%)</div>
-            </td>
+            <td>${activeProcHtml}</td>
+            <td>${stageHtml}</td>
             <td>
               <span class="status-flag ${escapeHtml(u.statusFlag)}">
                 ${flagIcon}
@@ -2536,18 +3850,34 @@
       tbody.innerHTML = html;
     }
 
-    /* Slide-Over Detail Drawer */
+    /* Slide-Over Detail Drawer (Active Services Only + 5-Stage Horizontal Stepper) */
+    function getQuotesForUser(userObj) {
+      if (!userObj || !Array.isArray(QUOTE_RECORDS)) return [];
+      const uid = String(userObj.uid || '').trim();
+      const email = String(userObj.email || '').trim().toLowerCase();
+      return QUOTE_RECORDS.filter(q => {
+        if (uid && q.uid && q.uid === uid) return true;
+        if (email && q.contact && String(q.contact).toLowerCase().includes(email)) return true;
+        return false;
+      });
+    }
+
     function openUserDrawer(uid) {
       const found = USER_RECORDS.find(u => u.uid === uid);
       if (!found) return;
       selectedUserUid = uid;
       drawerDraft = normalizeUserRecord(found);
-      drawerFocusedPhase = drawerDraft.currentPhase || 1;
-      drawerOpenPhases = { [drawerFocusedPhase]: true };
       drawerDirty = false;
       renderUserDirectory();
       renderDrawerContents();
       document.getElementById('userDetailDrawer').classList.add('open');
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        renderAdminQuotes().then(() => {
+          if (selectedUserUid === uid && drawerDraft && !isDrawerActivelyEditing()) {
+            renderDrawerContents();
+          }
+        }).catch(() => {});
+      }
     }
 
     function closeUserDrawer() {
@@ -2558,10 +3888,163 @@
       renderUserDirectory();
     }
 
+    function populateDrawerAssignDropdown(activeSet) {
+      const sel = document.getElementById('drawerAssignSelect');
+      const btn = document.getElementById('btnDrawerAssign');
+      if (!sel) return;
+      const available = BASE_DATA.filter(item => !activeSet.has(item.id));
+      if (!available.length) {
+        sel.innerHTML = `<option value="">${escapeHtml(t('drawerAllAssigned'))}</option>`;
+        sel.disabled = true;
+        if (btn) btn.disabled = true;
+        return;
+      }
+      sel.disabled = false;
+      if (btn) btn.disabled = false;
+      sel.innerHTML = `<option value="">${escapeHtml(t('drawerAssignPlaceholder'))}</option>` +
+        available.map(item => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.id)} — ${escapeHtml(getCatalogProcTitle(item.id))}</option>`).join('');
+    }
+
+    function getQuoteDetailDraft(quoteDocId, qObj) {
+      const key = String(quoteDocId || '');
+      if (!PROPOSAL_FORM_DRAFTS[key]) {
+        const snap = qObj?.level2Snapshot || {};
+        const initAmt = (qObj?.quoteAmountEur !== null && qObj?.quoteAmountEur !== undefined)
+          ? String(qObj.quoteAmountEur)
+          : ((snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined) ? String(snap.quoteAmountEur) : '');
+        const initScope = qObj?.adminScopeMessage || snap.adminScopeMessage || '';
+        PROPOSAL_FORM_DRAFTS[key] = {
+          amountStr: initAmt,
+          scopeMsg: initScope,
+          pendingFile: null,
+          dirty: false,
+          sending: false
+        };
+      }
+      return PROPOSAL_FORM_DRAFTS[key];
+    }
+
+    function onQuoteDetailDraftInput(quoteDocId, field, value) {
+      const key = String(quoteDocId || '');
+      const cur = PROPOSAL_FORM_DRAFTS[key] || { amountStr: '', scopeMsg: '', pendingFile: null, dirty: false, sending: false };
+      if (field === 'amountStr') cur.amountStr = String(value || '');
+      else if (field === 'scopeMsg') cur.scopeMsg = String(value || '');
+      cur.dirty = true;
+      PROPOSAL_FORM_DRAFTS[key] = cur;
+    }
+
+    function onQuoteDetailFileSelected(quoteDocId, inputEl) {
+      const file = inputEl?.files?.[0];
+      const key = String(quoteDocId || '');
+      const cur = PROPOSAL_FORM_DRAFTS[key] || { amountStr: '', scopeMsg: '', pendingFile: null, dirty: false, sending: false };
+      if (!file) {
+        cur.pendingFile = null;
+        PROPOSAL_FORM_DRAFTS[key] = cur;
+        renderQuotesTabContent();
+        return;
+      }
+      const lower = String(file.name || '').toLowerCase();
+      const validExt = lower.endsWith('.pdf') || lower.endsWith('.docx') || lower.endsWith('.xlsx');
+      if (!validExt || file.size <= 0 || file.size > 8 * 1024 * 1024) {
+        showToast(t('proposalInvalidFile'), true);
+        if (inputEl) inputEl.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        cur.pendingFile = {
+          fileName: file.name,
+          mimeType: file.type || '',
+          sizeBytes: file.size,
+          contentBase64: String(reader.result || '')
+        };
+        cur.dirty = true;
+        PROPOSAL_FORM_DRAFTS[key] = cur;
+        renderQuotesTabContent();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function downloadAdminCaseQuoteFile(fileId, fileName) {
+      if (!window.FirebaseBridge || !fileId) return;
+      try {
+        await window.FirebaseBridge.downloadQuoteProposalFile(fileId, fileName, true);
+      } catch (err) {
+        showToast(err?.message || t('proposalError'), true);
+      }
+    }
+
+    function resolveQuoteRecordByIdOrCase(uid, procId, docId) {
+      if (docId) {
+        const byDoc = QUOTE_RECORDS.find(q => q.docId === docId);
+        if (byDoc) return byDoc;
+      }
+      const byMatch = QUOTE_RECORDS.find(q => q.uid === uid && q.procId === procId);
+      if (byMatch) return byMatch;
+      return null;
+    }
+
+    function openQuoteDetail(docId) {
+      if (!docId) return;
+      selectedQuoteDocId = docId;
+      switchAdminView('quotes', { keepDetail: true });
+    }
+
+    function openQuoteDetailFromDrawer(uid, procId, docId) {
+      const match = resolveQuoteRecordByIdOrCase(uid, procId, docId);
+      const targetId = match ? match.docId : (docId || '');
+      closeUserDrawer();
+      if (targetId) {
+        openQuoteDetail(targetId);
+      } else {
+        switchAdminView('quotes');
+      }
+    }
+
+    function closeQuoteDetailView() {
+      selectedQuoteDocId = null;
+      renderQuotesTabContent();
+    }
+
+    function openUserFromQuoteDetail(uid) {
+      if (!uid) return;
+      switchAdminView('users');
+      openUserDrawer(uid);
+    }
+
+    function normalizeQuoteStage(q) {
+      const qs = q?.quoteStatus || q?.level2Snapshot?.quoteStatus || '';
+      if (qs === 'Quote Accepted') return 'accepted';
+      if (qs === 'Quote Sent' || q?.status === 'quoted') return 'sent';
+      if (q?.status === 'closed') return 'closed';
+      return 'pending';
+    }
+
+    function getQuoteBadgeInfo(q) {
+      const stage = normalizeQuoteStage(q);
+      if (stage === 'accepted') return { cls: 'accepted', text: t('quoteBadgeAccepted') };
+      if (stage === 'sent') return { cls: 'sent', text: t('quoteBadgeSent') };
+      return { cls: 'requested', text: t('quoteBadgeRequested') };
+    }
+
+    function updateQuotesNavBadge() {
+      const navBadge = document.getElementById('navCountQuotes');
+      if (!navBadge) return;
+      const pendingCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'pending').length;
+      navBadge.textContent = String(pendingCount);
+      navBadge.classList.toggle('has-pending', pendingCount > 0);
+    }
+
+    function setQuoteFilter(filter) {
+      quoteFilter = ['all', 'pending', 'sent', 'accepted'].includes(filter) ? filter : 'all';
+      renderQuotesTabContent();
+    }
+
     function renderDrawerContents() {
       if (!drawerDraft) return;
       const m = computeUserMetrics(drawerDraft);
       drawerDraft.completedCount = m.completedCount;
+      drawerDraft.currentPhase = m.currentPhase;
 
       const fallback = getFallbackAvatarSvg(drawerDraft.displayName);
       const avEl = document.getElementById('drawerAvatar');
@@ -2584,114 +4067,428 @@
       badge.className = `status-flag ${m.statusFlag}`;
       badge.textContent = t('flagLabels')[m.statusFlag] || m.statusFlag;
 
-      const pct = Math.round((m.completedCount / 54) * 100);
-      document.getElementById('drawerProgressText').textContent = `${t('completedFrac', m.completedCount)} (${pct}%)`;
-      const pBar = document.getElementById('drawerProgressBar');
-      pBar.style.width = `${pct}%`;
-      pBar.className = m.statusFlag === 'Completed' ? 'progress-fill done' : (m.statusFlag === 'Blocked' ? 'progress-fill blocked' : 'progress-fill');
-
-      document.getElementById('drawerCurrentPhaseLabel').textContent = t('drawerPhaseOf', drawerDraft.currentPhase);
+      document.getElementById('drawerProgressText').textContent = t('activeCasesCount', m.activeCount);
       document.getElementById('drawerDirtyHint').textContent = drawerDirty ? t('drawerDirty') : t('drawerClean');
 
-      // 6-Phase Horizontal Stepper
-      const stepperHtml = PHASES.map((ph, idx) => {
-        const ps = m.phaseStats[idx];
-        let cls = 'step-btn';
-        let stateTxt = t('stepUpcoming');
-        if (ps.blocked > 0) {
-          cls += ' blocked';
-          stateTxt = `${ps.blocked} ${t('stepBlocked')}`;
-        } else if (ps.completed === 9) {
-          cls += ' completed';
-          stateTxt = t('stepDone');
-        } else if (ph.num === drawerDraft.currentPhase) {
-          cls += ' current';
-          stateTxt = t('stepCurrent');
-        }
+      const activeSet = new Set(m.activeCases.map(c => c.procId));
+      populateDrawerAssignDropdown(activeSet);
+
+      const userQuotes = getQuotesForUser(drawerDraft);
+      const buildCompactQuoteRowHtml = (q) => {
+        const badgeInfo = getQuoteBadgeInfo(q);
+        const snap = q.level2Snapshot || {};
+        const qFile = q.quoteFile || snap.quoteFile || null;
+        const amt = (q.quoteAmountEur !== null && q.quoteAmountEur !== undefined)
+          ? `€${q.quoteAmountEur}`
+          : (snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined ? `€${snap.quoteAmountEur}` : '');
         return `
-          <button type="button" class="${cls}" onclick="selectDrawerPhase(${ph.num})">
-            <div class="step-top">
-              <span>P${ph.num}</span>
-              <span>${ps.completed}/9</span>
+          <div class="drawer-quote-compact-row">
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <span class="mono" style="font-weight:700; color:var(--text-primary);">${escapeHtml(q.ref || '-')}</span>
+              <span class="mono" style="font-size:0.74rem; color:var(--accent-crimson); font-weight:700;">${escapeHtml(q.procId || '')}</span>
+              <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
+              ${snap.isLocked ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
+              ${amt ? `<span class="mono" style="font-size:0.75rem; font-weight:700;">${escapeHtml(amt)}</span>` : ''}
+              ${qFile ? `<span class="mono" style="font-size:0.73rem; color:var(--text-muted);">${escapeHtml(qFile.fileName)}</span>` : ''}
             </div>
-            <div class="step-name">${escapeHtml(getPhaseTitle(ph))}</div>
-            <div class="step-state">${escapeHtml(stateTxt)}</div>
-          </button>
+            <button type="button" class="btn btn-secondary" style="padding:0.26rem 0.62rem; font-size:0.74rem;" onclick="openQuoteDetailFromDrawer('${escapeHtml(drawerDraft.uid)}', '${escapeHtml(q.procId || '')}', '${escapeHtml(q.docId || '')}')">${escapeHtml(t('drawerViewQuoteBtn'))}</button>
+          </div>
         `;
-      }).join('');
-      document.getElementById('drawerPhaseStepper').innerHTML = stepperHtml;
+      };
 
-      // 6 Collapsible Accordions (9 Procedures Each)
-      const accHtml = PHASES.map((ph, idx) => {
-        const ps = m.phaseStats[idx];
-        const isOpen = Boolean(drawerOpenPhases[ph.num]);
-        const meta = (currentLang === 'en' && CATALOG_EN) ? CATALOG_EN.app_metadata : (CATALOG_IT ? CATALOG_IT.app_metadata : null);
+      const l3SummaryHtml = `
+        <div class="drawer-l3-section">
+          <div class="drawer-l3-header">
+            <span class="drawer-l3-title">${escapeHtml(t('drawerL3Heading', userQuotes.length))}</span>
+            <button type="button" class="btn btn-secondary" style="padding:0.28rem 0.6rem; font-size:0.75rem;" onclick="closeUserDrawer(); switchAdminView('quotes');">${escapeHtml(t('drawerL3OpenAll'))}</button>
+          </div>
+          ${userQuotes.length
+            ? userQuotes.map(buildCompactQuoteRowHtml).join('')
+            : `<div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(t('drawerL3Empty'))}</div>`
+          }
+        </div>
+      `;
 
-        let rowsHtml = '';
-        for (let n = ph.minId; n <= ph.maxId; n++) {
-          const procId = '#' + String(n).padStart(2, '0');
-          const baseP = BASE_DATA.find(item => item.id === procId);
-          const enP = (currentLang === 'en' && CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[procId] : null;
-          const title = enP ? enP.titolo : (baseP ? baseP.titolo : procId);
-          const portalObj = (baseP && meta && meta.portals) ? meta.portals.find(pt => pt.id === baseP.portale_num) : null;
-          const portalLbl = portalObj ? `P${portalObj.id}. ${portalObj.nome}` : (baseP ? `P${baseP.portale_num}` : '');
+      const container = document.getElementById('drawerActiveCases');
+      if (!m.activeCases.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="background:var(--bg-surface); border:1px dashed var(--border-strong); border-radius:9px;">
+            <h4>${escapeHtml(t('drawerEmptyCasesTitle'))}</h4>
+            <p style="margin-bottom:0;">${escapeHtml(t('drawerEmptyCasesDesc'))}</p>
+          </div>
+          ${l3SummaryHtml}
+        `;
+        return;
+      }
 
-          const entry = (drawerDraft.procedures && drawerDraft.procedures[procId]) || { status: 'not_started', note: '' };
-          const normStatus = normalizeProcStatus(entry.status);
-          const stCls = 'proc-status-select st-' + normStatus;
+      const downloadedSet = new Set(drawerDraft.downloadedTemplates || []);
+      container.innerHTML = m.activeCases.map(c => {
+        const procTitle = getCatalogProcTitle(c.procId);
+        const portalLbl = getCatalogPortalLabel(c.procId);
+        const regimeType = c.regimeType || getCatalogRegimeType(c.procId);
+        const regimeBadge = getRegimeBadgeText(regimeType);
+        const tplDownloaded = downloadedSet.has(c.procId);
+        const cardCls = c.blocked ? 'case-card is-blocked' : (c.stage >= 5 ? 'case-card is-completed' : 'case-card');
+        const ownerInfo = getStageOwnerInfo(c, drawerDraft.statusFlag);
 
-          rowsHtml += `
-            <div class="proc-track-row">
-              <div>
-                <div class="proc-track-title"><span class="mono">${escapeHtml(procId)}</span> · ${escapeHtml(title)}</div>
-                <div class="proc-track-meta">${escapeHtml(portalLbl)}</div>
-              </div>
-              <select class="${stCls}" data-proc-id="${escapeHtml(procId)}" onchange="updateDrawerProcStatus(this.dataset.procId, this.value)">
-                ${PROC_STATUS_VALUES.map(sv => `<option value="${sv}" ${normStatus === sv ? 'selected' : ''}>${escapeHtml(t('statusLabels')[sv] || sv)}</option>`).join('')}
-              </select>
-              <input type="text" class="proc-note-input" maxlength="500" placeholder="${escapeHtml(t('notePlaceholder'))}" value="${escapeHtml(entry.note || '')}" data-proc-id="${escapeHtml(procId)}" oninput="updateDrawerProcNote(this.dataset.procId, this.value)" onchange="flushDrawerNoteSave()" />
-            </div>
+        const stepperHtml = SERVICE_STAGES.map(st => {
+          let cls = 'stage-step-btn';
+          let stateTxt = t('stepUpcoming');
+          if (c.blocked && st.num === c.stage) {
+            cls += ' blocked';
+            stateTxt = t('stepBlocked');
+          } else if (st.num < c.stage || (c.stage === 5 && st.num === 5)) {
+            cls += ' done';
+            stateTxt = t('stepDone');
+          } else if (st.num === c.stage) {
+            cls += ' current';
+            stateTxt = t('stepCurrent');
+          }
+          const shortTitle = currentLang === 'it' ? st.shortIt : st.shortEn;
+          const stepOwner = currentLang === 'it' ? st.ownerIt : st.owner;
+          return `
+            <button type="button" class="${cls}" onclick="setDrawerProcStage('${escapeHtml(c.procId)}', ${st.num})">
+              <div class="stage-step-num">${st.num}/5 · ${escapeHtml(stepOwner)}</div>
+              <div class="stage-step-name">${escapeHtml(shortTitle)}</div>
+              <div class="stage-step-sub">${escapeHtml(stateTxt)}</div>
+            </button>
           `;
+        }).join('');
+
+        // Dynamic Stage 4 & Stage 5 regime-specific SUAP callout
+        let regimeCalloutHtml = '';
+        const isImmediateRegime = regimeType === 'SCIA' || regimeType === 'COMUNICAZIONE';
+        if (isImmediateRegime) {
+          if (c.stage === 4) {
+            if (c.protocolloNumber) {
+              regimeCalloutHtml = `
+                <div class="regime-callout active-legal">
+                  <strong>✓ ${escapeHtml(t('sciaFiledActiveTitle'))}</strong>
+                  <span>${escapeHtml(t('sciaFiledActiveSub', c.protocolloNumber))}</span>
+                </div>
+              `;
+            } else {
+              regimeCalloutHtml = `
+                <div class="regime-callout">
+                  <span>${escapeHtml(t('sciaNeedProtHint'))}</span>
+                </div>
+              `;
+            }
+          } else if (c.stage === 5) {
+            const audit = computeSixtyDayAuditInfo(c.filingDate);
+            regimeCalloutHtml = `
+              <div class="regime-callout audit-window">
+                <strong>${escapeHtml(t('sciaAuditTitle'))}</strong>
+                <span>${escapeHtml(audit ? t('sciaAuditDate', audit.targetDate, audit.remDays) : t('sciaAuditNoDate'))}</span>
+              </div>
+            `;
+          }
+        } else {
+          // AUTORIZZAZIONE
+          if (c.stage === 4) {
+            regimeCalloutHtml = `
+              <div class="regime-callout wait-permit">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                  <strong>${escapeHtml(t('authAwaitTitle'))}</strong>
+                  <span class="do-not-open-badge">${escapeHtml(t('authDoNotOpen'))}</span>
+                </div>
+                <span>${escapeHtml(t('authAwaitDesc'))}</span>
+              </div>
+            `;
+          } else if (c.stage === 5) {
+            const hasUrl = /^https?:\/\//i.test(c.decreeRef || '');
+            regimeCalloutHtml = `
+              <div class="regime-callout decree-issued">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                  <strong>✓ ${escapeHtml(t('authDecreeTitle'))}</strong>
+                  ${hasUrl ? `<a href="${escapeHtml(c.decreeRef)}" target="_blank" rel="noopener noreferrer" style="color:#14532D; font-weight:700; text-decoration:underline;">${escapeHtml(t('authDecreeOpenLink'))}</a>` : ''}
+                </div>
+                <div class="case-field" style="margin-top:0.2rem;">
+                  <label>${escapeHtml(t('authDecreeLabel'))}</label>
+                  <input type="text" maxlength="300" value="${escapeHtml(c.decreeRef || '')}" placeholder="${escapeHtml(t('authDecreePh'))}" data-proc-id="${escapeHtml(c.procId)}" oninput="updateDrawerProcField(this.dataset.procId, 'decreeRef', this.value)" onchange="flushDrawerNoteSave()" />
+                </div>
+              </div>
+            `;
+          }
         }
 
-        const blockBadge = ps.blocked > 0
-          ? `<span class="status-flag Blocked" style="padding:0.12rem 0.45rem; font-size:0.71rem;">${ps.blocked} ${escapeHtml(t('stepBlocked'))}</span>`
+        const stageOptsHtml = SERVICE_STAGES.map(st => {
+          const lbl = currentLang === 'it' ? st.labelIt : st.labelEn;
+          return `<option value="${st.num}" ${st.num === c.stage ? 'selected' : ''}>${escapeHtml(lbl)}</option>`;
+        }).join('');
+
+        const docChips = (c.uploadedDocuments || []).map((docName, idx) => `
+          <span class="doc-chip">
+            <span>${escapeHtml(docName)}</span>
+            <button type="button" onclick="removeDrawerProcDoc('${escapeHtml(c.procId)}', ${idx})" aria-label="Remove document">&times;</button>
+          </span>
+        `).join('');
+
+        const procQuotes = userQuotes.filter(q => q.procId === c.procId);
+        const effectiveQuote = getEffectiveCaseQuoteState(c, procQuotes);
+        const matchedQuoteRecord = resolveQuoteRecordByIdOrCase(drawerDraft.uid, c.procId, effectiveQuote?.docId || '');
+        const quoteBadgeObj = effectiveQuote?.requested
+          ? getQuoteBadgeInfo({ quoteStatus: effectiveQuote.quoteStatus, status: matchedQuoteRecord?.status || '' })
+          : null;
+        const caseQuoteHeaderBadge = quoteBadgeObj
+          ? `<span class="case-l3-badge ${quoteBadgeObj.cls}">${escapeHtml(quoteBadgeObj.text)}</span>`
+          : '';
+        const caseQuoteActionBarHtml = effectiveQuote?.requested
+          ? `
+            <div class="drawer-case-quote-bar">
+              <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                <span class="case-l3-badge ${quoteBadgeObj.cls}">${escapeHtml(quoteBadgeObj.text)}</span>
+                ${effectiveQuote.ref ? `<span class="mono" style="font-size:0.75rem; font-weight:700;">${escapeHtml(effectiveQuote.ref)}</span>` : ''}
+                ${effectiveQuote.isLocked ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
+                ${effectiveQuote.level2CompletionStatus ? `<span style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(effectiveQuote.level2CompletionStatus)}</span>` : ''}
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                style="padding:0.28rem 0.65rem; font-size:0.74rem;"
+                onclick="openQuoteDetailFromDrawer('${escapeHtml(drawerDraft.uid)}', '${escapeHtml(c.procId)}', '${escapeHtml(effectiveQuote.docId || '')}')"
+              >${escapeHtml(t('drawerViewQuoteBtn'))}</button>
+            </div>
+          `
           : '';
 
         return `
-          <div id="accPhase_${ph.num}" class="phase-accordion ${isOpen ? 'open' : ''}">
-            <button type="button" class="phase-accordion-head" onclick="togglePhaseAccordion(${ph.num})">
-              <div class="phase-acc-left">
-                <span class="phase-badge mono">P${ph.num} · ${ph.range}</span>
-                <span class="phase-acc-title">${escapeHtml(getPhaseTitle(ph))}</span>
+          <div class="${cardCls}">
+            <div class="case-card-head">
+              <div>
+                <div class="case-card-title">
+                  <span class="mono" style="color:var(--accent-crimson);">${escapeHtml(c.procId)}</span> — ${escapeHtml(procTitle)}
+                </div>
+                <div class="case-card-meta" style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-top:0.3rem;">
+                  <span>${escapeHtml(portalLbl)}</span>
+                  <span class="regime-tag ${escapeHtml(regimeType)}">${escapeHtml(regimeBadge)}</span>
+                  <span class="owner-pill ${ownerInfo.cls}">${escapeHtml(ownerInfo.text)}</span>
+                  ${caseQuoteHeaderBadge}
+                </div>
               </div>
-              <div class="phase-acc-right">
-                ${blockBadge}
-                <span class="mono">${ps.completed}/9</span>
-                <span>${isOpen ? '▾' : '▸'}</span>
+              <div class="case-card-badges">
+                <span class="tpl-badge ${tplDownloaded ? 'downloaded' : ''}">${escapeHtml(tplDownloaded ? t('tplDownloaded') : t('tplNotDownloaded'))}</span>
+                <button type="button" class="case-remove-btn" onclick="unassignProcedureInDrawer('${escapeHtml(c.procId)}')" title="${escapeHtml(t('caseRemoveBtn'))}">${escapeHtml(t('caseRemoveBtn'))}</button>
               </div>
-            </button>
-            <div class="phase-accordion-body">${rowsHtml}</div>
+            </div>
+
+            <div class="stage-stepper-5">${stepperHtml}</div>
+
+            <div class="case-controls-grid">
+              <div class="case-field">
+                <label>${escapeHtml(t('caseStageLabel'))}</label>
+                <select data-proc-id="${escapeHtml(c.procId)}" onchange="setDrawerProcStage(this.dataset.procId, this.value)">${stageOptsHtml}</select>
+              </div>
+              <div class="case-field">
+                <label>${escapeHtml(t('caseFlagLabel'))}</label>
+                <select data-proc-id="${escapeHtml(c.procId)}" onchange="setDrawerProcFlag(this.dataset.procId, this.value)">
+                  <option value="Active" ${c.statusFlag === 'Active' ? 'selected' : ''}>${escapeHtml(t('flagLabels').Active)}</option>
+                  <option value="Blocked" ${c.statusFlag === 'Blocked' ? 'selected' : ''}>${escapeHtml(t('flagLabels').Blocked)}</option>
+                  <option value="Completed" ${c.statusFlag === 'Completed' ? 'selected' : ''}>${escapeHtml(t('flagLabels').Completed)}</option>
+                </select>
+              </div>
+              <div class="case-field">
+                <label>${escapeHtml(t('caseProtocolloLabel'))}</label>
+                <input type="text" class="mono" maxlength="120" value="${escapeHtml(c.protocolloNumber || '')}" placeholder="${escapeHtml(t('caseProtocolloPh'))}" data-proc-id="${escapeHtml(c.procId)}" oninput="updateDrawerProcField(this.dataset.procId, 'protocolloNumber', this.value)" onchange="flushDrawerNoteSave()" />
+              </div>
+              <div class="case-field">
+                <label>${escapeHtml(t('caseFilingDateLabel'))}</label>
+                <input type="date" value="${escapeHtml(c.filingDate || '')}" data-proc-id="${escapeHtml(c.procId)}" onchange="updateDrawerProcField(this.dataset.procId, 'filingDate', this.value, true)" />
+              </div>
+            </div>
+
+            ${regimeCalloutHtml}
+            ${caseQuoteActionBarHtml}
+
+            <div class="docs-box">
+              <div class="case-note-label">${escapeHtml(t('caseDocsTitle'))}</div>
+              <div class="docs-chips">
+                <span class="tpl-badge ${tplDownloaded ? 'downloaded' : ''}">${escapeHtml(tplDownloaded ? `${c.procId} ${t('tplDownloaded')}` : `${c.procId} ${t('tplNotDownloaded')}`)}</span>
+                ${docChips || `<span style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(t('caseNoDocs'))}</span>`}
+              </div>
+              <div class="doc-add-row">
+                <input type="text" maxlength="180" id="docInput_${escapeHtml(c.procId)}" placeholder="${escapeHtml(t('caseDocAddPh'))}" onkeydown="if(event.key==='Enter'){event.preventDefault();addDrawerProcDoc('${escapeHtml(c.procId)}');}" />
+                <button type="button" class="btn-outline" style="padding:0.32rem 0.6rem; font-size:0.74rem;" onclick="addDrawerProcDoc('${escapeHtml(c.procId)}')">${escapeHtml(t('caseDocAddBtn'))}</button>
+              </div>
+            </div>
+
+            <div class="case-note-wrap">
+              <label class="case-note-label">${escapeHtml(t('caseNoteLabel'))}</label>
+              <input
+                type="text"
+                class="proc-note-input"
+                maxlength="500"
+                placeholder="${escapeHtml(t('notePlaceholder'))}"
+                value="${escapeHtml(c.note || '')}"
+                data-proc-id="${escapeHtml(c.procId)}"
+                oninput="updateDrawerProcNote(this.dataset.procId, this.value)"
+                onchange="flushDrawerNoteSave()"
+              />
+            </div>
           </div>
         `;
-      }).join('');
-      document.getElementById('drawerAccordions').innerHTML = accHtml;
+      }).join('') + l3SummaryHtml;
     }
 
-    function selectDrawerPhase(phaseNum) {
+    function syncDrawerSummaryFlags() {
       if (!drawerDraft) return;
-      drawerDraft.currentPhase = phaseNum;
-      drawerFocusedPhase = phaseNum;
-      drawerOpenPhases[phaseNum] = true;
+      const m = computeUserMetrics({ ...drawerDraft, statusFlag: undefined });
+      drawerDraft.currentPhase = m.currentPhase;
+      drawerDraft.statusFlag = m.statusFlag;
+      drawerDraft.completedCount = m.completedCount;
+    }
+
+    function ensureDrawerProcEntry(procId) {
+      if (!drawerDraft.procedures) drawerDraft.procedures = buildLocal54Procedures({});
+      return drawerDraft.procedures[procId] || {
+        enrolled: true,
+        stage: 1,
+        statusFlag: 'Active',
+        blocked: false,
+        status: 'in_progress',
+        protocolloNumber: '',
+        filingDate: '',
+        decreeRef: '',
+        uploadedDocuments: [],
+        note: '',
+        level3Escalation: null
+      };
+    }
+
+    function setDrawerProcStage(procId, stageNum) {
+      if (!drawerDraft) return;
+      const prev = ensureDrawerProcEntry(procId);
+      const cleanStage = Math.max(1, Math.min(5, Math.trunc(Number(stageNum) || 1)));
+      const nextBlocked = cleanStage === 5 ? false : Boolean(prev.blocked);
+      const nextFlag = nextBlocked ? 'Blocked' : (cleanStage >= 5 ? 'Completed' : 'Active');
+      drawerDraft.procedures[procId] = {
+        ...prev,
+        enrolled: true,
+        stage: cleanStage,
+        statusFlag: nextFlag,
+        blocked: nextBlocked,
+        status: nextBlocked ? 'blocked' : (cleanStage >= 5 ? 'completed' : 'in_progress')
+      };
+      syncDrawerSummaryFlags();
       drawerDirty = true;
       renderDrawerContents();
-      const el = document.getElementById(`accPhase_${phaseNum}`);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
     }
 
-    function togglePhaseAccordion(phaseNum) {
-      drawerOpenPhases[phaseNum] = !drawerOpenPhases[phaseNum];
+    function setDrawerProcFlag(procId, flagVal) {
+      if (!drawerDraft) return;
+      const prev = ensureDrawerProcEntry(procId);
+      const safeFlag = ['Active', 'Blocked', 'Completed'].includes(flagVal) ? flagVal : 'Active';
+      const nextBlocked = safeFlag === 'Blocked';
+      const nextStage = safeFlag === 'Completed' ? 5 : normalizeStageNum(prev.stage, prev.status);
+      drawerDraft.procedures[procId] = {
+        ...prev,
+        enrolled: true,
+        stage: nextStage,
+        statusFlag: safeFlag,
+        blocked: nextBlocked,
+        status: nextBlocked ? 'blocked' : (nextStage >= 5 ? 'completed' : 'in_progress')
+      };
+      syncDrawerSummaryFlags();
+      drawerDirty = true;
       renderDrawerContents();
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
+    }
+
+    function assignProcedureInDrawer() {
+      if (!drawerDraft) return;
+      const sel = document.getElementById('drawerAssignSelect');
+      const procId = sel ? String(sel.value || '').trim() : '';
+      if (!/^#[0-9]{2}$/.test(procId)) return;
+      const prev = ensureDrawerProcEntry(procId);
+      drawerDraft.procedures[procId] = {
+        ...prev,
+        enrolled: true,
+        stage: 1,
+        statusFlag: 'Active',
+        blocked: false,
+        status: 'in_progress'
+      };
+      syncDrawerSummaryFlags();
+      drawerDirty = true;
+      renderDrawerContents();
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
+    }
+
+    function unassignProcedureInDrawer(procId) {
+      if (!drawerDraft) return;
+      if (!drawerDraft.procedures) drawerDraft.procedures = buildLocal54Procedures({});
+      drawerDraft.procedures[procId] = {
+        enrolled: false,
+        stage: 1,
+        statusFlag: 'Active',
+        blocked: false,
+        status: 'not_started',
+        protocolloNumber: '',
+        filingDate: '',
+        decreeRef: '',
+        uploadedDocuments: [],
+        note: '',
+        level3Escalation: null
+      };
+      syncDrawerSummaryFlags();
+      drawerDirty = true;
+      renderDrawerContents();
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
+    }
+
+    function updateDrawerProcField(procId, field, value, reRenderAndSave = false) {
+      if (!drawerDraft) return;
+      const prev = ensureDrawerProcEntry(procId);
+      let cleanVal = String(value || '');
+      if (field === 'protocolloNumber') cleanVal = cleanVal.slice(0, 120);
+      else if (field === 'decreeRef') cleanVal = cleanVal.slice(0, 300);
+      else if (field === 'filingDate') cleanVal = /^\d{4}-\d{2}-\d{2}$/.test(cleanVal.trim()) ? cleanVal.trim() : '';
+      drawerDraft.procedures[procId] = { ...prev, [field]: cleanVal };
+      drawerDirty = true;
+      document.getElementById('drawerDirtyHint').textContent = t('drawerDirty');
+      if (reRenderAndSave) {
+        renderDrawerContents();
+        if (hasAdminAccess() && window.FirebaseBridge) {
+          saveDrawerUser({ silentLocal: true });
+        }
+      }
+    }
+
+    function addDrawerProcDoc(procId) {
+      if (!drawerDraft) return;
+      const inp = document.getElementById(`docInput_${procId}`);
+      const val = inp ? String(inp.value || '').trim().slice(0, 180) : '';
+      if (!val) return;
+      const prev = ensureDrawerProcEntry(procId);
+      const list = [...new Set([...(prev.uploadedDocuments || []), val])].slice(0, 20);
+      drawerDraft.procedures[procId] = { ...prev, uploadedDocuments: list };
+      if (inp) inp.value = '';
+      drawerDirty = true;
+      renderDrawerContents();
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
+    }
+
+    function removeDrawerProcDoc(procId, index) {
+      if (!drawerDraft) return;
+      const prev = ensureDrawerProcEntry(procId);
+      const list = (prev.uploadedDocuments || []).filter((_, idx) => idx !== Number(index));
+      drawerDraft.procedures[procId] = { ...prev, uploadedDocuments: list };
+      drawerDirty = true;
+      renderDrawerContents();
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        saveDrawerUser({ silentLocal: true });
+      }
     }
 
     function onDrawerRoleChange(role) {
@@ -2708,30 +4505,9 @@
       renderDrawerContents();
     }
 
-    function updateDrawerProcStatus(procId, newStatus) {
-      if (!drawerDraft) return;
-      if (!drawerDraft.procedures) drawerDraft.procedures = buildLocal54Procedures({});
-      const prev = drawerDraft.procedures[procId] || { status: 'not_started', note: '' };
-      drawerDraft.procedures[procId] = { ...prev, status: normalizeProcStatus(newStatus) };
-
-      // Auto-recompute flag & current phase based on procedure changes
-      const m = computeUserMetrics({ ...drawerDraft, statusFlag: undefined });
-      const firstInc = m.phaseStats.find(ps => ps.completed < 9);
-      drawerDraft.currentPhase = firstInc ? firstInc.num : 6;
-      drawerDraft.statusFlag = m.blockedCount > 0 ? 'Blocked' : (m.completedCount >= 54 ? 'Completed' : 'Active');
-      drawerDraft.completedCount = m.completedCount;
-      drawerDirty = true;
-      renderDrawerContents();
-
-      if (hasAdminAccess() && window.FirebaseBridge) {
-        saveDrawerUser({ silentLocal: true });
-      }
-    }
-
     function updateDrawerProcNote(procId, noteVal) {
       if (!drawerDraft) return;
-      if (!drawerDraft.procedures) drawerDraft.procedures = buildLocal54Procedures({});
-      const prev = drawerDraft.procedures[procId] || { status: 'not_started', note: '' };
+      const prev = ensureDrawerProcEntry(procId);
       drawerDraft.procedures[procId] = { ...prev, note: String(noteVal || '').slice(0, 500) };
       drawerDirty = true;
       document.getElementById('drawerDirtyHint').textContent = t('drawerDirty');
@@ -2739,6 +4515,7 @@
 
     function flushDrawerNoteSave() {
       if (!drawerDraft || !drawerDirty) return;
+      renderDrawerContents();
       if (hasAdminAccess() && window.FirebaseBridge) {
         saveDrawerUser({ silentLocal: true });
       }
@@ -2808,7 +4585,8 @@
       document.getElementById('newClientName').value = '';
       document.getElementById('newClientEmail').value = '';
       document.getElementById('newClientRole').value = 'client';
-      document.getElementById('newClientPhase').value = '1';
+      const initSel = document.getElementById('newClientInitProc');
+      if (initSel) initSel.value = '';
       document.getElementById('addClientModal').style.display = 'flex';
       setTimeout(() => document.getElementById('newClientName').focus(), 40);
     }
@@ -2826,8 +4604,26 @@
       const displayName = document.getElementById('newClientName').value.trim();
       const email = document.getElementById('newClientEmail').value.trim();
       const role = String(document.getElementById('newClientRole').value || '').toLowerCase() === 'admin' ? 'admin' : 'client';
-      const phase = Math.max(1, Math.min(6, Number(document.getElementById('newClientPhase').value) || 1));
+      const initProcId = String(document.getElementById('newClientInitProc')?.value || '').trim();
       if (!displayName || !email) return;
+
+      const procedures = buildLocal54Procedures({});
+      let currentPhase = 1;
+      if (/^#[0-9]{2}$/.test(initProcId) && procedures[initProcId]) {
+        procedures[initProcId] = {
+          enrolled: true,
+          stage: 1,
+          statusFlag: 'Active',
+          blocked: false,
+          status: 'in_progress',
+          protocolloNumber: '',
+          filingDate: '',
+          decreeRef: '',
+          uploadedDocuments: [],
+          note: ''
+        };
+        currentPhase = Math.max(1, Math.min(6, Math.ceil(Number(initProcId.replace('#', '')) / 9)));
+      }
 
       const uid = `client_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       const rec = normalizeUserRecord({
@@ -2836,11 +4632,11 @@
         email,
         photoURL: '',
         role,
-        currentPhase: phase,
+        currentPhase,
         statusFlag: 'Active',
         downloadedTemplates: [],
         activatedLevels: [],
-        procedures: buildLocal54Procedures({}),
+        procedures,
         lastUpdated: new Date().toISOString()
       });
 
@@ -3193,68 +4989,499 @@
       }
     }
 
-    async function renderAdminQuotes() {
+    function mergeQuoteRecordPair(cloudQ, apiQ) {
+      if (!cloudQ) return apiQ;
+      if (!apiQ) return cloudQ;
+      const mergedSnap = mergeLevel3EscalationLocal(cloudQ.level2Snapshot, apiQ.level2Snapshot);
+      const quoteStatus = apiQ.quoteStatus || mergedSnap?.quoteStatus || cloudQ.quoteStatus || '';
+      const status = apiQ.status || cloudQ.status || 'submitted';
+      return {
+        ...cloudQ,
+        ...apiQ,
+        status,
+        ...(quoteStatus ? { quoteStatus } : {}),
+        quoteAmountEur: apiQ.quoteAmountEur ?? mergedSnap?.quoteAmountEur ?? cloudQ.quoteAmountEur ?? null,
+        adminScopeMessage: apiQ.adminScopeMessage || mergedSnap?.adminScopeMessage || cloudQ.adminScopeMessage || '',
+        quoteFile: apiQ.quoteFile || mergedSnap?.quoteFile || cloudQ.quoteFile || null,
+        regimeType: apiQ.regimeType || mergedSnap?.regimeType || cloudQ.regimeType || getCatalogRegimeType(apiQ.procId || cloudQ.procId),
+        sentAt: apiQ.sentAt || mergedSnap?.sentAt || cloudQ.sentAt || '',
+        acceptedAt: apiQ.acceptedAt || mergedSnap?.acceptedAt || cloudQ.acceptedAt || '',
+        level2Snapshot: mergedSnap || apiQ.level2Snapshot || cloudQ.level2Snapshot || null
+      };
+    }
+
+    function renderQuotesList() {
       const body = document.getElementById('adminQuotesBody');
+      if (!body) return;
       if (!hasAdminAccess() || !window.FirebaseBridge) {
-        document.getElementById('navCountQuotes').textContent = '0';
         body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Sign in as Admin to view client quote requests.</td></tr>';
         return;
       }
+
+      const allCount = QUOTE_RECORDS.length;
+      const pendingCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'pending').length;
+      const sentCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'sent').length;
+      const acceptedCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'accepted').length;
+
+      const fAll = document.getElementById('qFilterAll');
+      const fPend = document.getElementById('qFilterPending');
+      const fSent = document.getElementById('qFilterSent');
+      const fAcc = document.getElementById('qFilterAccepted');
+      if (fAll) {
+        fAll.textContent = t('quoteFilterAll', allCount);
+        fAll.className = quoteFilter === 'all' ? 'seg-btn active' : 'seg-btn';
+      }
+      if (fPend) {
+        fPend.textContent = t('quoteFilterPending', pendingCount);
+        fPend.className = quoteFilter === 'pending' ? 'seg-btn active-alert' : 'seg-btn';
+      }
+      if (fSent) {
+        fSent.textContent = t('quoteFilterSent', sentCount);
+        fSent.className = quoteFilter === 'sent' ? 'seg-btn active' : 'seg-btn';
+      }
+      if (fAcc) {
+        fAcc.textContent = t('quoteFilterAccepted', acceptedCount);
+        fAcc.className = quoteFilter === 'accepted' ? 'seg-btn active' : 'seg-btn';
+      }
+
+      const qSearch = (document.getElementById('quoteSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = QUOTE_RECORDS.filter(q => {
+        const stg = normalizeQuoteStage(q);
+        if (quoteFilter === 'pending' && stg !== 'pending') return false;
+        if (quoteFilter === 'sent' && stg !== 'sent') return false;
+        if (quoteFilter === 'accepted' && stg !== 'accepted') return false;
+        if (qSearch) {
+          const snap = q.level2Snapshot || {};
+          const uDet = snap.userDetails || {};
+          const hay = `${q.ref} ${q.docId} ${q.procId} ${snap.procTitle || q.titolo} ${uDet.displayName || q.name} ${uDet.email || q.contact} ${snap.level2CompletionStatus || ''} ${q.quoteStatus || ''}`.toLowerCase();
+          if (!hay.includes(qSearch)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        const emptyMsg = QUOTE_RECORDS.length ? t('quoteNoRequestsFiltered') : 'No client quote requests yet.';
+        body.innerHTML = `<tr><td colspan="7" style="color:#64748B;">${escapeHtml(emptyMsg)}</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filtered.map(q => {
+        const snap = q.level2Snapshot || {};
+        const uDet = snap.userDetails || {};
+        const badgeInfo = getQuoteBadgeInfo(q);
+        const isPending = normalizeQuoteStage(q) === 'pending';
+        const doneSteps = Array.isArray(snap.completedSteps) ? snap.completedSteps : [];
+        const remSteps = Array.isArray(snap.remainingSteps) ? snap.remainingSteps : [];
+        const totalCount = snap.level2TotalCount || (doneSteps.length + remSteps.length);
+        const doneCount = snap.level2CompletedCount || doneSteps.length;
+        const isFull = String(snap.level2CompletionStatus || '').toLowerCase().includes('fully') ||
+          (totalCount > 0 && doneCount >= totalCount && remSteps.length === 0);
+        const handoverSummary = snap.level2CompletionStatus
+          ? `<span class="handover-pill ${isFull ? 'full' : 'partial'}">${escapeHtml(snap.level2CompletionStatus)}</span>`
+          : '<span style="color:var(--text-muted); font-size:0.76rem;">—</span>';
+        const rType = q.regimeType || snap.regimeType || getCatalogRegimeType(q.procId);
+        const qFile = q.quoteFile || snap.quoteFile || null;
+        const amtText = (q.quoteAmountEur !== null && q.quoteAmountEur !== undefined)
+          ? `€${q.quoteAmountEur}`
+          : (snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined ? `€${snap.quoteAmountEur}` : '');
+        const subMeta = [amtText, qFile ? qFile.fileName : ''].filter(Boolean).join(' · ');
+        const procDisplayTitle = snap.procTitle || q.titolo || getCatalogProcTitle(q.procId);
+        const reqTs = snap.requestedAt || q.createdAt;
+
+        return `
+          <tr class="quote-row-clickable ${isPending ? 'is-pending' : ''}" data-doc-id="${escapeHtml(q.docId || '')}" onclick="openQuoteDetail(this.dataset.docId)">
+            <td>
+              <div class="mono" style="font-weight:700;">${escapeHtml(q.ref || '-')}</div>
+              ${snap.isLocked !== false ? `<span class="lock-pill" style="margin-top:0.2rem;">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
+            </td>
+            <td>
+              <div style="font-weight:700; font-size:0.84rem;"><span class="mono" style="color:var(--accent-crimson);">${escapeHtml(q.procId)}</span> — ${escapeHtml(procDisplayTitle)}</div>
+              <div style="margin-top:0.22rem;"><span class="regime-tag ${escapeHtml(rType)}">${escapeHtml(getRegimeBadgeText(rType))}</span></div>
+            </td>
+            <td>
+              <div style="font-weight:600;">${escapeHtml(uDet.displayName || q.name || '-')}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(uDet.email || q.contact || '-')}</div>
+            </td>
+            <td>${handoverSummary}</td>
+            <td>
+              <div><span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span></div>
+              ${subMeta ? `<div class="mono" style="font-size:0.72rem; color:var(--text-secondary); margin-top:0.22rem;">${escapeHtml(subMeta)}</div>` : ''}
+            </td>
+            <td class="mono" style="font-size:0.76rem; color:var(--text-secondary);">${escapeHtml(formatTimestamp(reqTs))}</td>
+            <td>
+              <button type="button" class="btn btn-secondary" style="padding:0.32rem 0.65rem; font-size:0.76rem;" onclick="event.stopPropagation(); openQuoteDetail('${escapeHtml(q.docId || '')}')">${escapeHtml(t('quoteViewDetailsBtn'))}</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderQuoteDetailView(q) {
+      const pane = document.getElementById('quoteDetailPane');
+      if (!pane || !q) return;
+      const docId = q.docId || '';
+      const snap = q.level2Snapshot || {};
+      const uDet = snap.userDetails || {};
+      const uRec = USER_RECORDS.find(u => u.uid === q.uid);
+      const clientName = uDet.displayName || q.name || uRec?.displayName || '-';
+      const clientEmail = uDet.email || q.contact || uRec?.email || '-';
+      const clientPlan = uDet.plan || q.plan || '-';
+      const procId = q.procId || snap.procId || '#01';
+      const procTitle = snap.procTitle || q.titolo || getCatalogProcTitle(procId);
+      const rType = q.regimeType || snap.regimeType || getCatalogRegimeType(procId);
+      const badgeInfo = getQuoteBadgeInfo(q);
+
+      const doneSteps = Array.isArray(snap.completedSteps) ? snap.completedSteps : [];
+      const remSteps = Array.isArray(snap.remainingSteps) ? snap.remainingSteps : [];
+      const totalCount = snap.level2TotalCount || (doneSteps.length + remSteps.length);
+      const doneCount = snap.level2CompletedCount || doneSteps.length;
+      const isFull = String(snap.level2CompletionStatus || '').toLowerCase().includes('fully') ||
+        (totalCount > 0 && doneCount >= totalCount && remSteps.length === 0);
+      const escNote = snap.escalationNote || q.notes || '';
+      const draft = getQuoteDetailDraft(docId, q);
+      const qFile = q.quoteFile || snap.quoteFile || null;
+      const safeUidPath = String(q.uid || 'client').replace(/[^a-zA-Z0-9_\-]/g, '_');
+      const previewFileName = draft.pendingFile?.fileName || qFile?.fileName || '<fileName>';
+      const expectedStoragePath = qFile?.storagePath || `quotes/${safeUidPath}/${procId}/${previewFileName}`;
+
+      const selectedFileHtml = draft.pendingFile
+        ? `<div class="proposal-file-row" style="border-color:#93C5FD; background:#EFF6FF;"><span><strong>${escapeHtml(t('proposalSelectedFile', draft.pendingFile.fileName))}</strong></span><span class="mono" style="font-size:0.72rem; color:#1D4ED8;">${Math.max(1, Math.round(draft.pendingFile.sizeBytes / 1024))} KB</span></div>`
+        : '';
+      const existingFileHtml = qFile
+        ? `
+          <div class="proposal-file-row">
+            <div>
+              <strong>${escapeHtml(t('proposalCurrentFileLabel'))}:</strong>
+              <span class="mono">${escapeHtml(qFile.fileName)}</span>
+              ${qFile.uploadedAt ? `<span style="font-size:0.71rem; color:var(--text-muted); margin-left:0.35rem;">(${escapeHtml(formatTimestamp(qFile.uploadedAt))})</span>` : ''}
+            </div>
+            <button type="button" class="btn btn-secondary" style="padding:0.26rem 0.6rem; font-size:0.74rem;" onclick="downloadAdminCaseQuoteFile('${escapeHtml(qFile.fileId)}', '${escapeHtml(qFile.fileName)}')">${escapeHtml(t('proposalDownloadBtn'))}</button>
+          </div>
+        `
+        : '';
+
+      pane.innerHTML = `
+        <div class="quote-detail-topbar">
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="closeQuoteDetailView()">${escapeHtml(t('quoteBackToList'))}</button>
+            <span class="mono" style="font-size:1.05rem; font-weight:800; color:var(--text-primary);">${escapeHtml(q.ref || docId)}</span>
+            ${snap.isLocked !== false ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
+            <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+            <span style="font-size:0.78rem; font-weight:600; color:var(--text-secondary);">${escapeHtml(t('quoteWorkflowStatusLabel'))}:</span>
+            <select class="select-field" onchange="changeQuoteStatus('${escapeHtml(docId)}', this.value)">
+              <option value="submitted" ${q.status === 'submitted' ? 'selected' : ''}>submitted</option>
+              <option value="reviewed" ${q.status === 'reviewed' ? 'selected' : ''}>reviewed</option>
+              <option value="quoted" ${q.status === 'quoted' ? 'selected' : ''}>quoted</option>
+              <option value="closed" ${q.status === 'closed' ? 'selected' : ''}>closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quote-detail-layout">
+          <div class="quote-detail-col">
+            <div class="quote-detail-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
+                <span class="drawer-l3-title">${escapeHtml(t('quoteClientProcSummaryTitle'))}</span>
+                ${uRec ? `<button type="button" class="btn btn-secondary" style="padding:0.32rem 0.65rem; font-size:0.76rem;" onclick="openUserFromQuoteDetail('${escapeHtml(uRec.uid)}')">${escapeHtml(t('quoteOpenUserBtn'))}</button>` : ''}
+              </div>
+              <div class="quote-detail-kv-grid">
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelClient'))}</span>
+                  <span class="quote-kv-val">${escapeHtml(clientName)}</span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelEmail'))}</span>
+                  <span class="quote-kv-val">${escapeHtml(clientEmail)}</span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelPlan'))}</span>
+                  <span class="quote-kv-val mono">${escapeHtml(String(clientPlan).toUpperCase())}</span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelSubmittedAt'))}</span>
+                  <span class="quote-kv-val mono">${escapeHtml(formatTimestamp(snap.requestedAt || q.createdAt))}</span>
+                </div>
+                <div class="quote-kv-item" style="grid-column: 1 / -1;">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelProcedure'))}</span>
+                  <span class="quote-kv-val"><span class="mono" style="color:var(--accent-crimson);">${escapeHtml(procId)}</span> — ${escapeHtml(procTitle)}</span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelRegime'))}</span>
+                  <span class="quote-kv-val"><span class="regime-tag ${escapeHtml(rType)}">${escapeHtml(getRegimeBadgeText(rType))}</span></span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelReadiness'))}</span>
+                  <span class="quote-kv-val">${escapeHtml(q.readiness || '-')}</span>
+                </div>
+                <div class="quote-kv-item" style="grid-column: 1 / -1;">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelLocation'))}</span>
+                  <span class="quote-kv-val">${escapeHtml([q.address, q.metrics].filter(Boolean).join(' · ') || '-')}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="handover-card">
+              <div class="handover-header">
+                <span class="handover-title">${escapeHtml(t('handoverTitle'))}</span>
+                <span class="handover-pill ${isFull ? 'full' : 'partial'}">
+                  ${escapeHtml(isFull ? t('handoverFullBadge', snap.level2CompletionStatus) : t('handoverPartialBadge', doneCount, totalCount || (doneCount + remSteps.length)))}
+                </span>
+              </div>
+              <div class="handover-cols">
+                <div class="handover-col">
+                  <h5>${escapeHtml(t('handoverDoneSteps', doneSteps.length))}</h5>
+                  <ul class="handover-step-list">
+                    ${doneSteps.length
+                      ? doneSteps.map(s => `<li class="done">✓ ${escapeHtml(s)}</li>`).join('')
+                      : `<li style="color:var(--text-muted);">${escapeHtml(t('handoverNoDone'))}</li>`}
+                  </ul>
+                </div>
+                <div class="handover-col">
+                  <h5>${escapeHtml(t('handoverRemainingSteps', remSteps.length))}</h5>
+                  <ul class="handover-step-list">
+                    ${remSteps.length
+                      ? remSteps.map(s => `<li class="pending">○ ${escapeHtml(s)}</li>`).join('')
+                      : `<li class="done">${escapeHtml(t('handoverAllDone'))}</li>`}
+                  </ul>
+                </div>
+              </div>
+              ${escNote ? `
+                <div class="handover-note">
+                  <strong>${escapeHtml(t('handoverNoteLabel'))}:</strong> ${escapeHtml(escNote)}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="quote-detail-col">
+            <div class="proposal-panel">
+              <div class="proposal-head">
+                <span class="drawer-l3-title">${escapeHtml(t('proposalPanelTitle'))}${q.ref ? ` · <span class="mono">${escapeHtml(q.ref)}</span>` : ''}</span>
+                <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
+              </div>
+              <div class="proposal-grid">
+                <div class="case-field">
+                  <label>${escapeHtml(t('proposalAmountLabel'))}</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    class="mono"
+                    value="${escapeHtml(draft.amountStr)}"
+                    placeholder="${escapeHtml(t('proposalAmountPh'))}"
+                    oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'amountStr', this.value)"
+                  />
+                </div>
+                <div class="case-field">
+                  <label>${escapeHtml(t('proposalFileLabel'))}</label>
+                  <input
+                    type="file"
+                    accept=".pdf,.docx,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    onchange="onQuoteDetailFileSelected('${escapeHtml(docId)}', this)"
+                  />
+                </div>
+              </div>
+              <div class="storage-path-hint">
+                <strong>${escapeHtml(t('quoteLabelStorageDest'))}:</strong> ${escapeHtml(expectedStoragePath)}
+              </div>
+              ${selectedFileHtml}
+              ${existingFileHtml}
+              <div class="case-field">
+                <label>${escapeHtml(t('proposalScopeLabel'))}</label>
+                <textarea
+                  maxlength="2000"
+                  placeholder="${escapeHtml(t('proposalScopePh'))}"
+                  oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'scopeMsg', this.value)"
+                >${escapeHtml(draft.scopeMsg)}</textarea>
+              </div>
+              <div class="proposal-actions">
+                ${(q.acceptedAt || snap.acceptedAt) ? `<span style="font-size:0.74rem; color:#065F46; font-weight:600; margin-right:auto;">✓ ${escapeHtml(t('proposalAcceptedByClient'))} (${escapeHtml(formatTimestamp(q.acceptedAt || snap.acceptedAt))})</span>` : ''}
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  ${draft.sending ? 'disabled' : ''}
+                  onclick="submitAdminQuoteDetailProposal('${escapeHtml(docId)}')"
+                >${escapeHtml(draft.sending ? t('proposalSendingBtn') : t('proposalSendBtn'))}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuotesTabContent() {
+      const listPane = document.getElementById('quotesListPane');
+      const detailPane = document.getElementById('quoteDetailPane');
+      if (!listPane || !detailPane) return;
+      if (selectedQuoteDocId) {
+        const found = QUOTE_RECORDS.find(q => q.docId === selectedQuoteDocId);
+        if (found) {
+          listPane.style.display = 'none';
+          detailPane.style.display = 'block';
+          if (!isQuoteDetailActivelyEditing()) {
+            renderQuoteDetailView(found);
+          }
+          return;
+        }
+        selectedQuoteDocId = null;
+      }
+      detailPane.style.display = 'none';
+      detailPane.innerHTML = '';
+      listPane.style.display = 'block';
+      renderQuotesList();
+    }
+
+    async function submitAdminQuoteDetailProposal(docId) {
+      if (!hasAdminAccess() || !window.FirebaseBridge) {
+        showToast(t('userRequiresGoogleAdmin'), true);
+        return;
+      }
+      const q = QUOTE_RECORDS.find(item => item.docId === docId);
+      if (!q) return;
+      const uid = q.uid || q.level2Snapshot?.userDetails?.uid || '';
+      const procId = q.procId || q.level2Snapshot?.procId || '#01';
+      const procTitle = q.level2Snapshot?.procTitle || q.titolo || getCatalogProcTitle(procId);
+      const draft = getQuoteDetailDraft(docId, q);
+      const amountTrim = String(draft.amountStr || '').trim();
+      const scopeTrim = String(draft.scopeMsg || '').trim();
+      const quoteFileExisting = q.quoteFile || q.level2Snapshot?.quoteFile || null;
+
+      if (!draft.pendingFile && !quoteFileExisting && !amountTrim && !scopeTrim) {
+        showToast(t('proposalNeedContent'), true);
+        return;
+      }
+
+      let parsedAmt = null;
+      if (amountTrim !== '') {
+        parsedAmt = Number(amountTrim);
+        if (!Number.isFinite(parsedAmt) || parsedAmt < 0) {
+          showToast(t('proposalError'), true);
+          return;
+        }
+      }
+
+      draft.sending = true;
+      PROPOSAL_FORM_DRAFTS[docId] = draft;
+      renderQuoteDetailView(q);
+
       try {
-        let quotes = [];
+        let finalFileMeta = quoteFileExisting;
+        if (draft.pendingFile) {
+          finalFileMeta = await window.FirebaseBridge.uploadAdminQuoteFile({
+            uid,
+            procId,
+            fileName: draft.pendingFile.fileName,
+            mimeType: draft.pendingFile.mimeType,
+            contentBase64: draft.pendingFile.contentBase64
+          });
+        }
+        const res = await window.FirebaseBridge.sendAdminQuoteProposal({
+          uid,
+          procId,
+          docId,
+          titolo: procTitle,
+          quoteAmountEur: parsedAmt,
+          adminScopeMessage: scopeTrim,
+          quoteFile: finalFileMeta
+        });
+
+        if (res?.user) {
+          const idxApi = API_USER_RECORDS.findIndex(u => u.uid === uid);
+          if (idxApi >= 0) API_USER_RECORDS[idxApi] = res.user;
+          else API_USER_RECORDS.unshift(res.user);
+        }
+        if (res?.quote) {
+          const idxQ = QUOTE_RECORDS.findIndex(item => item.docId === res.quote.docId);
+          if (idxQ >= 0) QUOTE_RECORDS[idxQ] = res.quote;
+          else QUOTE_RECORDS.unshift(res.quote);
+        }
+
+        if (ADMIN_AUTH.isAdmin) {
+          try {
+            if (res?.user) {
+              await window.FirebaseBridge.saveAdminUserTrackingRecord(normalizeUserRecord({
+                ...res.user,
+                lastUpdated: new Date().toISOString()
+              }));
+            }
+            if (docId) {
+              await window.FirebaseBridge.updateAdminQuoteStatus(docId, 'quoted').catch(() => {});
+            }
+          } catch (_) {}
+        }
+
+        delete PROPOSAL_FORM_DRAFTS[docId];
+        updateQuotesNavBadge();
+        rebuildMergedUsers();
+        renderQuotesTabContent();
+        showToast(t('proposalSentSuccess', procId));
+      } catch (err) {
+        draft.sending = false;
+        PROPOSAL_FORM_DRAFTS[docId] = draft;
+        renderQuoteDetailView(q);
+        showToast(err?.message || t('proposalError'), true);
+      }
+    }
+
+    async function renderAdminQuotes() {
+      if (!hasAdminAccess() || !window.FirebaseBridge) {
+        QUOTE_RECORDS = [];
+        updateQuotesNavBadge();
+        renderQuotesTabContent();
+        return;
+      }
+      try {
+        let apiQuotes = [];
+        let cloudQuotes = [];
         if (ADMIN_API_AUTHED) {
           try {
-            quotes = await window.FirebaseBridge.loadAdminQuotesFromApi();
+            apiQuotes = await window.FirebaseBridge.loadAdminQuotesFromApi();
           } catch (_) {}
         }
         if (ADMIN_AUTH.isAdmin) {
           try {
-            const cloudQuotes = await window.FirebaseBridge.loadAdminQuoteRequests();
-            const map = new Map();
-            [...(cloudQuotes || []), ...(quotes || [])].forEach((q) => {
-              if (q && (q.docId || q.ref)) map.set(q.docId || q.ref, q);
-            });
-            quotes = [...map.values()];
+            cloudQuotes = await window.FirebaseBridge.loadAdminQuoteRequests();
           } catch (_) {}
         }
-        QUOTE_RECORDS = quotes || [];
-        document.getElementById('navCountQuotes').textContent = String(QUOTE_RECORDS.length);
-        if (!QUOTE_RECORDS.length) {
-          body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">No client quote requests yet.</td></tr>';
-          return;
-        }
-        body.innerHTML = QUOTE_RECORDS.map(q => `
-          <tr>
-            <td class="mono"><strong>${escapeHtml(q.ref)}</strong></td>
-            <td><span class="mono">${escapeHtml(q.procId)}</span> — ${escapeHtml(q.titolo)}</td>
-            <td>${escapeHtml(q.name)}</td>
-            <td>${escapeHtml(q.contact)}</td>
-            <td>${escapeHtml(q.address)}</td>
-            <td class="mono">${escapeHtml(q.forbice)}</td>
-            <td>
-              <select class="select-field" onchange="changeQuoteStatus('${escapeHtml(q.docId)}', this.value)">
-                <option value="submitted" ${q.status === 'submitted' ? 'selected' : ''}>submitted</option>
-                <option value="reviewed" ${q.status === 'reviewed' ? 'selected' : ''}>reviewed</option>
-                <option value="quoted" ${q.status === 'quoted' ? 'selected' : ''}>quoted</option>
-                <option value="closed" ${q.status === 'closed' ? 'selected' : ''}>closed</option>
-              </select>
-            </td>
-          </tr>
-        `).join('');
+        const byId = new Map();
+        (Array.isArray(cloudQuotes) ? cloudQuotes : []).forEach(q => {
+          const k = q?.docId || q?.ref;
+          if (k) byId.set(k, q);
+        });
+        (Array.isArray(apiQuotes) ? apiQuotes : []).forEach(q => {
+          const k = q?.docId || q?.ref;
+          if (k) byId.set(k, mergeQuoteRecordPair(byId.get(k), q));
+        });
+        QUOTE_RECORDS = [...byId.values()].sort((a, b) => {
+          const aMs = toMillisTs(a?.level2Snapshot?.requestedAt || a?.createdAt);
+          const bMs = toMillisTs(b?.level2Snapshot?.requestedAt || b?.createdAt);
+          return bMs - aMs;
+        });
+        updateQuotesNavBadge();
+        renderUserDirectory();
+        renderQuotesTabContent();
       } catch (e) {
-        body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Unable to load quote requests.</td></tr>';
+        renderQuotesTabContent();
       }
     }
 
     async function changeQuoteStatus(docId, status) {
       if (!window.FirebaseBridge) return;
       try {
+        let updatedQuote = null;
         if (ADMIN_API_AUTHED) {
-          await window.FirebaseBridge.updateAdminQuoteStatusApi(docId, status);
+          updatedQuote = await window.FirebaseBridge.updateAdminQuoteStatusApi(docId, status);
         }
         if (ADMIN_AUTH.isAdmin) {
           await window.FirebaseBridge.updateAdminQuoteStatus(docId, status);
         }
+        QUOTE_RECORDS = QUOTE_RECORDS.map(q => q.docId === docId ? (updatedQuote || { ...q, status }) : q);
+        updateQuotesNavBadge();
+        renderUserDirectory();
+        if (drawerDraft && !isDrawerActivelyEditing()) renderDrawerContents();
+        if (activeAdminView === 'quotes') renderQuotesTabContent();
         showToast(`Quote ${docId} -> ${status}`);
       } catch (e) {
         showToast('Unable to update quote status.', true);
@@ -3265,9 +5492,14 @@
       if (e.key === 'Escape') {
         if (document.getElementById('userDetailDrawer').classList.contains('open')) {
           closeUserDrawer();
+          return;
         }
         if (document.getElementById('addClientModal').style.display === 'flex') {
           closeAddClientModal();
+          return;
+        }
+        if (activeAdminView === 'quotes' && selectedQuoteDocId) {
+          closeQuoteDetailView();
         }
       }
     });

@@ -132,6 +132,7 @@
       "portale": "SUAP – Commercio in Sede Fissa e Vicinato",
       "titolo": "Apertura Esercizio di Vicinato (Settore Non Alimentare)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per apertura di esercizio di vicinato (superficie di vendita fino a 250 mq) – Settore non alimentare.",
         "cos_e": "È la segnalazione certificata che ti permette di aprire un negozio al dettaglio (abbigliamento, oggettistica, elettronica, ecc.) con superficie di vendita non superiore a 250 mq. Ha efficacia immediata: dal giorno stesso della protocollazione puoi aprire al pubblico.",
@@ -179,6 +180,7 @@
       "portale": "SUAP – Commercio in Sede Fissa e Vicinato",
       "titolo": "Apertura Esercizio di Vicinato (Settore Alimentare + ATS)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per apertura di esercizio di vicinato (fino a 250 mq) – Settore alimentare + Notifica Sanitaria ATS (Reg. CE 852/2004).",
         "cos_e": "È la pratica necessaria per aprire un negozio che vende prodotti alimentari o bevande (gastronomia, minimarket, enoteca senza somministrazione assistita). Richiede sia l'abilitazione commerciale sia la registrazione sanitaria presso ATS Città Metropolitana di Milano.",
@@ -226,6 +228,7 @@
       "portale": "SUAP – Commercio in Sede Fissa e Vicinato",
       "titolo": "Subingresso in Esercizio di Vicinato (Cessione o Affitto d'Azienda)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione / SCIA di subingresso in esercizio di vicinato (per compravendita, affitto d'azienda, donazione o successione).",
         "cos_e": "Serve quando rilevi un negozio già esistente e autorizzato, subentrando nella titolarità dell'attività senza modificare la struttura o la superficie del locale. Consente la continuità operativa immediata.",
@@ -272,6 +275,7 @@
       "portale": "SUAP – Commercio in Sede Fissa e Vicinato",
       "titolo": "Variazione Superficie di Vendita o Settore Merceologico",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per ampliamento/riduzione della superficie di vendita o aggiunta/variazione del settore merceologico (alimentare / non alimentare).",
         "cos_e": "Va presentata quando modifichi gli spazi interni destinati alla vendita (ad esempio annettendo un magazzino o riducendo l'area espositiva, purché il totale resti entro i 250 mq) oppure quando aggiungi la vendita di prodotti alimentari in un negozio non alimentare (o viceversa).",
@@ -316,6 +320,7 @@
       "portale": "SUAP – Commercio in Sede Fissa e Vicinato",
       "titolo": "Apertura Media Struttura di Vendita (MSV: da 251 a 2.500 mq)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione per apertura di Media Struttura di Vendita (MSV) – D.Lgs. 114/1998 e L.R. Lombardia 6/2010.",
         "cos_e": "È la procedura autorizzativa necessaria per aprire punti vendita di medie dimensioni (supermercati, grandi store di abbigliamento, elettronica o arredamento) con superficie di vendita compresa tra 251 mq e 2.500 mq. A differenza del negozio di vicinato, non basta una SCIA immediata: serve attendere il rilascio dell'autorizzazione comunale.",
@@ -363,6 +368,7 @@
       "portale": "SUAP – Commercio in Sede Fissa e Vicinato",
       "titolo": "Cessazione o Sospensione Temporanea Esercizio Commerciale",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione di cessazione definitiva o sospensione temporanea dell'attività commerciale.",
         "cos_e": "Serve a comunicare ufficialmente al Comune la chiusura definitiva del negozio oppure la sospensione temporanea (per ristrutturazione, ferie prolungate o motivi aziendali, fino a un massimo di 12 mesi). È fondamentale per bloccare la responsabilità amministrativa e procedere alla cancellazione della TARI.",
@@ -406,6 +412,7 @@
       "portale": "SUAP – Somministrazione di Alimenti e Bevande (Bar / Ristoranti)",
       "titolo": "Apertura Bar / Ristorante (Somministrazione in Zona Non Tutelata)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per apertura di esercizio di somministrazione al pubblico di alimenti e bevande (L.R. Lombardia 6/2010) + Notifica Sanitaria ATS (Reg. CE 852/2004).",
         "cos_e": "È la pratica necessaria per aprire un bar, ristorante, pizzeria o bistrot con servizio ai tavoli al di fuori delle aree sottoposte a programmazione/tutela del Comune di Milano. Ha efficacia immediata al momento dell'invio telematico.",
@@ -454,6 +461,7 @@
       "portale": "SUAP – Somministrazione di Alimenti e Bevande (Bar / Ristoranti)",
       "titolo": "Apertura Bar / Ristorante in Zona Tutelata (Autorizzazione)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione per l'apertura o il trasferimento di esercizio di somministrazione di alimenti e bevande in zona sottoposta a tutela.",
         "cos_e": "Nelle zone ad alta densità commerciale e movida di Milano (es. Centro, Navigli, Brera, Isola, Corso Como, Porta Romana), non è possibile aprire con una semplice SCIA immediata: occorre richiedere prima un'autorizzazione formale al Comune, valutata in base a criteri qualitativi e di sostenibilità urbana.",
@@ -499,6 +507,7 @@
       "portale": "SUAP – Somministrazione di Alimenti e Bevande (Bar / Ristoranti)",
       "titolo": "Subingresso in Attività di Somministrazione (Cessione o Affitto d'Azienda)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA / Comunicazione di subingresso in esercizio di somministrazione di alimenti e bevande + Subingresso Notifica Sanitaria ATS.",
         "cos_e": "Permette di subentrare nella gestione di un bar o ristorante già autorizzato a seguito di acquisto o affitto d'azienda, mantenendo la continuità dell'attività (anche nelle zone tutelate, purché non ci sia trasferimento di sede).",
@@ -545,6 +554,7 @@
       "portale": "SUAP – Somministrazione di Alimenti e Bevande (Bar / Ristoranti)",
       "titolo": "Ampliamento Superficie o Modifica Strutturale Locale di Somministrazione",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per ampliamento/riduzione della superficie di somministrazione e/o Notifica Sanitaria ATS per modifiche strutturali o del ciclo produttivo.",
         "cos_e": "Va presentata quando ingrandisci o riduci la sala per i clienti, modifichi la distribuzione interna della cucina o aggiungi la preparazione di piatti caldi in un locale che prima faceva solo somministrazione fredda.",
@@ -590,6 +600,7 @@
       "portale": "SUAP – Somministrazione di Alimenti e Bevande (Bar / Ristoranti)",
       "titolo": "Somministrazione Temporanea in Occasione di Eventi e Manifestazioni",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per esercizio temporaneo di somministrazione di alimenti e bevande in occasione di sagre, fiere, manifestazioni o eventi + Notifica Sanitaria temporanea ATS.",
         "cos_e": "Consente di somministrare cibi e bevande (food truck, stand gastronomici, bar temporanei) durante un evento pubblico o privato aperto al pubblico per tutta la durata della manifestazione.",
@@ -634,6 +645,7 @@
       "portale": "SUAP – Somministrazione di Alimenti e Bevande (Bar / Ristoranti)",
       "titolo": "Somministrazione Non Assistita (Asporto / Consumo sul Posto in Esercizi Artigianali o di Vicinato)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione per il consumo sul posto di prodotti di gastronomia negli esercizi di vicinato / laboratori artigianali (art. 3 DL 223/2006 e L.R. Lombardia 6/2010).",
         "cos_e": "Permette a panetterie, gelaterie, rosticcerie, pizzerie al taglio e negozi alimentari di mettere a disposizione dei clienti mensole, piani d'appoggio e sedute per consumare i prodotti acquistati, senza servizio al tavolo.",
@@ -677,6 +689,7 @@
       "portale": "SUAP – Artigianato, Servizi alla Persona e Strutture Ricettive",
       "titolo": "Apertura Acconciatore / Estetista / Centro Benessere",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per apertura di attività di acconciatore e/o estetista (L. 174/2005, L. 1/1990 e Regolamento Comunale di Milano).",
         "cos_e": "È la segnalazione certificata per aprire un salone di parrucchiere, barber shop, centro estetico o centro massaggi estetici. Ha efficacia immediata al momento dell'invio al SUAP, ma richiede la presenza di un Responsabile Tecnico qualificato.",
@@ -722,6 +735,7 @@
       "portale": "SUAP – Artigianato, Servizi alla Persona e Strutture Ricettive",
       "titolo": "Apertura Laboratorio Artigianale Alimentare (Pizzeria d'Asporto, Gelateria, Gastronomia)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per attività artigianale di produzione e vendita di prodotti alimentari + Notifica Sanitaria ATS (Reg. CE 852/2004).",
         "cos_e": "È la pratica necessaria per aprire un laboratorio che produce e vende al dettaglio prodotti alimentari da asporto (pizzeria al taglio, gelateria artigianale, pasticceria, kebab, piadineria). Non richiede il requisito professionale SAB, ma richiede il rispetto pieno delle norme igienico-sanitarie.",
@@ -767,6 +781,7 @@
       "portale": "SUAP – Artigianato, Servizi alla Persona e Strutture Ricettive",
       "titolo": "Avvio Attività Ricettiva Extralberghiera (Case Vacanze, B&B, Affittacamere / CAV)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA / Comunicazione preventivo-avvio per strutture ricettive non alberghiere – Case e Appartamenti per Vacanze (CAV), Affittacamere/Foresterie Lombarde, Bed & Breakfast (L.R. Lombardia 27/2015).",
         "cos_e": "È la procedura obbligatoria per affittare appartamenti o camere ai turisti a Milano in forma imprenditoriale o non imprenditoriale (oltre alle locazioni turistiche pure). Permette di ottenere il Codice Identificativo Regionale (CIR) e Nazionale (CIN).",
@@ -814,6 +829,7 @@
       "portale": "SUAP – Artigianato, Servizi alla Persona e Strutture Ricettive",
       "titolo": "Apertura Palestra, Centro Fitness o Scuola di Danza",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per apertura di palestra, centro fitness, sala pesi o scuola di danza (L.R. Lombardia 26/2014).",
         "cos_e": "È la segnalazione certificata necessaria per aprire un impianto sportivo privato aperto al pubblico (palestra, studio personal trainer, yoga/pilates, danza). Ha efficacia immediata, purché siano garantiti i requisiti igienico-sanitari, di sicurezza e di direzione tecnica.",
@@ -861,6 +877,7 @@
       "portale": "SUAP – Artigianato, Servizi alla Persona e Strutture Ricettive",
       "titolo": "Apertura Autorimessa / Parcheggio Privato o Autolavaggio",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per apertura di autorimessa pubblica/privata (DPR 480/2001) o attività di autolavaggio + Autorizzazione Scarichi/Impatto Acustico.",
         "cos_e": "È la procedura necessaria per avviare un'attività di rimessaggio veicoli (garage a pagamento, custodia auto/moto) oppure un autolavaggio (manuale o automatico). Richiede il pieno rispetto delle norme antincendio, ambientali e di viabilità.",
@@ -907,6 +924,7 @@
       "portale": "OSP – Occupazione Suolo Pubblico e Dehors",
       "titolo": "Concessione Occupazione Suolo Pubblico Permanente per Dehors (Tavoli e Sedie)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Concessione per Occupazione di Suolo Pubblico (OSP) permanente/stagionale con arredi (dehors leggero o strutturato) per pubblici esercizi – Regolamento Canone Unico Patrimoniale Comune di Milano.",
         "cos_e": "È l'autorizzazione che permette a bar, ristoranti, gelaterie e locali di posizionare tavoli, sedie, ombrelloni, fioriere o pedane sul marciapiede, in piazza o su stalli di sosta davanti al locale. Non è una SCIA immediata: occorre attendere il rilascio formale della concessione prima di posare gli arredi.",
@@ -954,6 +972,7 @@
       "portale": "OSP – Occupazione Suolo Pubblico e Dehors",
       "titolo": "Occupazione Suolo Pubblico Temporanea per Cantieri Edili (Ponteggi, Gru, Traslochi)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Concessione per Occupazione Temporanea di Suolo Pubblico per lavori edili, ponteggi, cesate di cantiere, autogrù o traslochi.",
         "cos_e": "È l'autorizzazione indispensabile prima di montare un ponteggio per ristrutturare una facciata, posizionare una gru o un cassone per macerie sulla strada/marciapiede, oppure occupare stalli di sosta con un'autoscala per traslochi.",
@@ -1000,6 +1019,7 @@
       "portale": "OSP – Occupazione Suolo Pubblico e Dehors",
       "titolo": "Proroga, Rinnovo o Subentro in Concessione OSP / Dehors",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Istanza di proroga temporanea, rinnovo a scadenza o subentro/voltura nella concessione di Occupazione di Suolo Pubblico.",
         "cos_e": "Serve a estendere la durata di un cantiere oltre la data inizialmente autorizzata (proroga), a rinnovare una concessione dehors in scadenza senza modificare gli arredi, oppure a intestare la concessione al nuovo gestore che ha rilevato il locale (subentro).",
@@ -1045,6 +1065,7 @@
       "portale": "OSP – Occupazione Suolo Pubblico e Dehors",
       "titolo": "Occupazione Suolo Pubblico per Espositori, Cavalletti, Fioriere o Banchetti Promozionali",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Concessione di Occupazione Suolo Pubblico per esposizione merci, arredi esterni (fioriere, rastrelliere, cavalletti) o banchetti informativi/raccolta fondi.",
         "cos_e": "È l'autorizzazione necessaria per collocare all'esterno del proprio negozio espositori di frutta/verdura, fiori, edicole, portabici, fioriere ornamentali o per allestire un gazebo informativo temporaneo in piazza/strada.",
@@ -1088,6 +1109,7 @@
       "portale": "OSP – Occupazione Suolo Pubblico e Dehors",
       "titolo": "Apertura / Riparazione Botole, Griglie di Aerazione e Intercapedini su Suolo Pubblico",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Concessione di Occupazione Permanente di Sottosuolo/Soprassuolo Pubblico per intercapedini, bocche di lupo, griglie di aerazione o botole d'ispezione.",
         "cos_e": "Riguarda gli edifici o i locali commerciali che hanno griglie di aerazione dei locali interrati/cantine, bocche di lupo o botole incassate nel marciapiede pubblico. È obbligatoria per regolarizzare sia nuove aperture sia griglie storiche mai censite.",
@@ -1131,6 +1153,7 @@
       "portale": "OSP – Occupazione Suolo Pubblico e Dehors",
       "titolo": "Concessione di Suolo Pubblico per Riprese Cinematografiche, Shooting Fotografici e Set",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Concessione Temporanea di Suolo Pubblico per riprese cine-audiovisive, spot pubblicitari e servizi fotografici – Sportello Unico Eventi / Film Commission Milano.",
         "cos_e": "È l'autorizzazione necessaria per occupare strade, piazze, parchi o stalli di sosta a Milano con mezzi tecnici (regia mobile, generatori, luci), attrezzature di scena o per delimitare aree durante riprese video e shooting professionali.",
@@ -1175,6 +1198,7 @@
       "portale": "Portale Pubblicità – Insegne, Impianti e Affissioni",
       "titolo": "Autorizzazione Insegna d'Esercizio (Luminosa o Non Luminosa)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione per l'installazione di mezzi pubblicitari / insegne d'esercizio (art. 23 Codice della Strada e Regolamento Pubblicità Comune di Milano).",
         "cos_e": "È l'autorizzazione preventiva obbligatoria prima di installare l'insegna sopra la vetrina del tuo negozio, ufficio o locale (a cassonetto, a lettere singole, luminosa, non luminosa o dipinta su vetro). Non è una SCIA immediata: va atteso il rilascio dell'autorizzazione prima del montaggio.",
@@ -1220,6 +1244,7 @@
       "portale": "Portale Pubblicità – Insegne, Impianti e Affissioni",
       "titolo": "Autorizzazione Tende Solari con Scritta / Logo e Targhe Professionali",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione per installazione di tende solari aggettanti sul suolo pubblico (con o senza scritta pubblicitaria) e targhe professionali su facciata.",
         "cos_e": "Permette di installare tende parasole esterne sopra le vetrine del negozio/locale (che aggettano sul marciapiede pubblico) oppure targhe di studi professionali/medici accanto al portone d'ingresso.",
@@ -1264,6 +1289,7 @@
       "portale": "Portale Pubblicità – Insegne, Impianti e Affissioni",
       "titolo": "Autorizzazione Impianti Pubblicitari Temporanei (Teli su Ponteggio, Striscioni, Locandine)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione per impianti pubblicitari temporanei (teli pittorici su ponteggi di cantiere, striscioni, gonfaloni, cartelli temporanei 'vendesi/affittasi' di grandi dimensioni).",
         "cos_e": "È l'autorizzazione necessaria per esporre messaggi pubblicitari per un periodo limitato (es. maxi-telo sponsorizzato che copre un ponteggio durante i lavori di ristrutturazione di un palazzo, oppure striscioni promozionali per un evento).",
@@ -1308,6 +1334,7 @@
       "portale": "Portale Pubblicità – Insegne, Impianti e Affissioni",
       "titolo": "Subentro, Rinnovo o Cessazione di Mezzi Pubblicitari (Voltura Insegne)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione di subentro (voltura) o cessazione di autorizzazione per mezzi pubblicitari / insegne d'esercizio.",
         "cos_e": "Serve quando rilevi un negozio e mantieni l'insegna esistente (modificando eventualmente solo il pannello interno senza alterare struttura, dimensioni o luminosità) oppure quando rimuovi definitivamente un'insegna per chiudere l'attività e vuoi cessare il relativo canone annuo.",
@@ -1351,6 +1378,7 @@
       "portale": "Portale Pubblicità – Insegne, Impianti e Affissioni",
       "titolo": "Prenotazione e Pagamento Pubbliche Affissioni (Manifesti e Locandine Comunali)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Istanza di servizio delle Pubbliche Affissioni (manifesti su impianti comunali 70x100, 100x140, 140x200, 6x3 m) e timbratura locandine.",
         "cos_e": "È il servizio gestito direttamente dal Comune di Milano per affiggere manifesti cartacei negli spazi pubblici dedicati (eventi culturali, spettacoli, promozioni commerciali, annunci) oppure per far timbrare locandine da esporre nelle vetrine dei negozi.",
@@ -1393,6 +1421,7 @@
       "portale": "SUEV / Spettacolo – Eventi, Manifestazioni e Trattenimenti",
       "titolo": "SCIA per Eventi Temporanei / Manifestazioni Pubbliche fino a 200 Persone (entro le ore 24:00)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA per manifestazioni temporanee di pubblico spettacolo/trattenimento con capienza pari o inferiore a 200 partecipanti e svolgimento entro le ore 24:00 del giorno di inizio (art. 68-69 TULPS, art. 38-bis D.L. 76/2020).",
         "cos_e": "È la procedura semplificata per organizzare eventi dal vivo, concerti, DJ set, sfilate, proiezioni o feste aperte al pubblico a Milano quando la capienza massima contemporanea non supera le 200 persone e l'evento termina entro la mezzanotte del giorno stesso.",
@@ -1438,6 +1467,7 @@
       "portale": "SUEV / Spettacolo – Eventi, Manifestazioni e Trattenimenti",
       "titolo": "Licenza Pubblico Spettacolo / Eventi oltre 200 Persone o oltre le ore 24:00 (Commissione di Vigilanza)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Licenza per trattenimenti e pubblici spettacoli temporanei con capienza superiore a 200 persone o termine oltre le ore 24:00 (artt. 68, 69 e 80 TULPS) con parere della Commissione di Vigilanza (CCVLPS / CPVLPS).",
         "cos_e": "È l'autorizzazione formale necessaria per grandi eventi, concerti, festival, eventi Fuorisalone ad alta affluenza, sfilate o serate oltre la mezzanotte a Milano. Richiede l'esame preventivo del progetto da parte della Commissione di Vigilanza e un sopralluogo tecnico prima dell'apertura al pubblico.",
@@ -1485,6 +1515,7 @@
       "portale": "SUEV / Spettacolo – Eventi, Manifestazioni e Trattenimenti",
       "titolo": "SCIA per Piccoli Trattenimenti Musicali nei Pubblici Esercizi (Bar e Ristoranti)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA / Comunicazione per piccoli trattenimenti musicali accessori all'attività di somministrazione (musica dal vivo, piano bar, DJ set senza ballo) – Regolamento Polizia Urbana e Acustica Comune di Milano.",
         "cos_e": "Permette a bar e ristoranti di organizzare musica d'accompagnamento (dal vivo o con DJ) per allietare i clienti durante la consumazione, senza trasformare il locale in discoteca (niente pista da ballo, niente biglietto d'ingresso, niente impianti ad alta potenza).",
@@ -1528,6 +1559,7 @@
       "portale": "SUEV / Spettacolo – Eventi, Manifestazioni e Trattenimenti",
       "titolo": "Licenza per Locale di Pubblico Spettacolo Permanente (Discoteca, Teatro, Cinema, Live Club)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Licenza per l'apertura di locale di pubblico spettacolo e trattenimento permanente (discoteca, sala da ballo, teatro, cinema, live club) – artt. 68 e 80 TULPS.",
         "cos_e": "È l'autorizzazione permanente necessaria per aprire un locale la cui attività principale è lo spettacolo, il concerto o il ballo. Richiede l'agibilità tecnica dei locali rilasciata previo parere della Commissione di Vigilanza e dei Vigili del Fuoco.",
@@ -1574,6 +1606,7 @@
       "portale": "SUEV / Spettacolo – Eventi, Manifestazioni e Trattenimenti",
       "titolo": "Comunicazione / SCIA per Sfilate, Eventi Aziendali o Inaugurazioni in Spazi Privati",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione / SCIA per eventi privati su invito o eventi aperti al pubblico in showroom, cortili, fondazioni o spazi espositivi privati (Fuorisalone, Fashion Week, lanci prodotto).",
         "cos_e": "Serve a regolarizzare dal punto di vista amministrativo e della sicurezza eventi aziendali, cocktail party, mostre temporanee o presentazioni organizzati in spazi privati a Milano (showroom, gallerie, loft, cortili interni).",
@@ -1618,6 +1651,7 @@
       "portale": "SUE / GECA – Edilizia Privata e Titoli Abilitativi",
       "titolo": "CILA – Comunicazione Inizio Lavori Asseverata (Manutenzione Straordinaria Leggera)",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "CILA – Comunicazione di Inizio Lavori Asseverata (art. 6-bis D.P.R. 380/2001).",
         "cos_e": "È la pratica edilizia più comune per ristrutturare un appartamento, un ufficio o un negozio a Milano quando sposti pareti interne non portanti, rifai i bagni o gli impianti, senza toccare parti strutturali (muri maestri, solai, travi) né modificare la facciata esterna o la sagoma dell'edificio. I lavori possono iniziare il giorno stesso della protocollazione telematica.",
@@ -1664,6 +1698,7 @@
       "portale": "SUE / GECA – Edilizia Privata e Titoli Abilitativi",
       "titolo": "SCIA Edilizia – Segnalazione Certificata di Inizio Attività (Opere Strutturali, Prospetti, Restauro)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA Edilizia – Segnalazione Certificata di Inizio Attività (artt. 22 e 23 D.P.R. 380/2001 e L.R. Lombardia 12/2005).",
         "cos_e": "È il titolo edilizio necessario per interventi più invasivi rispetto alla CILA: apertura o chiusura di porte/finestre su facciata, realizzazione o demolizione di scale interne, interventi su muri portanti o solai, frazionamenti/accorpamenti con opere strutturali o cambio di destinazione d'uso urbanisticamente rilevante.",
@@ -1710,6 +1745,7 @@
       "portale": "SUE / GECA – Edilizia Privata e Titoli Abilitativi",
       "titolo": "CILA / SCIA in Sanatoria (Accertamento di Conformità per Opere Già Eseguite)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "CILA Tardiva / in Sanatoria (art. 6-bis c. 5 D.P.R. 380/2001) o SCIA in Sanatoria / Accertamento di Conformità (artt. 36-bis e 37 D.P.R. 380/2001).",
         "cos_e": "È la pratica indispensabile per regolarizzare lavori interni o esterni eseguiti in passato senza titolo edilizio (ad esempio tramezzi spostati, un secondo bagno creato senza pratica, una finestra modificata), situazione che blocca quasi sempre le compravendite immobiliari o le richieste di mutuo.",
@@ -1755,6 +1791,7 @@
       "portale": "SUE / GECA – Edilizia Privata e Titoli Abilitativi",
       "titolo": "Segnalazione Certificata di Agibilità (SCA)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCA – Segnalazione Certificata di Agibilità (art. 24 D.P.R. 380/2001).",
         "cos_e": "È l'attestazione tecnica che certifica la sussistenza delle condizioni di sicurezza, igiene, salubrità, risparmio energetico e conformità degli impianti di un edificio o di una singola unità immobiliare (abitazione, negozio, ufficio) al termine di interventi di nuova costruzione, ristrutturazione pesante, frazionamento o cambio d'uso.",
@@ -1801,6 +1838,7 @@
       "portale": "SUE / GECA – Edilizia Privata e Titoli Abilitativi",
       "titolo": "Autorizzazione Paesaggistica (Ordinaria o Semplificata)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Istanza di Autorizzazione Paesaggistica Ordinaria (art. 146 D.Lgs. 42/2004) o Semplificata (D.P.R. 31/2017).",
         "cos_e": "È l'autorizzazione preventiva necessaria per eseguire qualsiasi intervento che modifica l'aspetto esteriore di un edificio o di un'area sottoposta a tutela paesaggistica a Milano (ad esempio zona Navigli, Parco Sempione, Castello Sforzesco, sponde Lambro/Martesana, viali alberati e ambiti tutelati dal PGT). Va ottenuta prima di poter iniziare i lavori edilizi.",
@@ -1845,6 +1883,7 @@
       "portale": "SUE / GECA – Edilizia Privata e Titoli Abilitativi",
       "titolo": "Permesso di Costruire (PdC) o Cambio di Destinazione d'Uso Urbanisticamente Rilevante",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Permesso di Costruire (art. 10 D.P.R. 380/2001) e/o Mutamento di Destinazione d'Uso urbanisticamente rilevante (art. 23-ter D.P.R. 380/2001 e L.R. Lombardia 12/2005).",
         "cos_e": "È l'autorizzazione edilizia maggiore richiesta per nuove costruzioni, ampliamenti volumetrici, sopraelevazioni, recupero di sottotetti a fini abitativi (oltre soglie SCIA) oppure per trasformare un immobile da una categoria funzionale all'altra quando ciò comporta un diverso carico urbanistico o la verifica degli standard (es. da magazzino/laboratorio a residenza o commerciale).",
@@ -1889,6 +1928,7 @@
       "portale": "GeoWorks – Scavi, Sottosuolo e Manomissione Stradale",
       "titolo": "Concessione di Manomissione del Suolo Pubblico per Scavi e Allacci Sottoservizi (GeoWorks)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Concessione per Manomissione del Suolo Pubblico / Esecuzione Scavi e Pose nel Sottosuolo (Regolamento Scavi Comune di Milano – Piattaforma GeoWorks).",
         "cos_e": "È l'autorizzazione obbligatoria prima di rompere l'asfalto, il porfido o i lastricati di una strada o marciapiede pubblico a Milano per allacciare un edificio alla fognatura, all'acquedotto, alla rete gas, elettrica, fibra ottica o teleriscaldamento, oppure per riparare una tubazione interrata privata.",
@@ -1935,6 +1975,7 @@
       "portale": "GeoWorks – Scavi, Sottosuolo e Manomissione Stradale",
       "titolo": "Comunicazione di Scavo per Pronto Intervento / Riparazione Guasti Urgenti (GeoWorks)",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione di Manomissione Suolo Pubblico per Pronto Intervento / Emergenza Impiantistica (Regolamento Scavi Comune di Milano).",
         "cos_e": "È la procedura d'urgenza attivabile esclusivamente quando si verifica un guasto improvviso e pericoloso nel sottosuolo (perdita d'acqua, fuga di gas, cedimento di fognatura privata, interruzione linea elettrica) che non consente di attendere i 30 giorni della concessione ordinaria.",
@@ -1978,6 +2019,7 @@
       "portale": "GeoWorks – Scavi, Sottosuolo e Manomissione Stradale",
       "titolo": "Allaccio alla Pubblica Fognatura e Scarico Acque Meteoriche (MM Spa / GeoWorks)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione all'Allaccio in Pubblica Fognatura / Verifica di Compatibilità Idraulica (Servizio Idrico Integrato – MM Spa e Comune di Milano).",
         "cos_e": "È la pratica tecnica necessaria per collegare gli scarichi fognari di un edificio (nuova costruzione, ristrutturazione con modifica scarichi, suddivisione unità immobiliari o adeguamento scarichi separati) alla rete fognaria comunale gestita da MM Spa, nonché per gestire lo smaltimento delle acque piovane (invarianza idraulica).",
@@ -2021,6 +2063,7 @@
       "portale": "GeoWorks – Scavi, Sottosuolo e Manomissione Stradale",
       "titolo": "Collaudo Ripristini Stradali e Svincolo Deposito Cauzionale / Fideiussione (GeoWorks)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione di Ultimazione Lavori di Ripristino Definitivo, Richiesta di Collaudo/Verifica Tecnica e Istanza di Svincolo della Cauzione (Piattaforma GeoWorks).",
         "cos_e": "È l'ultimo passaggio indispensabile dopo aver chiuso uno scavo stradale a Milano: serve a dimostrare al Comune che l'asfalto o il marciapiede sono stati ripristinati a regola d'arte, ottenendo così il benestare tecnico per recuperare il deposito cauzionale versato o chiudere la polizza fideiussoria bancaria/assicurativa (evitando di pagare premi annuali inutili).",
@@ -2065,6 +2108,7 @@
       "portale": "Mobilità, ZTL e Passi Carrabili",
       "titolo": "Concessione Apertura, Regolarizzazione o Voltura di Passo Carrabile",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Concessione per apertura, regolarizzazione (passo carrabile a raso) o voltura/cessazione di Passo Carrabile (art. 22 Codice della Strada e Regolamento CUP Comune di Milano).",
         "cos_e": "È l'autorizzazione necessaria per creare un accesso veicolare da una strada pubblica a un'area privata (box, autorimessa, cortile condominiale, area carico/scarico) oppure per ottenere il divieto di sosta permanente davanti a un accesso esistente a raso. È indispensabile per poter esporre il cartello ufficiale con il numero di concessione comunale.",
@@ -2109,6 +2153,7 @@
       "portale": "Mobilità, ZTL e Passi Carrabili",
       "titolo": "Permesso Transito / Sosta Operativa in Area C, Area B e ZTL (Merci, Cantieri, Manutenzioni)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Istanza di Autorizzazione / Deroga per l'accesso e la sosta operativa in Area C, Area B, Zone a Traffico Limitato (ZTL) e Aree Pedonali (APU) – Comune di Milano / AMAT.",
         "cos_e": "È il permesso necessario per far entrare e sostare furgoni, camion, betoniere o mezzi di servizio nelle zone a traffico limitato, nelle aree pedonali (es. Brera, Duomo, Navigli, Sarpi) o negli orari vietati ai veicoli merci in Area C/Area B quando devi eseguire lavori edili, traslochi, consegne urgenti o manutenzioni impiantistiche.",
@@ -2151,6 +2196,7 @@
       "portale": "Mobilità, ZTL e Passi Carrabili",
       "titolo": "Autorizzazione Trasporti Eccezionali e Autogrù su Strada Urbana",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione alla Circolazione per Veicoli e Trasporti Eccezionali / Macchine Operatrici Eccezionali (art. 10 Codice della Strada).",
         "cos_e": "È l'autorizzazione obbligatoria per far circolare sulle strade di Milano mezzi che superano i limiti di sagoma o di massa previsti dal Codice della Strada (lunghezza > 16,50 m, larghezza > 2,55 m, altezza > 4,00 m, peso complessivo > 44 tonnellate), come autogrù di grande portata, bilici con prefabbricati o trasformatori industriali.",
@@ -2194,6 +2240,7 @@
       "portale": "Mobilità, ZTL e Passi Carrabili",
       "titolo": "Istanza di Ordinanza Viabilistica Temporanea (Chiusura Strada, Senso Unico Alternato, Divieto di Sosta)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Richiesta di Emissione di Ordinanza Viabilistica Temporanea per lavori stradali, cantieri edili, potature, traslochi o eventi (artt. 6 e 7 Codice della Strada).",
         "cos_e": "È il provvedimento amministrativo con cui il Comune di Milano modifica temporaneamente la circolazione stradale (chiusura totale al traffico di una via, istituzione di senso unico alternato, restringimento di carreggiata o divieto di sosta con rimozione forzata) per consentire in sicurezza lo svolgimento di lavori o manifestazioni.",
@@ -2238,6 +2285,7 @@
       "portale": "Ambiente, Acustica e Scarichi",
       "titolo": "Valutazione di Impatto Acustico (VIAC / VPIA) e Dichiarazione Sostitutiva D.P.R. 227/2011",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Documentazione di Impatto Acustico (Valutazione Previsionale di Impatto Acustico ex L. 447/1995 e L.R. Lombardia 13/2001) o Dichiarazione Sostitutiva di Atto di Notorietà (D.P.R. 227/2011).",
         "cos_e": "È il documento ambientale obbligatorio per aprire o modificare attività produttive, commerciali, bar, ristoranti, palestre o installare impianti tecnologici rumorosi (unità esterne di climatizzazione, cappe aspiranti, celle frigorifere) a Milano. Serve a dimostrare che l'attività non supera i limiti di rumorosità fissati dalla Zonizzazione Acustica del Comune di Milano.",
@@ -2281,6 +2329,7 @@
       "portale": "Ambiente, Acustica e Scarichi",
       "titolo": "Autorizzazione in Deroga ai Limiti Acustici per Cantieri Edili ed Eventi Temporanei",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione in Deroga ai Limiti di Emissione Sonora per attività temporanee – Cantieri Edili/Stradali o Manifestazioni/Spettacoli Temporanei (art. 6 L. 447/1995, L.R. 13/2001 e Regolamento Acustico Comune di Milano).",
         "cos_e": "È l'autorizzazione speciale che permette di superare temporaneamente i normali limiti di rumorosità di zona durante l'esecuzione di lavori edili/demolizioni rumorose (martelli demolitori, escavatori, taglio cemento) oppure durante concerti, eventi all'aperto e manifestazioni temporanee a Milano.",
@@ -2324,6 +2373,7 @@
       "portale": "Ambiente, Acustica e Scarichi",
       "titolo": "Autorizzazione Unica Ambientale (AUA) – Scarichi Industriali, Emissioni in Atmosfera e Rumore",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Domanda di Autorizzazione Unica Ambientale (AUA – D.P.R. 59/2013) tramite SUAP del Comune di Milano e Città Metropolitana di Milano.",
         "cos_e": "È il provvedimento ambientale unico (della durata di 15 anni) che accorpa fino a 7 diverse autorizzazioni ambientali per piccole e medie imprese (PMI): autorizzazione agli scarichi di acque reflue industriali/meteoriche di dilavamento, autorizzazione alle emissioni in atmosfera (cappe industriali, verniciatura, saldatura, tipografie), impatto acustico e gestione rifiuti in procedura semplificata.",
@@ -2368,6 +2418,7 @@
       "portale": "Ambiente, Acustica e Scarichi",
       "titolo": "Piano di Gestione Terre e Rocce da Scavo / Bonifica Siti Contaminati (D.P.R. 120/2017 e D.Lgs. 152/2006)",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Dichiarazione di Utilizzo Terre e Rocce da Scavo come Sottoprodotti (D.P.R. 120/2017) o Procedura Operativa di Bonifica / Messa in Sicurezza Ambientale (art. 242 D.Lgs. 152/2006 – Area Bonifiche Comune di Milano).",
         "cos_e": "È la pratica ambientale obbligatoria nei cantieri edili a Milano che prevedono movimenti terra e scavi (realizzazione piani interrati, box, fondamenta, bonifiche serbatoi interrati) oppure nelle riconversioni di aree ex industriali/commerciali. Serve a dimostrare che il terreno scavato non è contaminato e può essere riutilizzato come sottoprodotto (evitando i costi elevati dello smaltimento come rifiuto in discarica).",
@@ -2410,6 +2461,7 @@
       "portale": "Camera di Commercio (ComUnica) e Tributi Locali (TARI / CUP)",
       "titolo": "Pratica Telematica Registro Imprese / Albo Artigiani (ComUnica – Inizio, Variazione, Unità Locale)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Comunicazione Unica d'Impresa (ComUnica – D.L. 7/2007) presso la Camera di Commercio di Milano Monza Brianza Lodi (Registro Imprese / REA / Albo Imprese Artigiane).",
         "cos_e": "È la pratica telematica obbligatoria per denunciare alla Camera di Commercio l'inizio effettivo dell'attività economica presso la sede legale o presso un nuovo negozio/ufficio/laboratorio (apertura Unità Locale), la modifica dell'attività svolta (codice ATECO), il trasferimento di sede o la cessazione. È il passaggio che rende 'attiva' l'impresa sulla visura camerale.",
@@ -2453,6 +2505,7 @@
       "portale": "Camera di Commercio (ComUnica) e Tributi Locali (TARI / CUP)",
       "titolo": "Dichiarazione TARI – Tassa Rifiuti (Attivazione, Variazione Metratura, Cessazione)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Dichiarazione TARI – Tassa sui Rifiuti per Utenze Non Domestiche (negozi, uffici, ristoranti, laboratori, magazzini) o Domestiche (abitazioni) – Area Tributi Comune di Milano.",
         "cos_e": "È la denuncia tributaria obbligatoria da presentare direttamente all'Area Finanze / Tributi del Comune di Milano ogni volta che occupi, liberi o modifichi la superficie di un immobile a Milano. Attenzione: aprire o chiudere una partita IVA o inviare una pratica al SUAP non attiva né chiude automaticamente la TARI.",
@@ -2496,6 +2549,7 @@
       "portale": "Camera di Commercio (ComUnica) e Tributi Locali (TARI / CUP)",
       "titolo": "Calcolo, Rettifica Sgravio o Rimborso Canone Unico Patrimoniale (CUP – Ex COSAP/ICP)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Gestione Posizione Tributaria / Istanza di Rettifica, Rateizzazione o Rimborso del Canone Unico Patrimoniale (CUP – L. 160/2019 e Regolamento CUP Comune di Milano).",
         "cos_e": "Il Canone Unico Patrimoniale (CUP) ha unificato le vecchie imposte su Occupazione Suolo Pubblico (COSAP), Pubblicità/Insegne (ICP) e Pubbliche Affissioni. Questa pratica serve a verificare il corretto calcolo degli avvisi di pagamento annuali emessi dal Comune di Milano per dehors, passi carrabili, tende o insegne, chiedere la rateizzazione oppure ottenere lo sgravio/rimborso se hai ricevuto un bollettino per un'insegna o un dehors già cessato.",

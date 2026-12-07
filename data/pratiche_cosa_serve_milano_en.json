@@ -123,6 +123,7 @@
     "#01": {
       "titolo": "Opening a Neighborhood Retail Shop (Non-Food Sector)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for opening a neighborhood retail establishment (sales area up to 250 sqm) – Non-food sector.",
         "cos_e": "This certified notification (SCIA) allows you to open a retail store (clothing, homeware, electronics, etc.) with a net sales floor not exceeding 250 sqm. It takes effect immediately: you can open to the public on the same day it is filed.",
@@ -161,6 +162,7 @@
     "#02": {
       "titolo": "Opening a Neighborhood Retail Shop (Food Sector + ATS)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for opening a neighborhood retail shop (up to 250 sqm) – Food sector + ATS Health Notification (Reg. EC 852/2004).",
         "cos_e": "Required to open a retail shop selling food or beverages (deli, mini-market, wine shop without table service). Requires both commercial authorization and sanitary registration with ATS Metropolitan City of Milan.",
@@ -198,6 +200,7 @@
     "#03": {
       "titolo": "Business Transfer / Takeover in Neighborhood Retail (Subingresso)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "Notification / SCIA for takeover (subingresso) in an existing neighborhood retail shop (business purchase, lease, gift, or succession).",
         "cos_e": "Used when acquiring or leasing an already authorized retail shop, taking over the license without altering the layout or sales area. Ensures uninterrupted operation.",
@@ -234,6 +237,7 @@
     "#04": {
       "titolo": "Change of Sales Surface Area or Merchandise Sector",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for expansion/reduction of net sales area or addition/change of merchandise sector (food / non-food).",
         "cos_e": "Required when changing internal sales floor area (e.g., annexing storage or reducing display space within the 250 sqm cap) or adding food products to a non-food store (or vice versa).",
@@ -269,6 +273,7 @@
     "#05": {
       "titolo": "Opening a Medium-Sized Retail Store (MSV: 251 – 2,500 sqm)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Authorization Application for opening a Medium Sales Structure (MSV) – D.Lgs. 114/1998 & Lombardy Regional Law 6/2010.",
         "cos_e": "Mandatory formal authorization process to open medium retail stores (supermarkets, large apparel, electronics, or furniture stores) with net sales floor between 251 sqm and 2,500 sqm. Cannot open with a simple SCIA: municipal approval must be issued first.",
@@ -307,6 +312,7 @@
     "#06": {
       "titolo": "Permanent Closure or Temporary Suspension of Retail Business",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Notification of permanent cessation or temporary suspension of commercial activity.",
         "cos_e": "Notifies the Municipality of permanent shop closure or temporary suspension (for renovation, extended holiday, or corporate reasons, up to 12 months). Essential to halt administrative liability and cancel TARI waste tax.",
@@ -340,6 +346,7 @@
     "#07": {
       "titolo": "Opening a Bar or Restaurant (Non-Protected Area – Immediate SCIA)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for opening a food & beverage establishment (Reg. Type A/B) in a non-protected area + ATS Health Notification.",
         "cos_e": "Certified notification required to open a bar, restaurant, pizzeria, or bistro with table service outside Milan's regulated/protected nightlife zones. Takes immediate effect upon electronic submission.",
@@ -378,6 +385,7 @@
     "#08": {
       "titolo": "Opening a Bar or Restaurant in a Protected Zone (Formal Authorization)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Authorization Application for opening or relocating a food & beverage establishment in a regulated Protected Zone.",
         "cos_e": "In Milan's high-density districts (Center, Navigli, Brera, Isola, Corso Como, Porta Romana), opening with an immediate SCIA is prohibited: you must apply for formal municipal Authorization evaluated against urban sustainability and quality scoring criteria.",
@@ -413,6 +421,7 @@
     "#09": {
       "titolo": "Takeover of Existing Bar / Restaurant (Business Purchase or Lease)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA / Notification for takeover (subingresso) in a food & beverage business + ATS Health Notification transfer.",
         "cos_e": "Allows taking over an already authorized bar or restaurant via business purchase or business lease, preserving continuity even inside Protected Zones (provided no relocation occurs).",
@@ -449,6 +458,7 @@
     "#10": {
       "titolo": "Floor Expansion or Structural Alteration of Food & Beverage Venue",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for expansion/reduction of food & beverage floor area and/or ATS Health Notification for structural/production changes.",
         "cos_e": "Required when enlarging or shrinking dining areas, redesigning kitchen layout, or adding hot cooking to a previously cold-food bar.",
@@ -485,6 +495,7 @@
     "#11": {
       "titolo": "Temporary Food & Beverage Service for Events & Festivals",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for temporary food & beverage service at fairs, festivals, markets, or events + Temporary ATS Health Notification.",
         "cos_e": "Authorizes serving food and drinks (food trucks, catering stands, pop-up bars) at public or public-access private events for the duration of the event.",
@@ -520,6 +531,7 @@
     "#12": {
       "titolo": "Unassisted On-Premise Consumption (Takeaway / Bakery & Retail Counters)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Notification for unassisted on-site consumption in neighborhood food shops / artisan food labs (Art. 3 DL 223/2006 & L.R. 6/2010).",
         "cos_e": "Allows bakeries, gelaterias, rotisseries, slice-pizza shops, and delis to provide counters, shelves, and basic seating for customers to consume purchased food without table service.",
@@ -554,6 +566,7 @@
     "#13": {
       "titolo": "Opening a Hair Salon, Beauty Center, or Wellness Spa",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for hairdressing, barber, aesthetics, beauty center, or tattoo/piercing activities + ATS Health Notification.",
         "cos_e": "Immediate-effect SCIA to open hair salons, beauty clinics, nail bars, or wellness spas. Requires appointing a qualified Technical Manager (Responsabile Tecnico) and meeting strict Milan RLI cabin & hygiene rules.",
@@ -590,6 +603,7 @@
     "#14": {
       "titolo": "Opening an Artisan Food Lab (Takeaway Pizza, Gelateria, Bakery, Deli)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for artisan food production and direct retail sale + ATS Health Notification (Reg. EC 852/2004).",
         "cos_e": "Required to open an artisan kitchen/lab producing takeaway food (pizza-by-the-slice, artisan gelato, pastry, kebab). Does not require SAB qualification unless reselling packaged commercial drinks.",
@@ -626,6 +640,7 @@
     "#15": {
       "titolo": "Short-Term / Non-Hotel Accommodation (Holiday Homes, B&B, Guest Houses)",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA / Preventive Notification for non-hotel hospitality – Holiday Apartments (CAV), Foresteria Lombarda / Guest Houses, Bed & Breakfast (L.R. 27/2015).",
         "cos_e": "Mandatory procedure to operate tourist rentals/apartments or B&Bs in Milan in business or non-business form, enabling issuance of the Regional Code (CIR) and National Code (CIN).",
@@ -663,6 +678,7 @@
     "#16": {
       "titolo": "Opening a Gym, Fitness Studio, or Dance School",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for opening a gym, fitness center, weight room, or dance school (Lombardy Regional Law 26/2014).",
         "cos_e": "Certified notification required to open a private sports/fitness facility open to the public (gyms, personal-training studios, yoga/pilates, dance schools). Takes immediate effect if hygiene, safety, and technical direction standards are met.",
@@ -701,6 +717,7 @@
     "#17": {
       "titolo": "Opening a Commercial Garage / Parking Lot or Car Wash",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for public/private commercial garage (DPR 480/2001) or car wash + Wastewater Discharge / Acoustic Authorization.",
         "cos_e": "Required to operate a paid parking garage/valet facility or a manual/automatic car wash. Subject to strict Fire Brigade, industrial wastewater, and driveway regulations.",
@@ -738,6 +755,7 @@
     "#18": {
       "titolo": "Permanent Public Space Concession for Outdoor Seating (Dehors)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for permanent/seasonal Public Space Occupation (OSP) Concession with furniture (light or structured dehors) – Milan CUP Regulation.",
         "cos_e": "Authorization allowing bars, restaurants, and gelaterias to place tables, chairs, umbrellas, planters, or platforms on public sidewalks, plazas, or parking bays. Not an immediate SCIA: furniture cannot be placed until the concession is granted.",
@@ -775,6 +793,7 @@
     "#19": {
       "titolo": "Temporary Public Space Occupation for Construction Sites, Scaffolding & Removals",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for Temporary Public Space Occupation (OSP) for building works, scaffolding, site hoarding, cranes, or moving trucks.",
         "cos_e": "Required prior to erecting facade scaffolding, placing cranes/skips on sidewalks or roads, or reserving parking bays for moving lifts.",
@@ -812,6 +831,7 @@
     "#20": {
       "titolo": "Extension, Renewal, or Transfer of OSP / Dehors Concession",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for temporary extension, renewal upon expiry, or transfer/takeover of an existing Public Space Occupation (OSP) concession.",
         "cos_e": "Extends construction OSP duration past initial expiry, renews an expiring dehors concession with unchanged furniture, or transfers an active dehors concession to a new venue owner.",
@@ -848,6 +868,7 @@
     "#21": {
       "titolo": "Public Space Occupation for Displays, Planters, or Promo Booths",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "OSP Concession for merchandise displays, external fixtures (planters, bike racks, A-boards) or informational/fundraising gazebos.",
         "cos_e": "Required to place fruit/vegetable racks, flower stands, decorative planters outside a shopfront, or temporary promotional/non-profit gazebos in a square/street.",
@@ -881,6 +902,7 @@
     "#22": {
       "titolo": "Public Space Concession for Vaults, Ventilation Grates & Inspection Hatches",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Permanent Subsurface/Surface Public Space Concession for underground lightwells, cellar ventilation grilles, or inspection hatches.",
         "cos_e": "Applies to buildings or shops featuring basement air grilles, lightwells, or floor hatches recessed into the public sidewalk. Mandatory for both new openings and unpermitted historic grilles.",
@@ -915,6 +937,7 @@
     "#23": {
       "titolo": "Public Space Occupation for Film Shoots, Commercials & Photo Sets",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Temporary OSP Concession for film/audiovisual shoots, commercials, and photo shoots – Events Office / Milan Film Commission.",
         "cos_e": "Required to reserve Milan streets, plazas, parks, or parking bays for production trucks (generators, lighting, base camp) or cordon off shooting sets.",
@@ -950,6 +973,7 @@
     "#24": {
       "titolo": "Business Sign Authorization (Illuminated or Non-Illuminated)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Authorization Application for advertising media / shop signs (Art. 23 Highway Code & Milan Advertising Regulation).",
         "cos_e": "Mandatory prior approval BEFORE installing a shop, office, or venue sign (lightbox, individual letters, illuminated, painted glass). Not an immediate SCIA: installation must wait for formal issuance.",
@@ -986,6 +1010,7 @@
     "#25": {
       "titolo": "Authorization for Branded Awnings & Professional Plaques",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Authorization Application for street-projecting awnings (with or without logo/text) and professional facade plaques.",
         "cos_e": "Allows installing sun awnings above shop windows projecting over public sidewalks, or medical/professional brass/plexiglass plaques beside building entrances.",
@@ -1021,6 +1046,7 @@
     "#26": {
       "titolo": "Temporary Advertising Installations (Scaffolding Wraps & Banners)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Authorization for temporary advertising media (scaffolding pictorial wraps, street banners, oversized 'For Sale/Rent' boards).",
         "cos_e": "Required to display temporary ads (e.g., sponsored maxi-wraps covering building renovation scaffolding or event banners).",
@@ -1056,6 +1082,7 @@
     "#27": {
       "titolo": "Transfer, Renewal, or Cessation of Advertising Media (Sign Voltura)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Notification of transfer (voltura) or cancellation of authorization for advertising media / shop signs.",
         "cos_e": "Used when taking over a shop while keeping the existing authorized sign (at most changing faceplate text with identical size/lighting) OR when physically removing a sign upon closure to stop annual CUP tax.",
@@ -1090,6 +1117,7 @@
     "#28": {
       "titolo": "Municipal Public Poster Booking & Stamping (Affissioni)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Public Poster Service Application (municipal billboards 70x100, 100x140, 140x200, 6x3 m) and storefront flyer stamping.",
         "cos_e": "Municipal service for posting paper posters on dedicated City of Milan billboards (cultural events, shows, commercial promos) or stamping flyers for shop-window display.",
@@ -1123,6 +1151,7 @@
     "#29": {
       "titolo": "SCIA for Temporary Events up to 200 People (Ending by Midnight)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA for temporary public entertainment events up to 200 simultaneous participants ending by 24:00 (Art. 68/69 TULPS & Art. 38-bis D.L. 76/2020).",
         "cos_e": "Fast-track procedure for small-to-medium events, concerts, shows, or cultural gatherings in Milan (<=200 simultaneous attendees, ending by midnight). Replaces the Supervisory Commission inspection with an engineer-certified safety report.",
@@ -1159,6 +1188,7 @@
     "#30": {
       "titolo": "Public Entertainment License > 200 People or Past 24:00 (Supervisory Commission)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "License Application for temporary public shows/events >200 people or extending past 24:00 (Arts. 68, 69, 80 TULPS) with Supervisory Commission review (CCVLPS / CPVLPS).",
         "cos_e": "Formal authorization required for major events, concerts, festivals, high-traffic Fuorisalone activations, fashion shows, or late-night events in Milan. Requires project review and on-site safety inspection by the Supervisory Commission prior to public entry.",
@@ -1197,6 +1227,7 @@
     "#31": {
       "titolo": "SCIA for Small Musical Entertainment in Bars & Restaurants",
       "complessita": "Standard",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCIA / Notification for minor musical entertainment ancillary to food & beverage service (live acoustic, piano bar, DJ without dancing) – Milan Urban Police & Acoustic Rules.",
         "cos_e": "Allows bars and restaurants to host background/live music or a DJ to entertain seated/dining guests without becoming a nightclub (no dancefloor, no cover charge, no high-power club sound).",
@@ -1231,6 +1262,7 @@
     "#32": {
       "titolo": "Permanent Public Entertainment Venue License (Nightclub / Disco / Concert Hall)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Permanent Public Entertainment & Dance License (Arts. 68, 69, 80 TULPS) with Fire Brigade approval & Supervisory Commission inspection.",
         "cos_e": "Full licensing procedure for nightclubs, concert halls, theaters, cinemas, or live clubs operating on a permanent basis with dancing, cover charge, or public shows.",
@@ -1268,6 +1300,7 @@
     "#33": {
       "titolo": "Notification / SCIA for Fashion Shows, Corporate Events & Launches in Private Venues",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "Notification / SCIA for invite-only or public-access events in showrooms, courtyards, foundations, or private exhibition spaces (Fuorisalone, Fashion Week, product launches).",
         "cos_e": "Regularizes corporate events, cocktail receptions, pop-up exhibitions, or fashion shows hosted inside private Milan venues (showrooms, galleries, lofts, inner courtyards).",
@@ -1303,6 +1336,7 @@
     "#34": {
       "titolo": "CILA – Certified Notice of Commencement of Works (Light Renovation)",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "CILA – Comunicazione di Inizio Lavori Asseverata (Art. 6-bis D.P.R. 380/2001).",
         "cos_e": "Standard Milan building filing for renovating apartments, offices, or shops when moving non-load-bearing interior walls, updating bathrooms or MEP systems without altering load-bearing structures, facades, or building envelope. Works can begin the same day.",
@@ -1340,6 +1374,7 @@
     "#35": {
       "titolo": "Building SCIA – Structural Works, Facade Changes & Restoration",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "Building SCIA – Segnalazione Certificata di Inizio Attività (Arts. 22 & 23 D.P.R. 380/2001 & Lombardy L.R. 12/2005).",
         "cos_e": "Required for works beyond CILA scope: opening/closing facade windows or doors, installing/removing internal stairs, modifying load-bearing walls/slabs, splitting/merging units with structural works, or relevant change of use.",
@@ -1377,6 +1412,7 @@
     "#36": {
       "titolo": "Retroactive CILA / SCIA in Sanatoria (Compliance Regularization)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "Late / Retroactive CILA (Art. 6-bis c. 5 D.P.R. 380/2001) or Retroactive SCIA / Accertamento di Conformità (Arts. 36-bis & 37 D.P.R. 380/2001).",
         "cos_e": "Essential to regularize past unpermitted interior or exterior works (moved partitions, added bathroom, altered window) that otherwise block property sales and mortgage approvals.",
@@ -1413,6 +1449,7 @@
     "#37": {
       "titolo": "Certified Habitability Notification (SCA – Agibilità)",
       "complessita": "Complessa",
+      "regimeType": "SCIA",
       "livello_1": {
         "nomenclatura_ufficiale": "SCA – Segnalazione Certificata di Agibilità (Art. 24 D.P.R. 380/2001).",
         "cos_e": "Technical filing certifying safety, hygiene, healthiness, energy performance, and MEP compliance of a building or unit (home, shop, office) upon completion of new construction, heavy renovation, subdivision, or change of use.",
@@ -1450,6 +1487,7 @@
     "#38": {
       "titolo": "Landscape Authorization (Ordinary or Simplified)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for Ordinary (Art. 146 D.Lgs. 42/2004) or Simplified (D.P.R. 31/2017) Landscape Authorization.",
         "cos_e": "Mandatory prior permit to alter the exterior appearance of any building or site within a Milan landscape-protected zone (Navigli, Parco Sempione, Castello Sforzesco, Lambro/Martesana banks, protected tree avenues). Must be issued BEFORE starting building works.",
@@ -1485,6 +1523,7 @@
     "#39": {
       "titolo": "Building Permit (Permesso di Costruire) or Relevant Change of Use",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for Building Permit (Art. 10 D.P.R. 380/2001) and/or Urbanistically Relevant Change of Functional Use (Art. 23-ter D.P.R. 380/2001 & L.R. 12/2005).",
         "cos_e": "Major building authorization required for new construction, volumetric expansions, rooftop additions, attic conversions beyond SCIA limits, or functional use changes affecting urban load/standards (e.g., warehouse/lab to residential or retail).",
@@ -1520,6 +1559,7 @@
     "#40": {
       "titolo": "Public Space Excavation & Utility Trenching Concession (GeoWorks)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for Public Roadway/Sidewalk Excavation Concession (Milan Excavation Regulation – GeoWorks Platform).",
         "cos_e": "Mandatory permit BEFORE cutting asphalt, porphyry cobbles, or stone sidewalks in Milan to connect sewer, water, gas, power, fiber, district heating, or repair private underground pipes.",
@@ -1557,6 +1597,7 @@
     "#41": {
       "titolo": "Emergency Utility Repair Excavation Notice (GeoWorks Pronto Intervento)",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Emergency Public Space Excavation Notice for sudden utility failures (Milan Excavation Regulation).",
         "cos_e": "Fast-track emergency procedure usable strictly for sudden, hazardous underground failures (water main burst, gas leak, collapsed private sewer, power outage) that cannot wait the 30-day ordinary review.",
@@ -1591,6 +1632,7 @@
     "#42": {
       "titolo": "Public Sewer Connection & Stormwater Discharge (MM Spa / GeoWorks)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Public Sewer Connection Application & Hydraulic Compatibility Verification (Integrated Water Service – MM Spa & Municipality of Milan).",
         "cos_e": "Technical procedure to connect building wastewater (new builds, plumbing renovations, unit splits, or separated drains) to the public sewer managed by MM Spa, including stormwater retention (Hydraulic Invariance).",
@@ -1625,6 +1667,7 @@
     "#43": {
       "titolo": "Road Restoration Inspection & Surety Bond Release (GeoWorks)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Notice of Final Road Restoration Completion, Technical Inspection Request & Surety/Deposit Release Application (GeoWorks).",
         "cos_e": "Essential closing step after finishing a street excavation in Milan: proves to the City that asphalt or sidewalk paving has been properly restored, unlocking refund of your cash deposit or cancellation of your bank/insurance surety bond.",
@@ -1660,6 +1703,7 @@
     "#44": {
       "titolo": "Driveway Crossing Concession (New Opening, Regularization, or Transfer)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Concession Application for new opening, regularization (flush driveway), transfer, or cessation of a Driveway Crossing (Art. 22 Highway Code & Milan CUP Rules).",
         "cos_e": "Authorization required to create vehicle access from a public road into a private garage, courtyard, or loading bay, or to enforce 24/7 no-parking in front of an existing access. Required to display the official numbered municipal 'Passo Carrabile' sign.",
@@ -1695,6 +1739,7 @@
     "#45": {
       "titolo": "Transit / Operational Parking Permits for Area C, Area B & ZTL/Pedestrian Zones",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for temporary/permanent vehicle transit and operational stop derogation in Area C, Area B, ZTL, and Pedestrian Zones (APU).",
         "cos_e": "Authorizes construction trucks, maintenance vans, moving vans, or restricted Euro-class vehicles to enter Milan's electronic toll/emission zones (Area C, Area B) or pedestrian streets (ZTL/APU) for work purposes without receiving automatic camera fines.",
@@ -1728,6 +1773,7 @@
     "#46": {
       "titolo": "Oversized / Heavy Transport & Urban Mobile Crane Authorization",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Circulation Permit Application for Exceptional Vehicles, Heavy Loads & Mobile Cranes (Art. 10 Highway Code).",
         "cos_e": "Mandatory permit to drive vehicles exceeding Highway Code size or weight limits on Milan streets (length >16.50 m, width >2.55 m, height >4.00 m, gross weight >44 t), such as heavy mobile cranes or modular/industrial flatbeds.",
@@ -1762,6 +1808,7 @@
     "#47": {
       "titolo": "Temporary Traffic Ordinance Petition (Road Closure / No-Parking)",
       "complessita": "Standard",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for Temporary Traffic Ordinance for roadworks, building sites, tree pruning, moves, or events (Arts. 6 & 7 Highway Code).",
         "cos_e": "Administrative decree temporarily altering Milan street traffic (full road closure, alternating one-way, lane narrowing, or tow-away no-parking) to safely carry out works or events.",
@@ -1797,6 +1844,7 @@
     "#48": {
       "titolo": "Acoustic Impact Assessment (VPIA) or DPR 227/2011 Declaration",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Acoustic Impact Documentation (Predictive Acoustic Impact Study per L. 447/1995 & L.R. 13/2001) or Self-Declaration (D.P.R. 227/2011).",
         "cos_e": "Mandatory environmental filing when opening/modifying businesses, bars, restaurants, gyms, or installing noisy MEP equipment (outdoor AC condensers, kitchen exhaust fans, chillers) in Milan, proving compliance with municipal Acoustic Zoning limits.",
@@ -1831,6 +1879,7 @@
     "#49": {
       "titolo": "Authorization in Derogation of Acoustic Limits (Construction Sites / Events)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Application for Temporary Noise Limit Derogation – Construction/Road Sites or Temporary Events/Shows (Art. 6 L. 447/1995 & Milan Acoustic Rules).",
         "cos_e": "Special temporary permit allowing controlled exceedance of normal zone noise caps during noisy demolition/construction (jackhammers, excavators, concrete saws) or outdoor concerts and events in Milan.",
@@ -1865,6 +1914,7 @@
     "#50": {
       "titolo": "Single Environmental Authorization (AUA – Industrial Wastewater & Air Emissions)",
       "complessita": "Complessa",
+      "regimeType": "AUTORIZZAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Single Environmental Authorization Application (AUA – D.P.R. 59/2013) via Milan SUAP & Metropolitan City of Milan.",
         "cos_e": "Unified 15-year environmental permit consolidating up to 7 environmental clearances for SMEs: industrial/stormwater discharges, atmospheric emissions (spray booths, industrial hoods, welding, printing), acoustic impact, and simplified waste recovery.",
@@ -1900,6 +1950,7 @@
     "#51": {
       "titolo": "Excavated Earth & Rock Management Plan / Site Remediation (DPR 120/2017)",
       "complessita": "Complessa",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "By-Product Earth & Rock Utilization Declaration (D.P.R. 120/2017) or Contaminated Site Remediation Procedure (Art. 242 D.Lgs. 152/2006 – Milan Remediation Office).",
         "cos_e": "Mandatory environmental procedure for Milan construction sites involving earthworks/excavations (basements, garages, foundations, tank removals) or brownfield redevelopments, proving excavated soil is uncontaminated and reusable as a by-product rather than costly hazardous waste.",
@@ -1933,6 +1984,7 @@
     "#52": {
       "titolo": "Chamber of Commerce / Artisan Register Filing (ComUnica / DIRE)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Unified Business Notification (ComUnica – D.L. 7/2007) at Milan Monza Brianza Lodi Chamber of Commerce (Business Register / REA / Artisan Register).",
         "cos_e": "Mandatory electronic filing reporting actual business start at HQ or a new store/office/lab (opening a Local Unit / Unità Locale), ATECO activity changes, relocation, or closure so the business shows as 'Active' on the Visura Camerale.",
@@ -1967,6 +2019,7 @@
     "#53": {
       "titolo": "TARI Waste Tax Declaration (Activation, Floor-Area Change, Closure)",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "TARI Municipal Waste Tax Declaration for Non-Domestic (shops, offices, restaurants, labs, warehouses) or Domestic (homes) users – Milan Tax Area.",
         "cos_e": "Mandatory tax filing submitted directly to the Municipality of Milan Finance / Tax Office whenever you occupy, vacate, or change the surface area of a Milan property. Important: opening/closing VAT or SUAP does NOT automatically start or stop TARI.",
@@ -2001,6 +2054,7 @@
     "#54": {
       "titolo": "Canone Unico Patrimoniale (CUP) Calculation, Relief Petition, or Refund",
       "complessita": "Standard",
+      "regimeType": "COMUNICAZIONE",
       "livello_1": {
         "nomenclatura_ufficiale": "Tax Account Review / Petition for Rectification, Installment Plan, or Refund of Canone Unico Patrimoniale (CUP – L. 160/2019 & Milan CUP Rules).",
         "cos_e": "CUP unified former taxes on Public Space (COSAP), Advertising/Signs (ICP), and Posters. This procedure audits annual Milan CUP bills for outdoor seating, driveways, awnings, or signs, requests installment plans, or obtains cancellation/refunds for closed or exempt items.",
