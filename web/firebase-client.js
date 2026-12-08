@@ -178,8 +178,12 @@ async function postQuoteSnapshotToServer(user, quotePayload) {
       },
       body: JSON.stringify(quotePayload || {})
     });
-    if (!res.ok) return { ok: false };
-    return await res.json();
+    const data = await res.json().catch(() => ({}));
+    return {
+      ok: res.ok && Boolean(data.ok),
+      httpStatus: res.status,
+      ...data
+    };
   } catch (_) {
     return { ok: false };
   }
@@ -268,17 +272,139 @@ function sanitizeUserDetailsSnapshot(raw) {
   return { uid, displayName, email, plan: plan || 'free' };
 }
 
+const VALID_QUOTE_STATUSES = [
+  'Quote Requested',
+  'Under Review',
+  'Quote Sent',
+  'Revision Requested',
+  'Quote Declined',
+  'Quote Accepted',
+  'Call Completed'
+];
+
+const VALID_WORKFLOW_STATUSES = [
+  'REQUESTED',
+  'UNDER_REVIEW',
+  'QUOTE_SENT',
+  'REVISION_REQUESTED',
+  'REJECTED',
+  'APPROVED',
+  'CALL_COMPLETED'
+];
+
+function normalizeQuoteStatusValue(raw) {
+  const s = String(raw || '').trim();
+  const up = s.toUpperCase();
+  if (up === 'REQUESTED' || s === 'Quote Requested') return 'Quote Requested';
+  if (up === 'UNDER_REVIEW' || s === 'Under Review') return 'Under Review';
+  if (up === 'QUOTE_SENT' || s === 'Quote Sent') return 'Quote Sent';
+  if (up === 'REVISION_REQUESTED' || s === 'Revision Requested') return 'Revision Requested';
+  if (up === 'REJECTED' || s === 'Quote Declined') return 'Quote Declined';
+  if (up === 'APPROVED' || s === 'Quote Accepted') return 'Quote Accepted';
+  if (up === 'CALL_COMPLETED' || s === 'Call Completed') return 'Call Completed';
+  return '';
+}
+
+function toCanonicalWorkflowStatus(quoteStatus, fallbackWorkflow = '') {
+  const qs = normalizeQuoteStatusValue(quoteStatus);
+  if (qs === 'Call Completed') return 'CALL_COMPLETED';
+  if (qs === 'Quote Accepted') return 'APPROVED';
+  if (qs === 'Quote Declined') return 'REJECTED';
+  if (qs === 'Revision Requested') return 'REVISION_REQUESTED';
+  if (qs === 'Quote Sent') return 'QUOTE_SENT';
+  if (qs === 'Under Review') return 'UNDER_REVIEW';
+  if (qs === 'Quote Requested') return 'REQUESTED';
+  const fb = String(fallbackWorkflow || '').trim().toUpperCase();
+  return VALID_WORKFLOW_STATUSES.includes(fb) ? fb : 'REQUESTED';
+}
+
+const VALID_PRECHECK_STATUSES = [
+  'Pending Review',
+  'Docs Verified / Approved',
+  'Revisions Needed'
+];
+
+export function sanitizeLevel2Precheck(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const requested = Boolean(raw.requested);
+  const mode = ['Pro', 'Single', 'On-Demand'].includes(raw.mode) ? raw.mode : 'On-Demand';
+  const status = VALID_PRECHECK_STATUSES.includes(raw.status)
+    ? raw.status
+    : (requested ? 'Pending Review' : '');
+  const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
+  const userNotes = String(raw.userNotes || '').trim().slice(0, 1000);
+  const submittedDocuments = sanitizeUploadedDocuments(raw.submittedDocuments);
+  const checklistPercent = Math.max(0, Math.min(100, Math.trunc(Number(raw.checklistPercent) || 0)));
+  const adminFeedback = String(raw.adminFeedback || '').trim().slice(0, 1500);
+  const reviewedAt = String(raw.reviewedAt || '').trim().slice(0, 40);
+  const reviewedBy = String(raw.reviewedBy || '').trim().slice(0, 120);
+  const updatedAt = String(raw.updatedAt || '').trim().slice(0, 40) || new Date().toISOString();
+  if (!requested && !adminFeedback && !submittedDocuments.length) return null;
+  return {
+    requested: requested || Boolean(status),
+    mode,
+    status: status || 'Pending Review',
+    requestedAt,
+    userNotes,
+    submittedDocuments,
+    checklistPercent,
+    adminFeedback,
+    reviewedAt,
+    reviewedBy,
+    updatedAt
+  };
+}
+
+function sanitizeLevel1Context(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const nomenclatura_ufficiale = String(raw.nomenclatura_ufficiale || '').trim().slice(0, 300);
+  const cos_e = String(raw.cos_e || '').trim().slice(0, 1500);
+  const ordine_cronologico = Array.isArray(raw.ordine_cronologico)
+    ? raw.ordine_cronologico.map((x) => String(x || '').trim().slice(0, 240)).filter(Boolean).slice(0, 25)
+    : [];
+  const documenti_necessari = Array.isArray(raw.documenti_necessari)
+    ? raw.documenti_necessari.map((x) => String(x || '').trim().slice(0, 240)).filter(Boolean).slice(0, 25)
+    : [];
+  if (!nomenclatura_ufficiale && !cos_e && !ordine_cronologico.length && !documenti_necessari.length) return null;
+  return { nomenclatura_ufficiale, cos_e, ordine_cronologico, documenti_necessari };
+}
+
+function sanitizeLevel2Progress(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const totalCount = Math.max(0, Math.min(60, Math.trunc(Number(raw.totalCount ?? raw.level2TotalCount) || 0)));
+  const completedCount = Math.max(0, Math.min(totalCount || 60, Math.trunc(Number(raw.completedCount ?? raw.level2CompletedCount) || 0)));
+  const completedSteps = sanitizeStepLabels(raw.completedSteps);
+  const remainingSteps = sanitizeStepLabels(raw.remainingSteps);
+  const effTotal = totalCount || (completedSteps.length + remainingSteps.length);
+  const effDone = completedCount || completedSteps.length;
+  const percent = effTotal > 0 ? Math.min(100, Math.max(0, Math.round((effDone / effTotal) * 100))) : 0;
+  if (!effTotal && !completedSteps.length && !remainingSteps.length) return null;
+  return {
+    completedCount: effDone,
+    totalCount: effTotal,
+    percent,
+    completedSteps,
+    remainingSteps,
+    updatedAt: String(raw.updatedAt || '').trim().slice(0, 40) || new Date().toISOString()
+  };
+}
+
 export function sanitizeLevel3Escalation(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const requested = Boolean(raw.requested);
-  const quoteStatus = ['Quote Requested', 'Under Review', 'Quote Sent', 'Quote Accepted'].includes(raw.quoteStatus)
-    ? raw.quoteStatus
-    : (requested ? 'Quote Requested' : '');
+  const normalizedQs = normalizeQuoteStatusValue(raw.quoteStatus || raw.workflowStatus);
+  const quoteStatus = normalizedQs || (requested ? 'Quote Requested' : '');
+  const workflowStatus = quoteStatus ? toCanonicalWorkflowStatus(quoteStatus, raw.workflowStatus) : '';
   const quoteFile = sanitizeQuoteFileMeta(raw.quoteFile);
   const hasAmt = raw.quoteAmountEur !== null && raw.quoteAmountEur !== undefined && raw.quoteAmountEur !== '';
   const numAmt = hasAmt ? Number(raw.quoteAmountEur) : null;
   const quoteAmountEur = (numAmt !== null && Number.isFinite(numAmt) && numAmt >= 0)
     ? Math.round(numAmt * 100) / 100
+    : null;
+  const hasThirdParty = raw.thirdPartyChargesEur !== null && raw.thirdPartyChargesEur !== undefined && raw.thirdPartyChargesEur !== '';
+  const numThirdParty = hasThirdParty ? Number(raw.thirdPartyChargesEur) : null;
+  const thirdPartyChargesEur = (numThirdParty !== null && Number.isFinite(numThirdParty) && numThirdParty >= 0)
+    ? Math.round(numThirdParty * 100) / 100
     : null;
   const docId = String(raw.docId || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
   const ref = /^PREV-[0-9]{6}$/.test(String(raw.ref || '')) ? String(raw.ref) : '';
@@ -295,11 +421,24 @@ export function sanitizeLevel3Escalation(raw) {
   const templateDownloaded = Boolean(raw.templateDownloaded);
   const completedSteps = sanitizeStepLabels(raw.completedSteps);
   const remainingSteps = sanitizeStepLabels(raw.remainingSteps);
+  const uploadedDocuments = sanitizeUploadedDocuments(raw.uploadedDocuments);
+  const level2Precheck = sanitizeLevel2Precheck(raw.level2Precheck);
   const escalationNote = String(raw.escalationNote || '').trim().slice(0, 2000);
   const adminScopeMessage = String(raw.adminScopeMessage || '').trim().slice(0, 2000);
+  const userFeedback = String(raw.userFeedback || '').trim().slice(0, 2000);
+  const rejectionReason = String(raw.rejectionReason || (quoteStatus === 'Quote Declined' ? userFeedback : '') || '').trim().slice(0, 2000);
+  const revisionReason = String(raw.revisionReason || (quoteStatus === 'Revision Requested' ? userFeedback : '') || '').trim().slice(0, 2000);
+  const callRequested = (quoteStatus === 'Quote Declined' || quoteStatus === 'Revision Requested')
+    ? false
+    : Boolean(raw.callRequested || quoteStatus === 'Quote Accepted' || quoteStatus === 'Call Completed');
   const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
   const sentAt = String(raw.sentAt || '').trim().slice(0, 40);
-  const acceptedAt = String(raw.acceptedAt || '').trim().slice(0, 40);
+  const respondedAt = String(raw.respondedAt || '').trim().slice(0, 40);
+  const acceptedAt = String(raw.acceptedAt || raw.approvedAt || '').trim().slice(0, 40);
+  const approvedAt = acceptedAt || String(raw.approvedAt || '').trim().slice(0, 40);
+  const rejectedAt = String(raw.rejectedAt || (quoteStatus === 'Quote Declined' ? respondedAt : '') || '').trim().slice(0, 40);
+  const revisionRequestedAt = String(raw.revisionRequestedAt || (quoteStatus === 'Revision Requested' ? respondedAt : '') || '').trim().slice(0, 40);
+  const consultantCalledAt = String(raw.consultantCalledAt || '').trim().slice(0, 40);
   const updatedAt = String(raw.updatedAt || '').trim().slice(0, 40) || new Date().toISOString();
 
   if (!requested && !quoteStatus && !quoteFile && !docId && !escalationNote && !adminScopeMessage) {
@@ -321,14 +460,27 @@ export function sanitizeLevel3Escalation(raw) {
     templateDownloaded,
     completedSteps,
     remainingSteps,
+    uploadedDocuments,
+    ...(level2Precheck ? { level2Precheck } : {}),
     escalationNote,
     requestedAt,
     quoteStatus: quoteStatus || 'Quote Requested',
+    workflowStatus: workflowStatus || 'REQUESTED',
     quoteAmountEur,
+    thirdPartyChargesEur,
     adminScopeMessage,
+    userFeedback,
+    rejectionReason,
+    rejectedAt,
+    revisionReason,
+    revisionRequestedAt,
+    callRequested,
     quoteFile,
     sentAt,
+    respondedAt,
     acceptedAt,
+    approvedAt,
+    consultantCalledAt,
     updatedAt
   };
 }
@@ -348,6 +500,8 @@ export function buildAll54Procedures(existingMap = {}, opts = {}) {
     const filingDate = sanitizeFilingDate(entry.filingDate);
     const decreeRef = String(entry.decreeRef || '').trim().slice(0, 300);
     const uploadedDocuments = sanitizeUploadedDocuments(entry.uploadedDocuments);
+    const level2Progress = sanitizeLevel2Progress(entry.level2Progress);
+    const level2Precheck = sanitizeLevel2Precheck(entry.level2Precheck);
     const level3Escalation = sanitizeLevel3Escalation(entry.level3Escalation);
     const hasLegacyActivity =
       legacyStatus !== 'not_started' ||
@@ -356,6 +510,8 @@ export function buildAll54Procedures(existingMap = {}, opts = {}) {
       Boolean(filingDate) ||
       Boolean(decreeRef) ||
       uploadedDocuments.length > 0 ||
+      Boolean(level2Progress && level2Progress.completedCount > 0) ||
+      Boolean(level2Precheck && level2Precheck.requested) ||
       Boolean(level3Escalation && level3Escalation.requested) ||
       downloadedSet.has(procId) ||
       levelsSet.has(`level2_single:${procId}`);
@@ -383,6 +539,8 @@ export function buildAll54Procedures(existingMap = {}, opts = {}) {
       decreeRef,
       uploadedDocuments,
       note,
+      level2Progress,
+      level2Precheck,
       level3Escalation
     };
   }
@@ -567,13 +725,47 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
         enrollProcedure(activeProcId, done >= total ? 2 : 1);
       }
     }
-    if (opts.uploadedDocName && (activeProcId || selectedProcId || quoteProcId)) {
-      const targetDocPid = activeProcId || selectedProcId || quoteProcId;
-      if (procedures[targetDocPid]) {
-        enrollProcedure(targetDocPid, 2);
-        procedures[targetDocPid].uploadedDocuments = sanitizeUploadedDocuments([
-          ...(procedures[targetDocPid].uploadedDocuments || []),
-          String(opts.uploadedDocName)
+    const cleanL2Progress = sanitizeLevel2Progress(opts.level2Progress);
+    const targetL2Pid = activeProcId || downloadedProcId || unlockedProcId || selectedProcId || quoteProcId;
+    if (cleanL2Progress && targetL2Pid && procedures[targetL2Pid]) {
+      enrollProcedure(targetL2Pid, cleanL2Progress.completedCount >= cleanL2Progress.totalCount && cleanL2Progress.totalCount > 0 ? 2 : 1);
+      procedures[targetL2Pid].level2Progress = cleanL2Progress;
+    }
+    const targetDocPid = activeProcId || selectedProcId || quoteProcId;
+    if (opts.uploadedDocName && targetDocPid && procedures[targetDocPid]) {
+      enrollProcedure(targetDocPid, 2);
+      procedures[targetDocPid].uploadedDocuments = sanitizeUploadedDocuments([
+        ...(procedures[targetDocPid].uploadedDocuments || []),
+        String(opts.uploadedDocName)
+      ]);
+    }
+    if (Array.isArray(opts.uploadedDocuments) && opts.uploadedDocuments.length && targetDocPid && procedures[targetDocPid]) {
+      enrollProcedure(targetDocPid, 2);
+      procedures[targetDocPid].uploadedDocuments = sanitizeUploadedDocuments([
+        ...(procedures[targetDocPid].uploadedDocuments || []),
+        ...opts.uploadedDocuments
+      ]);
+    }
+    const cleanPrecheck = sanitizeLevel2Precheck(opts.level2Precheck);
+    if (cleanPrecheck && targetL2Pid && procedures[targetL2Pid]) {
+      enrollProcedure(targetL2Pid, 2);
+      const exPre = sanitizeLevel2Precheck(procedures[targetL2Pid].level2Precheck);
+      procedures[targetL2Pid].level2Precheck = sanitizeLevel2Precheck({
+        ...(exPre || {}),
+        ...cleanPrecheck,
+        submittedDocuments: sanitizeUploadedDocuments([
+          ...(exPre?.submittedDocuments || []),
+          ...(cleanPrecheck.submittedDocuments || []),
+          ...(procedures[targetL2Pid].uploadedDocuments || [])
+        ]),
+        adminFeedback: exPre?.adminFeedback || '',
+        reviewedAt: exPre?.reviewedAt || '',
+        reviewedBy: exPre?.reviewedBy || ''
+      });
+      if (cleanPrecheck.submittedDocuments?.length) {
+        procedures[targetL2Pid].uploadedDocuments = sanitizeUploadedDocuments([
+          ...(procedures[targetL2Pid].uploadedDocuments || []),
+          ...cleanPrecheck.submittedDocuments
         ]);
       }
     }
@@ -683,6 +875,25 @@ export async function recordUserLevelOrTemplateProgress(uid, opts = {}) {
         const done = Number(opts.checklistDoneCount) || 0;
         const total = Number(opts.checklistTotalCount) || 0;
         if (done > 0) markDelta(activeProcId, done >= total ? 2 : 1);
+      }
+      const fallbackL2Prog = sanitizeLevel2Progress(opts.level2Progress);
+      const targetFallbackL2Pid = activeProcId || downloadedProcId || unlockedProcId || selectedProcId || quoteProcId;
+      if (fallbackL2Prog && targetFallbackL2Pid) {
+        markDelta(targetFallbackL2Pid, fallbackL2Prog.completedCount >= fallbackL2Prog.totalCount && fallbackL2Prog.totalCount > 0 ? 2 : 1);
+        procedures[targetFallbackL2Pid].level2Progress = fallbackL2Prog;
+      }
+      if (targetFallbackL2Pid && procedures[targetFallbackL2Pid]) {
+        const upDocs = [
+          ...(opts.uploadedDocName ? [String(opts.uploadedDocName)] : []),
+          ...(Array.isArray(opts.uploadedDocuments) ? opts.uploadedDocuments : [])
+        ];
+        if (upDocs.length) {
+          procedures[targetFallbackL2Pid].uploadedDocuments = sanitizeUploadedDocuments(upDocs);
+        }
+        const fallbackPrecheck = sanitizeLevel2Precheck(opts.level2Precheck);
+        if (fallbackPrecheck) {
+          procedures[targetFallbackL2Pid].level2Precheck = fallbackPrecheck;
+        }
       }
       const focusProcId = downloadedProcId || unlockedProcId || selectedProcId || quoteProcId || activeProcId;
       srvRes = await postTrackingSnapshotToServer(currentUser, {
@@ -889,14 +1100,37 @@ export async function submitUserQuoteRequest(uid, raw) {
   const safeNotes = rawNotes.length >= 1 ? rawNotes : 'Requested custom quote directly from Level 2 self-service.';
   const procId = /^#[0-9]{2}$/.test(raw.procId) ? raw.procId : '#01';
   const procTitle = String(raw.titolo || raw.procTitle || 'Procedure').trim().slice(0, 200) || 'Procedure';
+  const rawReg = String(raw.regimeType || raw.level2Snapshot?.regimeType || 'SCIA').trim().toUpperCase();
+  const regimeType = ['SCIA', 'COMUNICAZIONE', 'AUTORIZZAZIONE'].includes(rawReg) ? rawReg : 'SCIA';
   const plan = ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : 'free';
   const nowIso = new Date().toISOString();
+  const cleanL1 = sanitizeLevel1Context(raw.level1Context);
+  const cleanSnap = sanitizeLevel3Escalation({
+    ...(raw.level2Snapshot || {}),
+    docId,
+    ref: safeRef,
+    procId,
+    procTitle,
+    regimeType,
+    userDetails: raw.level2Snapshot?.userDetails || {
+      uid: String(uid).slice(0, 128),
+      displayName: rawName,
+      email: String(auth?.currentUser?.email || rawContact || '').slice(0, 254),
+      plan
+    },
+    isLocked: true,
+    lockedAt: raw.level2Snapshot?.lockedAt || nowIso,
+    requestedAt: raw.level2Snapshot?.requestedAt || raw.createdAt || nowIso,
+    requested: true
+  });
 
-  const payload = {
+  const firestorePayload = {
     uid: String(uid).slice(0, 128),
     ref: safeRef,
     procId,
     titolo: procTitle,
+    procTitle,
+    regimeType,
     name: rawName,
     contact: rawContact.length >= 3 ? rawContact : `${rawContact}--`,
     address: safeAddress,
@@ -906,47 +1140,69 @@ export async function submitUserQuoteRequest(uid, raw) {
     plan,
     forbice: String(raw.forbice || '-').trim().slice(0, 80) || '-',
     status: 'submitted',
+    quoteStatus: 'Quote Requested',
+    workflowStatus: 'REQUESTED',
+    isLocked: true,
+    lockedAt: cleanSnap?.lockedAt || nowIso,
+    ...(cleanL1 ? { level1Context: cleanL1 } : {}),
+    ...(cleanSnap ? { level2Snapshot: cleanSnap } : {}),
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp()
   };
 
   const serverPayload = {
     docId,
-    ...payload,
-    regimeType: raw.regimeType || raw.level2Snapshot?.regimeType || 'SCIA',
-    level2Snapshot: sanitizeLevel3Escalation({
-      ...(raw.level2Snapshot || {}),
-      docId,
-      ref: safeRef,
-      procId,
-      procTitle,
-      regimeType: raw.regimeType || raw.level2Snapshot?.regimeType || 'SCIA',
-      userDetails: raw.level2Snapshot?.userDetails || {
-        uid: String(uid).slice(0, 128),
-        displayName: rawName,
-        email: String(auth?.currentUser?.email || rawContact || '').slice(0, 254),
-        plan
-      },
-      isLocked: true,
-      lockedAt: raw.level2Snapshot?.lockedAt || nowIso,
-      requestedAt: raw.level2Snapshot?.requestedAt || raw.createdAt || nowIso,
-      requested: true
-    })
+    uid: firestorePayload.uid,
+    ref: safeRef,
+    procId,
+    titolo: procTitle,
+    procTitle,
+    regimeType,
+    name: rawName,
+    contact: firestorePayload.contact,
+    address: safeAddress,
+    metrics: firestorePayload.metrics,
+    readiness: firestorePayload.readiness,
+    notes: safeNotes,
+    plan,
+    forbice: firestorePayload.forbice,
+    ...(cleanL1 ? { level1Context: cleanL1 } : {}),
+    level2Snapshot: cleanSnap,
+    createdAt: cleanSnap?.requestedAt || nowIso
   };
 
-  try {
-    await setDoc(doc(db, 'quoteRequests', docId), payload);
-    let srvRes = null;
-    if (auth?.currentUser && auth.currentUser.uid === payload.uid) {
-      srvRes = await postQuoteSnapshotToServer(auth.currentUser, serverPayload);
+  let srvRes = null;
+  if (auth?.currentUser && auth.currentUser.uid === firestorePayload.uid) {
+    srvRes = await postQuoteSnapshotToServer(auth.currentUser, serverPayload);
+    if (srvRes && srvRes.httpStatus === 409) {
+      const lockErr = new Error(srvRes.error || 'Quote submission locked while pending admin revert.');
+      lockErr.code = srvRes.code || 'PENDING_ADMIN_REVERT';
+      throw lockErr;
     }
-    return { docId, ...payload, serverQuote: srvRes?.quote || null, user: srvRes?.user || null };
+  }
+
+  try {
+    await setDoc(doc(db, 'quoteRequests', docId), firestorePayload);
+    return {
+      ok: true,
+      docId,
+      ...serverPayload,
+      quoteStatus: 'Quote Requested',
+      workflowStatus: 'REQUESTED',
+      serverQuote: srvRes?.quote || null,
+      user: srvRes?.user || null
+    };
   } catch (err) {
-    if (auth?.currentUser && auth.currentUser.uid === payload.uid) {
-      const srvRes = await postQuoteSnapshotToServer(auth.currentUser, serverPayload);
-      if (srvRes?.ok) {
-        return { docId, ...payload, serverQuote: srvRes?.quote || null, user: srvRes?.user || null };
-      }
+    if (srvRes?.ok) {
+      return {
+        ok: true,
+        docId,
+        ...serverPayload,
+        quoteStatus: 'Quote Requested',
+        workflowStatus: 'REQUESTED',
+        serverQuote: srvRes?.quote || null,
+        user: srvRes?.user || null
+      };
     }
     handleFirestoreError(err, OperationType.CREATE, path);
   }
@@ -986,39 +1242,87 @@ export async function loadUserServerQuotes() {
   }
 }
 
-export async function acceptUserQuoteProposal(docId, procId, existingEsc = null) {
+export async function respondToUserQuoteProposal(docId, procId, action = 'approve', feedback = '', existingEsc = null) {
   await initFirebase();
   const user = auth?.currentUser;
   if (!user || typeof user.getIdToken !== 'function') {
     throw new Error('Authentication required');
   }
+  const rawAct = String(action || 'approve').trim().toLowerCase();
+  const safeAction = (rawAct === 'accept' || rawAct === 'approve')
+    ? 'approve'
+    : ((rawAct === 'reject' || rawAct === 'decline') ? 'decline' : (rawAct === 'revision' ? 'revision' : 'approve'));
+  const safeFeedback = String(feedback || '').trim().slice(0, 2000);
   const idToken = await user.getIdToken();
-  const res = await fetch(`/api/user/quotes/${encodeURIComponent(docId || 'by-proc')}/accept`, {
+  const res = await fetch(`/api/user/quotes/${encodeURIComponent(docId || 'by-proc')}/respond`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${idToken}`
     },
-    body: JSON.stringify({ procId })
+    body: JSON.stringify({
+      procId,
+      action: safeAction,
+      feedback: safeFeedback,
+      ...(safeAction === 'decline' ? { rejectionReason: safeFeedback } : {}),
+      ...(safeAction === 'revision' ? { revisionReason: safeFeedback } : {})
+    })
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.ok) {
-    throw new Error(data.error || 'Unable to accept quote');
+    throw new Error(data.error || 'Unable to submit quote response');
   }
+  const nextQuoteStatus = safeAction === 'revision'
+    ? 'Revision Requested'
+    : (safeAction === 'decline' ? 'Quote Declined' : 'Quote Accepted');
+  const nextWorkflowStatus = toCanonicalWorkflowStatus(nextQuoteStatus);
+  const nextDocStatus = safeAction === 'revision'
+    ? 'reviewed'
+    : (safeAction === 'decline' ? 'closed' : 'quoted');
+  const nowIso = new Date().toISOString();
+  const targetDocId = data.quote?.docId || docId;
+  const updatedEsc = data.user?.procedures?.[procId]?.level3Escalation || sanitizeLevel3Escalation({
+    ...(existingEsc || {}),
+    requested: true,
+    docId: targetDocId,
+    quoteStatus: nextQuoteStatus,
+    workflowStatus: nextWorkflowStatus,
+    ...(safeFeedback ? { userFeedback: safeFeedback } : {}),
+    ...(safeAction === 'decline' ? { rejectionReason: safeFeedback, rejectedAt: nowIso, callRequested: false } : {}),
+    ...(safeAction === 'revision' ? { revisionReason: safeFeedback, revisionRequestedAt: nowIso, callRequested: false } : {}),
+    ...(safeAction === 'approve' ? { acceptedAt: nowIso, approvedAt: nowIso, callRequested: true } : {}),
+    respondedAt: nowIso,
+    updatedAt: nowIso
+  });
+
+  if (db && targetDocId && targetDocId !== 'by-proc') {
+    try {
+      await updateDoc(doc(db, 'quoteRequests', targetDocId), {
+        status: nextDocStatus,
+        quoteStatus: nextQuoteStatus,
+        workflowStatus: nextWorkflowStatus,
+        userFeedback: safeFeedback,
+        ...(safeAction === 'decline' ? { rejectionReason: safeFeedback, rejectedAt: nowIso, callRequested: false } : {}),
+        ...(safeAction === 'revision' ? { revisionReason: safeFeedback, revisionRequestedAt: nowIso, callRequested: false } : {}),
+        ...(safeAction === 'approve' ? { acceptedAt: nowIso, approvedAt: nowIso, callRequested: true } : {}),
+        respondedAt: nowIso,
+        ...(updatedEsc ? { level2Snapshot: updatedEsc } : {}),
+        updatedAt: serverTimestamp()
+      });
+    } catch (_) {}
+  }
+
   try {
-    const acceptedEsc = data.user?.procedures?.[procId]?.level3Escalation || {
-      ...(existingEsc || {}),
-      requested: true,
-      docId,
-      quoteStatus: 'Quote Accepted',
-      acceptedAt: new Date().toISOString()
-    };
     await recordUserLevelOrTemplateProgress(user.uid, {
       quoteProcId: procId,
-      level3Escalation: acceptedEsc
+      level3Escalation: updatedEsc
     });
   } catch (_) {}
   return data;
+}
+
+export async function acceptUserQuoteProposal(docId, procId, existingEsc = null) {
+  return respondToUserQuoteProposal(docId, procId, 'approve', '', existingEsc);
 }
 
 export async function downloadQuoteProposalFile(fileId, suggestedName = 'custom_quote.pdf', isAdminMode = false) {
@@ -1088,16 +1392,24 @@ export async function loadAdminQuoteRequests() {
   }
 }
 
-export async function updateAdminQuoteStatus(quoteId, status) {
+export async function updateAdminQuoteStatus(quoteId, status, extra = {}) {
   await initAdminPanelFirebase();
   const targetDb = adminDb || db;
   const safeStatus = ['submitted', 'reviewed', 'quoted', 'closed'].includes(status) ? status : 'reviewed';
   const path = `quoteRequests/${quoteId}`;
+  const fallbackWorkflow = safeStatus === 'closed'
+    ? 'CALL_COMPLETED'
+    : (safeStatus === 'quoted' ? 'QUOTE_SENT' : (safeStatus === 'reviewed' ? 'UNDER_REVIEW' : 'REQUESTED'));
+  const patch = {
+    status: safeStatus,
+    workflowStatus: extra.workflowStatus || fallbackWorkflow,
+    ...(extra.quoteStatus ? { quoteStatus: extra.quoteStatus } : {}),
+    ...(extra.consultantCalledAt ? { consultantCalledAt: extra.consultantCalledAt } : {}),
+    ...(extra.sentAt ? { sentAt: extra.sentAt } : {}),
+    updatedAt: serverTimestamp()
+  };
   try {
-    await updateDoc(doc(targetDb, 'quoteRequests', quoteId), {
-      status: safeStatus,
-      updatedAt: serverTimestamp()
-    });
+    await updateDoc(doc(targetDb, 'quoteRequests', quoteId), patch);
   } catch (err) {
     handleFirestoreError(err, OperationType.UPDATE, path);
   }
@@ -1390,16 +1702,19 @@ export async function loadAdminQuotesFromApi() {
   return data.quotes || [];
 }
 
-export async function updateAdminQuoteStatusApi(docId, status) {
+export async function updateAdminQuoteStatusApi(docId, statusOrPayload) {
+  const bodyObj = (statusOrPayload && typeof statusOrPayload === 'object')
+    ? statusOrPayload
+    : { status: statusOrPayload };
   const res = await fetch(`/api/admin/quotes/${encodeURIComponent(docId)}`, {
     method: 'PUT',
     headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
     credentials: 'include',
-    body: JSON.stringify({ status })
+    body: JSON.stringify(bodyObj)
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to update quote status');
-  return data.quote;
+  return data;
 }
 
 export async function publishPublicTariffsToApi(overrides) {
@@ -1453,12 +1768,12 @@ export async function uploadAdminQuoteFile({ uid, procId, fileName, mimeType, co
   return uploadedFile;
 }
 
-export async function sendAdminQuoteProposal({ uid, procId, docId, titolo, quoteAmountEur, adminScopeMessage, quoteFile }) {
+export async function sendAdminQuoteProposal({ uid, procId, docId, titolo, quoteAmountEur, thirdPartyChargesEur, adminScopeMessage, quoteFile }) {
   const res = await fetch('/api/admin/quotes/proposal', {
     method: 'POST',
     headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
     credentials: 'include',
-    body: JSON.stringify({ uid, procId, docId, titolo, quoteAmountEur, adminScopeMessage, quoteFile })
+    body: JSON.stringify({ uid, procId, docId, titolo, quoteAmountEur, thirdPartyChargesEur, adminScopeMessage, quoteFile })
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.ok) {

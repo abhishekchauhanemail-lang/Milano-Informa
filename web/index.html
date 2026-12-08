@@ -304,6 +304,63 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.55rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .my-case-row.has-quote-received {
+      border: 2px solid #2563EB;
+      border-left: 5px solid var(--milan-red);
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 65%, #FEF3C7 140%);
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.22);
+    }
+    @keyframes quoteDotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.68; }
+    }
+    .quote-received-alert-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      background: #1E40AF;
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 0.34rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+    .quote-received-alert-bar:hover {
+      background: #1D4ED8;
+    }
+    .quote-received-alert-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .quote-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FDE047;
+      display: inline-block;
+      flex-shrink: 0;
+      animation: quoteDotPulse 1.8s ease-in-out infinite;
+    }
+    .quote-received-alert-tag {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
     }
     .my-case-head {
       display: flex;
@@ -455,6 +512,12 @@
     .card.card-enrolled {
       border-color: #93C5FD;
       border-top-color: var(--blue);
+    }
+    .card.card-quote-received {
+      border: 2px solid #2563EB;
+      border-top: 4px solid var(--milan-red);
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 34%);
+      box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.22);
     }
     .card:hover { border-top-color: var(--milan-red); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.55rem; gap: 0.5rem; }
@@ -864,6 +927,65 @@
       border-color: #86EFAC;
       border-left: 4px solid var(--green);
     }
+    .quote-lock-banner {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .quote-lock-banner.approved {
+      background: #ECFDF5;
+      border-color: #86EFAC;
+      border-left-color: var(--green);
+    }
+    .quote-lock-banner.awaiting {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      border-left-color: var(--blue);
+    }
+    .quote-accepted-popup-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #15803D;
+      border: 2px solid #86EFAC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .quote-popup-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      margin: 0.85rem 0;
+    }
+    @media (max-width: 560px) { .quote-popup-meta-grid { grid-template-columns: 1fr; } }
+    .quote-popup-meta-item small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .quote-popup-meta-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--charcoal-dark);
+      margin-top: 0.12rem;
+    }
     .quote-ready-top {
       display: flex;
       justify-content: space-between;
@@ -891,12 +1013,110 @@
       margin-top: 0.65rem;
     }
     .ws-quote-pill {
-      display: inline-block;
-      font-size: 0.71rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.14rem 0.45rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      font-family: inherit;
+      line-height: 1.25;
+    }
+    .ws-quote-pill-btn {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .ws-quote-pill-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
+      filter: brightness(0.97);
+    }
+    .l2-progress-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      margin-top: 0.3rem;
+      padding: 0.45rem 0.55rem;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+    }
+    .l2-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .l2-pct-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.48rem;
       border-radius: 4px;
-      margin-left: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .l2-pct-pill.full {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #BBF7D0;
+    }
+    .l2-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .l2-progress-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .l2-progress-fill.full {
+      background: var(--green);
+    }
+    .handover-summary-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .handover-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .quote-feedback-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.85rem;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+    }
+    .quote-feedback-box textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      margin-top: 0.35rem;
+      resize: vertical;
     }
     .lock-badge {
       display: inline-flex;
@@ -934,8 +1154,143 @@
       user-select: none;
     }
     .ws-quote-pill.pending { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
-    .ws-quote-pill.ready { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .ws-quote-pill.review { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .ws-quote-pill.ready { background: #2563EB; color: #FFFFFF; border: 1px solid #1D4ED8; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28); }
+    .ws-quote-pill.revision { background: #FFEDD5; color: #9A3412; border: 1px solid #FDBA74; }
     .ws-quote-pill.accepted { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .ws-quote-pill.called { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .ws-quote-pill.declined { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+    .l2-info-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #93C5FD;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-style: italic;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .l2-info-icon-btn:hover {
+      background: #DBEAFE;
+      border-color: #2563EB;
+    }
+    .l2-precheck-banner {
+      margin-top: 0.45rem;
+      border-radius: 7px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.78rem;
+      border: 1px solid #FDE68A;
+      background: #FFFBEB;
+      color: #78350F;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .l2-precheck-banner.approved {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+    .l2-precheck-banner.revisions {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #991B1B;
+    }
+    .l2-precheck-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .l2-precheck-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.48rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+    .l2-precheck-pill.approved {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #86EFAC;
+    }
+    .l2-precheck-pill.revisions {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #FCA5A5;
+    }
+    .l2-upload-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.4rem 0;
+    }
+    .l2-upload-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 5px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      font-size: 0.74rem;
+      color: var(--charcoal-dark);
+    }
+    .l2-upload-chip button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0 0.1rem;
+      line-height: 1;
+    }
+    .l2-upload-chip button:hover {
+      color: var(--milan-red);
+    }
+    .l3-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 0.85rem;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      margin-top: 0.55rem;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 600px) {
+      .l3-meta-grid { grid-template-columns: 1fr; }
+    }
+    .l3-meta-cell small {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.12rem;
+    }
+    .l3-meta-cell span {
+      color: var(--charcoal-dark);
+      font-weight: 600;
+      word-break: break-word;
+    }
 
     footer {
       text-align: center;
@@ -1097,8 +1452,40 @@
     </div>
   </div>
 
+  <!-- LEVEL 2 STEPS INFO POPUP MODAL -->
+  <div id="l2StepsInfoModal" class="modal-backdrop" style="z-index:140;" onclick="if(event.target===this) closeL2StepsInfoModal()">
+    <div class="modal" style="max-width: 640px;">
+      <div class="modal-header">
+        <span class="badge-portal" id="l2StepsModalBadge"></span>
+        <button type="button" class="modal-close" onclick="closeL2StepsInfoModal()" aria-label="Close">&times;</button>
+      </div>
+      <h3 id="l2StepsModalTitle" style="margin-top:0.65rem; margin-bottom:0.35rem; color:var(--charcoal-dark);"></h3>
+      <p id="l2StepsModalSub" style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;"></p>
+      <div id="l2StepsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- QUOTE ACCEPTED CONFIRMATION POPUP MODAL -->
+  <div id="quoteAcceptedPopupModal" class="modal-backdrop" style="z-index:145;" onclick="if(event.target===this) closeQuoteAcceptedPopup()">
+    <div class="modal" style="max-width: 520px;">
+      <div class="modal-header">
+        <span class="badge-portal" style="background:#DCFCE7; color:#166534;" id="quotePopupBadge"></span>
+        <button type="button" class="modal-close" onclick="closeQuoteAcceptedPopup()" aria-label="Close">&times;</button>
+      </div>
+      <div style="margin-top:0.75rem;">
+        <div class="quote-accepted-popup-icon">&#10003;</div>
+        <h3 id="quotePopupTitle" style="margin-bottom:0.4rem; color:#14532D;"></h3>
+        <p id="quotePopupBody" style="font-size:0.9rem; color:var(--text); line-height:1.55;"></p>
+      </div>
+      <div id="quotePopupMeta" class="quote-popup-meta-grid"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
+        <button type="button" class="btn-primary" id="quotePopupCloseBtn" onclick="closeQuoteAcceptedPopup()"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- LEVEL 2 -> LEVEL 3 ESCALATION MODAL -->
-  <div id="escalationModal" class="modal-backdrop" onclick="if(event.target===this) closeEscalationModal()">
+  <div id="escalationModal" class="modal-backdrop" style="z-index:130;" onclick="if(event.target===this) closeEscalationModal()">
     <div class="modal" style="max-width: 580px;">
       <div class="modal-header">
         <span class="badge-portal" id="escModalBadge"></span>
@@ -1460,20 +1847,20 @@
         escSubmitBtn: 'Submit Custom Quote Request',
         escSubmitting: 'Submitting...',
         escSubmitErr: 'Could not submit custom quote right now. Please try again.',
-        qPendingTitle: 'Quote Requested — Admin Reviewing Your Level 2 Progress',
+        qPendingTitle: 'Waiting for Admin Revert — Quote Request Under Review',
         qPendingMeta: (ref, statusLbl) => `Ref. ${ref} • Snapshot: ${statusLbl}`,
-        qPendingSub: 'Your Level 2 progress and request note have been received. Your custom proposal and file will appear right here as soon as our consultant uploads them.',
-        qReadyTitle: 'Your Custom Quote is Ready',
-        qAcceptedTitle: 'Quote Accepted ✓',
+        qPendingSub: 'Your Level 2 progress and request note have been received. New submissions for this procedure are locked until the admin responds with your custom quote.',
+        qReadyTitle: 'Admin Revert — Your Custom Quote is Ready',
+        qAcceptedTitle: 'Quote Approved ✓',
         qReadyAmountLabel: 'Custom Quote Fee:',
         qReadyAmountTbd: 'See attached proposal',
-        qReadyScopeLabel: 'Consultant Scope & Message:',
+        qReadyScopeLabel: 'Admin Quote Notes & Scope:',
         qReadyFileLabel: 'Attached Proposal File',
         qReadyUploadedOn: (dt) => `Uploaded ${dt}`,
         btnDownloadCustomQuote: 'Download Custom Quote',
         btnAcceptQuote: 'Accept Quote',
-        btnAcceptingQuote: 'Accepting...',
-        quoteAcceptedMsg: (dt) => `Accepted on ${dt}. Your consultant will proceed according to the approved proposal.`,
+        btnAcceptingQuote: 'Approving...',
+        quoteAcceptedMsg: (dt) => `Approved on ${dt}. Your consultant will proceed according to the approved proposal.`,
         quoteDownloadErr: 'Could not download the quote file. Please try again.',
         qLockedSnapshotBadge: 'Snapshot Locked ✓',
         qRequestedOn: (dt) => `Submitted ${dt}`,
@@ -1484,7 +1871,104 @@
         l3SubmitNewNote: 'Submitting this form creates a new locked quote request record without altering your previous requests above.',
         wsQuoteRequested: 'Quote Requested',
         wsQuoteSent: 'Your Custom Quote is Ready',
-        wsQuoteAccepted: 'Quote Accepted ✓',
+        wsQuoteAccepted: 'Quote Approved ✓',
+        l2PercentShort: (pct) => `${pct}% completed`,
+        l2PercentCompleted: (pct, done, tot) => `Level 2: ${pct}% completed (${done}/${tot} steps)`,
+        lvl3RequestedBtn: (stateLabel) => `Level 3 Requested · ${stateLabel} →`,
+        qStatePending: 'Waiting for Admin Revert',
+        qStateReview: 'Under Review · Locked',
+        qStateSent: 'Quote Sent',
+        qStateRevision: 'Revision Requested · Waiting Revert',
+        qStateDeclined: 'Rejected · Closed',
+        qStateAcceptedCall: 'Approved · Call Queued',
+        qStateCallDone: 'Call Completed ✓',
+        handoverTopTitle: 'Level 2 Handover Summary',
+        handoverLiveSub: 'Live Level 2 progress that will carry over into your Level 3 Custom Quote request.',
+        qThirdPartyLabel: 'Estimated Third-Party Charges:',
+        qThirdPartyTbd: 'Excluded / itemized upon filing',
+        btnRequestRevision: 'Request Revision',
+        btnDeclineQuote: 'Reject Quote',
+        btnApproveForCall: 'Accept Quote',
+        revisionFeedbackPh: 'Write a few words explaining why you are requesting a revision (scope, fee, or timeline)...',
+        declineReasonPh: 'Optional: enter a brief reason for rejecting this quote...',
+        btnConfirmRevision: 'Submit Revision Request',
+        btnConfirmDecline: 'Confirm Reject Quote',
+        btnCancelAction: 'Cancel',
+        revisionFeedbackReq: 'Please write a few words explaining why you are requesting a revision.',
+        callScheduledNotice: (dt) => `Approved on ${dt}. Our consultant team will call you soon to discuss further details and launch your Level 3 engagement.`,
+        callCompletedNotice: (dt) => `Consultant follow-up call completed${dt ? ' on ' + dt : ''} ✓`,
+        clientFeedbackSavedLabel: 'Your Quote Note:',
+        cardLvl3BtnActive: 'View Custom Quote',
+        qRevisionSentTitle: 'Waiting for Admin Revert — Revision Requested',
+        qRevisionSentSub: 'Your revision notes have been sent. New requests for this procedure remain locked until the consultant sends an updated quote.',
+        qDeclinedTitle: 'Quote Rejected — Thread Closed',
+        qDeclinedSub: 'This quote request thread is closed with no consultant call triggered. All your Level 1 and Level 2 progress remains preserved, and you can submit a new custom quote request below anytime.',
+        qCallDoneTitle: 'Approved & Consultant Call Completed ✓',
+        waitingAdminRevertBadge: 'Waiting for Admin Revert',
+        waitingAdminRevertTitle: 'Waiting for Admin Revert — New Submissions Locked',
+        waitingAdminRevertDesc: (ref, statusLbl) => `Your custom quote request (${ref || 'Pending'} · ${statusLbl}) is currently awaiting consultant response. Submitting another request for this procedure is disabled until the admin reverts.`,
+        awaitingDecisionLockTitle: 'Admin Quote Ready — Response Required Above',
+        awaitingDecisionLockDesc: 'Review the sent quote details above and click Accept Quote, Reject Quote, or Request Revision before opening a new request.',
+        approvedLockTitle: 'Quote Approved — Consultant Call Queued ✓',
+        approvedLockDesc: 'Your quote is approved and surfaced in our consultant call queue. All your Level 1 and Level 2 progress remains saved.',
+        l2EscalateLockedBtn: 'Waiting for Admin Revert',
+        l2EscalateLockedDesc: 'You already have an active Level 3 quote request awaiting admin response for this procedure.',
+        l2EscalateViewStatusBtn: 'View Request Status →',
+        l2EscalateRejectedNote: 'Previous quote was rejected & closed (Level 1 & 2 preserved). You may request a new custom quote.',
+        l3RejectedReenableNote: 'Previous quote rejected & closed (Level 1 & 2 progress preserved). You can submit a new custom quote request below if your requirements changed.',
+        l3RejectedReasonLbl: 'Rejection Reason:',
+        l3RevisionReasonLbl: 'Revision Reason:',
+        l3RejectedAtLbl: (dt) => `Rejected on ${dt}`,
+        l3ApprovedAtLbl: (dt) => `Approved on ${dt}`,
+        quoteFeedbackLabelDecline: 'Optional rejection reason / note:',
+        quoteFeedbackLabelRevision: 'Why are you requesting a revision? (Required):',
+        quotePopupBadge: 'Quote Approved',
+        quotePopupTitle: 'Quote Approved — Consultant Call Queued!',
+        quotePopupBody: 'Thank you! Your approval has been recorded. Our consultant team will call you soon to discuss further details and get started.',
+        quotePopupRefLbl: 'Quote Reference',
+        quotePopupProcLbl: 'Procedure',
+        quotePopupAmtLbl: 'Approved Quote Fee',
+        quotePopupTimeLbl: 'Approval Timestamp',
+        quotePopupCloseBtn: 'Done',
+        quoteResponseErr: 'Could not save your quote response right now. Please try again.',
+        quoteReceivedHighlightTitle: 'Quote Received from Admin',
+        quoteReceivedActionBadge: 'Review & Respond',
+        quoteReceivedReviewBtn: 'Review Quote →',
+        lvl3ReceivedAmtBtn: (amt) => `Quote Received${amt ? ' · ' + amt : ''} · Accept / Reject →`,
+        l2InfoBtnAria: 'Inspect completed & incomplete Level 2 steps',
+        l2StepsModalBadge: 'Level 2 Progress Breakdown',
+        l2StepsModalHeading: (id, titolo) => `Level 2 Steps — ${id} (${titolo})`,
+        l2StepsCompletedTitle: (n) => `Completed Steps (${n})`,
+        l2StepsIncompleteTitle: (n) => `Incomplete Steps (${n})`,
+        l2StepsAllDone: 'All Level 2 steps are completed!',
+        l2StepsNoneDone: 'No Level 2 steps completed yet.',
+        precheckBannerTitle: 'Level 2 Pre-Check Requested',
+        precheckStatusPending: 'Pending Review',
+        precheckStatusApproved: 'Docs Verified / Approved',
+        precheckStatusRevisions: 'Revisions Needed',
+        precheckAdminFeedbackLabel: 'Admin Pre-Check Feedback:',
+        precheckDocsTitle: 'Uploaded Documents for Pre-Check',
+        precheckAddDocPh: 'Add file name (e.g. Planimetria.pdf)...',
+        precheckAddDocBtn: '+ Add',
+        precheckChooseFilesBtn: 'Choose Files',
+        precheckNotePh: 'Optional note for document pre-check review...',
+        precheckSubmittedDocsLbl: 'Submitted Documents:',
+        precheckUserNoteLbl: 'Your Pre-Check Note:',
+        precheckNoDocsYet: 'No documents attached yet.',
+        l3SubmittedFormTitle: 'Submitted Custom Quote Request Form',
+        l3FormNameLbl: 'Full Name / Company',
+        l3FormContactLbl: 'Email or Phone',
+        l3FormAddressLbl: 'Milan Street Address / District',
+        l3FormMetricsLbl: 'Floor Area / Technical Params',
+        l3FormReadinessLbl: 'Document Readiness & Urgency',
+        l3FormNotesLbl: 'Case Details & Specific Constraints',
+        l3L1ContextTitle: 'Level 1 Official Procedure Context',
+        l3L2SnapshotTplYes: 'Operational Template Downloaded ✓',
+        l3L2SnapshotTplNo: 'Template Not Downloaded',
+        l3L2SnapshotDocsLbl: 'Uploaded Documents',
+        l3L2SnapshotPrecheckLbl: 'Level 2 Pre-Check',
+        quoteSubmitErr: 'Could not save your custom quote request right now. Please try again.',
+        quoteSendingBtn: 'Submitting...',
         footerText: '<strong>cosa serve Milano</strong> — 54 Procedures Catalog &bull; 11 Portals &bull; 3-Level Hybrid Pricing Architecture. Private technical-administrative orientation & consulting service, not affiliated with the Municipality of Milan.'
       },
       it: {
@@ -1726,20 +2210,20 @@
         escSubmitBtn: 'Invia Richiesta Preventivo',
         escSubmitting: 'Invio in corso...',
         escSubmitErr: 'Impossibile inviare la richiesta in questo momento. Riprova.',
-        qPendingTitle: 'Preventivo Richiesto — L\'Admin sta Esaminando il Tuo Avanzamento Livello 2',
+        qPendingTitle: 'In Attesa Risposta Admin — Richiesta Preventivo in Esame',
         qPendingMeta: (ref, statusLbl) => `Rif. ${ref} • Riepilogo: ${statusLbl}`,
-        qPendingSub: 'Il tuo avanzamento Livello 2 e le note sono stati inviati. Il preventivo personalizzato e il file compariranno qui appena caricati dal consulente.',
-        qReadyTitle: 'Il Tuo Preventivo su Misura è Pronto',
-        qAcceptedTitle: 'Preventivo Accettato ✓',
+        qPendingSub: 'Il tuo avanzamento Livello 2 e le note sono stati ricevuti. L\'invio di nuove richieste per questa pratica è bloccato finché l\'admin non risponde con il preventivo.',
+        qReadyTitle: 'Risposta Admin — Il Tuo Preventivo su Misura è Pronto',
+        qAcceptedTitle: 'Preventivo Approvato ✓',
         qReadyAmountLabel: 'Importo Preventivo:',
         qReadyAmountTbd: 'Vedi file allegato',
-        qReadyScopeLabel: 'Messaggio e Ambito del Consulente:',
+        qReadyScopeLabel: 'Note e Ambito del Consulente Admin:',
         qReadyFileLabel: 'File Preventivo Allegato',
         qReadyUploadedOn: (dt) => `Caricato il ${dt}`,
         btnDownloadCustomQuote: 'Scarica Preventivo su Misura',
         btnAcceptQuote: 'Accetta Preventivo',
-        btnAcceptingQuote: 'Conferma in corso...',
-        quoteAcceptedMsg: (dt) => `Accettato il ${dt}. Il consulente procederà secondo la proposta approvata.`,
+        btnAcceptingQuote: 'Approvazione...',
+        quoteAcceptedMsg: (dt) => `Approvato il ${dt}. Il consulente procederà secondo la proposta approvata.`,
         quoteDownloadErr: 'Impossibile scaricare il file del preventivo. Riprova.',
         qLockedSnapshotBadge: 'Snapshot Bloccato ✓',
         qRequestedOn: (dt) => `Inviata il ${dt}`,
@@ -1750,7 +2234,104 @@
         l3SubmitNewNote: 'L\'invio di questo modulo crea una nuova richiesta di preventivo bloccata senza modificare le richieste precedenti qui sopra.',
         wsQuoteRequested: 'Preventivo Richiesto',
         wsQuoteSent: 'Il Tuo Preventivo è Pronto',
-        wsQuoteAccepted: 'Preventivo Accettato ✓',
+        wsQuoteAccepted: 'Preventivo Approvato ✓',
+        l2PercentShort: (pct) => `${pct}% completato`,
+        l2PercentCompleted: (pct, done, tot) => `Livello 2: ${pct}% completato (${done}/${tot} passaggi)`,
+        lvl3RequestedBtn: (stateLabel) => `Livello 3 Richiesto · ${stateLabel} →`,
+        qStatePending: 'In Attesa Risposta Admin',
+        qStateReview: 'In Esame · Bloccato',
+        qStateSent: 'Preventivo Inviato',
+        qStateRevision: 'Revisione Richiesta · In Attesa',
+        qStateDeclined: 'Rifiutato · Chiuso',
+        qStateAcceptedCall: 'Approvato · Chiamata in Coda',
+        qStateCallDone: 'Chiamata Completata ✓',
+        handoverTopTitle: 'Riepilogo Passaggio Livello 2',
+        handoverLiveSub: 'Avanzamento attuale del Livello 2 che verrà trasferito nella richiesta di Preventivo Livello 3.',
+        qThirdPartyLabel: 'Stima Oneri Enti Terzi / Spese Vive:',
+        qThirdPartyTbd: 'Esclusi / dettagliati al deposito',
+        btnRequestRevision: 'Richiedi Revisione',
+        btnDeclineQuote: 'Rifiuta Preventivo',
+        btnApproveForCall: 'Accetta Preventivo',
+        revisionFeedbackPh: 'Scrivi poche parole per spiegare perché richiedi una revisione (ambito, compenso o tempi)...',
+        declineReasonPh: 'Opzionale: indica un breve motivo del rifiuto...',
+        btnConfirmRevision: 'Invia Richiesta Revisione',
+        btnConfirmDecline: 'Conferma Rifiuto',
+        btnCancelAction: 'Annulla',
+        revisionFeedbackReq: 'Inserisci poche parole per spiegare il motivo della revisione.',
+        callScheduledNotice: (dt) => `Approvato il ${dt}. Il nostro team di consulenti ti chiamerà a breve per approfondire e avviare l\'incarico Livello 3.`,
+        callCompletedNotice: (dt) => `Chiamata di consulenza completata${dt ? ' il ' + dt : ''} ✓`,
+        clientFeedbackSavedLabel: 'Tua Nota sul Preventivo:',
+        cardLvl3BtnActive: 'Vedi Preventivo',
+        qRevisionSentTitle: 'In Attesa Risposta Admin — Revisione Richiesta',
+        qRevisionSentSub: 'Le tue note di revisione sono state inviate. Nuove richieste restano bloccate finché il consulente non aggiorna il preventivo.',
+        qDeclinedTitle: 'Preventivo Rifiutato — Richiesta Chiusa',
+        qDeclinedSub: 'Questa richiesta è chiusa e non verrà effettuata alcuna chiamata. Tutti i progressi Livello 1 e Livello 2 restano salvati e puoi inviare una nuova richiesta qui sotto in qualsiasi momento.',
+        qCallDoneTitle: 'Approvato & Chiamata Consulente Completata ✓',
+        waitingAdminRevertBadge: 'In Attesa Risposta Admin',
+        waitingAdminRevertTitle: 'In Attesa Risposta Admin — Nuovi Invii Bloccati',
+        waitingAdminRevertDesc: (ref, statusLbl) => `Hai già una richiesta attiva (${ref || 'In Attesa'} · ${statusLbl}) in attesa del riscontro del consulente. L'invio di un'ulteriore richiesta per questa pratica è bloccato fino alla risposta admin.`,
+        awaitingDecisionLockTitle: 'Proposta Admin Pronta — Risposta Richiesta Sopra',
+        awaitingDecisionLockDesc: 'Esamina i dettagli del preventivo qui sopra e clicca Accetta Preventivo, Rifiuta Preventivo o Richiedi Revisione prima di inviare una nuova richiesta.',
+        approvedLockTitle: 'Preventivo Approvato — Chiamata Consulente in Coda ✓',
+        approvedLockDesc: 'Il preventivo è stato approvato ed è nella coda chiamate dei consulenti. Tutti i tuoi progressi Livello 1 e Livello 2 restano salvati.',
+        l2EscalateLockedBtn: 'In Attesa Risposta Admin',
+        l2EscalateLockedDesc: 'Una richiesta di preventivo Livello 3 per questa pratica è già in attesa di riscontro admin.',
+        l2EscalateViewStatusBtn: 'Vedi Stato Richiesta →',
+        l2EscalateRejectedNote: 'Preventivo precedente rifiutato e chiuso (Livello 1 e 2 salvati). Puoi richiedere un nuovo preventivo.',
+        l3RejectedReenableNote: 'Preventivo precedente rifiutato e chiuso (progressi Livello 1 e 2 preservati). Invia un nuovo preventivo qui sotto se le esigenze sono cambiate.',
+        l3RejectedReasonLbl: 'Motivo Rifiuto:',
+        l3RevisionReasonLbl: 'Motivo Revisione:',
+        l3RejectedAtLbl: (dt) => `Rifiutato il ${dt}`,
+        l3ApprovedAtLbl: (dt) => `Approvato il ${dt}`,
+        quoteFeedbackLabelDecline: 'Motivo del rifiuto (opzionale):',
+        quoteFeedbackLabelRevision: 'Perché stai richiedendo una revisione? (Obbligatorio):',
+        quotePopupBadge: 'Preventivo Approvato',
+        quotePopupTitle: 'Preventivo Approvato — Ti Chiameremo Presto!',
+        quotePopupBody: 'Grazie! La tua approvazione è stata registrata. Il nostro team di consulenti ti chiamerà a breve per discutere i dettagli e avviare la pratica.',
+        quotePopupRefLbl: 'Riferimento Preventivo',
+        quotePopupProcLbl: 'Pratica',
+        quotePopupAmtLbl: 'Importo Approvato',
+        quotePopupTimeLbl: 'Data e Ora Approvazione',
+        quotePopupCloseBtn: 'Chiudi',
+        quoteResponseErr: 'Impossibile salvare la tua risposta al preventivo ora. Riprova.',
+        quoteReceivedHighlightTitle: 'Preventivo Ricevuto dall\'Admin',
+        quoteReceivedActionBadge: 'Esamina & Rispondi',
+        quoteReceivedReviewBtn: 'Vedi Preventivo →',
+        lvl3ReceivedAmtBtn: (amt) => `Preventivo Ricevuto${amt ? ' · ' + amt : ''} · Accetta / Rifiuta →`,
+        l2InfoBtnAria: 'Vedi passaggi completati e mancanti Livello 2',
+        l2StepsModalBadge: 'Dettaglio Avanzamento Livello 2',
+        l2StepsModalHeading: (id, titolo) => `Passaggi Livello 2 — ${id} (${titolo})`,
+        l2StepsCompletedTitle: (n) => `Passaggi Completati (${n})`,
+        l2StepsIncompleteTitle: (n) => `Passaggi Incompleti (${n})`,
+        l2StepsAllDone: 'Tutti i passaggi Livello 2 sono completati!',
+        l2StepsNoneDone: 'Nessun passaggio Livello 2 ancora completato.',
+        precheckBannerTitle: 'Pre-Check Livello 2 Richiesto',
+        precheckStatusPending: 'In Attesa Revisione',
+        precheckStatusApproved: 'Documenti Verificati / Approvati',
+        precheckStatusRevisions: 'Revisioni Richieste',
+        precheckAdminFeedbackLabel: 'Esito / Note Pre-Check Admin:',
+        precheckDocsTitle: 'Documenti Caricati per Pre-Check',
+        precheckAddDocPh: 'Aggiungi nome file (es. Planimetria.pdf)...',
+        precheckAddDocBtn: '+ Aggiungi',
+        precheckChooseFilesBtn: 'Seleziona File',
+        precheckNotePh: 'Nota opzionale per la revisione documentale...',
+        precheckSubmittedDocsLbl: 'Documenti Inviati:',
+        precheckUserNoteLbl: 'Tua Nota Pre-Check:',
+        precheckNoDocsYet: 'Nessun documento allegato al momento.',
+        l3SubmittedFormTitle: 'Dati Modulo Richiesta Preventivo Inviati',
+        l3FormNameLbl: 'Nome / Ragione Sociale',
+        l3FormContactLbl: 'Email o Telefono',
+        l3FormAddressLbl: 'Indirizzo / Zona a Milano',
+        l3FormMetricsLbl: 'Superficie / Dati Tecnici',
+        l3FormReadinessLbl: 'Stato Documentazione & Urgenza',
+        l3FormNotesLbl: 'Note Aggiuntive sul Caso',
+        l3L1ContextTitle: 'Contesto Procedurale Ufficiale Livello 1',
+        l3L2SnapshotTplYes: 'Modello Operativo Scaricato ✓',
+        l3L2SnapshotTplNo: 'Modello Non Scaricato',
+        l3L2SnapshotDocsLbl: 'Documenti Caricati',
+        l3L2SnapshotPrecheckLbl: 'Pre-Check Livello 2',
+        quoteSubmitErr: 'Impossibile salvare la richiesta di preventivo ora. Riprova.',
+        quoteSendingBtn: 'Invio in corso...',
         footerText: '<strong>cosa serve Milano</strong> — Catalogo 54 Pratiche &bull; 11 Portali &bull; Architettura Tariffaria Ibrida a 3 Livelli. Servizio privato di orientamento tecnico-amministrativo e consulenza professionale non affiliato al Comune di Milano.'
       }
     };
@@ -2153,31 +2734,69 @@
             const extraRef = c.protocolloNumber
               ? ` · Prot. ${escapeHtml(c.protocolloNumber)}`
               : (c.decreeRef ? ` · ${escapeHtml(c.decreeRef)}` : '');
+            const l2Metrics = getCaseLevel2Metrics(eff);
             const procEsc = getEffectiveProcQuoteState(pid);
-            let quoteInfo = '';
+            const quoteLc = getProcQuoteLifecycleState(pid);
+            const hasQuoteReceived = Boolean(quoteLc && quoteLc.isAwaitingDecision);
+            const receivedAmtStr = (hasQuoteReceived && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== null && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== undefined)
+              ? formatEur(quoteLc.awaitingDecisionQuote.quoteAmountEur)
+              : ((procEsc && procEsc.quoteAmountEur !== null && procEsc.quoteAmountEur !== undefined) ? formatEur(procEsc.quoteAmountEur) : '');
+            const receivedAlertBarHtml = hasQuoteReceived
+              ? `
+                <button type="button" class="quote-received-alert-bar" onclick="openModal('${escapeHtml(eff.id)}', 3)">
+                  <span class="quote-received-alert-left">
+                    <span class="quote-pulse-dot" aria-hidden="true"></span>
+                    <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
+                  </span>
+                  <span class="quote-received-alert-tag">${escapeHtml(t('quoteReceivedActionBadge'))}</span>
+                </button>
+              `
+              : '';
+            let quoteSegmentHtml = '';
             if (procEsc) {
-              const qStatus = procEsc.quoteStatus || '';
-              if (qStatus === 'Quote Accepted') {
-                quoteInfo = ` <span class="ws-quote-pill accepted">${escapeHtml(t('wsQuoteAccepted'))}</span>`;
-              } else if (qStatus === 'Quote Sent' || procEsc.status === 'quoted' || procEsc.quoteFile) {
-                quoteInfo = ` <span class="ws-quote-pill ready">${escapeHtml(t('wsQuoteSent'))}</span>`;
-              } else {
-                quoteInfo = ` <span class="ws-quote-pill pending">${escapeHtml(t('wsQuoteRequested'))}</span>`;
-              }
+              const qBadge = getQuoteDisplayBadge(procEsc);
+              const qBtnLabel = hasQuoteReceived
+                ? t('lvl3ReceivedAmtBtn', receivedAmtStr)
+                : t('lvl3RequestedBtn', qBadge.stateText);
+              quoteSegmentHtml = `
+                <div style="margin-top:0.35rem;">
+                  <button type="button" class="ws-quote-pill ws-quote-pill-btn ${qBadge.cls}" onclick="openModal('${escapeHtml(eff.id)}', 3)">
+                    ${escapeHtml(qBtnLabel)}
+                  </button>
+                </div>
+              `;
             }
             return `
-              <div class="my-case-row">
+              <div class="my-case-row ${hasQuoteReceived ? 'has-quote-received' : ''}">
                 <div>
+                  ${receivedAlertBarHtml}
                   <div class="my-case-head">
                     <div class="my-case-title">${escapeHtml(eff.id)} — ${escapeHtml(eff.titolo)}</div>
                   </div>
                   <div class="my-case-meta" style="margin-top:0.25rem;">
-                    <span>${escapeHtml(regText)}</span> · <span>${escapeHtml(getClientStageLabel(c.stage || 1))}</span>${extraRef}${quoteInfo}
+                    <span>${escapeHtml(regText)}</span> · <span>${escapeHtml(getClientStageLabel(c.stage || 1))}</span>${extraRef}
                   </div>
+                  <div class="l2-progress-row">
+                    <div class="l2-progress-head">
+                      <span>${escapeHtml(t('l2PercentCompleted', l2Metrics.percent, l2Metrics.doneCount, l2Metrics.totalCount))}</span>
+                      <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+                        <span class="l2-pct-pill ${l2Metrics.percent >= 100 ? 'full' : ''}">${escapeHtml(t('l2PercentShort', l2Metrics.percent))}</span>
+                        <button type="button" class="l2-info-icon-btn" onclick="openL2StepsInfoModal('${escapeHtml(eff.id)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
+                      </span>
+                    </div>
+                    <div class="l2-progress-track">
+                      <div class="l2-progress-fill ${l2Metrics.percent >= 100 ? 'full' : ''}" style="width:${l2Metrics.percent}%;"></div>
+                    </div>
+                  </div>
+                  ${renderLevel2PrecheckBannerHtml(c)}
+                  ${quoteSegmentHtml}
                 </div>
                 <div class="my-case-foot">
                   <span class="${statusCls}">${escapeHtml(statusText)}</span>
-                  <button type="button" class="btn-dark" style="padding:0.32rem 0.65rem;font-size:0.76rem;" onclick="openModal('${escapeHtml(eff.id)}', 2)">${escapeHtml(t('myCaseOpenBtn'))}</button>
+                  <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                    ${hasQuoteReceived ? `<button type="button" class="btn-primary" style="padding:0.32rem 0.65rem;font-size:0.76rem;" onclick="openModal('${escapeHtml(eff.id)}', 3)">${escapeHtml(t('quoteReceivedReviewBtn'))}</button>` : ''}
+                    <button type="button" class="btn-dark" style="padding:0.32rem 0.65rem;font-size:0.76rem;" onclick="openModal('${escapeHtml(eff.id)}', 2)">${escapeHtml(t('myCaseOpenBtn'))}</button>
+                  </div>
                 </div>
               </div>
             `;
@@ -2312,7 +2931,15 @@
       grid.innerHTML = list.map(item => {
         const unlocked = hasLevel2Access(item.id);
         const activeCase = USER_CASE_MAP[item.id];
-        const isCaseActive = Boolean(activeCase && activeCase.enrolled);
+        const procEsc = AUTH_STATE.user ? getEffectiveProcQuoteState(item.id) : null;
+        const quoteLc = AUTH_STATE.user ? getProcQuoteLifecycleState(item.id) : null;
+        const hasQuoteReceived = Boolean(quoteLc && quoteLc.isAwaitingDecision);
+        const receivedAmtStr = (hasQuoteReceived && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== null && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== undefined)
+          ? formatEur(quoteLc.awaitingDecisionQuote.quoteAmountEur)
+          : ((procEsc && procEsc.quoteAmountEur !== null && procEsc.quoteAmountEur !== undefined) ? formatEur(procEsc.quoteAmountEur) : '');
+        const isCaseActive = Boolean((activeCase && activeCase.enrolled) || procEsc);
+        const l2Metrics = AUTH_STATE.user ? getCaseLevel2Metrics(item) : null;
+        const qBadge = procEsc ? getQuoteDisplayBadge(procEsc) : null;
         const factor = 1 - (disc / 100);
         const minDisc = Math.round(item.livello_3.incarico_min_eur * factor);
         const maxDisc = Math.round(item.livello_3.incarico_max_eur * factor);
@@ -2328,9 +2955,45 @@
         const regimeBadgeText = item.regimeType === 'AUTORIZZAZIONE'
           ? t('regimeAuthBadge')
           : (item.regimeType === 'COMUNICAZIONE' ? t('regimeComBadge') : t('regimeSciaBadge'));
+        const nestedServiceStatusHtml = (isCaseActive || unlocked || procEsc)
+          ? `
+            <div class="l2-progress-row" style="margin-bottom:0.7rem;">
+              <div class="l2-progress-head">
+                <span>${escapeHtml(t('l2PercentCompleted', l2Metrics.percent, l2Metrics.doneCount, l2Metrics.totalCount))}</span>
+                <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+                  <span class="l2-pct-pill ${l2Metrics.percent >= 100 ? 'full' : ''}">${escapeHtml(t('l2PercentShort', l2Metrics.percent))}</span>
+                  <button type="button" class="l2-info-icon-btn" onclick="openL2StepsInfoModal('${escapeHtml(item.id)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
+                </span>
+              </div>
+              <div class="l2-progress-track">
+                <div class="l2-progress-fill ${l2Metrics.percent >= 100 ? 'full' : ''}" style="width:${l2Metrics.percent}%;"></div>
+              </div>
+              ${renderLevel2PrecheckBannerHtml(activeCase)}
+              ${qBadge ? `
+                <div style="margin-top:0.25rem;">
+                  <button type="button" class="ws-quote-pill ws-quote-pill-btn ${qBadge.cls}" onclick="openModal('${escapeHtml(item.id)}', 3)">
+                    ${escapeHtml(hasQuoteReceived ? t('lvl3ReceivedAmtBtn', receivedAmtStr) : t('lvl3RequestedBtn', qBadge.stateText))}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `
+          : '';
+        const cardQuoteAlertHtml = hasQuoteReceived
+          ? `
+            <button type="button" class="quote-received-alert-bar" onclick="openModal('${escapeHtml(item.id)}', 3)">
+              <span class="quote-received-alert-left">
+                <span class="quote-pulse-dot" aria-hidden="true"></span>
+                <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
+              </span>
+              <span class="quote-received-alert-tag">${escapeHtml(t('quoteReceivedActionBadge'))}</span>
+            </button>
+          `
+          : '';
         return `
-          <article class="card ${isCaseActive ? 'card-enrolled' : ''}">
+          <article class="card ${isCaseActive ? 'card-enrolled' : ''} ${hasQuoteReceived ? 'card-quote-received' : ''}">
             <div>
+              ${cardQuoteAlertHtml}
               <div class="card-top">
                 <div class="card-id-portal">
                   <span class="proc-num">${escapeHtml(t('procLabel', item.id, item.portale_num))}</span>
@@ -2340,7 +3003,7 @@
                   <span class="badge-tier tier-${escapeHtml(item.complessita)}">${escapeHtml(item.complessita_label)} &bull; ${formatEur(item.livello_2.tariffa_singola_eur)}</span>
                   <span class="badge-regime regime-${escapeHtml(item.regimeType || 'SCIA')}">${escapeHtml(regimeBadgeText)}</span>
                   ${isCaseActive
-                    ? `<span class="badge-unlocked" style="background:#DCFCE7;color:#166534;">${escapeHtml(t('cardStageBadge', activeCase.stage || 1))}</span>`
+                    ? `<span class="badge-unlocked" style="background:#DCFCE7;color:#166534;">${escapeHtml(t('cardStageBadge', activeCase?.stage || 1))}</span>`
                     : (unlocked ? `<span class="badge-unlocked">${escapeHtml(isSubscriber ? t('badgeIncludedPlan') : t('badgeUnlockedSingle'))}</span>` : '')}
                 </div>
               </div>
@@ -2368,6 +3031,8 @@
                 </div>
               </div>
 
+              ${nestedServiceStatusHtml}
+
               <div class="nota-tariffaria">
                 <strong>${escapeHtml(t('noteLabel'))}</strong> ${escapeHtml(item.livello_3.nota_tariffaria)}
               </div>
@@ -2375,7 +3040,7 @@
               <div class="card-actions">
                 <button class="btn-dark" onclick="openModal('${item.id}', 1)">${escapeHtml(t('btnOpen3'))}</button>
                 <button class="btn-outline" onclick="openModal('${item.id}', 2)">${escapeHtml(t('btnLvl2'))}</button>
-                <button class="btn-primary" onclick="openModal('${item.id}', 3)">${escapeHtml(t('btnLvl3'))}</button>
+                <button class="btn-primary" onclick="openModal('${item.id}', 3)">${escapeHtml(procEsc ? t('cardLvl3BtnActive') : t('btnLvl3'))}</button>
               </div>
             </div>
           </article>
@@ -2567,6 +3232,7 @@
           : escapeHtml(t('toolPreBase'));
 
       const isCaseEnrolled = ENROLLED_PROCEDURES.has(item.id) || (access.plan === 'free' && access.unlocked.includes(item.id));
+      const l2SnapMetrics = getCaseLevel2Metrics(item);
       return `
         <div style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.82rem; font-weight:600; margin-bottom:0.9rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
           <span>${escapeHtml(planBadgeText)}</span>
@@ -2597,7 +3263,13 @@
         </div>
 
         <div class="section-block">
-          <h4 id="checklistProgressCount">${escapeHtml(t('l2Checklist', doneCount, checklistRows.length))}</h4>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">
+            <h4 id="checklistProgressCount" style="margin-bottom:0;">${escapeHtml(t('l2Checklist', doneCount, checklistRows.length))}</h4>
+            <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+              <span class="l2-pct-pill ${l2SnapMetrics.percent >= 100 ? 'full' : ''}">${escapeHtml(t('l2PercentShort', l2SnapMetrics.percent))}</span>
+              <button type="button" class="l2-info-icon-btn" onclick="openL2StepsInfoModal('${escapeHtml(item.id)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
+            </span>
+          </div>
           <div>
             ${checklistRows.map(row => `
               <label class="checklist-item">
@@ -2623,24 +3295,91 @@
             </button>
           </div>
 
-          <div class="tool-box">
+          <div class="tool-box" style="grid-column: 1 / -1;">
             <strong>${escapeHtml(t('toolPreTitle'))}</strong>
-            <p style="color:var(--muted); margin-bottom:0.5rem;">${precheckInfoHtml}</p>
-            <button class="btn-primary" onclick="requestPrecheck('${item.id}')">${escapeHtml(t('toolPreBtn'))}</button>
+            <p style="color:var(--muted); margin-bottom:0.45rem;">${precheckInfoHtml}</p>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--charcoal-dark);">${escapeHtml(t('precheckDocsTitle'))}</div>
+            <div class="l2-upload-chips">
+              ${(USER_CASE_MAP[item.id]?.uploadedDocuments || []).length
+                ? (USER_CASE_MAP[item.id].uploadedDocuments || []).map((docName, idx) => `
+                  <span class="l2-upload-chip">
+                    <span>${escapeHtml(docName)}</span>
+                    <button type="button" onclick="removePrecheckUploadDoc('${escapeHtml(item.id)}', ${idx})" aria-label="Remove document">&times;</button>
+                  </span>
+                `).join('')
+                : `<span style="font-size:0.75rem; color:var(--muted);">${escapeHtml(t('precheckNoDocsYet'))}</span>`}
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin:0.45rem 0;">
+              <input type="text" id="precheckDocName_${escapeHtml(item.id)}" maxlength="180" placeholder="${escapeHtml(t('precheckAddDocPh'))}" style="flex:1; min-width:190px; padding:0.4rem 0.55rem; border:1px solid var(--border); border-radius:6px; font-size:0.8rem;" onkeydown="if(event.key==='Enter'){event.preventDefault();addPrecheckDocByName('${escapeHtml(item.id)}');}" />
+              <button type="button" class="btn-outline" style="padding:0.38rem 0.65rem;" onclick="addPrecheckDocByName('${escapeHtml(item.id)}')">${escapeHtml(t('precheckAddDocBtn'))}</button>
+              <label class="btn-outline" style="padding:0.38rem 0.65rem; display:inline-flex; align-items:center; cursor:pointer; margin:0;">
+                ${escapeHtml(t('precheckChooseFilesBtn'))}
+                <input type="file" multiple style="display:none;" onchange="addPrecheckFilesFromInput('${escapeHtml(item.id)}', this)" />
+              </label>
+            </div>
+            <textarea id="precheckNoteInput_${escapeHtml(item.id)}" rows="2" maxlength="1000" placeholder="${escapeHtml(t('precheckNotePh'))}" style="width:100%; padding:0.42rem 0.6rem; border:1px solid var(--border); border-radius:6px; font-size:0.8rem; margin-bottom:0.5rem; resize:vertical;">${escapeHtml(USER_CASE_MAP[item.id]?.level2Precheck?.userNotes || '')}</textarea>
+            <button type="button" class="btn-primary" onclick="requestPrecheck('${item.id}')">${escapeHtml(t('toolPreBtn'))}</button>
+            ${renderLevel2PrecheckBannerHtml(USER_CASE_MAP[item.id])}
           </div>
         </div>
 
         ${lastPrecheckBanner ? `<div class="inline-banner">${escapeHtml(lastPrecheckBanner)}</div>` : ''}
 
-        <div class="l2-escalate-card">
-          <div style="flex:1; min-width:230px;">
-            <strong style="display:block; font-size:0.88rem; color:var(--charcoal-dark); margin-bottom:0.2rem;">${escapeHtml(t('l2EscalateTitle'))}</strong>
-            <span style="font-size:0.8rem; color:var(--muted);">${escapeHtml(t('l2EscalateDesc'))}</span>
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="btn-primary" onclick="openEscalationModal('${item.id}')">${escapeHtml(t('btnEscalateL2ToL3'))}</button>
-          </div>
-        </div>
+        ${(() => {
+          const lc = getProcQuoteLifecycleState(item.id);
+          if (lc.isWaitingAdminRevert) {
+            return `
+              <div class="l2-escalate-card" style="background:#FFFBEB; border-color:#FDE68A; border-left-color:#D97706;">
+                <div style="flex:1; min-width:230px;">
+                  <strong style="display:block; font-size:0.88rem; color:#92400E; margin-bottom:0.2rem;">${escapeHtml(t('waitingAdminRevertTitle'))}</strong>
+                  <span style="font-size:0.8rem; color:#78350F;">${escapeHtml(t('l2EscalateLockedDesc'))}</span>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="btn-outline" disabled style="opacity:0.65; cursor:not-allowed; border-color:#F59E0B; color:#92400E;">${escapeHtml(t('l2EscalateLockedBtn'))}</button>
+                  <button type="button" class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('l2EscalateViewStatusBtn'))}</button>
+                </div>
+              </div>
+            `;
+          }
+          if (lc.isAwaitingDecision) {
+            return `
+              <div class="l2-escalate-card" style="background:#EFF6FF; border-color:#93C5FD; border-left-color:#1D4ED8;">
+                <div style="flex:1; min-width:230px;">
+                  <strong style="display:block; font-size:0.88rem; color:#1E40AF; margin-bottom:0.2rem;">${escapeHtml(t('qReadyTitle'))}</strong>
+                  <span style="font-size:0.8rem; color:#1E3A8A;">${escapeHtml(t('awaitingDecisionLockDesc'))}</span>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('l2EscalateViewStatusBtn'))}</button>
+                </div>
+              </div>
+            `;
+          }
+          if (lc.isApproved) {
+            return `
+              <div class="l2-escalate-card" style="background:#ECFDF5; border-color:#86EFAC; border-left-color:var(--green);">
+                <div style="flex:1; min-width:230px;">
+                  <strong style="display:block; font-size:0.88rem; color:#166534; margin-bottom:0.2rem;">${escapeHtml(t('approvedLockTitle'))}</strong>
+                  <span style="font-size:0.8rem; color:#14532D;">${escapeHtml(t('approvedLockDesc'))}</span>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button type="button" class="btn-outline" onclick="setModalTab(3)">${escapeHtml(t('cardLvl3BtnActive'))}</button>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="l2-escalate-card">
+              <div style="flex:1; min-width:230px;">
+                <strong style="display:block; font-size:0.88rem; color:var(--charcoal-dark); margin-bottom:0.2rem;">${escapeHtml(t('l2EscalateTitle'))}</strong>
+                <span style="font-size:0.8rem; color:var(--muted);">${escapeHtml(t('l2EscalateDesc'))}</span>
+                ${lc.isRejected ? `<div style="font-size:0.76rem; color:#475569; margin-top:0.25rem; font-weight:600;">${escapeHtml(t('l2EscalateRejectedNote'))}</div>` : ''}
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" onclick="openEscalationModal('${item.id}')">${escapeHtml(t('btnEscalateL2ToL3'))}</button>
+              </div>
+            </div>
+          `;
+        })()}
 
         <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
           <button class="btn-outline" onclick="setModalTab(3)">${escapeHtml(t('goLvl3From2'))}</button>
@@ -2675,38 +3414,278 @@
 
       const totalCount = completedSteps.length + remainingSteps.length;
       const doneCount = completedSteps.length;
+      const percent = totalCount > 0 ? Math.min(100, Math.max(0, Math.round((doneCount / totalCount) * 100))) : 0;
       const isFull = totalCount > 0 && doneCount === totalCount;
       const level2CompletionStatus = isFull
         ? 'Fully Complete (100%)'
-        : `Partially Complete (${doneCount}/${totalCount} steps done)`;
+        : `Partially Complete (${percent}% — ${doneCount}/${totalCount} steps done)`;
       const displayLabel = isFull
         ? t('escStatusFull')
         : t('escStatusPartial', doneCount, totalCount);
 
       return {
         isFull,
+        percent,
         level2CompletionStatus,
         displayLabel,
         level2CompletedCount: doneCount,
         level2TotalCount: totalCount,
+        completedCount: doneCount,
+        totalCount,
         templateDownloaded: tplDone,
         completedSteps,
         remainingSteps
       };
     }
 
+    function getCaseLevel2Metrics(item) {
+      const liveSnap = computeLevel2Snapshot(item);
+      const procEsc = getEffectiveProcQuoteState(item.id);
+      const syncedProg = USER_CASE_MAP[item.id]?.level2Progress || null;
+      if (liveSnap.completedCount > 0 || liveSnap.templateDownloaded) {
+        return {
+          doneCount: liveSnap.level2CompletedCount,
+          totalCount: liveSnap.level2TotalCount,
+          percent: liveSnap.percent,
+          completedSteps: liveSnap.completedSteps,
+          remainingSteps: liveSnap.remainingSteps
+        };
+      }
+      if (syncedProg && syncedProg.totalCount > 0) {
+        const pct = syncedProg.percent ?? Math.round((syncedProg.completedCount / syncedProg.totalCount) * 100);
+        return {
+          doneCount: syncedProg.completedCount,
+          totalCount: syncedProg.totalCount,
+          percent: pct,
+          completedSteps: syncedProg.completedSteps || liveSnap.completedSteps,
+          remainingSteps: syncedProg.remainingSteps || liveSnap.remainingSteps
+        };
+      }
+      if (procEsc && procEsc.level2TotalCount > 0) {
+        const pct = Math.min(100, Math.max(0, Math.round((procEsc.level2CompletedCount / procEsc.level2TotalCount) * 100)));
+        return {
+          doneCount: procEsc.level2CompletedCount,
+          totalCount: procEsc.level2TotalCount,
+          percent: pct,
+          completedSteps: procEsc.completedSteps || liveSnap.completedSteps,
+          remainingSteps: procEsc.remainingSteps || liveSnap.remainingSteps
+        };
+      }
+      return {
+        doneCount: liveSnap.level2CompletedCount,
+        totalCount: liveSnap.level2TotalCount,
+        percent: liveSnap.percent,
+        completedSteps: liveSnap.completedSteps,
+        remainingSteps: liveSnap.remainingSteps
+      };
+    }
+
+    function buildLevel1Context(eff) {
+      const l1 = (eff && eff.livello_1) || {};
+      return {
+        nomenclatura_ufficiale: l1.nomenclatura_ufficiale || '',
+        cos_e: l1.cos_e || '',
+        ordine_cronologico: Array.isArray(l1.ordine_cronologico) ? l1.ordine_cronologico.slice(0, 30) : [],
+        documenti_necessari: Array.isArray(l1.documenti_necessari) ? l1.documenti_necessari.slice(0, 30) : []
+      };
+    }
+
+    function getPrecheckStatusBadgeInfo(statusVal) {
+      const st = String(statusVal || 'Pending Review').trim();
+      if (st === 'Docs Verified / Approved') {
+        return { cls: 'approved', label: t('precheckStatusApproved') };
+      }
+      if (st === 'Revisions Needed') {
+        return { cls: 'revisions', label: t('precheckStatusRevisions') };
+      }
+      return { cls: 'pending', label: t('precheckStatusPending') };
+    }
+
+    function renderLevel2PrecheckBannerHtml(caseEntry) {
+      const pc = caseEntry?.level2Precheck;
+      if (!pc || !pc.requested) return '';
+      const badge = getPrecheckStatusBadgeInfo(pc.status);
+      const reqDate = formatShortDate(pc.requestedAt);
+      const docs = Array.isArray(pc.submittedDocuments) && pc.submittedDocuments.length
+        ? pc.submittedDocuments
+        : (Array.isArray(caseEntry.uploadedDocuments) ? caseEntry.uploadedDocuments : []);
+      return `
+        <div class="l2-precheck-banner ${badge.cls}">
+          <div class="l2-precheck-banner-head">
+            <strong>${escapeHtml(t('precheckBannerTitle'))}${pc.mode ? ` (${escapeHtml(pc.mode)})` : ''}</strong>
+            <span class="l2-precheck-pill ${badge.cls}">${escapeHtml(badge.label)}</span>
+          </div>
+          ${reqDate ? `<div style="font-size:0.72rem; opacity:0.85;">${escapeHtml(t('qRequestedOn', reqDate))}</div>` : ''}
+          ${docs.length ? `<div style="font-size:0.74rem;"><strong>${escapeHtml(t('precheckSubmittedDocsLbl'))}</strong> ${docs.map(d => escapeHtml(d)).join(', ')}</div>` : ''}
+          ${pc.userNotes ? `<div style="font-size:0.74rem;"><strong>${escapeHtml(t('precheckUserNoteLbl'))}</strong> ${escapeHtml(pc.userNotes)}</div>` : ''}
+          ${pc.adminFeedback ? `<div style="font-size:0.76rem; background:rgba(255,255,255,0.75); padding:0.35rem 0.5rem; border-radius:5px;"><strong>${escapeHtml(t('precheckAdminFeedbackLabel'))}</strong> ${escapeHtml(pc.adminFeedback)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function openL2StepsInfoModal(procId) {
+      const found = BASE_PRATICHE.find(p => p.id === procId);
+      if (!found) return;
+      const eff = getEffectiveProcedure(found);
+      const metrics = getCaseLevel2Metrics(eff);
+      document.getElementById('l2StepsModalBadge').textContent = t('l2StepsModalBadge');
+      document.getElementById('l2StepsModalTitle').textContent = t('l2StepsModalHeading', eff.id, eff.titolo);
+      document.getElementById('l2StepsModalSub').textContent = t('l2PercentCompleted', metrics.percent, metrics.doneCount, metrics.totalCount);
+      document.getElementById('l2StepsModalBody').innerHTML = `
+        <div class="esc-steps-box" style="margin-top:0;">
+          <div class="esc-steps-col" style="max-height:320px;">
+            <h5 style="color:#166534;">✓ ${escapeHtml(t('l2StepsCompletedTitle', metrics.completedSteps.length))}</h5>
+            ${metrics.completedSteps.length
+              ? `<ul>${metrics.completedSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+              : `<p style="color:var(--muted);">${escapeHtml(t('l2StepsNoneDone'))}</p>`}
+          </div>
+          <div class="esc-steps-col" style="max-height:320px;">
+            <h5 style="color:#92400E;">○ ${escapeHtml(t('l2StepsIncompleteTitle', metrics.remainingSteps.length))}</h5>
+            ${metrics.remainingSteps.length
+              ? `<ul>${metrics.remainingSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+              : `<p style="color:#166534;">${escapeHtml(t('l2StepsAllDone'))}</p>`}
+          </div>
+        </div>
+      `;
+      document.getElementById('l2StepsInfoModal').style.display = 'flex';
+    }
+
+    function closeL2StepsInfoModal() {
+      const el = document.getElementById('l2StepsInfoModal');
+      if (el) el.style.display = 'none';
+    }
+
+    function syncPrecheckDocumentsToCloud(procId, docs) {
+      if (!AUTH_STATE.user || !window.FirebaseBridge) return;
+      window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+        activeProcId: procId,
+        uploadedDocuments: docs
+      }).then((res) => {
+        if (res && res.user) applySyncedUserProcedures(res.user);
+      }).catch(() => {});
+    }
+
+    function addPrecheckDocByName(procId) {
+      const inp = document.getElementById(`precheckDocName_${procId}`);
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      const existing = USER_CASE_MAP[procId] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false };
+      const docs = Array.isArray(existing.uploadedDocuments) ? [...existing.uploadedDocuments] : [];
+      if (!docs.includes(val)) docs.push(val);
+      ENROLLED_PROCEDURES.add(procId);
+      USER_CASE_MAP[procId] = { ...existing, enrolled: true, uploadedDocuments: docs };
+      if (inp) inp.value = '';
+      renderMyWorkspace();
+      renderCatalog();
+      if (activeProcedureId === procId && currentModalTab === 2 && document.getElementById('detailModal').style.display === 'flex') {
+        const box = document.getElementById('detailModalBox');
+        const prevTop = box ? box.scrollTop : 0;
+        setModalTab(2);
+        if (box) box.scrollTop = prevTop;
+      }
+      syncPrecheckDocumentsToCloud(procId, docs);
+    }
+
+    function addPrecheckFilesFromInput(procId, inputEl) {
+      const files = Array.from(inputEl?.files || []);
+      if (!files.length) return;
+      const existing = USER_CASE_MAP[procId] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false };
+      const docs = Array.isArray(existing.uploadedDocuments) ? [...existing.uploadedDocuments] : [];
+      files.forEach((f) => {
+        const label = f && f.name ? f.name : '';
+        if (label && !docs.includes(label)) docs.push(label);
+      });
+      if (inputEl) inputEl.value = '';
+      ENROLLED_PROCEDURES.add(procId);
+      USER_CASE_MAP[procId] = { ...existing, enrolled: true, uploadedDocuments: docs };
+      renderMyWorkspace();
+      renderCatalog();
+      if (activeProcedureId === procId && currentModalTab === 2 && document.getElementById('detailModal').style.display === 'flex') {
+        const box = document.getElementById('detailModalBox');
+        const prevTop = box ? box.scrollTop : 0;
+        setModalTab(2);
+        if (box) box.scrollTop = prevTop;
+      }
+      syncPrecheckDocumentsToCloud(procId, docs);
+    }
+
+    function removePrecheckUploadDoc(procId, idx) {
+      const existing = USER_CASE_MAP[procId];
+      if (!existing || !Array.isArray(existing.uploadedDocuments)) return;
+      const docs = existing.uploadedDocuments.filter((_, i) => i !== idx);
+      USER_CASE_MAP[procId] = { ...existing, uploadedDocuments: docs };
+      renderMyWorkspace();
+      renderCatalog();
+      if (activeProcedureId === procId && currentModalTab === 2 && document.getElementById('detailModal').style.display === 'flex') {
+        const box = document.getElementById('detailModalBox');
+        const prevTop = box ? box.scrollTop : 0;
+        setModalTab(2);
+        if (box) box.scrollTop = prevTop;
+      }
+      syncPrecheckDocumentsToCloud(procId, docs);
+    }
+
+    function getQuoteDisplayBadge(st) {
+      const qStatus = st?.quoteStatus || '';
+      if (qStatus === 'Call Completed') {
+        return { cls: 'called', stateText: t('qStateCallDone') };
+      }
+      if (qStatus === 'Quote Accepted') {
+        return { cls: 'accepted', stateText: t('qStateAcceptedCall') };
+      }
+      if (qStatus === 'Quote Declined') {
+        return { cls: 'declined', stateText: t('qStateDeclined') };
+      }
+      if (qStatus === 'Revision Requested') {
+        return { cls: 'revision', stateText: t('qStateRevision') };
+      }
+      if (qStatus === 'Quote Sent' || st?.status === 'quoted' || st?.quoteFile) {
+        return { cls: 'ready', stateText: t('qStateSent') };
+      }
+      if (qStatus === 'Under Review' || st?.status === 'reviewed') {
+        return { cls: 'review', stateText: t('qStateReview') };
+      }
+      return { cls: 'pending', stateText: t('qStatePending') };
+    }
+
+    function normalizeClientQuoteStatus(raw) {
+      const s = String(raw || '').trim();
+      const up = s.toUpperCase();
+      if (up === 'REQUESTED' || s === 'Quote Requested') return 'Quote Requested';
+      if (up === 'UNDER_REVIEW' || s === 'Under Review') return 'Under Review';
+      if (up === 'QUOTE_SENT' || s === 'Quote Sent') return 'Quote Sent';
+      if (up === 'REVISION_REQUESTED' || s === 'Revision Requested') return 'Revision Requested';
+      if (up === 'REJECTED' || s === 'Quote Declined') return 'Quote Declined';
+      if (up === 'APPROVED' || s === 'Quote Accepted') return 'Quote Accepted';
+      if (up === 'CALL_COMPLETED' || s === 'Call Completed') return 'Call Completed';
+      return '';
+    }
+
     function normalizeProcQuoteRecord(q, caseEsc = null) {
       const qSnap = q?.level2Snapshot || {};
       const srcEsc = (caseEsc && (!caseEsc.docId || !q?.docId || caseEsc.docId === q.docId)) ? caseEsc : null;
       const quoteFile = srcEsc?.quoteFile || q?.quoteFile || qSnap.quoteFile || null;
-      const rawStatus = srcEsc?.quoteStatus || q?.quoteStatus || qSnap.quoteStatus || '';
+      const rawStatus = normalizeClientQuoteStatus(srcEsc?.quoteStatus || srcEsc?.workflowStatus || q?.quoteStatus || q?.workflowStatus || qSnap.quoteStatus || qSnap.workflowStatus);
       const mappedFromStatus = q?.status === 'quoted'
         ? 'Quote Sent'
-        : (q?.status === 'reviewed' ? 'Under Review' : (q ? 'Quote Requested' : ''));
-      const rank = (st) => st === 'Quote Accepted' ? 4 : (st === 'Quote Sent' ? 3 : (st === 'Under Review' ? 2 : (st === 'Quote Requested' ? 1 : 0)));
+        : (q?.status === 'reviewed' ? 'Under Review' : (q?.status === 'closed' && !rawStatus ? 'Call Completed' : (q ? 'Quote Requested' : '')));
+      const rank = (st) => {
+        if (st === 'Call Completed') return 6;
+        if (st === 'Quote Accepted' || st === 'Quote Declined') return 5;
+        if (st === 'Revision Requested') return 4;
+        if (st === 'Quote Sent') return 3;
+        if (st === 'Under Review') return 2;
+        if (st === 'Quote Requested') return 1;
+        return 0;
+      };
       const bestStatus = rank(rawStatus) >= rank(mappedFromStatus) ? rawStatus : mappedFromStatus;
       const completedSteps = (qSnap.completedSteps && qSnap.completedSteps.length) ? qSnap.completedSteps : (srcEsc?.completedSteps || []);
       const remainingSteps = (qSnap.remainingSteps && qSnap.remainingSteps.length) ? qSnap.remainingSteps : (srcEsc?.remainingSteps || []);
+      const uploadedDocuments = Array.isArray(qSnap.uploadedDocuments) && qSnap.uploadedDocuments.length
+        ? qSnap.uploadedDocuments
+        : (Array.isArray(srcEsc?.uploadedDocuments) ? srcEsc.uploadedDocuments : []);
+      const level2Precheck = qSnap.level2Precheck || srcEsc?.level2Precheck || null;
+      const level1Context = q?.level1Context || qSnap.level1Context || srcEsc?.level1Context || null;
       return {
         requested: true,
         isLocked: Boolean(q?.isLocked || qSnap.isLocked || srcEsc?.isLocked || true),
@@ -2716,17 +3695,37 @@
         status: q?.status || 'submitted',
         quoteStatus: bestStatus || (quoteFile ? 'Quote Sent' : 'Quote Requested'),
         quoteAmountEur: q?.quoteAmountEur ?? qSnap.quoteAmountEur ?? srcEsc?.quoteAmountEur ?? null,
+        thirdPartyChargesEur: q?.thirdPartyChargesEur ?? qSnap.thirdPartyChargesEur ?? srcEsc?.thirdPartyChargesEur ?? null,
         adminScopeMessage: q?.adminScopeMessage || qSnap.adminScopeMessage || srcEsc?.adminScopeMessage || '',
+        userFeedback: q?.userFeedback || qSnap.userFeedback || srcEsc?.userFeedback || '',
+        rejectionReason: q?.rejectionReason || qSnap.rejectionReason || srcEsc?.rejectionReason || '',
+        rejectedAt: q?.rejectedAt || qSnap.rejectedAt || srcEsc?.rejectedAt || '',
+        revisionReason: q?.revisionReason || qSnap.revisionReason || srcEsc?.revisionReason || '',
+        revisionRequestedAt: q?.revisionRequestedAt || qSnap.revisionRequestedAt || srcEsc?.revisionRequestedAt || '',
+        callRequested: Boolean(q?.callRequested || qSnap.callRequested || srcEsc?.callRequested || bestStatus === 'Quote Accepted' || bestStatus === 'Call Completed'),
         quoteFile,
+        name: q?.name || qSnap.userDetails?.displayName || srcEsc?.userDetails?.displayName || '',
+        contact: q?.contact || qSnap.userDetails?.email || srcEsc?.userDetails?.email || '',
+        address: q?.address || qSnap.address || srcEsc?.address || '',
+        metrics: q?.metrics || '',
+        readiness: q?.readiness || '',
+        notes: q?.notes || qSnap.escalationNote || srcEsc?.escalationNote || '',
         level2CompletionStatus: qSnap.level2CompletionStatus || srcEsc?.level2CompletionStatus || '',
         level2CompletedCount: qSnap.level2CompletedCount ?? srcEsc?.level2CompletedCount ?? completedSteps.length,
         level2TotalCount: qSnap.level2TotalCount ?? srcEsc?.level2TotalCount ?? (completedSteps.length + remainingSteps.length),
+        templateDownloaded: Boolean(qSnap.templateDownloaded ?? srcEsc?.templateDownloaded ?? false),
         completedSteps,
         remainingSteps,
+        uploadedDocuments,
+        level2Precheck,
+        level1Context,
         escalationNote: qSnap.escalationNote || q?.notes || srcEsc?.escalationNote || '',
         requestedAt: qSnap.requestedAt || q?.createdAt || srcEsc?.requestedAt || '',
         sentAt: q?.sentAt || qSnap.sentAt || srcEsc?.sentAt || '',
-        acceptedAt: q?.acceptedAt || qSnap.acceptedAt || srcEsc?.acceptedAt || ''
+        respondedAt: q?.respondedAt || qSnap.respondedAt || srcEsc?.respondedAt || '',
+        acceptedAt: q?.acceptedAt || q?.approvedAt || qSnap.acceptedAt || qSnap.approvedAt || srcEsc?.acceptedAt || srcEsc?.approvedAt || '',
+        approvedAt: q?.approvedAt || q?.acceptedAt || qSnap.approvedAt || qSnap.acceptedAt || srcEsc?.approvedAt || srcEsc?.acceptedAt || '',
+        consultantCalledAt: q?.consultantCalledAt || qSnap.consultantCalledAt || srcEsc?.consultantCalledAt || ''
       };
     }
 
@@ -2751,6 +3750,29 @@
       return all[0] || null;
     }
 
+    function getProcQuoteLifecycleState(procId) {
+      const all = getAllProcQuoteStates(procId);
+      const latest = all[0] || null;
+      const pendingRevertQuote = all.find(q => ['Quote Requested', 'Under Review', 'Revision Requested'].includes(q.quoteStatus)) || null;
+      const awaitingDecisionQuote = all.find(q => q.quoteStatus === 'Quote Sent') || null;
+      const isWaitingAdminRevert = Boolean(pendingRevertQuote);
+      const isAwaitingDecision = !isWaitingAdminRevert && Boolean(awaitingDecisionQuote);
+      const isApproved = Boolean(latest && ['Quote Accepted', 'Call Completed'].includes(latest.quoteStatus));
+      const isRejected = Boolean(latest && latest.quoteStatus === 'Quote Declined' && !isWaitingAdminRevert && !isAwaitingDecision);
+      const canSubmitNewQuote = !isWaitingAdminRevert && !isAwaitingDecision && (!latest || isRejected);
+      return {
+        all,
+        latest,
+        pendingRevertQuote,
+        awaitingDecisionQuote,
+        isWaitingAdminRevert,
+        isAwaitingDecision,
+        isApproved,
+        isRejected,
+        canSubmitNewQuote
+      };
+    }
+
     function formatShortDate(ts) {
       if (!ts) return '';
       let d = null;
@@ -2764,20 +3786,132 @@
       });
     }
 
-    function renderSnapshotReadonlyDetailsHtml(st) {
+    function renderTab3HandoverSummaryHtml(item, primaryQuote = null) {
+      const live = getCaseLevel2Metrics(item);
+      const caseEntry = USER_CASE_MAP[item.id] || null;
+      const hasLockedSnap = Boolean(primaryQuote && (primaryQuote.completedSteps?.length || primaryQuote.remainingSteps?.length || primaryQuote.level2TotalCount > 0));
+      const doneSteps = hasLockedSnap && (primaryQuote.completedSteps?.length || primaryQuote.remainingSteps?.length)
+        ? primaryQuote.completedSteps
+        : live.completedSteps;
+      const remSteps = hasLockedSnap && (primaryQuote.completedSteps?.length || primaryQuote.remainingSteps?.length)
+        ? primaryQuote.remainingSteps
+        : live.remainingSteps;
+      const doneCnt = hasLockedSnap ? (primaryQuote.level2CompletedCount || doneSteps.length) : live.doneCount;
+      const totCnt = hasLockedSnap ? (primaryQuote.level2TotalCount || (doneSteps.length + remSteps.length)) : live.totalCount;
+      const pct = totCnt > 0 ? Math.min(100, Math.max(0, Math.round((doneCnt / totCnt) * 100))) : live.percent;
+      const reqDate = primaryQuote ? formatShortDate(primaryQuote.requestedAt || primaryQuote.lockedAt) : '';
+      const tplDownloaded = primaryQuote ? Boolean(primaryQuote.templateDownloaded) : DOWNLOADED_TEMPLATES.has(item.id);
+      const docsList = (primaryQuote && primaryQuote.uploadedDocuments?.length)
+        ? primaryQuote.uploadedDocuments
+        : (caseEntry?.uploadedDocuments || []);
+      const pcObj = primaryQuote?.level2Precheck?.requested ? primaryQuote.level2Precheck : (caseEntry?.level2Precheck || null);
+      const pcBadge = pcObj && pcObj.requested ? getPrecheckStatusBadgeInfo(pcObj.status) : null;
+
+      return `
+        <div class="handover-summary-card">
+          <div class="handover-summary-head">
+            <div>
+              <strong style="font-size:0.94rem; color:var(--charcoal-dark);">${escapeHtml(t('handoverTopTitle'))} — ${escapeHtml(item.id)}</strong>
+              <div style="font-size:0.78rem; color:var(--muted); margin-top:0.15rem;">
+                ${escapeHtml(hasLockedSnap
+                  ? `${t('qStepsBreakdownTitle', doneCnt, totCnt)}${reqDate ? ' · ' + t('qRequestedOn', reqDate) : ''}`
+                  : t('handoverLiveSub'))}
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+              ${hasLockedSnap ? `<span class="lock-badge">${escapeHtml(t('qLockedSnapshotBadge'))}</span>` : ''}
+              <span class="l2-pct-pill ${pct >= 100 ? 'full' : ''}" style="font-size:0.84rem; padding:0.2rem 0.6rem;">
+                ${escapeHtml(t('l2PercentShort', pct))} (${doneCnt}/${totCnt})
+              </span>
+            </div>
+          </div>
+
+          <div class="l2-progress-track" style="height:8px; margin-bottom:0.65rem;">
+            <div class="l2-progress-fill ${pct >= 100 ? 'full' : ''}" style="width:${pct}%;"></div>
+          </div>
+
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.55rem; font-size:0.75rem;">
+            <span class="l2-pct-pill ${tplDownloaded ? 'full' : ''}">${escapeHtml(tplDownloaded ? t('l3L2SnapshotTplYes') : t('l3L2SnapshotTplNo'))}</span>
+            ${pcBadge ? `<span class="l2-precheck-pill ${pcBadge.cls}">${escapeHtml(t('l3L2SnapshotPrecheckLbl'))}: ${escapeHtml(pcBadge.label)}</span>` : ''}
+            ${docsList.length ? `<span class="lock-badge">${escapeHtml(t('l3L2SnapshotDocsLbl'))}: ${docsList.map(d => escapeHtml(d)).join(', ')}</span>` : ''}
+          </div>
+
+          ${primaryQuote?.escalationNote ? `
+            <div class="snapshot-note-box" style="margin-bottom:0.6rem;">
+              <strong style="display:block; font-size:0.74rem; color:var(--muted); margin-bottom:0.2rem;">${escapeHtml(t('qSubmittedNoteLabel'))}</strong>
+              <span>${escapeHtml(primaryQuote.escalationNote)}</span>
+            </div>
+          ` : ''}
+
+          <div class="esc-steps-box">
+            <div class="esc-steps-col">
+              <h5 style="color:#166534;">✓ ${escapeHtml(t('qCompletedCountLbl', doneSteps.length))}</h5>
+              ${doneSteps.length
+                ? `<ul>${doneSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+                : `<p style="color:var(--muted);">${escapeHtml(t('escNoneItem'))}</p>`}
+            </div>
+            <div class="esc-steps-col">
+              <h5 style="color:#92400E;">○ ${escapeHtml(t('qRemainingCountLbl', remSteps.length))}</h5>
+              ${remSteps.length
+                ? `<ul>${remSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+                : `<p style="color:#166534;">${escapeHtml(t('escNoneItem'))}</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSnapshotReadonlyDetailsHtml(item, st, includeStepsBreakdown = true) {
       const doneSteps = Array.isArray(st.completedSteps) ? st.completedSteps : [];
       const remSteps = Array.isArray(st.remainingSteps) ? st.remainingSteps : [];
       const doneCnt = st.level2CompletedCount || doneSteps.length;
       const totCnt = st.level2TotalCount || (doneSteps.length + remSteps.length);
-      const noteHtml = st.escalationNote ? `
+      const pct = totCnt > 0 ? Math.min(100, Math.max(0, Math.round((doneCnt / totCnt) * 100))) : 0;
+
+      const hasFormMeta = Boolean(st.name || st.contact || st.address || st.metrics || st.readiness || st.notes);
+      const formMetaHtml = hasFormMeta ? `
+        <div class="l3-meta-grid">
+          <div style="grid-column:1 / -1; font-size:0.73rem; font-weight:800; text-transform:uppercase; color:var(--charcoal-dark);">${escapeHtml(t('l3SubmittedFormTitle'))}</div>
+          <div class="l3-meta-cell"><small>${escapeHtml(t('l3FormNameLbl'))}</small><span>${escapeHtml(st.name || '-')}</span></div>
+          <div class="l3-meta-cell"><small>${escapeHtml(t('l3FormContactLbl'))}</small><span>${escapeHtml(st.contact || '-')}</span></div>
+          <div class="l3-meta-cell"><small>${escapeHtml(t('l3FormAddressLbl'))}</small><span>${escapeHtml(st.address || '-')}</span></div>
+          <div class="l3-meta-cell"><small>${escapeHtml(t('l3FormMetricsLbl'))}</small><span>${escapeHtml(st.metrics || '-')}</span></div>
+          <div class="l3-meta-cell" style="grid-column:1 / -1;"><small>${escapeHtml(t('l3FormReadinessLbl'))}</small><span>${escapeHtml(st.readiness || '-')}</span></div>
+          <div class="l3-meta-cell" style="grid-column:1 / -1;"><small>${escapeHtml(t('l3FormNotesLbl'))}</small><span>${escapeHtml(st.notes || st.escalationNote || '-')}</span></div>
+        </div>
+      ` : (st.escalationNote ? `
         <div class="snapshot-note-box">
           <strong style="display:block; font-size:0.74rem; color:var(--muted); margin-bottom:0.2rem;">${escapeHtml(t('qSubmittedNoteLabel'))}</strong>
           <span>${escapeHtml(st.escalationNote)}</span>
         </div>
-      ` : '';
-      const breakdownHtml = (doneSteps.length || remSteps.length) ? `
+      ` : '');
+
+      const l1 = (st.level1Context && st.level1Context.nomenclatura_ufficiale) ? st.level1Context : (item?.livello_1 || null);
+      const l1Html = l1 ? `
         <details class="snapshot-readonly-details">
-          <summary>${escapeHtml(t('qStepsBreakdownTitle', doneCnt, totCnt))}</summary>
+          <summary>${escapeHtml(t('l3L1ContextTitle'))} — ${escapeHtml(item.id)}</summary>
+          <div style="margin-top:0.55rem; font-size:0.79rem; color:var(--text); display:flex; flex-direction:column; gap:0.45rem;">
+            <div><strong>${escapeHtml(t('l1Nom'))}:</strong> ${escapeHtml(l1.nomenclatura_ufficiale || '')}</div>
+            <div><strong>${escapeHtml(t('l1Desc'))}:</strong> ${escapeHtml(l1.cos_e || '')}</div>
+            ${Array.isArray(l1.ordine_cronologico) && l1.ordine_cronologico.length ? `<div><strong>${escapeHtml(t('l1Steps'))}:</strong><ol style="padding-left:1.15rem; margin-top:0.2rem;">${l1.ordine_cronologico.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol></div>` : ''}
+            ${Array.isArray(l1.documenti_necessari) && l1.documenti_necessari.length ? `<div><strong>${escapeHtml(t('l1Docs'))}:</strong><ul style="padding-left:1.15rem; margin-top:0.2rem;">${l1.documenti_necessari.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></div>` : ''}
+          </div>
+        </details>
+      ` : '';
+
+      const docsList = Array.isArray(st.uploadedDocuments) ? st.uploadedDocuments : [];
+      const pcObj = st.level2Precheck && st.level2Precheck.requested ? st.level2Precheck : null;
+      const pcBadge = pcObj ? getPrecheckStatusBadgeInfo(pcObj.status) : null;
+      const docsPrecheckHtml = (docsList.length || pcBadge) ? `
+        <div class="snapshot-note-box" style="display:flex; flex-direction:column; gap:0.25rem; font-size:0.78rem;">
+          ${docsList.length ? `<div><strong>${escapeHtml(t('l3L2SnapshotDocsLbl'))}:</strong> ${docsList.map(d => escapeHtml(d)).join(', ')}</div>` : ''}
+          ${pcBadge ? `<div><strong>${escapeHtml(t('l3L2SnapshotPrecheckLbl'))}:</strong> <span class="l2-precheck-pill ${pcBadge.cls}">${escapeHtml(pcBadge.label)}</span>${pcObj.adminFeedback ? ` — ${escapeHtml(pcObj.adminFeedback)}` : ''}</div>` : ''}
+        </div>
+      ` : '';
+
+      const breakdownHtml = (includeStepsBreakdown && (doneSteps.length || remSteps.length)) ? `
+        <details class="snapshot-readonly-details">
+          <summary>${escapeHtml(t('qStepsBreakdownTitle', doneCnt, totCnt))} · ${escapeHtml(t('l2PercentShort', pct))}</summary>
           <div class="esc-steps-box">
             <div class="esc-steps-col">
               <h5 style="color:#166534;">✓ ${escapeHtml(t('qCompletedCountLbl', doneSteps.length))}</h5>
@@ -2794,50 +3928,144 @@
           </div>
         </details>
       ` : '';
-      return `${noteHtml}${breakdownHtml}`;
+      return `${formMetaHtml}${docsPrecheckHtml}${breakdownHtml}${l1Html}`;
     }
 
-    function renderSingleQuoteCardHtml(item, st) {
+    function toggleQuoteFeedbackForm(docId, mode) {
+      const box = document.getElementById(`qFeedbackBox_${docId}`);
+      if (!box) return;
+      const curMode = box.dataset.mode || '';
+      if (box.style.display === 'block' && curMode === mode) {
+        box.style.display = 'none';
+        return;
+      }
+      box.dataset.mode = mode;
+      const lbl = document.getElementById(`qFeedbackLabel_${docId}`);
+      const inp = document.getElementById(`qFeedbackInput_${docId}`);
+      const err = document.getElementById(`qFeedbackErr_${docId}`);
+      const subBtn = document.getElementById(`qFeedbackSubmitBtn_${docId}`);
+      if (lbl) {
+        lbl.textContent = mode === 'revision' ? t('quoteFeedbackLabelRevision') : t('quoteFeedbackLabelDecline');
+      }
+      if (inp) {
+        inp.value = '';
+        inp.placeholder = mode === 'revision' ? t('revisionFeedbackPh') : t('declineReasonPh');
+      }
+      if (err) err.style.display = 'none';
+      if (subBtn) {
+        subBtn.textContent = mode === 'revision' ? t('btnConfirmRevision') : t('btnConfirmDecline');
+        subBtn.className = mode === 'revision' ? 'btn-primary' : 'btn-dark';
+      }
+      box.style.display = 'block';
+      if (inp) inp.focus();
+    }
+
+    async function submitInlineQuoteFeedback(docId, procId, btn) {
+      const box = document.getElementById(`qFeedbackBox_${docId}`);
+      const inp = document.getElementById(`qFeedbackInput_${docId}`);
+      const err = document.getElementById(`qFeedbackErr_${docId}`);
+      const mode = box?.dataset?.mode === 'decline' ? 'decline' : 'revision';
+      const feedback = (inp?.value || '').trim();
+      if (mode === 'revision' && !feedback) {
+        if (err) {
+          err.textContent = t('revisionFeedbackReq');
+          err.style.display = 'block';
+        }
+        return;
+      }
+      if (err) err.style.display = 'none';
+      await respondClientQuote(docId, procId, mode, feedback, btn);
+    }
+
+    function renderSingleQuoteCardHtml(item, st, includeExpandedDetails = true) {
       const qStatus = st.quoteStatus;
-      const isFull = String(st.level2CompletionStatus || '').startsWith('Fully');
+      const qBadge = getQuoteDisplayBadge(st);
       const reqDate = formatShortDate(st.requestedAt || st.lockedAt);
+      const doneCnt = st.level2CompletedCount || (st.completedSteps || []).length;
+      const totCnt = st.level2TotalCount || ((st.completedSteps || []).length + (st.remainingSteps || []).length);
+      const pct = totCnt > 0 ? Math.min(100, Math.max(0, Math.round((doneCnt / totCnt) * 100))) : 0;
+      const isFull = String(st.level2CompletionStatus || '').startsWith('Fully') || (totCnt > 0 && doneCnt >= totCnt);
+
       const snapshotMetaBar = `
         <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-top:0.35rem;">
           <span class="lock-badge">${escapeHtml(t('qLockedSnapshotBadge'))}</span>
-          ${st.level2CompletionStatus ? `<span class="esc-badge ${isFull ? 'full' : 'partial'}">${escapeHtml(st.level2CompletionStatus)}</span>` : ''}
+          ${totCnt > 0 ? `<span class="esc-badge ${isFull ? 'full' : 'partial'}">${escapeHtml(t('l2PercentShort', pct))} (${doneCnt}/${totCnt})</span>` : ''}
           ${reqDate ? `<span style="font-size:0.74rem; color:var(--muted);">${escapeHtml(t('qRequestedOn', reqDate))}</span>` : ''}
         </div>
       `;
 
-      if (qStatus === 'Quote Sent' || qStatus === 'Quote Accepted' || st.quoteFile) {
-        const isAccepted = qStatus === 'Quote Accepted';
+      const hasProposal = ['Quote Sent', 'Quote Accepted', 'Call Completed', 'Revision Requested', 'Quote Declined'].includes(qStatus) || Boolean(st.quoteFile) || st.quoteAmountEur !== null;
+      if (hasProposal) {
+        const isAccepted = qStatus === 'Quote Accepted' || qStatus === 'Call Completed';
+        const isCallDone = qStatus === 'Call Completed';
+        const isRevision = qStatus === 'Revision Requested';
+        const isDeclined = qStatus === 'Quote Declined';
+        const cardCls = isAccepted ? 'accepted' : (isRevision ? 'pending' : (isDeclined ? '' : 'ready'));
         const amtText = (st.quoteAmountEur !== null && st.quoteAmountEur !== undefined)
           ? formatEur(st.quoteAmountEur)
           : t('qReadyAmountTbd');
+        const thirdPartyText = (st.thirdPartyChargesEur !== null && st.thirdPartyChargesEur !== undefined)
+          ? formatEur(st.thirdPartyChargesEur)
+          : t('qThirdPartyTbd');
         const qFile = st.quoteFile;
         const uploadDate = formatShortDate(qFile?.uploadedAt || st.sentAt);
-        const acceptedDate = formatShortDate(st.acceptedAt);
+        const acceptedDate = formatShortDate(st.approvedAt || st.acceptedAt || st.respondedAt);
+        const rejectedDate = formatShortDate(st.rejectedAt || st.respondedAt);
+        const calledDate = formatShortDate(st.consultantCalledAt);
+        const canRespond = qStatus === 'Quote Sent' || (st.quoteFile && !['Quote Accepted', 'Call Completed', 'Quote Declined', 'Revision Requested'].includes(qStatus));
+        const rejectionNote = st.rejectionReason || (isDeclined ? st.userFeedback : '');
+        const revisionNote = st.revisionReason || (isRevision ? st.userFeedback : '');
+        const generalNote = (!isDeclined && !isRevision) ? st.userFeedback : '';
+
+        let headerText = t('qReadyTitle');
+        if (isCallDone) headerText = t('qCallDoneTitle');
+        else if (isAccepted) headerText = t('qAcceptedTitle');
+        else if (isRevision) headerText = t('qRevisionSentTitle');
+        else if (isDeclined) headerText = t('qDeclinedTitle');
+
         return `
-          <div class="quote-status-card ${isAccepted ? 'accepted' : 'ready'}">
+          <div class="quote-status-card ${cardCls}" style="${isDeclined ? 'background:#F8FAFC;border-color:#CBD5E1;border-left:4px solid #64748B;' : ''}">
             <div class="quote-ready-top">
               <div>
-                <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.35px; color:${isAccepted ? '#166534' : '#1E40AF'};">
-                  ${escapeHtml(isAccepted ? t('qAcceptedTitle') : t('qReadyTitle'))}${st.ref ? ` · ${escapeHtml(st.ref)}` : ''}
+                <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.35px; color:${isAccepted ? '#166534' : (isRevision ? '#9A3412' : (isDeclined ? '#475569' : '#1E40AF'))};">
+                  ${escapeHtml(headerText)}${st.ref ? ` · ${escapeHtml(st.ref)}` : ''}
                 </div>
                 <div class="quote-ready-amt" style="margin-top:0.2rem;">${escapeHtml(t('qReadyAmountLabel'))} ${escapeHtml(amtText)}</div>
+                <div style="font-size:0.8rem; color:var(--charcoal); margin-top:0.15rem;">
+                  <strong>${escapeHtml(t('qThirdPartyLabel'))}</strong> ${escapeHtml(thirdPartyText)}
+                </div>
               </div>
-              <span class="esc-badge ${isAccepted ? 'full' : 'partial'}" style="${!isAccepted ? 'background:#DBEAFE;color:#1E40AF;border-color:#93C5FD;' : ''}">
-                ${escapeHtml(isAccepted ? t('qAcceptedTitle') : qStatus)}
-              </span>
+              <span class="ws-quote-pill ${qBadge.cls}">${escapeHtml(qBadge.stateText)}</span>
             </div>
 
             ${snapshotMetaBar}
-            ${renderSnapshotReadonlyDetailsHtml(st)}
+            ${renderSnapshotReadonlyDetailsHtml(item, st, includeExpandedDetails)}
 
             ${st.adminScopeMessage ? `
               <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:7px; padding:0.65rem 0.8rem; font-size:0.84rem; color:var(--text); margin-top:0.55rem;">
                 <strong style="display:block; font-size:0.75rem; color:var(--muted); margin-bottom:0.2rem;">${escapeHtml(t('qReadyScopeLabel'))}</strong>
                 <span>${escapeHtml(st.adminScopeMessage)}</span>
+              </div>
+            ` : ''}
+
+            ${rejectionNote ? `
+              <div class="snapshot-note-box" style="background:#FFFFFF; border-color:#CBD5E1;">
+                <strong style="display:block; font-size:0.74rem; color:#475569; margin-bottom:0.2rem;">${escapeHtml(t('l3RejectedReasonLbl'))}${rejectedDate ? ` (${escapeHtml(t('l3RejectedAtLbl', rejectedDate))})` : ''}</strong>
+                <span>${escapeHtml(rejectionNote)}</span>
+              </div>
+            ` : ''}
+
+            ${revisionNote ? `
+              <div class="snapshot-note-box">
+                <strong style="display:block; font-size:0.74rem; color:#9A3412; margin-bottom:0.2rem;">${escapeHtml(t('l3RevisionReasonLbl'))}</strong>
+                <span>${escapeHtml(revisionNote)}</span>
+              </div>
+            ` : ''}
+
+            ${generalNote ? `
+              <div class="snapshot-note-box">
+                <strong style="display:block; font-size:0.74rem; color:var(--muted); margin-bottom:0.2rem;">${escapeHtml(t('clientFeedbackSavedLabel'))}</strong>
+                <span>${escapeHtml(generalNote)}</span>
               </div>
             ` : ''}
 
@@ -2849,14 +4077,40 @@
                 </div>
                 <button type="button" class="btn-dark" onclick="downloadClientQuoteFile('${escapeHtml(qFile.fileId)}', '${escapeHtml(qFile.fileName)}', this)">${escapeHtml(t('btnDownloadCustomQuote'))}</button>
               </div>
+              <div class="auth-notice-box" data-quote-download-error style="margin-top:0.45rem;"></div>
             ` : ''}
 
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-top:0.75rem;">
-              ${isAccepted
-                ? `<span style="font-size:0.82rem; font-weight:700; color:#166534;">${escapeHtml(t('quoteAcceptedMsg', acceptedDate || formatShortDate(new Date().toISOString())))}</span>`
-                : `<span></span><button type="button" class="btn-primary" onclick="acceptClientQuote('${escapeHtml(st.docId)}', '${escapeHtml(item.id)}', this)">${escapeHtml(t('btnAcceptQuote'))}</button>`
-              }
-            </div>
+            ${isCallDone ? `
+              <div style="margin-top:0.7rem; font-size:0.83rem; font-weight:700; color:#065F46;">
+                ${escapeHtml(t('callCompletedNotice', calledDate))}
+              </div>
+            ` : (isAccepted ? `
+              <div style="margin-top:0.7rem; font-size:0.83rem; font-weight:700; color:#166534;">
+                ${escapeHtml(t('callScheduledNotice', acceptedDate || formatShortDate(new Date().toISOString())))}
+              </div>
+            ` : (isRevision ? `
+              <p style="margin-top:0.65rem; font-size:0.82rem; color:#9A3412;">${escapeHtml(t('qRevisionSentSub'))}</p>
+            ` : (isDeclined ? `
+              <p style="margin-top:0.65rem; font-size:0.82rem; color:#475569;">${escapeHtml(t('qDeclinedSub'))}</p>
+            ` : '')))}
+
+            ${canRespond ? `
+              <div style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem;">
+                <button type="button" class="btn-outline" onclick="toggleQuoteFeedbackForm('${escapeHtml(st.docId)}', 'decline')">${escapeHtml(t('btnDeclineQuote'))}</button>
+                <button type="button" class="btn-outline" style="border-color:#F59E0B; color:#92400E;" onclick="toggleQuoteFeedbackForm('${escapeHtml(st.docId)}', 'revision')">${escapeHtml(t('btnRequestRevision'))}</button>
+                <button type="button" class="btn-primary" onclick="acceptClientQuote('${escapeHtml(st.docId)}', '${escapeHtml(item.id)}', this)">${escapeHtml(t('btnAcceptQuote'))}</button>
+              </div>
+              <div class="auth-notice-box" data-quote-response-error style="margin-top:0.45rem;"></div>
+              <div id="qFeedbackBox_${escapeHtml(st.docId)}" class="quote-feedback-box" style="display:none;">
+                <label id="qFeedbackLabel_${escapeHtml(st.docId)}" for="qFeedbackInput_${escapeHtml(st.docId)}" style="display:block; font-size:0.78rem; font-weight:700; color:var(--charcoal-dark); margin-bottom:0.35rem;"></label>
+                <textarea id="qFeedbackInput_${escapeHtml(st.docId)}" rows="2" maxlength="2000"></textarea>
+                <div id="qFeedbackErr_${escapeHtml(st.docId)}" style="display:none; color:var(--milan-red); font-size:0.78rem; font-weight:600; margin-top:0.35rem;"></div>
+                <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.5rem;">
+                  <button type="button" class="btn-outline" onclick="toggleQuoteFeedbackForm('${escapeHtml(st.docId)}', document.getElementById('qFeedbackBox_${escapeHtml(st.docId)}').dataset.mode)">${escapeHtml(t('btnCancelAction'))}</button>
+                  <button type="button" id="qFeedbackSubmitBtn_${escapeHtml(st.docId)}" class="btn-primary" onclick="submitInlineQuoteFeedback('${escapeHtml(st.docId)}', '${escapeHtml(item.id)}', this)">${escapeHtml(t('btnConfirmRevision'))}</button>
+                </div>
+              </div>
+            ` : ''}
           </div>
         `;
       }
@@ -2865,11 +4119,14 @@
         <div class="quote-status-card pending">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.2rem;">
             <strong style="color:#92400E; font-size:0.94rem;">${escapeHtml(t('qPendingTitle'))}</strong>
-            ${st.ref ? `<span class="mono" style="font-size:0.76rem; font-weight:700; color:#78350F;">${escapeHtml(st.ref)}</span>` : ''}
+            <div style="display:flex; align-items:center; gap:0.4rem;">
+              <span class="ws-quote-pill ${qBadge.cls}">${escapeHtml(qBadge.stateText)}</span>
+              ${st.ref ? `<span class="mono" style="font-size:0.76rem; font-weight:700; color:#78350F;">${escapeHtml(st.ref)}</span>` : ''}
+            </div>
           </div>
           ${snapshotMetaBar}
           <p style="font-size:0.83rem; color:#78350F; margin-top:0.45rem;">${escapeHtml(t('qPendingSub'))}</p>
-          ${renderSnapshotReadonlyDetailsHtml(st)}
+          ${renderSnapshotReadonlyDetailsHtml(item, st, includeExpandedDetails)}
         </div>
       `;
     }
@@ -2877,12 +4134,21 @@
     function renderQuoteStatusPanelHtml(item) {
       const all = getAllProcQuoteStates(item.id);
       if (!all.length) return '';
-      return all.map((st) => renderSingleQuoteCardHtml(item, st)).join('');
+      return all.map((st, idx) => renderSingleQuoteCardHtml(item, st, idx > 0)).join('');
     }
 
     function openEscalationModal(procId) {
       if (!AUTH_STATE.user) {
         openAuthModal();
+        return;
+      }
+      const lc = getProcQuoteLifecycleState(procId);
+      if (!lc.canSubmitNewQuote) {
+        if (activeProcedureId === procId && document.getElementById('detailModal')?.style.display === 'flex') {
+          setModalTab(3);
+        } else {
+          openModal(procId, 3);
+        }
         return;
       }
       const found = BASE_PRATICHE.find(p => p.id === procId);
@@ -2942,13 +4208,21 @@
       if (!escTargetProcId || !AUTH_STATE.user) return;
       const found = BASE_PRATICHE.find(p => p.id === escTargetProcId);
       if (!found) return;
+      const errEl = document.getElementById('escModalError');
+      const submitBtn = document.getElementById('btnEscSubmit');
+      const lc = getProcQuoteLifecycleState(escTargetProcId);
+      if (!lc.canSubmitNewQuote) {
+        errEl.textContent = lc.isWaitingAdminRevert
+          ? t('waitingAdminRevertTitle')
+          : (lc.isAwaitingDecision ? t('awaitingDecisionLockTitle') : t('approvedLockTitle'));
+        errEl.style.display = 'block';
+        return;
+      }
       const eff = getEffectiveProcedure(found);
       const snap = computeLevel2Snapshot(eff);
       const access = getAccessState();
       const noteText = (document.getElementById('escNote').value || '').trim();
       const addrText = (document.getElementById('escAddress').value || '').trim();
-      const submitBtn = document.getElementById('btnEscSubmit');
-      const errEl = document.getElementById('escModalError');
       errEl.style.display = 'none';
       submitBtn.disabled = true;
       submitBtn.textContent = t('escSubmitting');
@@ -2962,6 +4236,9 @@
         email: AUTH_STATE.user.email || '',
         plan: access.plan
       };
+      const docList = Array.isArray(USER_CASE_MAP[eff.id]?.uploadedDocuments) ? USER_CASE_MAP[eff.id].uploadedDocuments : [];
+      const pcObj = USER_CASE_MAP[eff.id]?.level2Precheck || null;
+      const l1Ctx = buildLevel1Context(eff);
       const level2Snapshot = {
         requested: true,
         isLocked: true,
@@ -2978,6 +4255,9 @@
         templateDownloaded: snap.templateDownloaded,
         completedSteps: snap.completedSteps,
         remainingSteps: snap.remainingSteps,
+        uploadedDocuments: docList,
+        level2Precheck: pcObj,
+        level1Context: l1Ctx,
         escalationNote: noteText,
         requestedAt: nowIso,
         quoteStatus: 'Quote Requested',
@@ -2998,6 +4278,7 @@
         notes: noteText || `Level 2 Escalation (${snap.level2CompletionStatus})`,
         plan: access.plan,
         forbice: eff.livello_3.forbice_label,
+        level1Context: l1Ctx,
         level2Snapshot,
         createdAt: nowIso
       };
@@ -3011,24 +4292,27 @@
         };
 
         if (window.FirebaseBridge) {
-          await window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
-            quoteProcId: eff.id,
-            level3Escalation: level2Snapshot
-          }).catch(() => {});
           const subRes = await window.FirebaseBridge.submitUserQuoteRequest(AUTH_STATE.user.uid, payload);
           if (subRes && subRes.user) {
             applySyncedUserProcedures(subRes.user);
           }
-          const srvQuotes = await window.FirebaseBridge.loadUserServerQuotes();
-          if (srvQuotes && srvQuotes.length) {
-            CLOUD_QUOTES = srvQuotes;
-          } else {
-            const rows = await window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid);
-            CLOUD_QUOTES = rows || [];
-          }
+          await window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+            quoteProcId: eff.id,
+            level3Escalation: level2Snapshot
+          }).catch(() => {});
+          const [srvQuotes, fsQuotes] = await Promise.all([
+            window.FirebaseBridge.loadUserServerQuotes().catch(() => []),
+            window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid).catch(() => [])
+          ]);
+          const qMap = new Map();
+          [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested' }, ...(fsQuotes || []), ...(srvQuotes || [])].forEach((q) => {
+            if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+          });
+          CLOUD_QUOTES = [...qMap.values()];
         }
         closeEscalationModal();
         renderMyWorkspace();
+        renderCatalog();
         renderPlansView();
         if (activeProcedureId === eff.id && document.getElementById('detailModal').style.display === 'flex') {
           setModalTab(3);
@@ -3043,40 +4327,135 @@
 
     async function downloadClientQuoteFile(fileId, fileName, btn) {
       if (!window.FirebaseBridge) return;
+      const errBox = btn?.closest('.quote-status-card')?.querySelector('[data-quote-download-error]');
+      if (errBox) {
+        errBox.style.display = 'none';
+        errBox.textContent = '';
+      }
       if (btn) btn.disabled = true;
       try {
         await window.FirebaseBridge.downloadQuoteProposalFile(fileId, fileName, false);
       } catch (err) {
-        alert(err?.message || t('quoteDownloadErr'));
+        if (errBox) {
+          errBox.textContent = err?.message || t('quoteDownloadErr');
+          errBox.style.display = 'block';
+        }
       } finally {
         if (btn && document.body.contains(btn)) btn.disabled = false;
       }
     }
 
-    async function acceptClientQuote(docId, procId, btn) {
-      if (!AUTH_STATE.user || !window.FirebaseBridge) return;
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = t('btnAcceptingQuote');
+    function openQuoteAcceptedPopup(quoteObj, item) {
+      const modal = document.getElementById('quoteAcceptedPopupModal');
+      if (!modal) return;
+      const badgeEl = document.getElementById('quotePopupBadge');
+      const titleEl = document.getElementById('quotePopupTitle');
+      const bodyEl = document.getElementById('quotePopupBody');
+      const metaEl = document.getElementById('quotePopupMeta');
+      const closeBtn = document.getElementById('quotePopupCloseBtn');
+      const approvedTs = quoteObj?.approvedAt || quoteObj?.acceptedAt || new Date().toISOString();
+      const formattedTime = (() => {
+        try {
+          return new Date(approvedTs).toLocaleString(currentLang === 'it' ? 'it-IT' : 'en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (_) {
+          return formatShortDate(approvedTs);
+        }
+      })();
+      const amtText = (quoteObj?.quoteAmountEur !== null && quoteObj?.quoteAmountEur !== undefined)
+        ? formatEur(quoteObj.quoteAmountEur)
+        : t('qReadyAmountTbd');
+
+      if (badgeEl) badgeEl.textContent = t('quotePopupBadge');
+      if (titleEl) titleEl.textContent = t('quotePopupTitle');
+      if (bodyEl) bodyEl.textContent = t('quotePopupBody');
+      if (closeBtn) closeBtn.textContent = t('quotePopupCloseBtn');
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <div class="quote-popup-meta-item">
+            <small>${escapeHtml(t('quotePopupRefLbl'))}</small>
+            <strong class="mono">${escapeHtml(quoteObj?.ref || quoteObj?.docId || '-')}</strong>
+          </div>
+          <div class="quote-popup-meta-item">
+            <small>${escapeHtml(t('quotePopupAmtLbl'))}</small>
+            <strong>${escapeHtml(amtText)}</strong>
+          </div>
+          <div class="quote-popup-meta-item">
+            <small>${escapeHtml(t('quotePopupProcLbl'))}</small>
+            <strong>${escapeHtml(item ? `${item.id} — ${item.titolo}` : (quoteObj?.procId || '-'))}</strong>
+          </div>
+          <div class="quote-popup-meta-item">
+            <small>${escapeHtml(t('quotePopupTimeLbl'))}</small>
+            <strong>${escapeHtml(formattedTime)}</strong>
+          </div>
+        `;
       }
+      modal.style.display = 'flex';
+    }
+
+    function closeQuoteAcceptedPopup() {
+      const modal = document.getElementById('quoteAcceptedPopupModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    async function respondClientQuote(docId, procId, action = 'approve', feedback = '', btn = null) {
+      if (!AUTH_STATE.user || !window.FirebaseBridge) return null;
+      const errBox = btn?.closest('.quote-status-card')?.querySelector('[data-quote-response-error]');
+      if (errBox) {
+        errBox.style.display = 'none';
+        errBox.textContent = '';
+      }
+      if (btn) btn.disabled = true;
       try {
         const existingEsc = getEffectiveProcQuoteState(procId);
-        const res = await window.FirebaseBridge.acceptUserQuoteProposal(docId || 'by-proc', procId, existingEsc);
+        const res = await window.FirebaseBridge.respondToUserQuoteProposal(docId || 'by-proc', procId, action, feedback, existingEsc);
         if (res && res.user) {
           applySyncedUserProcedures(res.user);
         }
-        const srvQuotes = await window.FirebaseBridge.loadUserServerQuotes();
-        if (srvQuotes && srvQuotes.length) CLOUD_QUOTES = srvQuotes;
+        const [srvQuotes, fsQuotes] = await Promise.all([
+          window.FirebaseBridge.loadUserServerQuotes().catch(() => []),
+          window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid).catch(() => [])
+        ]);
+        const qMap = new Map();
+        [...(fsQuotes || []), ...(srvQuotes || []), ...(res?.quote ? [res.quote] : [])].forEach((q) => {
+          if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+        });
+        if (qMap.size) CLOUD_QUOTES = [...qMap.values()];
         renderMyWorkspace();
+        renderCatalog();
         renderPlansView();
         if (activeProcedureId === procId && document.getElementById('detailModal').style.display === 'flex') {
           setModalTab(3);
         }
+        return res;
       } catch (err) {
+        if (errBox) {
+          errBox.textContent = err?.message || t('quoteResponseErr');
+          errBox.style.display = 'block';
+        }
         if (btn && document.body.contains(btn)) {
           btn.disabled = false;
-          btn.textContent = t('btnAcceptQuote');
         }
+        return null;
+      }
+    }
+
+    async function acceptClientQuote(docId, procId, btn) {
+      if (btn) btn.textContent = t('btnAcceptingQuote');
+      const existingEsc = getEffectiveProcQuoteState(procId);
+      const res = await respondClientQuote(docId, procId, 'approve', '', btn);
+      if (res && res.ok) {
+        const found = BASE_PRATICHE.find(p => p.id === procId);
+        const item = found ? getEffectiveProcedure(found) : null;
+        const quoteObj = res.quote || res.user?.procedures?.[procId]?.level3Escalation || existingEsc;
+        openQuoteAcceptedPopup(quoteObj, item);
+      } else if (btn && document.body.contains(btn)) {
+        btn.textContent = t('btnAcceptQuote');
       }
     }
 
@@ -3096,9 +4475,95 @@
       const meta = getActiveMeta();
       const speseList = (meta && meta.spese_vive_escluse) || [];
       const regimeText = (meta && meta.regime_fiscale_previdenziale) || '';
+      const lc = getProcQuoteLifecycleState(item.id);
+      const allQuotes = lc.all;
+      const topHandoverHtml = renderTab3HandoverSummaryHtml(item, allQuotes[0] || null);
       const quoteStatusPanelHtml = renderQuoteStatusPanelHtml(item);
 
+      let submissionAreaHtml = '';
+      if (lc.isWaitingAdminRevert) {
+        const pend = lc.pendingRevertQuote;
+        const pendBadge = getQuoteDisplayBadge(pend);
+        submissionAreaHtml = `
+          <div id="waitingAdminRevertBanner" class="quote-lock-banner">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <strong style="color:#92400E; font-size:0.92rem;">${escapeHtml(t('waitingAdminRevertTitle'))}</strong>
+              <span class="ws-quote-pill ${pendBadge.cls}">${escapeHtml(t('waitingAdminRevertBadge'))}</span>
+            </div>
+            <p style="font-size:0.83rem; color:#78350F;">${escapeHtml(t('waitingAdminRevertDesc', pend?.ref || pend?.docId || '', pendBadge.stateText))}</p>
+            <div style="display:flex; justify-content:flex-end; margin-top:0.35rem;">
+              <button type="button" class="btn-outline" disabled style="opacity:0.6; cursor:not-allowed;">${escapeHtml(t('l2EscalateLockedBtn'))}</button>
+            </div>
+          </div>
+        `;
+      } else if (lc.isAwaitingDecision) {
+        submissionAreaHtml = `
+          <div class="quote-lock-banner awaiting">
+            <strong style="color:#1E40AF; font-size:0.92rem;">${escapeHtml(t('awaitingDecisionLockTitle'))}</strong>
+            <p style="font-size:0.83rem; color:#1E3A8A;">${escapeHtml(t('awaitingDecisionLockDesc'))}</p>
+          </div>
+        `;
+      } else if (lc.isApproved) {
+        submissionAreaHtml = `
+          <div class="quote-lock-banner approved">
+            <strong style="color:#166534; font-size:0.92rem;">${escapeHtml(t('approvedLockTitle'))}</strong>
+            <p style="font-size:0.83rem; color:#14532D;">${escapeHtml(t('approvedLockDesc'))}</p>
+          </div>
+        `;
+      } else {
+        submissionAreaHtml = `
+          <h4 style="color:var(--milan-red); margin-bottom:0.35rem;">${escapeHtml(t('l3FormHeading', item.id))}</h4>
+          ${lc.isRejected ? `<div class="inline-banner" style="background:#F8FAFC; border-color:#CBD5E1; color:#334155; margin-top:0; margin-bottom:0.65rem;">${escapeHtml(t('l3RejectedReenableNote'))}</div>` : ''}
+          ${quoteStatusPanelHtml && !lc.isRejected ? `<p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.65rem;">${escapeHtml(t('l3SubmitNewNote'))}</p>` : ''}
+          ${!AUTH_STATE.user ? `<p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem;">${escapeHtml(t('authSyncBanner'))} <button type="button" class="btn-outline" style="padding:0.2rem 0.55rem;font-size:0.76rem;margin-left:0.35rem;" onclick="openAuthModal()">${escapeHtml(t('navSignIn'))}</button></p>` : ''}
+          <form id="quoteForm" onsubmit="submitCustomQuote(event, '${item.id}')">
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="qName">${escapeHtml(t('qName'))}</label>
+                <input type="text" id="qName" required value="${escapeHtml(AUTH_STATE.user?.displayName || '')}" placeholder="${escapeHtml(t('qNamePh'))}" />
+              </div>
+              <div class="form-field">
+                <label for="qContact">${escapeHtml(t('qContact'))}</label>
+                <input type="text" id="qContact" required value="${escapeHtml(AUTH_STATE.user?.email || '')}" placeholder="${escapeHtml(t('qContactPh'))}" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="qAddress">${escapeHtml(t('qAddress'))}</label>
+                <input type="text" id="qAddress" required placeholder="${escapeHtml(t('qAddressPh'))}" />
+              </div>
+              <div class="form-field">
+                <label for="qMetrics">${escapeHtml(t('qMetrics'))}</label>
+                <input type="text" id="qMetrics" placeholder="${escapeHtml(t('qMetricsPh'))}" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="qReadiness">${escapeHtml(t('qReadiness'))}</label>
+              <select id="qReadiness">
+                <option value="${escapeHtml(t('qReady1'))}">${escapeHtml(t('qReady1'))}</option>
+                <option value="${escapeHtml(t('qReady2'))}">${escapeHtml(t('qReady2'))}</option>
+                <option value="${escapeHtml(t('qReady3'))}">${escapeHtml(t('qReady3'))}</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="qNotes">${escapeHtml(t('qNotes'))}</label>
+              <textarea id="qNotes" rows="3" required placeholder="${escapeHtml(t('qNotesPh'))}">${escapeHtml(wizardPrefillNote)}</textarea>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.75rem;">
+              <button type="button" class="btn-outline" onclick="closeModal()">${escapeHtml(t('btnClose'))}</button>
+              <button type="submit" class="btn-primary">${escapeHtml(t('btnSendQuote'))}</button>
+            </div>
+          </form>
+          <div id="quoteConfirmation"></div>
+        `;
+      }
+
       return `
+        ${topHandoverHtml}
         ${quoteStatusPanelHtml}
         <div class="quote-header-box">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
@@ -3123,52 +4588,7 @@
           <p style="margin-top:0.5rem; font-size:0.8rem; color:#78350F;">${escapeHtml(regimeText)}</p>
         </div>
 
-        <h4 style="color:var(--milan-red); margin-bottom:0.35rem;">${escapeHtml(t('l3FormHeading', item.id))}</h4>
-        ${quoteStatusPanelHtml ? `<p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.65rem;">${escapeHtml(t('l3SubmitNewNote'))}</p>` : ''}
-        ${!AUTH_STATE.user ? `<p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem;">${escapeHtml(t('authSyncBanner'))} <button type="button" class="btn-outline" style="padding:0.2rem 0.55rem;font-size:0.76rem;margin-left:0.35rem;" onclick="openAuthModal()">${escapeHtml(t('navSignIn'))}</button></p>` : ''}
-        <form id="quoteForm" onsubmit="submitCustomQuote(event, '${item.id}')">
-          <div class="form-grid-2">
-            <div class="form-field">
-              <label for="qName">${escapeHtml(t('qName'))}</label>
-              <input type="text" id="qName" required value="${escapeHtml(AUTH_STATE.user?.displayName || '')}" placeholder="${escapeHtml(t('qNamePh'))}" />
-            </div>
-            <div class="form-field">
-              <label for="qContact">${escapeHtml(t('qContact'))}</label>
-              <input type="text" id="qContact" required value="${escapeHtml(AUTH_STATE.user?.email || '')}" placeholder="${escapeHtml(t('qContactPh'))}" />
-            </div>
-          </div>
-
-          <div class="form-grid-2">
-            <div class="form-field">
-              <label for="qAddress">${escapeHtml(t('qAddress'))}</label>
-              <input type="text" id="qAddress" required placeholder="${escapeHtml(t('qAddressPh'))}" />
-            </div>
-            <div class="form-field">
-              <label for="qMetrics">${escapeHtml(t('qMetrics'))}</label>
-              <input type="text" id="qMetrics" placeholder="${escapeHtml(t('qMetricsPh'))}" />
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="qReadiness">${escapeHtml(t('qReadiness'))}</label>
-            <select id="qReadiness">
-              <option value="${escapeHtml(t('qReady1'))}">${escapeHtml(t('qReady1'))}</option>
-              <option value="${escapeHtml(t('qReady2'))}">${escapeHtml(t('qReady2'))}</option>
-              <option value="${escapeHtml(t('qReady3'))}">${escapeHtml(t('qReady3'))}</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="qNotes">${escapeHtml(t('qNotes'))}</label>
-            <textarea id="qNotes" rows="3" required placeholder="${escapeHtml(t('qNotesPh'))}">${escapeHtml(wizardPrefillNote)}</textarea>
-          </div>
-
-          <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.75rem;">
-            <button type="button" class="btn-outline" onclick="closeModal()">${escapeHtml(t('btnClose'))}</button>
-            <button type="submit" class="btn-primary">${escapeHtml(t('btnSendQuote'))}</button>
-          </div>
-        </form>
-        <div id="quoteConfirmation"></div>
+        ${submissionAreaHtml}
       `;
     }
 
@@ -3301,18 +4721,25 @@
       const doneCount = Object.values(access.checklist[procId]).filter(Boolean).length;
       const heading = document.getElementById('checklistProgressCount');
       if (heading) heading.textContent = t('l2Checklist', doneCount, totalCount);
+      const found = BASE_PRATICHE.find(p => p.id === procId);
+      const eff = found ? getEffectiveProcedure(found) : null;
+      const l2Snap = eff ? computeLevel2Snapshot(eff) : null;
       if (AUTH_STATE.user && window.FirebaseBridge) {
         if (doneCount > 0) {
           ENROLLED_PROCEDURES.add(procId);
-          if (!USER_CASE_MAP[procId]) {
-            USER_CASE_MAP[procId] = { enrolled: true, stage: doneCount >= totalCount ? 2 : 1, statusFlag: 'Active', blocked: false };
-          }
-          renderMyWorkspace();
         }
+        USER_CASE_MAP[procId] = {
+          ...(USER_CASE_MAP[procId] || { enrolled: doneCount > 0, stage: doneCount >= totalCount ? 2 : 1, statusFlag: 'Active', blocked: false }),
+          enrolled: Boolean(USER_CASE_MAP[procId]?.enrolled || doneCount > 0),
+          ...(l2Snap ? { level2Progress: l2Snap } : {})
+        };
+        renderMyWorkspace();
+        renderCatalog();
         window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
           activeProcId: procId,
           checklistDoneCount: doneCount,
-          checklistTotalCount: totalCount
+          checklistTotalCount: totalCount,
+          ...(l2Snap ? { level2Progress: l2Snap } : {})
         }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
       }
     }
@@ -3372,14 +4799,43 @@
           : `Richiesta pre-check on-demand registrata per ${procId} (Passa al Piano Pro 59 €/mese per ${totalPre} pre-check inclusi al mese).`;
       }
 
+      const found = BASE_PRATICHE.find(p => p.id === procId);
+      const eff = found ? getEffectiveProcedure(found) : null;
+      const l2Metrics = eff ? getCaseLevel2Metrics(eff) : { percent: 0 };
+      const noteEl = document.getElementById(`precheckNoteInput_${procId}`);
+      const userNotes = (noteEl?.value || '').trim();
+      const uploadedDocs = Array.isArray(USER_CASE_MAP[procId]?.uploadedDocuments) ? [...USER_CASE_MAP[procId].uploadedDocuments] : [];
+      const loggedMode = access.plan === 'pro'
+        ? 'Pro'
+        : (access.plan === 'free' && access.unlocked.includes(procId) ? 'Single' : 'On-Demand');
+      const nowIso = new Date().toISOString();
+      const level2Precheck = {
+        requested: true,
+        mode: loggedMode,
+        status: 'Pending Review',
+        requestedAt: nowIso,
+        userNotes,
+        submittedDocuments: uploadedDocs,
+        checklistPercent: l2Metrics.percent || 0,
+        adminFeedback: USER_CASE_MAP[procId]?.level2Precheck?.adminFeedback || '',
+        reviewedAt: ''
+      };
+
       saveAccessState(access);
       if (AUTH_STATE.user && window.FirebaseBridge) {
         ENROLLED_PROCEDURES.add(procId);
-        const loggedMode = access.plan === 'pro'
-          ? 'Pro'
-          : (access.plan === 'free' && access.unlocked.includes(procId) ? 'Single' : 'On-Demand');
+        USER_CASE_MAP[procId] = {
+          ...(USER_CASE_MAP[procId] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false }),
+          enrolled: true,
+          uploadedDocuments: uploadedDocs,
+          level2Precheck
+        };
+        renderMyWorkspace();
+        renderCatalog();
         window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
-          selectedProcId: procId
+          activeProcId: procId,
+          uploadedDocuments: uploadedDocs,
+          level2Precheck
         }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
         window.FirebaseBridge.logUserPrecheck(AUTH_STATE.user.uid, procId, loggedMode)
           .then(() => window.FirebaseBridge.loadUserPrechecks(AUTH_STATE.user.uid))
@@ -3453,16 +4909,33 @@
       if (AUTH_STATE.user && window.FirebaseBridge) {
         ENROLLED_PROCEDURES.add(item.id);
         DOWNLOADED_TEMPLATES.add(item.id);
+        const l2Snap = computeLevel2Snapshot(item);
+        USER_CASE_MAP[item.id] = {
+          ...(USER_CASE_MAP[item.id] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false }),
+          enrolled: true,
+          level2Progress: l2Snap
+        };
+        renderMyWorkspace();
+        renderCatalog();
         window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
-          downloadedProcId: item.id
+          downloadedProcId: item.id,
+          level2Progress: l2Snap
         }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
       }
     }
 
-    function submitCustomQuote(event, procId) {
+    async function submitCustomQuote(event, procId) {
       event.preventDefault();
       const found = BASE_PRATICHE.find(p => p.id === procId);
       if (!found) return;
+      const lc = getProcQuoteLifecycleState(procId);
+      if (!lc.canSubmitNewQuote) {
+        const confEl = document.getElementById('quoteConfirmation');
+        if (confEl) {
+          confEl.innerHTML = `<div class="auth-notice-box" style="display:block;">${escapeHtml(t('waitingAdminRevertTitle'))}</div>`;
+        }
+        return;
+      }
       const eff = getEffectiveProcedure(found);
       const access = getAccessState();
       const ctrl = getAdminControls();
@@ -3471,16 +4944,29 @@
       const docId = `qt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const refCode = 'PREV-' + Math.floor(100000 + Math.random() * 900000);
 
+      const submitBtn = event.target?.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('quoteSendingBtn');
+      }
+
       const snap = computeLevel2Snapshot(eff);
       const nowIso = new Date().toISOString();
       const notesVal = document.getElementById('qNotes').value.trim();
       const qNameVal = document.getElementById('qName').value.trim();
+      const qContactVal = document.getElementById('qContact').value.trim();
+      const qAddressVal = document.getElementById('qAddress').value.trim();
+      const qMetricsVal = document.getElementById('qMetrics').value.trim();
+      const qReadinessVal = document.getElementById('qReadiness').value;
       const userDetails = {
         uid: AUTH_STATE.user?.uid || '',
         displayName: qNameVal || AUTH_STATE.user?.displayName || AUTH_STATE.user?.email || 'Client',
         email: AUTH_STATE.user?.email || '',
         plan: access.plan
       };
+      const docList = Array.isArray(USER_CASE_MAP[eff.id]?.uploadedDocuments) ? USER_CASE_MAP[eff.id].uploadedDocuments : [];
+      const pcObj = USER_CASE_MAP[eff.id]?.level2Precheck || null;
+      const l1Ctx = buildLevel1Context(eff);
       const level2Snapshot = {
         requested: true,
         isLocked: true,
@@ -3497,6 +4983,9 @@
         templateDownloaded: snap.templateDownloaded,
         completedSteps: snap.completedSteps,
         remainingSteps: snap.remainingSteps,
+        uploadedDocuments: docList,
+        level2Precheck: pcObj,
+        level1Context: l1Ctx,
         escalationNote: notesVal,
         requestedAt: nowIso,
         quoteStatus: 'Quote Requested',
@@ -3510,13 +4999,14 @@
         titolo: eff.titolo,
         regimeType: eff.regimeType || 'SCIA',
         name: qNameVal,
-        contact: document.getElementById('qContact').value.trim(),
-        address: document.getElementById('qAddress').value.trim(),
-        metrics: document.getElementById('qMetrics').value.trim(),
-        readiness: document.getElementById('qReadiness').value,
+        contact: qContactVal,
+        address: qAddressVal,
+        metrics: qMetricsVal,
+        readiness: qReadinessVal,
         notes: notesVal,
         plan: access.plan,
         forbice: eff.livello_3.forbice_label,
+        level1Context: l1Ctx,
         level2Snapshot,
         isLocked: true,
         lockedAt: nowIso,
@@ -3529,44 +5019,60 @@
         localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(prev.slice(0, 20)));
       } catch (e) {}
 
-      if (AUTH_STATE.user && window.FirebaseBridge) {
-        ENROLLED_PROCEDURES.add(eff.id);
-        USER_CASE_MAP[eff.id] = {
-          ...(USER_CASE_MAP[eff.id] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false }),
-          enrolled: true,
-          level3Escalation: level2Snapshot
-        };
-        CLOUD_QUOTES = [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested' }, ...(CLOUD_QUOTES || [])];
-        renderMyWorkspace();
-        window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
-          quoteProcId: eff.id,
-          level3Escalation: level2Snapshot
-        }).then((res) => { if (res && res.user) applySyncedUserProcedures(res.user); }).catch(() => {});
-        window.FirebaseBridge.submitUserQuoteRequest(AUTH_STATE.user.uid, payload)
-          .then(async (subRes) => {
-            if (subRes && subRes.user) applySyncedUserProcedures(subRes.user);
-            const srvQuotes = await window.FirebaseBridge.loadUserServerQuotes();
-            if (srvQuotes && srvQuotes.length) CLOUD_QUOTES = srvQuotes;
-            else CLOUD_QUOTES = (await window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid)) || [];
-            renderMyWorkspace();
-            renderPlansView();
-            if (activeProcedureId === eff.id && document.getElementById('detailModal').style.display === 'flex' && currentModalTab === 3) {
-              setModalTab(3);
-            }
-          })
-          .catch(() => {});
-      }
+      try {
+        if (AUTH_STATE.user && window.FirebaseBridge) {
+          ENROLLED_PROCEDURES.add(eff.id);
+          USER_CASE_MAP[eff.id] = {
+            ...(USER_CASE_MAP[eff.id] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false }),
+            enrolled: true,
+            level3Escalation: level2Snapshot
+          };
+          const subRes = await window.FirebaseBridge.submitUserQuoteRequest(AUTH_STATE.user.uid, payload);
+          if (subRes && subRes.user) applySyncedUserProcedures(subRes.user);
+          await window.FirebaseBridge.recordUserLevelOrTemplateProgress(AUTH_STATE.user.uid, {
+            quoteProcId: eff.id,
+            level3Escalation: level2Snapshot
+          }).catch(() => {});
+          const [srvQuotes, fsQuotes] = await Promise.all([
+            window.FirebaseBridge.loadUserServerQuotes().catch(() => []),
+            window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid).catch(() => [])
+          ]);
+          const qMap = new Map();
+          [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested' }, ...(fsQuotes || []), ...(srvQuotes || [])].forEach((q) => {
+            if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+          });
+          CLOUD_QUOTES = [...qMap.values()];
+        }
 
-      renderPlansView();
-      document.getElementById('quoteForm').style.display = 'none';
-      document.getElementById('quoteConfirmation').innerHTML = `
-        <div class="section-block" style="background:#ECFDF5; border-color:#A7F3D0; border-left:4px solid var(--green);">
-          <h4 style="color:#065F46;">${escapeHtml(t('quoteConfirmedTitle', refCode))}</h4>
-          <p style="margin-bottom:0.4rem;">${escapeHtml(t('quoteConfirmedBody', eff.id, eff.titolo, payload.address))}</p>
-          <p style="font-size:0.84rem;"><strong>${escapeHtml(t('quoteConfirmedRange', eff.livello_3.forbice_label, isSubscriber, disc, access.plan === 'pro'))}</strong></p>
-          <p style="font-size:0.8rem; color:#065F46; margin-top:0.4rem;">${escapeHtml(t('quoteConfirmedFoot'))}</p>
-        </div>
-      `;
+        renderMyWorkspace();
+        renderCatalog();
+        renderPlansView();
+        if (activeProcedureId === eff.id && document.getElementById('detailModal').style.display === 'flex' && currentModalTab === 3) {
+          setModalTab(3);
+        }
+        const formEl = document.getElementById('quoteForm');
+        const confEl = document.getElementById('quoteConfirmation');
+        if (formEl) formEl.style.display = 'none';
+        if (confEl) {
+          confEl.innerHTML = `
+            <div class="section-block" style="background:#ECFDF5; border-color:#A7F3D0; border-left:4px solid var(--green);">
+              <h4 style="color:#065F46;">${escapeHtml(t('quoteConfirmedTitle', refCode))}</h4>
+              <p style="margin-bottom:0.4rem;">${escapeHtml(t('quoteConfirmedBody', eff.id, eff.titolo, payload.address))}</p>
+              <p style="font-size:0.84rem;"><strong>${escapeHtml(t('quoteConfirmedRange', eff.livello_3.forbice_label, isSubscriber, disc, access.plan === 'pro'))}</strong></p>
+              <p style="font-size:0.8rem; color:#065F46; margin-top:0.4rem;">${escapeHtml(t('quoteConfirmedFoot'))}</p>
+            </div>
+          `;
+        }
+      } catch (err) {
+        const confEl = document.getElementById('quoteConfirmation');
+        if (confEl) {
+          confEl.innerHTML = `<div class="auth-notice-box" style="display:block;">${escapeHtml(err?.message || t('quoteSubmitErr'))}</div>`;
+        }
+        if (submitBtn && document.body.contains(submitBtn)) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t('btnSendQuote');
+        }
+      }
     }
 
     function renderPlansView() {
@@ -3666,20 +5172,38 @@
         ? CLOUD_PRECHECKS
         : (access.prechecksHistory || []);
       const actEl = document.getElementById('savedActivityList');
-      if (!alerts.length && !prechecks.length && !quotes.length) {
+      const groupedProcIds = [...new Set([
+        ...alerts,
+        ...prechecks.map(pc => pc.id || pc.procId).filter(Boolean),
+        ...quotes.map(q => q.procId).filter(Boolean)
+      ])];
+      if (!groupedProcIds.length) {
         actEl.textContent = t('noSavedActivity');
       } else {
-        const parts = [];
-        if (alerts.length) {
-          parts.push(`<div style="margin-bottom:0.45rem;"><strong>Alerts (${alerts.length}):</strong> ${alerts.map(id => `<button class="btn-outline" style="padding:0.2rem 0.5rem;font-size:0.75rem;margin-right:0.3rem;" onclick="openModal('${escapeHtml(id)}', 2)">${escapeHtml(id)}</button>`).join('')}</div>`);
-        }
-        if (prechecks.length) {
-          parts.push(`<div style="margin-bottom:0.45rem;"><strong>Pre-checks (${prechecks.length}):</strong> ${prechecks.slice(0, 6).map(pc => `${escapeHtml(pc.id || pc.procId)} (${escapeHtml(pc.mode)})`).join(' • ')}</div>`);
-        }
-        if (quotes.length) {
-          parts.push(`<div><strong>Quotes (${quotes.length}):</strong> ${quotes.slice(0, 5).map(q => `<span style="display:inline-block;margin-right:0.5rem;">${escapeHtml(q.ref)} (${escapeHtml(q.procId)}${q.status ? ' • ' + escapeHtml(q.status) : ''})</span>`).join('')}</div>`);
-        }
-        actEl.innerHTML = parts.join('');
+        actEl.innerHTML = groupedProcIds.map(pid => {
+          const found = BASE_PRATICHE.find(x => x.id === pid);
+          const eff = found ? getEffectiveProcedure(found) : null;
+          const hasAlert = alerts.includes(pid);
+          const pPre = prechecks.filter(pc => (pc.id || pc.procId) === pid);
+          const pQuotes = quotes.filter(q => q.procId === pid);
+          const l2Metrics = eff ? getCaseLevel2Metrics(eff) : null;
+          const topQ = pQuotes[0] ? normalizeProcQuoteRecord(pQuotes[0], USER_CASE_MAP[pid]?.level3Escalation || null) : null;
+          const qBadge = topQ ? getQuoteDisplayBadge(topQ) : null;
+          return `
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; padding:0.55rem 0; border-bottom:1px solid #ECEEF2;">
+              <div>
+                <strong>${escapeHtml(pid)}</strong>${eff ? ` — ${escapeHtml(eff.titolo)}` : ''}
+                ${l2Metrics ? `<span class="l2-pct-pill ${l2Metrics.percent >= 100 ? 'full' : ''}" style="margin-left:0.35rem;">${escapeHtml(t('l2PercentShort', l2Metrics.percent))}</span>` : ''}
+                ${hasAlert ? `<span style="font-size:0.74rem; color:#065F46; margin-left:0.35rem;">· Alert ✓</span>` : ''}
+                ${pPre.length ? `<span style="font-size:0.74rem; color:var(--muted); margin-left:0.35rem;">· ${pPre.length} Pre-check</span>` : ''}
+              </div>
+              <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                ${qBadge ? `<button type="button" class="ws-quote-pill ws-quote-pill-btn ${qBadge.cls}" onclick="openModal('${escapeHtml(pid)}', 3)">${escapeHtml(t('lvl3RequestedBtn', qBadge.stateText))}</button>` : ''}
+                <button type="button" class="btn-outline" style="padding:0.24rem 0.55rem; font-size:0.75rem;" onclick="openModal('${escapeHtml(pid)}', 2)">${escapeHtml(t('myCaseOpenBtn'))}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
       document.getElementById('plansSpeseBox').innerHTML = `
@@ -4102,6 +5626,16 @@
         }
       });
     };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (document.getElementById('quoteAcceptedPopupModal')?.style.display === 'flex') { closeQuoteAcceptedPopup(); return; }
+      if (document.getElementById('l2StepsInfoModal')?.style.display === 'flex') { closeL2StepsInfoModal(); return; }
+      if (document.getElementById('escalationModal')?.style.display === 'flex') { closeEscalationModal(); return; }
+      if (document.getElementById('detailModal')?.style.display === 'flex') { closeModal(); return; }
+      if (document.getElementById('authModal')?.style.display === 'flex') { closeAuthModal(); return; }
+      if (document.getElementById('adminLoginModal')?.style.display === 'flex') { closeAdminLoginModal(); }
+    });
 
     initApp();
   </script>

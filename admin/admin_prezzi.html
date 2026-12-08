@@ -1371,6 +1371,190 @@
       color: #991B1B;
       border-color: #FECACA;
     }
+    .case-l3-badge.review {
+      background: #F5F3FF;
+      color: #5B21B6;
+      border-color: #DDD6FE;
+    }
+    .case-l3-badge.revision {
+      background: #FFFBEB;
+      color: #B45309;
+      border-color: #FCD34D;
+    }
+    .case-l3-badge.declined {
+      background: #F1F5F9;
+      color: #475569;
+      border-color: #CBD5E1;
+    }
+    .case-l3-badge.called {
+      background: #ECFDF5;
+      color: #047857;
+      border-color: #6EE7B7;
+    }
+    .case-l2-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      padding: 0.45rem 0.65rem;
+    }
+    .case-l2-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .case-l2-pct-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .case-l2-pct-pill.full {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+    .case-l2-track {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .case-l2-fill {
+      height: 100%;
+      background: #2563EB;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .case-l2-fill.full {
+      background: #059669;
+    }
+    .case-l3-clickable-bar {
+      width: 100%;
+      text-align: left;
+      background: #FFF5F6;
+      border: 1px solid #FECDD3;
+      border-radius: 7px;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .case-l3-clickable-bar:hover {
+      background: #FFE4E6;
+      border-color: #FDA4AF;
+    }
+    .handover-progress-track {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .handover-progress-fill {
+      height: 100%;
+      background: #2563EB;
+      border-radius: 999px;
+    }
+    .handover-progress-fill.full {
+      background: #059669;
+    }
+    .quote-feedback-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 7px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.78rem;
+      color: #78350F;
+    }
+    .call-ready-banner {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 7px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.78rem;
+      color: #065F46;
+      font-weight: 600;
+    }
+    .quote-declined-banner {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 7px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.78rem;
+      color: #991B1B;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .quote-revision-banner {
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      border-radius: 7px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.78rem;
+      color: #9A3412;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .call-queue-panel {
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-left: 4px solid #059669;
+      border-radius: 10px;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .call-queue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .call-queue-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.6rem;
+    }
+    .call-queue-item {
+      background: #FFFFFF;
+      border: 1px solid #A7F3D0;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .call-queue-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
     .handover-card {
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
@@ -1822,6 +2006,119 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+    .l2-info-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #93C5FD;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-style: italic;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .l2-info-icon-btn:hover {
+      background: #DBEAFE;
+      border-color: #2563EB;
+    }
+    .case-l2-precheck-banner {
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.78rem;
+      border: 1px solid #FDE68A;
+      background: #FFFBEB;
+      color: #78350F;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .case-l2-precheck-banner.approved {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+    .case-l2-precheck-banner.revisions {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #991B1B;
+    }
+    .case-l2-precheck-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .case-l2-precheck-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+    .case-l2-precheck-pill.approved {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #86EFAC;
+    }
+    .case-l2-precheck-pill.revisions {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #FCA5A5;
+    }
+    .precheck-review-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr auto;
+      gap: 0.5rem;
+      align-items: end;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+    }
+    @media (max-width: 720px) {
+      .precheck-review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .precheck-review-grid textarea {
+      width: 100%;
+      padding: 0.38rem 0.52rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 0.77rem;
+      font-family: inherit;
+      resize: vertical;
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+    .precheck-docs-inspect {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+    }
+    .precheck-docs-inspect summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -2029,13 +2326,16 @@
               <button type="button" class="btn btn-secondary" onclick="renderAdminQuotes()" id="btnRefreshQuotes">Refresh</button>
             </div>
 
+            <div id="adminCallQueuePanel" class="call-queue-panel" style="display:none;"></div>
+
             <div class="controls-panel">
               <div class="controls-row">
                 <div class="segmented-group" role="tablist" aria-label="Quote status filter">
                   <button type="button" id="qFilterAll" class="seg-btn active" onclick="setQuoteFilter('all')">All (0)</button>
-                  <button type="button" id="qFilterPending" class="seg-btn" onclick="setQuoteFilter('pending')">Pending / Open (0)</button>
+                  <button type="button" id="qFilterPending" class="seg-btn" onclick="setQuoteFilter('pending')">Pending Revert (0)</button>
                   <button type="button" id="qFilterSent" class="seg-btn" onclick="setQuoteFilter('sent')">Quote Sent (0)</button>
-                  <button type="button" id="qFilterAccepted" class="seg-btn" onclick="setQuoteFilter('accepted')">Accepted (0)</button>
+                  <button type="button" id="qFilterAccepted" class="seg-btn" onclick="setQuoteFilter('accepted')">Call Queue · Approved (0)</button>
+                  <button type="button" id="qFilterDeclined" class="seg-btn" onclick="setQuoteFilter('declined')">Declined / Closed (0)</button>
                 </div>
                 <div class="filter-inputs">
                   <input type="text" id="quoteSearchInput" class="input-field search-input" oninput="renderQuotesList()" />
@@ -2146,6 +2446,19 @@
           <button type="submit" class="btn btn-primary" id="btnSubmitAddClient">Create Record</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- LEVEL 2 STEPS INFO POPUP MODAL -->
+  <div id="l2StepsInfoModal" class="modal-backdrop" style="z-index:300;" onclick="if (event.target === this) closeL2StepsInfoModal();">
+    <div class="modal" style="max-width: 680px; max-height: 90vh; overflow-y: auto;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <span class="badge-admin" id="l2StepsModalBadge"></span>
+        <button type="button" class="btn btn-secondary" style="padding:0.28rem 0.6rem;" onclick="closeL2StepsInfoModal()" aria-label="Close">&times;</button>
+      </div>
+      <h3 id="l2StepsModalTitle" style="margin-top:0.55rem;"></h3>
+      <p id="l2StepsModalSub" style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 0.85rem;"></p>
+      <div id="l2StepsModalBody"></div>
     </div>
   </div>
 
@@ -2402,9 +2715,10 @@
         quotesSub: 'Level 3 custom quote requests with locked Level 2 handover snapshots.',
         quotesCols: ['Ref & Snapshot', 'Procedure', 'Client', 'Level 2 Handover', 'Quote Status', 'Submitted', 'Action'],
         quoteFilterAll: (n) => `All (${n})`,
-        quoteFilterPending: (n) => `Pending / Open (${n})`,
+        quoteFilterPending: (n) => `Pending Revert (${n})`,
         quoteFilterSent: (n) => `Quote Sent (${n})`,
-        quoteFilterAccepted: (n) => `Accepted (${n})`,
+        quoteFilterAccepted: (n) => `Call Queue · Approved (${n})`,
+        quoteFilterDeclined: (n) => `Declined / Closed (${n})`,
         quoteSearchPh: 'Search quotes by ref, client, email, or procedure...',
         quoteViewDetailsBtn: 'View Details →',
         quoteBackToList: '← Back to Quote Requests',
@@ -2530,7 +2844,74 @@
         proposalInvalidFile: 'Please select a .pdf, .docx, or .xlsx file up to 8 MB.',
         proposalNeedContent: 'Please upload a quote file, enter a quote amount (€), or add a scope message before sending.',
         proposalError: 'Unable to send custom quote. Check admin session and file format.',
-        proposalAcceptedByClient: 'Accepted by client'
+        proposalAcceptedByClient: 'Accepted by client',
+        l2PercentOnly: (pct) => `${pct}% completed`,
+        l2ProgressLine: (pct, done, total) => `Level 2 Progress: ${pct}% completed (${done}/${total} steps)`,
+        caseL3Clickable: (stateTxt) => `Level 3 Requested · ${stateTxt}`,
+        quoteBadgeUnderReview: 'Under Review',
+        quoteBadgeRevision: 'Revision Requested',
+        quoteBadgeDeclined: 'Quote Declined',
+        quoteBadgeCallDone: 'Call Completed ✓',
+        proposalThirdPartyLabel: 'Third-Party Charges / Spese Vive (€, est.)',
+        proposalThirdPartyPh: 'e.g. 165 (stamp duties / ASL)',
+        quoteClientFeedbackLabel: 'Client Quote Response / Feedback',
+        btnMarkCallCompleted: 'Mark Consultant Call Completed ✓',
+        proposalCallCompletedAt: 'Consultant call completed',
+        quoteCallMarkedSuccess: (procId) => `Marked consultant call completed for ${procId}.`,
+        quoteClientCallRequestedNotice: 'Client accepted this quote and requested a consultant call.',
+        handoverPartialPctBadge: (pct, done, total) => `Level 2: ${pct}% completed (${done}/${total} steps)`,
+        l2InfoBtnAria: 'Inspect completed & incomplete Level 2 steps',
+        l2StepsModalBadge: 'Level 2 Progress Breakdown',
+        l2StepsModalHeading: (id, title) => `Level 2 Steps — ${id} (${title})`,
+        l2StepsCompletedTitle: (n) => `Completed Steps (${n})`,
+        l2StepsIncompleteTitle: (n) => `Incomplete Steps (${n})`,
+        l2StepsAllDone: 'All Level 2 steps are completed!',
+        l2StepsNoneDone: 'No Level 2 steps completed yet.',
+        precheckBannerTitle: 'Level 2 Pre-Check Requested',
+        precheckPending: 'Pending Review',
+        precheckApproved: 'Docs Verified / Approved',
+        precheckRevisions: 'Revisions Needed',
+        precheckModeLbl: 'Tier',
+        precheckDocsLbl: 'Submitted Documents',
+        precheckNoDocs: 'No documents listed yet.',
+        precheckClientNoteLbl: 'Client Pre-Check Note',
+        precheckAdminFeedbackLbl: 'Admin Pre-Check Feedback',
+        precheckAdminFeedbackPh: 'Write feedback on document completeness or missing sheets...',
+        precheckStatusLbl: 'Pre-Check Status',
+        precheckSaveBtn: 'Save Pre-Check Review',
+        precheckSavedMsg: (pid) => `Saved Level 2 pre-check review for ${pid}.`,
+        precheckInspectDocsBtn: 'Inspect Submitted Documents & Technical Checklist',
+        precheckRequestedAtLbl: 'Requested',
+        precheckChecklistAtSubmitLbl: 'Checklist at submit',
+        quoteFormDetailsTitle: 'Submitted Custom Quote Request Form',
+        quoteLblName: 'Full Name / Company',
+        quoteLblContact: 'Email or Phone',
+        quoteLblAddress: 'Milan Street Address / District',
+        quoteLblMetrics: 'Floor Area / Technical Params',
+        quoteLblReadiness: 'Document Readiness & Urgency',
+        quoteLblNotes: 'Case Details & Specific Constraints',
+        quoteL1ContextTitle: 'Level 1 Official Procedure Context',
+        quoteL1Nom: 'Official Nomenclature',
+        quoteL1Desc: 'What it is & how it works',
+        quoteL1Steps: 'Chronological Workflow',
+        quoteL1Docs: 'Required Base Documents',
+        quoteL2DocsLbl: 'Uploaded Documents',
+        quoteL2TplYes: 'Operational Template Downloaded ✓',
+        quoteL2TplNo: 'Template Not Downloaded',
+        quoteL2PrecheckLbl: 'Level 2 Pre-Check Status',
+        callQueueTitle: (n) => `Consultant Call Queue — Approved Quotes (${n})`,
+        callQueueSubtitle: 'Clients have accepted these quotes and are waiting for a consultant follow-up call.',
+        callQueueApprovedAt: 'Approved',
+        callQueueOpenItemBtn: 'Open Quote →',
+        quoteDeclinedBannerTitle: 'Quote Rejected by Client — Thread Closed (No Call Triggered)',
+        quoteDeclinedBannerSub: 'All Level 1 and Level 2 user progress/documents remain preserved. The client may submit a new custom quote later.',
+        quoteDeclinedReasonLbl: 'Rejection Reason',
+        quoteDeclinedAtLbl: 'Rejected At',
+        quoteRevisionBannerTitle: 'Client Requested Quote Revision (Locked Pending Admin Revert)',
+        quoteRevisionReasonLbl: 'Revision Reason',
+        quoteRevisionAtLbl: 'Revision Requested At',
+        quoteClosedNoResend: 'This quote thread was rejected and closed. The client can submit a new quote request if needed.',
+        proposalApprovedAtLabel: 'Approved by client'
       },
       it: {
         sidebarBrandSub: 'Operazioni Admin',
@@ -2621,9 +3002,10 @@
         quotesSub: 'Richieste di preventivo personalizzato Livello 3 con snapshot Livello 2 bloccati.',
         quotesCols: ['Rif & Snapshot', 'Pratica', 'Cliente', 'Passaggio Livello 2', 'Stato Preventivo', 'Inviata il', 'Azione'],
         quoteFilterAll: (n) => `Tutte (${n})`,
-        quoteFilterPending: (n) => `In Attesa / Aperte (${n})`,
+        quoteFilterPending: (n) => `In Attesa Risposta (${n})`,
         quoteFilterSent: (n) => `Inviati (${n})`,
-        quoteFilterAccepted: (n) => `Accettati (${n})`,
+        quoteFilterAccepted: (n) => `Coda Chiamate · Approvati (${n})`,
+        quoteFilterDeclined: (n) => `Rifiutati / Chiusi (${n})`,
         quoteSearchPh: 'Cerca preventivi per rif, cliente, email o pratica...',
         quoteViewDetailsBtn: 'Apri Dettagli →',
         quoteBackToList: '← Torna alle Richieste Preventivo',
@@ -2749,7 +3131,74 @@
         proposalInvalidFile: 'Seleziona un file .pdf, .docx o .xlsx fino a 8 MB.',
         proposalNeedContent: 'Allega un file, inserisci un importo (€) o scrivi un messaggio prima di inviare.',
         proposalError: 'Impossibile inviare il preventivo. Verifica sessione Admin e formato file.',
-        proposalAcceptedByClient: 'Accettato dal cliente'
+        proposalAcceptedByClient: 'Accettato dal cliente',
+        l2PercentOnly: (pct) => `${pct}% completato`,
+        l2ProgressLine: (pct, done, total) => `Avanzamento Livello 2: ${pct}% completato (${done}/${total} passaggi)`,
+        caseL3Clickable: (stateTxt) => `Livello 3 Richiesto · ${stateTxt}`,
+        quoteBadgeUnderReview: 'In Valutazione',
+        quoteBadgeRevision: 'Revisione Richiesta',
+        quoteBadgeDeclined: 'Preventivo Rifiutato',
+        quoteBadgeCallDone: 'Chiamata Completata ✓',
+        proposalThirdPartyLabel: 'Spese Vive / Diritti Terzi (€, stima)',
+        proposalThirdPartyPh: 'Es. 165 (marche da bollo / diritti)',
+        quoteClientFeedbackLabel: 'Risposta / Feedback Cliente',
+        btnMarkCallCompleted: 'Segna Chiamata Consulente Completata ✓',
+        proposalCallCompletedAt: 'Chiamata consulente completata',
+        quoteCallMarkedSuccess: (procId) => `Chiamata consulente completata per ${procId}.`,
+        quoteClientCallRequestedNotice: 'Il cliente ha accettato il preventivo e richiesto una chiamata con il consulente.',
+        handoverPartialPctBadge: (pct, done, total) => `Livello 2: ${pct}% completato (${done}/${total} passaggi)`,
+        l2InfoBtnAria: 'Ispeziona passaggi Livello 2 completati e incompleti',
+        l2StepsModalBadge: 'Dettaglio Avanzamento Livello 2',
+        l2StepsModalHeading: (id, title) => `Passaggi Livello 2 — ${id} (${title})`,
+        l2StepsCompletedTitle: (n) => `Passaggi Completati (${n})`,
+        l2StepsIncompleteTitle: (n) => `Passaggi Incompleti (${n})`,
+        l2StepsAllDone: 'Tutti i passaggi Livello 2 sono completati!',
+        l2StepsNoneDone: 'Nessun passaggio Livello 2 ancora completato.',
+        precheckBannerTitle: 'Pre-Check Livello 2 Richiesto',
+        precheckPending: 'In Attesa Revisione',
+        precheckApproved: 'Documenti Verificati / Approvati',
+        precheckRevisions: 'Revisioni Richieste',
+        precheckModeLbl: 'Piano',
+        precheckDocsLbl: 'Documenti Inviati',
+        precheckNoDocs: 'Nessun documento allegato al momento.',
+        precheckClientNoteLbl: 'Nota Cliente Pre-Check',
+        precheckAdminFeedbackLbl: 'Note / Esito Pre-Check Admin',
+        precheckAdminFeedbackPh: 'Inserisci riscontro su completezza o tavole mancanti...',
+        precheckStatusLbl: 'Stato Pre-Check',
+        precheckSaveBtn: 'Salva Esito Pre-Check',
+        precheckSavedMsg: (pid) => `Esito pre-check Livello 2 salvato per ${pid}.`,
+        precheckInspectDocsBtn: 'Ispeziona Documenti Inviati & Requisiti Tecnici',
+        precheckRequestedAtLbl: 'Richiesto il',
+        precheckChecklistAtSubmitLbl: 'Checklist all\'invio',
+        quoteFormDetailsTitle: 'Dati Modulo Richiesta Preventivo Inviati',
+        quoteLblName: 'Nome / Ragione Sociale',
+        quoteLblContact: 'Email o Telefono',
+        quoteLblAddress: 'Indirizzo / Zona a Milano',
+        quoteLblMetrics: 'Superficie / Dati Tecnici',
+        quoteLblReadiness: 'Stato Documentazione & Urgenza',
+        quoteLblNotes: 'Note Aggiuntive sul Caso',
+        quoteL1ContextTitle: 'Contesto Procedurale Ufficiale Livello 1',
+        quoteL1Nom: 'Nomenclatura Ufficiale',
+        quoteL1Desc: 'Cos\'è e come funziona',
+        quoteL1Steps: 'Ordine Cronologico Attività',
+        quoteL1Docs: 'Documenti Necessari (Base)',
+        quoteL2DocsLbl: 'Documenti Caricati',
+        quoteL2TplYes: 'Modello Operativo Scaricato ✓',
+        quoteL2TplNo: 'Modello Non Scaricato',
+        quoteL2PrecheckLbl: 'Stato Pre-Check Livello 2',
+        callQueueTitle: (n) => `Coda Chiamate Consulenti — Preventivi Approvati (${n})`,
+        callQueueSubtitle: 'I clienti hanno accettato questi preventivi e attendono la chiamata del team di consulenza.',
+        callQueueApprovedAt: 'Approvato il',
+        callQueueOpenItemBtn: 'Apri Preventivo →',
+        quoteDeclinedBannerTitle: 'Preventivo Rifiutato dal Cliente — Richiesta Chiusa (Nessuna Chiamata)',
+        quoteDeclinedBannerSub: 'I progressi e i documenti Livello 1 e Livello 2 restano intatti. Il cliente può inviare una nuova richiesta in futuro.',
+        quoteDeclinedReasonLbl: 'Motivo del Rifiuto',
+        quoteDeclinedAtLbl: 'Rifiutato il',
+        quoteRevisionBannerTitle: 'Il Cliente ha Richiesto una Revisione (Bloccato fino a Risposta Admin)',
+        quoteRevisionReasonLbl: 'Motivo della Revisione',
+        quoteRevisionAtLbl: 'Revisione Richiesta il',
+        quoteClosedNoResend: 'Questa richiesta è stata rifiutata e chiusa. Il cliente potrà inviarne una nuova.',
+        proposalApprovedAtLabel: 'Approvato dal cliente'
       }
     };
 
@@ -2935,25 +3384,224 @@
       return { uid, displayName, email, plan };
     }
 
+    const VALID_QUOTE_STATUSES_LOCAL = [
+      'Quote Requested',
+      'Under Review',
+      'Quote Sent',
+      'Revision Requested',
+      'Quote Declined',
+      'Quote Accepted',
+      'Call Completed'
+    ];
+
+    function normalizeQuoteStatusLocal(rawStatus, fallback = '') {
+      const val = String(rawStatus || '').trim();
+      const upper = val.toUpperCase();
+      if (upper === 'REQUESTED' || val === 'Quote Requested') return 'Quote Requested';
+      if (upper === 'UNDER_REVIEW' || val === 'Under Review') return 'Under Review';
+      if (upper === 'QUOTE_SENT' || val === 'Quote Sent') return 'Quote Sent';
+      if (upper === 'REVISION_REQUESTED' || val === 'Revision Requested') return 'Revision Requested';
+      if (upper === 'REJECTED' || val === 'Quote Declined') return 'Quote Declined';
+      if (upper === 'APPROVED' || val === 'Quote Accepted') return 'Quote Accepted';
+      if (upper === 'CALL_COMPLETED' || val === 'Call Completed') return 'Call Completed';
+      return VALID_QUOTE_STATUSES_LOCAL.includes(val) ? val : fallback;
+    }
+
+    function toCanonicalWorkflowStatusLocal(quoteStatus) {
+      const norm = normalizeQuoteStatusLocal(quoteStatus, 'Quote Requested');
+      if (norm === 'Under Review') return 'UNDER_REVIEW';
+      if (norm === 'Quote Sent') return 'QUOTE_SENT';
+      if (norm === 'Revision Requested') return 'REVISION_REQUESTED';
+      if (norm === 'Quote Declined') return 'REJECTED';
+      if (norm === 'Quote Accepted') return 'APPROVED';
+      if (norm === 'Call Completed') return 'CALL_COMPLETED';
+      return 'REQUESTED';
+    }
+
     function getQuoteRankLocal(qs) {
-      if (qs === 'Quote Accepted') return 4;
-      if (qs === 'Quote Sent') return 3;
-      if (qs === 'Under Review') return 2;
-      if (qs === 'Quote Requested') return 1;
+      const norm = normalizeQuoteStatusLocal(qs, '');
+      if (norm === 'Call Completed') return 6;
+      if (norm === 'Quote Accepted' || norm === 'Quote Declined') return 5;
+      if (norm === 'Revision Requested') return 4;
+      if (norm === 'Quote Sent') return 3;
+      if (norm === 'Under Review') return 2;
+      if (norm === 'Quote Requested') return 1;
       return 0;
+    }
+
+    const VALID_PRECHECK_STATUSES_LOCAL = [
+      'Pending Review',
+      'Docs Verified / Approved',
+      'Revisions Needed'
+    ];
+
+    function sanitizeLevel2PrecheckLocal(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const requested = Boolean(raw.requested);
+      const userNotes = String(raw.userNotes || '').trim().slice(0, 1000);
+      const adminFeedback = String(raw.adminFeedback || '').trim().slice(0, 1000);
+      const submittedDocuments = Array.isArray(raw.submittedDocuments)
+        ? [...new Set(raw.submittedDocuments.map(x => String(x || '').trim().slice(0, 180)).filter(Boolean))].slice(0, 20)
+        : [];
+      if (!requested && !userNotes && !adminFeedback && !submittedDocuments.length) return null;
+      const status = VALID_PRECHECK_STATUSES_LOCAL.includes(raw.status) ? raw.status : 'Pending Review';
+      const mode = String(raw.mode || '').trim().slice(0, 40);
+      const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
+      const reviewedAt = String(raw.reviewedAt || '').trim().slice(0, 40);
+      const checklistPercent = Math.max(0, Math.min(100, Math.trunc(Number(raw.checklistPercent) || 0)));
+      return {
+        requested: requested || Boolean(requestedAt || userNotes || submittedDocuments.length),
+        mode,
+        status,
+        requestedAt,
+        userNotes,
+        submittedDocuments,
+        checklistPercent,
+        adminFeedback,
+        reviewedAt
+      };
+    }
+
+    function mergeLevel2PrecheckLocal(baseRaw, incomingRaw) {
+      const a = sanitizeLevel2PrecheckLocal(baseRaw);
+      const b = sanitizeLevel2PrecheckLocal(incomingRaw);
+      if (!a) return b;
+      if (!b) return a;
+      const aTime = Math.max(toMillisTs(a.reviewedAt), toMillisTs(a.requestedAt));
+      const bTime = Math.max(toMillisTs(b.reviewedAt), toMillisTs(b.requestedAt));
+      const win = bTime >= aTime ? b : a;
+      const lose = win === b ? a : b;
+      return sanitizeLevel2PrecheckLocal({
+        ...lose,
+        ...win,
+        requested: Boolean(a.requested || b.requested),
+        submittedDocuments: (win.submittedDocuments && win.submittedDocuments.length) ? win.submittedDocuments : lose.submittedDocuments,
+        userNotes: win.userNotes || lose.userNotes,
+        adminFeedback: win.adminFeedback || lose.adminFeedback,
+        requestedAt: win.requestedAt || lose.requestedAt
+      });
+    }
+
+    function sanitizeLevel1ContextLocal(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const nomenclatura_ufficiale = String(raw.nomenclatura_ufficiale || '').trim().slice(0, 300);
+      const cos_e = String(raw.cos_e || '').trim().slice(0, 2000);
+      const ordine_cronologico = sanitizeStepLabelsLocal(raw.ordine_cronologico);
+      const documenti_necessari = sanitizeStepLabelsLocal(raw.documenti_necessari);
+      if (!nomenclatura_ufficiale && !cos_e && !ordine_cronologico.length && !documenti_necessari.length) return null;
+      return { nomenclatura_ufficiale, cos_e, ordine_cronologico, documenti_necessari };
+    }
+
+    function getCatalogLevel1Context(procId) {
+      const baseP = BASE_DATA.find(item => item.id === procId);
+      const enP = (currentLang === 'en' && CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[procId] : null;
+      const l1 = (enP && enP.livello_1) || (baseP && baseP.livello_1) || null;
+      if (!l1) return null;
+      return {
+        nomenclatura_ufficiale: l1.nomenclatura_ufficiale || '',
+        cos_e: l1.cos_e || '',
+        ordine_cronologico: Array.isArray(l1.ordine_cronologico) ? l1.ordine_cronologico : [],
+        documenti_necessari: Array.isArray(l1.documenti_necessari) ? l1.documenti_necessari : []
+      };
+    }
+
+    function getCatalogLevel2AllStepLabels(procId) {
+      const baseP = BASE_DATA.find(item => item.id === procId);
+      const enP = (currentLang === 'en' && CATALOG_EN && CATALOG_EN.procedures) ? CATALOG_EN.procedures[procId] : null;
+      const p = enP || baseP;
+      if (!p) return { stepLabels: [], techDocs: [] };
+      const ddPrefix = currentLang === 'it' ? 'Due Diligence:' : 'Due Diligence:';
+      const techPrefix = currentLang === 'it' ? 'Allegato / Formato:' : 'Attachment:';
+      const stepPrefix = 'Step';
+      const tplLabel = currentLang === 'it'
+        ? `Download Modello Operativo & Procura Speciale (${procId})`
+        : `Download Operational Template & Power of Attorney (${procId})`;
+      const l2 = p.livello_2 || {};
+      const l1 = p.livello_1 || {};
+      const stepLabels = [
+        ...(Array.isArray(l2.verifiche_preliminari) ? l2.verifiche_preliminari.map(v => `${ddPrefix} ${v}`) : []),
+        ...(Array.isArray(l2.allegati_tecnici) ? l2.allegati_tecnici.map(a => `${techPrefix} ${a}`) : []),
+        ...(Array.isArray(l1.ordine_cronologico) ? l1.ordine_cronologico.map((s, idx) => `${stepPrefix} ${idx + 1}: ${s}`) : []),
+        tplLabel
+      ];
+      return {
+        stepLabels,
+        techDocs: Array.isArray(l2.allegati_tecnici) ? l2.allegati_tecnici : [],
+        tplLabel
+      };
+    }
+
+    function getCaseLevel2StepsBreakdown(procId, c, effectiveQuote, downloadedSet = null) {
+      const prog = c?.level2Progress;
+      if (prog && (prog.completedSteps?.length || prog.remainingSteps?.length)) {
+        return {
+          completedSteps: prog.completedSteps || [],
+          remainingSteps: prog.remainingSteps || [],
+          doneCount: prog.completedCount ?? (prog.completedSteps || []).length,
+          totalCount: prog.totalCount ?? ((prog.completedSteps || []).length + (prog.remainingSteps || []).length)
+        };
+      }
+      if (effectiveQuote && (effectiveQuote.completedSteps?.length || effectiveQuote.remainingSteps?.length)) {
+        return {
+          completedSteps: effectiveQuote.completedSteps || [],
+          remainingSteps: effectiveQuote.remainingSteps || [],
+          doneCount: effectiveQuote.level2CompletedCount ?? (effectiveQuote.completedSteps || []).length,
+          totalCount: effectiveQuote.level2TotalCount ?? ((effectiveQuote.completedSteps || []).length + (effectiveQuote.remainingSteps || []).length)
+        };
+      }
+      const cat = getCatalogLevel2AllStepLabels(procId);
+      const tplDone = Boolean((downloadedSet && downloadedSet.has(procId)) || effectiveQuote?.templateDownloaded);
+      if (!cat.stepLabels.length) {
+        return { completedSteps: [], remainingSteps: [], doneCount: 0, totalCount: 0 };
+      }
+      const completedSteps = tplDone ? [cat.tplLabel] : [];
+      const remainingSteps = tplDone ? cat.stepLabels.slice(0, -1) : cat.stepLabels;
+      return {
+        completedSteps,
+        remainingSteps,
+        doneCount: completedSteps.length,
+        totalCount: cat.stepLabels.length
+      };
+    }
+
+    function sanitizeLevel2ProgressLocal(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const totalCount = Math.max(0, Math.min(60, Math.trunc(Number(raw.totalCount ?? raw.level2TotalCount) || 0)));
+      const completedCount = Math.max(0, Math.min(totalCount || 60, Math.trunc(Number(raw.completedCount ?? raw.level2CompletedCount) || 0)));
+      const completedSteps = sanitizeStepLabelsLocal(raw.completedSteps);
+      const remainingSteps = sanitizeStepLabelsLocal(raw.remainingSteps);
+      const effTotal = totalCount || (completedSteps.length + remainingSteps.length);
+      const effDone = completedCount || completedSteps.length;
+      const percent = effTotal > 0 ? Math.min(100, Math.max(0, Math.round((effDone / effTotal) * 100))) : 0;
+      if (!effTotal && !completedSteps.length && !remainingSteps.length) return null;
+      return {
+        completedCount: effDone,
+        totalCount: effTotal,
+        percent,
+        completedSteps,
+        remainingSteps,
+        updatedAt: String(raw.updatedAt || '').trim().slice(0, 40)
+      };
     }
 
     function sanitizeLevel3EscalationLocal(raw) {
       if (!raw || typeof raw !== 'object') return null;
       const requested = Boolean(raw.requested);
-      const quoteStatus = ['Quote Requested', 'Under Review', 'Quote Sent', 'Quote Accepted'].includes(raw.quoteStatus)
-        ? raw.quoteStatus
-        : (requested ? 'Quote Requested' : '');
+      const quoteStatus = normalizeQuoteStatusLocal(
+        raw.quoteStatus || raw.workflowStatus,
+        requested ? 'Quote Requested' : ''
+      );
+      const workflowStatus = toCanonicalWorkflowStatusLocal(quoteStatus || 'Quote Requested');
       const quoteFile = sanitizeQuoteFileMetaLocal(raw.quoteFile);
       const hasAmt = raw.quoteAmountEur !== null && raw.quoteAmountEur !== undefined && raw.quoteAmountEur !== '';
       const numAmt = hasAmt ? Number(raw.quoteAmountEur) : null;
       const quoteAmountEur = (numAmt !== null && Number.isFinite(numAmt) && numAmt >= 0)
         ? Math.round(numAmt * 100) / 100
+        : null;
+      const hasTp = raw.thirdPartyChargesEur !== null && raw.thirdPartyChargesEur !== undefined && raw.thirdPartyChargesEur !== '';
+      const numTp = hasTp ? Number(raw.thirdPartyChargesEur) : null;
+      const thirdPartyChargesEur = (numTp !== null && Number.isFinite(numTp) && numTp >= 0)
+        ? Math.round(numTp * 100) / 100
         : null;
       const docId = String(raw.docId || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
       const ref = /^PREV-[0-9]{6}$/.test(String(raw.ref || '')) ? String(raw.ref) : '';
@@ -2963,11 +3611,27 @@
       const templateDownloaded = Boolean(raw.templateDownloaded);
       const completedSteps = sanitizeStepLabelsLocal(raw.completedSteps);
       const remainingSteps = sanitizeStepLabelsLocal(raw.remainingSteps);
+      const uploadedDocuments = Array.isArray(raw.uploadedDocuments)
+        ? [...new Set(raw.uploadedDocuments.map(x => String(x || '').trim().slice(0, 180)).filter(Boolean))].slice(0, 20)
+        : [];
+      const level2Precheck = sanitizeLevel2PrecheckLocal(raw.level2Precheck);
+      const level1Context = sanitizeLevel1ContextLocal(raw.level1Context);
       const escalationNote = String(raw.escalationNote || '').trim().slice(0, 2000);
       const adminScopeMessage = String(raw.adminScopeMessage || '').trim().slice(0, 2000);
+      const userFeedback = String(raw.userFeedback || '').trim().slice(0, 2000);
+      const rejectionReason = String(raw.rejectionReason || '').trim().slice(0, 2000);
+      const revisionReason = String(raw.revisionReason || '').trim().slice(0, 2000);
+      const callRequested = (quoteStatus === 'Quote Declined' || quoteStatus === 'Revision Requested')
+        ? false
+        : Boolean(raw.callRequested || quoteStatus === 'Quote Accepted' || quoteStatus === 'Call Completed');
       const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
       const sentAt = String(raw.sentAt || '').trim().slice(0, 40);
-      const acceptedAt = String(raw.acceptedAt || '').trim().slice(0, 40);
+      const respondedAt = String(raw.respondedAt || '').trim().slice(0, 40);
+      const acceptedAt = String(raw.acceptedAt || raw.approvedAt || '').trim().slice(0, 40);
+      const approvedAt = String(raw.approvedAt || raw.acceptedAt || '').trim().slice(0, 40);
+      const rejectedAt = String(raw.rejectedAt || '').trim().slice(0, 40);
+      const revisionRequestedAt = String(raw.revisionRequestedAt || '').trim().slice(0, 40);
+      const consultantCalledAt = String(raw.consultantCalledAt || '').trim().slice(0, 40);
       const updatedAt = String(raw.updatedAt || '').trim().slice(0, 40);
       const isLocked = Boolean(raw.isLocked || (requested && (docId || ref || requestedAt)));
       const lockedAt = String(raw.lockedAt || requestedAt || '').trim().slice(0, 40);
@@ -2995,14 +3659,28 @@
         templateDownloaded,
         completedSteps,
         remainingSteps,
+        ...(uploadedDocuments.length ? { uploadedDocuments } : {}),
+        ...(level2Precheck ? { level2Precheck } : {}),
+        ...(level1Context ? { level1Context } : {}),
         escalationNote,
         requestedAt,
         quoteStatus: quoteStatus || 'Quote Requested',
+        workflowStatus,
         quoteAmountEur,
+        thirdPartyChargesEur,
         adminScopeMessage,
+        userFeedback,
+        rejectionReason,
+        revisionReason,
+        callRequested,
         quoteFile,
         sentAt,
+        respondedAt,
         acceptedAt,
+        approvedAt,
+        rejectedAt,
+        revisionRequestedAt,
+        consultantCalledAt,
         updatedAt
       };
     }
@@ -3017,9 +3695,18 @@
         const bTime = toMillisTs(b.requestedAt || b.lockedAt);
         return bTime >= aTime ? b : a;
       }
-      const win = getQuoteRankLocal(b.quoteStatus) >= getQuoteRankLocal(a.quoteStatus) ? b : a;
+      let win = getQuoteRankLocal(b.quoteStatus) >= getQuoteRankLocal(a.quoteStatus) ? b : a;
+      if ((a.quoteStatus === 'Revision Requested' && b.quoteStatus === 'Quote Sent') ||
+          (b.quoteStatus === 'Revision Requested' && a.quoteStatus === 'Quote Sent')) {
+        const qSent = a.quoteStatus === 'Quote Sent' ? a : b;
+        const qRev = a.quoteStatus === 'Revision Requested' ? a : b;
+        const sentMs = toMillisTs(qSent.sentAt || qSent.updatedAt);
+        const revMs = toMillisTs(qRev.revisionRequestedAt || qRev.respondedAt || qRev.updatedAt);
+        win = sentMs > revMs ? qSent : qRev;
+      }
       const lose = win === b ? a : b;
       const lockBase = a.isLocked ? a : (b.isLocked ? b : null);
+      const winApprovedAt = win.approvedAt || win.acceptedAt || lose.approvedAt || lose.acceptedAt || '';
       return sanitizeLevel3EscalationLocal({
         ...lose,
         ...win,
@@ -3037,13 +3724,28 @@
         level2TotalCount: lockBase ? lockBase.level2TotalCount : (b.level2TotalCount || a.level2TotalCount),
         completedSteps: lockBase ? lockBase.completedSteps : ((b.completedSteps && b.completedSteps.length) ? b.completedSteps : a.completedSteps),
         remainingSteps: lockBase ? lockBase.remainingSteps : ((b.remainingSteps && b.remainingSteps.length) ? b.remainingSteps : a.remainingSteps),
+        uploadedDocuments: (b.uploadedDocuments && b.uploadedDocuments.length) ? b.uploadedDocuments : (a.uploadedDocuments || []),
+        level2Precheck: mergeLevel2PrecheckLocal(a.level2Precheck, b.level2Precheck),
+        level1Context: (lockBase && lockBase.level1Context) || b.level1Context || a.level1Context,
         escalationNote: lockBase ? lockBase.escalationNote : (b.escalationNote || a.escalationNote),
         quoteAmountEur: win.quoteAmountEur !== null ? win.quoteAmountEur : lose.quoteAmountEur,
+        thirdPartyChargesEur: win.thirdPartyChargesEur !== null ? win.thirdPartyChargesEur : lose.thirdPartyChargesEur,
         adminScopeMessage: win.adminScopeMessage || lose.adminScopeMessage,
+        userFeedback: win.userFeedback || lose.userFeedback,
+        rejectionReason: win.rejectionReason || lose.rejectionReason,
+        revisionReason: win.revisionReason || lose.revisionReason,
+        callRequested: (win.quoteStatus === 'Quote Declined' || win.quoteStatus === 'Revision Requested')
+          ? false
+          : Boolean(win.callRequested || lose.callRequested),
         quoteFile: win.quoteFile || lose.quoteFile,
         requestedAt: (lockBase && lockBase.requestedAt) || a.requestedAt || b.requestedAt,
         sentAt: win.sentAt || lose.sentAt,
-        acceptedAt: win.acceptedAt || lose.acceptedAt
+        respondedAt: win.respondedAt || lose.respondedAt,
+        acceptedAt: winApprovedAt,
+        approvedAt: winApprovedAt,
+        rejectedAt: win.rejectedAt || lose.rejectedAt,
+        revisionRequestedAt: win.revisionRequestedAt || lose.revisionRequestedAt,
+        consultantCalledAt: win.consultantCalledAt || lose.consultantCalledAt
       });
     }
 
@@ -3065,6 +3767,8 @@
           ? [...new Set(entry.uploadedDocuments.map(x => String(x || '').trim().slice(0, 180)).filter(Boolean))].slice(0, 20)
           : [];
         const level3Escalation = sanitizeLevel3EscalationLocal(entry.level3Escalation);
+        const level2Progress = sanitizeLevel2ProgressLocal(entry.level2Progress);
+        const level2Precheck = sanitizeLevel2PrecheckLocal(entry.level2Precheck);
         const hasLegacyActivity =
           legacyStatus !== 'not_started' ||
           Boolean(note) ||
@@ -3072,6 +3776,8 @@
           Boolean(filingDate) ||
           Boolean(decreeRef) ||
           uploadedDocuments.length > 0 ||
+          Boolean(level2Progress) ||
+          Boolean(level2Precheck && level2Precheck.requested) ||
           Boolean(level3Escalation && level3Escalation.requested) ||
           downloadedSet.has(procId) ||
           levelsSet.has(`level2_single:${procId}`);
@@ -3099,6 +3805,8 @@
           decreeRef,
           uploadedDocuments,
           note,
+          level2Progress,
+          level2Precheck,
           level3Escalation
         };
       }
@@ -3122,14 +3830,20 @@
         procTitle: q.level2Snapshot?.procTitle || q.titolo || '',
         regimeType: q.regimeType || q.level2Snapshot?.regimeType || '',
         userDetails: q.level2Snapshot?.userDetails || null,
-        quoteStatus: q.quoteStatus || (q.status === 'quoted' ? 'Quote Sent' : (q.status === 'reviewed' ? 'Under Review' : 'Quote Requested')),
+        level1Context: q.level1Context || q.level2Snapshot?.level1Context || null,
+        quoteStatus: q.quoteStatus || q.level2Snapshot?.quoteStatus || (q.status === 'quoted' ? 'Quote Sent' : (q.status === 'reviewed' ? 'Under Review' : (q.status === 'closed' ? 'Call Completed' : 'Quote Requested'))),
         quoteAmountEur: q.quoteAmountEur ?? q.level2Snapshot?.quoteAmountEur ?? null,
+        thirdPartyChargesEur: q.thirdPartyChargesEur ?? q.level2Snapshot?.thirdPartyChargesEur ?? null,
         adminScopeMessage: q.adminScopeMessage || q.level2Snapshot?.adminScopeMessage || '',
+        userFeedback: q.userFeedback || q.level2Snapshot?.userFeedback || '',
+        callRequested: Boolean(q.callRequested || q.level2Snapshot?.callRequested),
         quoteFile: q.quoteFile || q.level2Snapshot?.quoteFile || null,
         escalationNote: q.level2Snapshot?.escalationNote || q.notes || '',
         requestedAt: q.level2Snapshot?.requestedAt || q.createdAt || '',
         sentAt: q.sentAt || q.level2Snapshot?.sentAt || '',
-        acceptedAt: q.acceptedAt || q.level2Snapshot?.acceptedAt || ''
+        respondedAt: q.respondedAt || q.level2Snapshot?.respondedAt || '',
+        acceptedAt: q.acceptedAt || q.level2Snapshot?.acceptedAt || '',
+        consultantCalledAt: q.consultantCalledAt || q.level2Snapshot?.consultantCalledAt || ''
       }) : null;
       return mergeLevel3EscalationLocal(esc, snap);
     }
@@ -3145,12 +3859,13 @@
       let pendingQuoteCount = 0;
       let sentQuoteCount = 0;
       let acceptedQuoteCount = 0;
+      let pendingPrecheckCount = 0;
 
       const tallyQuote = (qState) => {
         if (!qState || !qState.requested) return;
         const qs = qState.quoteStatus || 'Quote Requested';
-        if (qs === 'Quote Accepted') acceptedQuoteCount++;
-        else if (qs === 'Quote Sent') sentQuoteCount++;
+        if (qs === 'Quote Accepted' || qs === 'Call Completed') acceptedQuoteCount++;
+        else if (qs === 'Quote Sent' || qs === 'Quote Declined') sentQuoteCount++;
         else pendingQuoteCount++;
       };
 
@@ -3158,13 +3873,16 @@
         const procId = '#' + String(i).padStart(2, '0');
         const entry = procs[procId];
         const procQuotes = userQuotes.filter(q => q.procId === procId);
-        if (entry && entry.enrolled) {
-          const stage = normalizeStageNum(entry.stage, entry.status);
-          const isBlocked = Boolean(entry.blocked || entry.status === 'blocked' || entry.statusFlag === 'Blocked');
-          if (stage >= 5 || entry.statusFlag === 'Completed') completed++;
+        const level2Precheck = sanitizeLevel2PrecheckLocal(entry?.level2Precheck);
+        const hasQuoteOrEsc = procQuotes.length > 0 || Boolean(entry?.level3Escalation?.requested) || Boolean(level2Precheck?.requested);
+        if ((entry && entry.enrolled) || hasQuoteOrEsc) {
+          const stage = normalizeStageNum(entry?.stage, entry?.status);
+          const isBlocked = Boolean(entry?.blocked || entry?.status === 'blocked' || entry?.statusFlag === 'Blocked');
+          if (stage >= 5 || entry?.statusFlag === 'Completed') completed++;
           if (isBlocked) blocked++;
           if (stage === 3 && !isBlocked) stage3Count++;
-          const effectiveQuote = getEffectiveCaseQuoteState({ level3Escalation: entry.level3Escalation }, procQuotes);
+          if (level2Precheck?.requested && level2Precheck.status === 'Pending Review') pendingPrecheckCount++;
+          const effectiveQuote = getEffectiveCaseQuoteState({ level3Escalation: entry?.level3Escalation }, procQuotes);
           if (effectiveQuote && effectiveQuote.requested) {
             seenQuoteProcs.add(procId);
             tallyQuote(effectiveQuote);
@@ -3174,19 +3892,19 @@
             num: i,
             regimeType: getCatalogRegimeType(procId),
             stage,
-            statusFlag: isBlocked ? 'Blocked' : (stage >= 5 || entry.statusFlag === 'Completed' ? 'Completed' : 'Active'),
+            statusFlag: isBlocked ? 'Blocked' : (stage >= 5 || entry?.statusFlag === 'Completed' ? 'Completed' : 'Active'),
             blocked: isBlocked,
-            protocolloNumber: String(entry.protocolloNumber || ''),
-            filingDate: String(entry.filingDate || ''),
-            decreeRef: String(entry.decreeRef || ''),
-            uploadedDocuments: Array.isArray(entry.uploadedDocuments) ? entry.uploadedDocuments : [],
-            note: entry.note || '',
-            level3Escalation: entry.level3Escalation || null,
-            effectiveQuote
+            protocolloNumber: String(entry?.protocolloNumber || ''),
+            filingDate: String(entry?.filingDate || ''),
+            decreeRef: String(entry?.decreeRef || ''),
+            uploadedDocuments: Array.isArray(entry?.uploadedDocuments) ? entry.uploadedDocuments : [],
+            note: entry?.note || '',
+            level2Progress: sanitizeLevel2ProgressLocal(entry?.level2Progress),
+            level2Precheck,
+            level3Escalation: entry?.level3Escalation || null,
+            effectiveQuote,
+            procQuotes
           });
-        } else if (procQuotes.length) {
-          seenQuoteProcs.add(procId);
-          tallyQuote(getEffectiveCaseQuoteState(null, procQuotes));
         }
       }
 
@@ -3205,7 +3923,7 @@
       const statusFlag = ['Active', 'Blocked', 'Completed'].includes(record.statusFlag)
         ? record.statusFlag
         : derivedFlag;
-      const needsActionOrBlocked = statusFlag === 'Blocked' || blocked > 0 || stage3Count > 0 || pendingQuoteCount > 0;
+      const needsActionOrBlocked = statusFlag === 'Blocked' || blocked > 0 || stage3Count > 0 || pendingQuoteCount > 0 || pendingPrecheckCount > 0;
 
       return {
         activeCases,
@@ -3217,6 +3935,7 @@
         pendingQuoteCount,
         sentQuoteCount,
         acceptedQuoteCount,
+        pendingPrecheckCount,
         needsActionOrBlocked,
         currentPhase,
         statusFlag
@@ -3522,9 +4241,13 @@
         const pid = '#' + String(i).padStart(2, '0');
         const o = olderProcs?.[pid] || {};
         const n = newerProcs?.[pid] || {};
+        const mergedDocs = [...new Set([...(Array.isArray(n.uploadedDocuments) ? n.uploadedDocuments : []), ...(Array.isArray(o.uploadedDocuments) ? o.uploadedDocuments : [])])].slice(0, 20);
         out[pid] = {
           ...o,
           ...n,
+          uploadedDocuments: mergedDocs,
+          level2Progress: n.level2Progress || o.level2Progress || null,
+          level2Precheck: mergeLevel2PrecheckLocal(o.level2Precheck, n.level2Precheck),
           level3Escalation: mergeLevel3EscalationLocal(o.level3Escalation, n.level3Escalation)
         };
       }
@@ -3557,6 +4280,7 @@
       ingest(CLOUD_USER_RECORDS);
       ingest(API_USER_RECORDS);
       USER_RECORDS = [...byUid.values()].sort((a, b) => toMillisTs(b.lastUpdated) - toMillisTs(a.lastUpdated));
+      backfillMissingQuotesFromUsersClient();
       renderUserDirectory();
       if (selectedUserUid && !isDrawerActivelyEditing()) {
         const latest = USER_RECORDS.find(u => u.uid === selectedUserUid);
@@ -3763,10 +4487,13 @@
             const rType = c.regimeType || getCatalogRegimeType(c.procId);
             const shortReg = rType === 'AUTORIZZAZIONE' ? 'AUT' : (rType === 'COMUNICAZIONE' ? 'COM' : 'SCIA');
             const qSt = c.effectiveQuote?.requested ? (c.effectiveQuote.quoteStatus || 'Quote Requested') : '';
+            const l3Cls = qSt ? getQuoteBadgeInfo(c.effectiveQuote).cls : '';
             const l3Tag = qSt
-              ? `<span class="case-l3-badge ${qSt === 'Quote Accepted' ? 'accepted' : (qSt === 'Quote Sent' ? 'sent' : 'requested')}" style="padding:0.05rem 0.34rem; font-size:0.65rem;">L3</span>`
+              ? `<span class="case-l3-badge ${l3Cls}" style="padding:0.05rem 0.34rem; font-size:0.65rem;">L3</span>`
               : '';
-            return `<span class="active-proc-chip" title="${escapeHtml(c.procId + ' — ' + procTitle + ' (' + getRegimeBadgeText(rType) + ')')}"><span class="mono">${escapeHtml(c.procId)}</span> <span>${escapeHtml(procTitle)}</span> <span class="regime-tag ${escapeHtml(rType)}" style="padding:0.05rem 0.32rem; font-size:0.65rem;">${escapeHtml(shortReg)}</span>${l3Tag}</span>`;
+            const l2P = getCaseLevel2ProgressForAdmin(c, c.effectiveQuote);
+            const pctStr = l2P.total > 0 ? ` · ${l2P.percent}%` : '';
+            return `<span class="active-proc-chip" title="${escapeHtml(c.procId + ' — ' + procTitle + ' (' + getRegimeBadgeText(rType) + ')')}"><span class="mono">${escapeHtml(c.procId)}</span> <span>${escapeHtml(procTitle)}</span> <span class="regime-tag ${escapeHtml(rType)}" style="padding:0.05rem 0.32rem; font-size:0.65rem;">${escapeHtml(shortReg)}</span>${pctStr ? `<span class="mono" style="font-size:0.66rem; color:#1D4ED8; font-weight:700;">${escapeHtml(pctStr)}</span>` : ''}${l3Tag}</span>`;
           }).join('');
           const extra = u.activeCases.length > 2
             ? `<span class="no-proc-pill">${escapeHtml(t('moreProcs', u.activeCases.length - 2))}</span>`
@@ -3774,18 +4501,20 @@
           activeProcHtml = `<div class="active-proc-list">${shown}${extra}</div>`;
         }
 
+        const primaryBadgeQuote = u.activeCases.map(c => c.effectiveQuote).find(q => q?.requested);
+        const dirBadgeObj = primaryBadgeQuote ? getQuoteBadgeInfo(primaryBadgeQuote) : null;
         const dirQuoteBadgeHtml = u.pendingQuoteCount > 0
-          ? `<span class="case-l3-badge requested">${escapeHtml(t('quoteBadgeRequested'))}</span><span class="role-tag" style="background:#EEF2FF; color:#4338CA; border:1px solid #C7D2FE;">${escapeHtml(t('quoteLevel3Tag'))}</span>`
+          ? `<span class="case-l3-badge ${dirBadgeObj ? dirBadgeObj.cls : 'requested'}">${escapeHtml(dirBadgeObj ? dirBadgeObj.text : t('quoteBadgeRequested'))}</span><span class="role-tag" style="background:#EEF2FF; color:#4338CA; border:1px solid #C7D2FE;">${escapeHtml(t('quoteLevel3Tag'))}</span>`
           : (u.acceptedQuoteCount > 0
-            ? `<span class="case-l3-badge accepted">${escapeHtml(t('quoteBadgeAccepted'))}</span>`
+            ? `<span class="case-l3-badge ${dirBadgeObj ? dirBadgeObj.cls : 'accepted'}">${escapeHtml(dirBadgeObj ? dirBadgeObj.text : t('quoteBadgeAccepted'))}</span>`
             : (u.sentQuoteCount > 0
-              ? `<span class="case-l3-badge sent">${escapeHtml(t('quoteBadgeSent'))}</span>`
+              ? `<span class="case-l3-badge ${dirBadgeObj ? dirBadgeObj.cls : 'sent'}">${escapeHtml(dirBadgeObj ? dirBadgeObj.text : t('quoteBadgeSent'))}</span>`
               : ''));
 
         // Current Stage & Status column
         let stageHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">${escapeHtml(t('awaitingSelection'))}</span>`;
         if (u.primaryCase) {
-          const pc = u.activeCases.find(c => c.blocked || c.stage === 3 || (c.effectiveQuote?.requested && !['Quote Sent', 'Quote Accepted'].includes(c.effectiveQuote.quoteStatus))) || u.primaryCase;
+          const pc = u.activeCases.find(c => c.blocked || c.stage === 3 || (c.effectiveQuote?.requested && !['Quote Sent', 'Quote Accepted', 'Call Completed', 'Quote Declined'].includes(c.effectiveQuote.quoteStatus))) || u.primaryCase;
           const stageShortTxt = `Stage ${pc.stage}/5: ${getStageShort(pc.stage)}`;
           const ownerInfo = getStageOwnerInfo(pc, u.statusFlag);
           const dots = [1, 2, 3, 4, 5].map(s => {
@@ -3912,9 +4641,13 @@
         const initAmt = (qObj?.quoteAmountEur !== null && qObj?.quoteAmountEur !== undefined)
           ? String(qObj.quoteAmountEur)
           : ((snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined) ? String(snap.quoteAmountEur) : '');
+        const initThirdParty = (qObj?.thirdPartyChargesEur !== null && qObj?.thirdPartyChargesEur !== undefined)
+          ? String(qObj.thirdPartyChargesEur)
+          : ((snap.thirdPartyChargesEur !== null && snap.thirdPartyChargesEur !== undefined) ? String(snap.thirdPartyChargesEur) : '');
         const initScope = qObj?.adminScopeMessage || snap.adminScopeMessage || '';
         PROPOSAL_FORM_DRAFTS[key] = {
           amountStr: initAmt,
+          thirdPartyStr: initThirdParty,
           scopeMsg: initScope,
           pendingFile: null,
           dirty: false,
@@ -3926,8 +4659,9 @@
 
     function onQuoteDetailDraftInput(quoteDocId, field, value) {
       const key = String(quoteDocId || '');
-      const cur = PROPOSAL_FORM_DRAFTS[key] || { amountStr: '', scopeMsg: '', pendingFile: null, dirty: false, sending: false };
+      const cur = PROPOSAL_FORM_DRAFTS[key] || { amountStr: '', thirdPartyStr: '', scopeMsg: '', pendingFile: null, dirty: false, sending: false };
       if (field === 'amountStr') cur.amountStr = String(value || '');
+      else if (field === 'thirdPartyStr') cur.thirdPartyStr = String(value || '');
       else if (field === 'scopeMsg') cur.scopeMsg = String(value || '');
       cur.dirty = true;
       PROPOSAL_FORM_DRAFTS[key] = cur;
@@ -3974,6 +4708,105 @@
       }
     }
 
+    function synthesizeQuoteFromUserCase(u, procId, esc, caseEntry = null) {
+      if (!u || !esc || !esc.requested) return null;
+      const downloadedSet = new Set(u.downloadedTemplates || []);
+      const breakdown = getCaseLevel2StepsBreakdown(procId, caseEntry, esc, downloadedSet);
+      const docId = esc.docId || `qt_legacy_${u.uid}_${procId.replace('#', '')}`;
+      const ref = esc.ref || ('PREV-' + String(docId).replace(/[^0-9]/g, '').slice(-6).padStart(6, '0'));
+      const procTitle = esc.procTitle || getCatalogProcTitle(procId);
+      const rType = esc.regimeType || getCatalogRegimeType(procId);
+      const reqAt = esc.requestedAt || esc.lockedAt || esc.updatedAt || u.lastUpdated || new Date().toISOString();
+      const l1Ctx = sanitizeLevel1ContextLocal(esc.level1Context) || getCatalogLevel1Context(procId);
+      const statusMapped = esc.quoteStatus === 'Quote Sent'
+        ? 'quoted'
+        : (esc.quoteStatus === 'Under Review' ? 'reviewed' : (esc.quoteStatus === 'Call Completed' ? 'closed' : 'submitted'));
+      return {
+        docId,
+        ref,
+        uid: u.uid,
+        procId,
+        titolo: procTitle,
+        regimeType: rType,
+        name: esc.userDetails?.displayName || u.displayName || u.email || 'Client',
+        contact: esc.userDetails?.email || u.email || u.uid,
+        address: esc.address || 'Milano',
+        metrics: esc.level2CompletionStatus || '',
+        readiness: esc.level2CompletionStatus || '',
+        notes: esc.escalationNote || '',
+        plan: esc.userDetails?.plan || (u.activatedLevels?.includes('level2_pro') ? 'pro' : (u.activatedLevels?.includes('level2_base') ? 'base' : 'free')),
+        status: statusMapped,
+        quoteStatus: esc.quoteStatus || 'Quote Requested',
+        quoteAmountEur: esc.quoteAmountEur ?? null,
+        thirdPartyChargesEur: esc.thirdPartyChargesEur ?? null,
+        adminScopeMessage: esc.adminScopeMessage || '',
+        userFeedback: esc.userFeedback || '',
+        callRequested: Boolean(esc.callRequested),
+        quoteFile: esc.quoteFile || null,
+        level1Context: l1Ctx,
+        level2Snapshot: {
+          ...esc,
+          docId,
+          ref,
+          procId,
+          procTitle,
+          regimeType: rType,
+          completedSteps: (esc.completedSteps && esc.completedSteps.length) ? esc.completedSteps : breakdown.completedSteps,
+          remainingSteps: (esc.remainingSteps && esc.remainingSteps.length) ? esc.remainingSteps : breakdown.remainingSteps,
+          level2CompletedCount: esc.level2CompletedCount || breakdown.doneCount,
+          level2TotalCount: esc.level2TotalCount || breakdown.totalCount,
+          uploadedDocuments: (esc.uploadedDocuments && esc.uploadedDocuments.length) ? esc.uploadedDocuments : (caseEntry?.uploadedDocuments || []),
+          level2Precheck: esc.level2Precheck || caseEntry?.level2Precheck || null,
+          level1Context: l1Ctx
+        },
+        isLocked: esc.isLocked !== false,
+        lockedAt: esc.lockedAt || reqAt,
+        createdAt: reqAt,
+        sentAt: esc.sentAt || '',
+        respondedAt: esc.respondedAt || '',
+        acceptedAt: esc.acceptedAt || '',
+        consultantCalledAt: esc.consultantCalledAt || ''
+      };
+    }
+
+    function backfillMissingQuotesFromUsersClient() {
+      if (!Array.isArray(USER_RECORDS) || !USER_RECORDS.length) return;
+      const byDoc = new Map();
+      const byUserProc = new Set();
+      (Array.isArray(QUOTE_RECORDS) ? QUOTE_RECORDS : []).forEach((q) => {
+        if (!q) return;
+        const k = q.docId || q.ref;
+        if (k) byDoc.set(k, q);
+        if (q.uid && q.procId) byUserProc.add(`${q.uid}::${q.procId}`);
+      });
+      let added = false;
+      USER_RECORDS.forEach((u) => {
+        const procs = u.procedures || {};
+        Object.entries(procs).forEach(([procId, entry]) => {
+          const esc = sanitizeLevel3EscalationLocal(entry?.level3Escalation);
+          if (!esc || !esc.requested) return;
+          const hasByDoc = esc.docId && byDoc.has(esc.docId);
+          const hasByRef = esc.ref && [...byDoc.values()].some(q => q.ref === esc.ref);
+          const hasByPair = !esc.docId && byUserProc.has(`${u.uid}::${procId}`);
+          if (hasByDoc || hasByRef || hasByPair) return;
+          const syn = synthesizeQuoteFromUserCase(u, procId, esc, entry);
+          if (syn) {
+            byDoc.set(syn.docId, syn);
+            byUserProc.add(`${u.uid}::${procId}`);
+            added = true;
+          }
+        });
+      });
+      if (added) {
+        QUOTE_RECORDS = [...byDoc.values()].sort((a, b) => {
+          const aMs = toMillisTs(a?.level2Snapshot?.requestedAt || a?.createdAt);
+          const bMs = toMillisTs(b?.level2Snapshot?.requestedAt || b?.createdAt);
+          return bMs - aMs;
+        });
+        updateQuotesNavBadge();
+      }
+    }
+
     function resolveQuoteRecordByIdOrCase(uid, procId, docId) {
       if (docId) {
         const byDoc = QUOTE_RECORDS.find(q => q.docId === docId);
@@ -3981,6 +4814,17 @@
       }
       const byMatch = QUOTE_RECORDS.find(q => q.uid === uid && q.procId === procId);
       if (byMatch) return byMatch;
+      const uRec = USER_RECORDS.find(u => u.uid === uid) || (drawerDraft && drawerDraft.uid === uid ? drawerDraft : null);
+      const entry = uRec?.procedures?.[procId];
+      const esc = sanitizeLevel3EscalationLocal(entry?.level3Escalation);
+      if (uRec && esc && esc.requested) {
+        const syn = synthesizeQuoteFromUserCase(uRec, procId, esc, entry);
+        if (syn) {
+          QUOTE_RECORDS = [syn, ...QUOTE_RECORDS];
+          updateQuotesNavBadge();
+          return syn;
+        }
+      }
       return null;
     }
 
@@ -4013,17 +4857,37 @@
     }
 
     function normalizeQuoteStage(q) {
-      const qs = q?.quoteStatus || q?.level2Snapshot?.quoteStatus || '';
+      const qs = normalizeQuoteStatusLocal(q?.quoteStatus || q?.workflowStatus || q?.level2Snapshot?.quoteStatus || q?.level2Snapshot?.workflowStatus || '', '');
+      if (qs === 'Call Completed') return 'call_completed';
       if (qs === 'Quote Accepted') return 'accepted';
+      if (qs === 'Quote Declined') return 'declined';
+      if (qs === 'Revision Requested') return 'pending';
       if (qs === 'Quote Sent' || q?.status === 'quoted') return 'sent';
-      if (q?.status === 'closed') return 'closed';
+      if (qs === 'Under Review' || q?.status === 'reviewed') return 'pending';
+      if (q?.status === 'closed') return 'call_completed';
       return 'pending';
     }
 
     function getQuoteBadgeInfo(q) {
-      const stage = normalizeQuoteStage(q);
-      if (stage === 'accepted') return { cls: 'accepted', text: t('quoteBadgeAccepted') };
-      if (stage === 'sent') return { cls: 'sent', text: t('quoteBadgeSent') };
+      const qs = normalizeQuoteStatusLocal(q?.quoteStatus || q?.workflowStatus || q?.level2Snapshot?.quoteStatus || q?.level2Snapshot?.workflowStatus || '', '');
+      if (qs === 'Call Completed' || (!qs && q?.status === 'closed')) {
+        return { cls: 'called', text: t('quoteBadgeCallDone') };
+      }
+      if (qs === 'Quote Accepted') {
+        return { cls: 'accepted', text: t('quoteBadgeAccepted') };
+      }
+      if (qs === 'Quote Declined') {
+        return { cls: 'declined', text: t('quoteBadgeDeclined') };
+      }
+      if (qs === 'Revision Requested') {
+        return { cls: 'revision', text: t('quoteBadgeRevision') };
+      }
+      if (qs === 'Quote Sent' || q?.status === 'quoted') {
+        return { cls: 'sent', text: t('quoteBadgeSent') };
+      }
+      if (qs === 'Under Review' || q?.status === 'reviewed') {
+        return { cls: 'review', text: t('quoteBadgeUnderReview') };
+      }
       return { cls: 'requested', text: t('quoteBadgeRequested') };
     }
 
@@ -4031,13 +4895,106 @@
       const navBadge = document.getElementById('navCountQuotes');
       if (!navBadge) return;
       const pendingCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'pending').length;
-      navBadge.textContent = String(pendingCount);
-      navBadge.classList.toggle('has-pending', pendingCount > 0);
+      const callQueueCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'accepted').length;
+      const attentionCount = pendingCount + callQueueCount;
+      navBadge.textContent = String(attentionCount);
+      navBadge.classList.toggle('has-pending', attentionCount > 0);
     }
 
     function setQuoteFilter(filter) {
-      quoteFilter = ['all', 'pending', 'sent', 'accepted'].includes(filter) ? filter : 'all';
+      quoteFilter = ['all', 'pending', 'sent', 'accepted', 'declined'].includes(filter) ? filter : 'all';
       renderQuotesTabContent();
+    }
+
+    function getCaseLevel2ProgressForAdmin(c, effectiveQuote) {
+      const prog = c?.level2Progress;
+      if (prog && prog.totalCount > 0) {
+        const pct = prog.percent ?? Math.min(100, Math.max(0, Math.round((prog.completedCount / prog.totalCount) * 100)));
+        return { done: prog.completedCount, total: prog.totalCount, percent: pct };
+      }
+      if (effectiveQuote && effectiveQuote.level2TotalCount > 0) {
+        const pct = Math.min(100, Math.max(0, Math.round((effectiveQuote.level2CompletedCount / effectiveQuote.level2TotalCount) * 100)));
+        return { done: effectiveQuote.level2CompletedCount, total: effectiveQuote.level2TotalCount, percent: pct };
+      }
+      const cat = getCatalogLevel2AllStepLabels(c?.procId || '');
+      const downloaded = Boolean(drawerDraft?.downloadedTemplates?.includes(c?.procId) || effectiveQuote?.templateDownloaded);
+      if (cat.stepLabels.length) {
+        const done = downloaded ? 1 : 0;
+        return { done, total: cat.stepLabels.length, percent: Math.round((done / cat.stepLabels.length) * 100) };
+      }
+      return { done: 0, total: 0, percent: 0 };
+    }
+
+    function openL2StepsInfoModal(procId) {
+      if (!drawerDraft) return;
+      const entry = drawerDraft.procedures?.[procId] || {};
+      const userQuotes = getQuotesForUser(drawerDraft);
+      const procQuotes = userQuotes.filter(q => q.procId === procId);
+      const effQuote = getEffectiveCaseQuoteState(entry, procQuotes);
+      const downloadedSet = new Set(drawerDraft.downloadedTemplates || []);
+      const breakdown = getCaseLevel2StepsBreakdown(procId, entry, effQuote, downloadedSet);
+      const prog = getCaseLevel2ProgressForAdmin({ procId, level2Progress: entry.level2Progress }, effQuote);
+      const procTitle = getCatalogProcTitle(procId);
+
+      document.getElementById('l2StepsModalBadge').textContent = t('l2StepsModalBadge');
+      document.getElementById('l2StepsModalTitle').textContent = t('l2StepsModalHeading', procId, procTitle);
+      document.getElementById('l2StepsModalSub').textContent = t('l2ProgressLine', prog.percent, prog.done, prog.total);
+      document.getElementById('l2StepsModalBody').innerHTML = `
+        <div class="handover-cols">
+          <div class="handover-col" style="max-height:330px; overflow-y:auto;">
+            <h5 style="color:#065F46;">✓ ${escapeHtml(t('l2StepsCompletedTitle', breakdown.completedSteps.length))}</h5>
+            <ul class="handover-step-list">
+              ${breakdown.completedSteps.length
+                ? breakdown.completedSteps.map(s => `<li class="done">✓ ${escapeHtml(s)}</li>`).join('')
+                : `<li style="color:var(--text-muted);">${escapeHtml(t('l2StepsNoneDone'))}</li>`}
+            </ul>
+          </div>
+          <div class="handover-col" style="max-height:330px; overflow-y:auto;">
+            <h5 style="color:#B45309;">○ ${escapeHtml(t('l2StepsIncompleteTitle', breakdown.remainingSteps.length))}</h5>
+            <ul class="handover-step-list">
+              ${breakdown.remainingSteps.length
+                ? breakdown.remainingSteps.map(s => `<li class="pending">○ ${escapeHtml(s)}</li>`).join('')
+                : `<li class="done">${escapeHtml(t('l2StepsAllDone'))}</li>`}
+            </ul>
+          </div>
+        </div>
+      `;
+      document.getElementById('l2StepsInfoModal').style.display = 'flex';
+    }
+
+    function closeL2StepsInfoModal() {
+      const el = document.getElementById('l2StepsInfoModal');
+      if (el) el.style.display = 'none';
+    }
+
+    async function saveDrawerPrecheckReview(procId) {
+      if (!drawerDraft) return;
+      const prev = ensureDrawerProcEntry(procId);
+      const statusSel = document.getElementById(`pcStatus_${procId}`);
+      const fbEl = document.getElementById(`pcFeedback_${procId}`);
+      const nextStatus = VALID_PRECHECK_STATUSES_LOCAL.includes(statusSel?.value)
+        ? statusSel.value
+        : (prev.level2Precheck?.status || 'Pending Review');
+      const nextFeedback = String(fbEl?.value || '').trim().slice(0, 1000);
+      const nextPc = sanitizeLevel2PrecheckLocal({
+        ...(prev.level2Precheck || { requested: true }),
+        requested: true,
+        status: nextStatus,
+        adminFeedback: nextFeedback,
+        reviewedAt: new Date().toISOString()
+      });
+      drawerDraft.procedures[procId] = {
+        ...prev,
+        enrolled: true,
+        level2Precheck: nextPc
+      };
+      syncDrawerSummaryFlags();
+      drawerDirty = true;
+      renderDrawerContents();
+      if (hasAdminAccess() && window.FirebaseBridge) {
+        await saveDrawerUser();
+      }
+      showToast(t('precheckSavedMsg', procId));
     }
 
     function renderDrawerContents() {
@@ -4074,41 +5031,6 @@
       populateDrawerAssignDropdown(activeSet);
 
       const userQuotes = getQuotesForUser(drawerDraft);
-      const buildCompactQuoteRowHtml = (q) => {
-        const badgeInfo = getQuoteBadgeInfo(q);
-        const snap = q.level2Snapshot || {};
-        const qFile = q.quoteFile || snap.quoteFile || null;
-        const amt = (q.quoteAmountEur !== null && q.quoteAmountEur !== undefined)
-          ? `€${q.quoteAmountEur}`
-          : (snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined ? `€${snap.quoteAmountEur}` : '');
-        return `
-          <div class="drawer-quote-compact-row">
-            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-              <span class="mono" style="font-weight:700; color:var(--text-primary);">${escapeHtml(q.ref || '-')}</span>
-              <span class="mono" style="font-size:0.74rem; color:var(--accent-crimson); font-weight:700;">${escapeHtml(q.procId || '')}</span>
-              <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
-              ${snap.isLocked ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
-              ${amt ? `<span class="mono" style="font-size:0.75rem; font-weight:700;">${escapeHtml(amt)}</span>` : ''}
-              ${qFile ? `<span class="mono" style="font-size:0.73rem; color:var(--text-muted);">${escapeHtml(qFile.fileName)}</span>` : ''}
-            </div>
-            <button type="button" class="btn btn-secondary" style="padding:0.26rem 0.62rem; font-size:0.74rem;" onclick="openQuoteDetailFromDrawer('${escapeHtml(drawerDraft.uid)}', '${escapeHtml(q.procId || '')}', '${escapeHtml(q.docId || '')}')">${escapeHtml(t('drawerViewQuoteBtn'))}</button>
-          </div>
-        `;
-      };
-
-      const l3SummaryHtml = `
-        <div class="drawer-l3-section">
-          <div class="drawer-l3-header">
-            <span class="drawer-l3-title">${escapeHtml(t('drawerL3Heading', userQuotes.length))}</span>
-            <button type="button" class="btn btn-secondary" style="padding:0.28rem 0.6rem; font-size:0.75rem;" onclick="closeUserDrawer(); switchAdminView('quotes');">${escapeHtml(t('drawerL3OpenAll'))}</button>
-          </div>
-          ${userQuotes.length
-            ? userQuotes.map(buildCompactQuoteRowHtml).join('')
-            : `<div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(t('drawerL3Empty'))}</div>`
-          }
-        </div>
-      `;
-
       const container = document.getElementById('drawerActiveCases');
       if (!m.activeCases.length) {
         container.innerHTML = `
@@ -4116,7 +5038,6 @@
             <h4>${escapeHtml(t('drawerEmptyCasesTitle'))}</h4>
             <p style="margin-bottom:0;">${escapeHtml(t('drawerEmptyCasesDesc'))}</p>
           </div>
-          ${l3SummaryHtml}
         `;
         return;
       }
@@ -4226,31 +5147,114 @@
 
         const procQuotes = userQuotes.filter(q => q.procId === c.procId);
         const effectiveQuote = getEffectiveCaseQuoteState(c, procQuotes);
-        const matchedQuoteRecord = resolveQuoteRecordByIdOrCase(drawerDraft.uid, c.procId, effectiveQuote?.docId || '');
-        const quoteBadgeObj = effectiveQuote?.requested
-          ? getQuoteBadgeInfo({ quoteStatus: effectiveQuote.quoteStatus, status: matchedQuoteRecord?.status || '' })
-          : null;
-        const caseQuoteHeaderBadge = quoteBadgeObj
-          ? `<span class="case-l3-badge ${quoteBadgeObj.cls}">${escapeHtml(quoteBadgeObj.text)}</span>`
-          : '';
-        const caseQuoteActionBarHtml = effectiveQuote?.requested
-          ? `
-            <div class="drawer-case-quote-bar">
-              <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-                <span class="case-l3-badge ${quoteBadgeObj.cls}">${escapeHtml(quoteBadgeObj.text)}</span>
-                ${effectiveQuote.ref ? `<span class="mono" style="font-size:0.75rem; font-weight:700;">${escapeHtml(effectiveQuote.ref)}</span>` : ''}
-                ${effectiveQuote.isLocked ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
-                ${effectiveQuote.level2CompletionStatus ? `<span style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(effectiveQuote.level2CompletionStatus)}</span>` : ''}
-              </div>
-              <button
-                type="button"
-                class="btn btn-secondary"
-                style="padding:0.28rem 0.65rem; font-size:0.74rem;"
-                onclick="openQuoteDetailFromDrawer('${escapeHtml(drawerDraft.uid)}', '${escapeHtml(c.procId)}', '${escapeHtml(effectiveQuote.docId || '')}')"
-              >${escapeHtml(t('drawerViewQuoteBtn'))}</button>
+        const l2Prog = getCaseLevel2ProgressForAdmin(c, effectiveQuote);
+        const l2ProgressHtml = `
+          <div class="case-l2-progress">
+            <div class="case-l2-progress-head">
+              <span>${escapeHtml(l2Prog.total > 0 ? t('l2ProgressLine', l2Prog.percent, l2Prog.done, l2Prog.total) : t('l2PercentOnly', l2Prog.percent))}</span>
+              <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+                <span class="case-l2-pct-pill ${l2Prog.percent >= 100 ? 'full' : ''}">${escapeHtml(t('l2PercentOnly', l2Prog.percent))}</span>
+                <button type="button" class="l2-info-icon-btn" onclick="openL2StepsInfoModal('${escapeHtml(c.procId)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
+              </span>
             </div>
-          `
+            <div class="case-l2-track">
+              <div class="case-l2-fill ${l2Prog.percent >= 100 ? 'full' : ''}" style="width:${l2Prog.percent}%;"></div>
+            </div>
+          </div>
+        `;
+
+        const pcObj = c.level2Precheck;
+        let precheckBannerHtml = '';
+        if (pcObj && pcObj.requested) {
+          const pcCls = pcObj.status === 'Docs Verified / Approved'
+            ? 'approved'
+            : (pcObj.status === 'Revisions Needed' ? 'revisions' : 'pending');
+          const pcStatusTxt = pcObj.status === 'Docs Verified / Approved'
+            ? t('precheckApproved')
+            : (pcObj.status === 'Revisions Needed' ? t('precheckRevisions') : t('precheckPending'));
+          const combinedDocs = [...new Set([...(pcObj.submittedDocuments || []), ...(c.uploadedDocuments || [])])];
+          const techReqDocs = getCatalogLevel2AllStepLabels(c.procId).techDocs;
+          precheckBannerHtml = `
+            <div class="case-l2-precheck-banner ${pcCls}">
+              <div class="case-l2-precheck-head">
+                <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                  <strong>${escapeHtml(t('precheckBannerTitle'))}</strong>
+                  ${pcObj.mode ? `<span class="lock-pill">${escapeHtml(t('precheckModeLbl'))}: ${escapeHtml(pcObj.mode)}</span>` : ''}
+                  ${pcObj.checklistPercent ? `<span class="lock-pill">${escapeHtml(t('precheckChecklistAtSubmitLbl'))}: ${pcObj.checklistPercent}%</span>` : ''}
+                </div>
+                <span class="case-l2-precheck-pill ${pcCls}">${escapeHtml(pcStatusTxt)}</span>
+              </div>
+              <div style="display:flex; gap:0.65rem; flex-wrap:wrap; font-size:0.74rem;">
+                ${pcObj.requestedAt ? `<span><strong>${escapeHtml(t('precheckRequestedAtLbl'))}:</strong> ${escapeHtml(formatTimestamp(pcObj.requestedAt))}</span>` : ''}
+                <span><strong>${escapeHtml(t('precheckDocsLbl'))}:</strong> ${combinedDocs.length ? combinedDocs.map(d => escapeHtml(d)).join(', ') : escapeHtml(t('precheckNoDocs'))}</span>
+              </div>
+              ${pcObj.userNotes ? `<div><strong>${escapeHtml(t('precheckClientNoteLbl'))}:</strong> ${escapeHtml(pcObj.userNotes)}</div>` : ''}
+              <details class="precheck-docs-inspect">
+                <summary>${escapeHtml(t('precheckInspectDocsBtn'))} (${combinedDocs.length})</summary>
+                <div style="margin-top:0.45rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.5rem; font-size:0.74rem;">
+                  <div>
+                    <strong style="display:block; margin-bottom:0.2rem;">${escapeHtml(t('precheckDocsLbl'))}</strong>
+                    ${combinedDocs.length
+                      ? `<ul style="margin:0; padding-left:1.1rem;">${combinedDocs.map(d => `<li>${/^https?:\/\//i.test(d) ? `<a href="${escapeHtml(d)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d)}</a>` : escapeHtml(d)}</li>`).join('')}</ul>`
+                      : `<span style="color:var(--text-muted);">${escapeHtml(t('precheckNoDocs'))}</span>`}
+                  </div>
+                  <div>
+                    <strong style="display:block; margin-bottom:0.2rem;">Required Technical Attachments</strong>
+                    ${techReqDocs.length
+                      ? `<ul style="margin:0; padding-left:1.1rem;">${techReqDocs.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>`
+                      : `<span>—</span>`}
+                  </div>
+                </div>
+              </details>
+              <div class="precheck-review-grid">
+                <div class="case-field">
+                  <label>${escapeHtml(t('precheckStatusLbl'))}</label>
+                  <select id="pcStatus_${escapeHtml(c.procId)}" onchange="drawerDirty=true; document.getElementById('drawerDirtyHint').textContent=t('drawerDirty');">
+                    <option value="Pending Review" ${pcObj.status === 'Pending Review' ? 'selected' : ''}>Pending Review</option>
+                    <option value="Docs Verified / Approved" ${pcObj.status === 'Docs Verified / Approved' ? 'selected' : ''}>Docs Verified / Approved</option>
+                    <option value="Revisions Needed" ${pcObj.status === 'Revisions Needed' ? 'selected' : ''}>Revisions Needed</option>
+                  </select>
+                </div>
+                <div class="case-field">
+                  <label>${escapeHtml(t('precheckAdminFeedbackLbl'))}</label>
+                  <textarea id="pcFeedback_${escapeHtml(c.procId)}" rows="2" maxlength="1000" placeholder="${escapeHtml(t('precheckAdminFeedbackPh'))}" oninput="drawerDirty=true; document.getElementById('drawerDirtyHint').textContent=t('drawerDirty');">${escapeHtml(pcObj.adminFeedback || '')}</textarea>
+                </div>
+                <button type="button" class="btn btn-primary" style="padding:0.42rem 0.72rem; font-size:0.76rem;" onclick="saveDrawerPrecheckReview('${escapeHtml(c.procId)}')">${escapeHtml(t('precheckSaveBtn'))}</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const nestedQuoteList = procQuotes.length
+          ? procQuotes.map(q => getEffectiveCaseQuoteState(q.docId === effectiveQuote?.docId ? c : null, [q]))
+          : (effectiveQuote?.requested ? [effectiveQuote] : []);
+        const primaryBadgeObj = nestedQuoteList.length ? getQuoteBadgeInfo(nestedQuoteList[0]) : null;
+        const caseQuoteHeaderBadge = primaryBadgeObj
+          ? `<button type="button" class="case-l3-badge ${primaryBadgeObj.cls}" style="cursor:pointer;" onclick="openQuoteDetailFromDrawer('${escapeHtml(drawerDraft.uid)}', '${escapeHtml(c.procId)}', '${escapeHtml(nestedQuoteList[0].docId || '')}')">${escapeHtml(t('caseL3Clickable', primaryBadgeObj.text))}</button>`
           : '';
+        const caseQuoteActionBarHtml = nestedQuoteList.map(qItem => {
+          const bInfo = getQuoteBadgeInfo(qItem);
+          const qPct = qItem.level2TotalCount > 0
+            ? Math.min(100, Math.max(0, Math.round((qItem.level2CompletedCount / qItem.level2TotalCount) * 100)))
+            : l2Prog.percent;
+          const qAmt = (qItem.quoteAmountEur !== null && qItem.quoteAmountEur !== undefined) ? `€${qItem.quoteAmountEur}` : '';
+          return `
+            <button
+              type="button"
+              class="case-l3-clickable-bar"
+              onclick="openQuoteDetailFromDrawer('${escapeHtml(drawerDraft.uid)}', '${escapeHtml(c.procId)}', '${escapeHtml(qItem.docId || '')}')"
+            >
+              <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                <span class="case-l3-badge ${bInfo.cls}">${escapeHtml(t('caseL3Clickable', bInfo.text))}</span>
+                ${qItem.ref ? `<span class="mono" style="font-size:0.75rem; font-weight:700; color:var(--text-primary);">${escapeHtml(qItem.ref)}</span>` : ''}
+                ${qItem.isLocked ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
+                <span style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(t('l2PercentOnly', qPct))}</span>
+                ${qAmt ? `<span class="mono" style="font-size:0.74rem; font-weight:700; color:var(--text-primary);">${escapeHtml(qAmt)}</span>` : ''}
+              </div>
+              <span style="font-size:0.75rem; font-weight:700; color:var(--accent-crimson);">${escapeHtml(t('drawerViewQuoteBtn'))}</span>
+            </button>
+          `;
+        }).join('');
 
         return `
           <div class="${cardCls}">
@@ -4271,6 +5275,10 @@
                 <button type="button" class="case-remove-btn" onclick="unassignProcedureInDrawer('${escapeHtml(c.procId)}')" title="${escapeHtml(t('caseRemoveBtn'))}">${escapeHtml(t('caseRemoveBtn'))}</button>
               </div>
             </div>
+
+            ${l2ProgressHtml}
+            ${precheckBannerHtml}
+            ${caseQuoteActionBarHtml}
 
             <div class="stage-stepper-5">${stepperHtml}</div>
 
@@ -4298,7 +5306,6 @@
             </div>
 
             ${regimeCalloutHtml}
-            ${caseQuoteActionBarHtml}
 
             <div class="docs-box">
               <div class="case-note-label">${escapeHtml(t('caseDocsTitle'))}</div>
@@ -4327,7 +5334,7 @@
             </div>
           </div>
         `;
-      }).join('') + l3SummaryHtml;
+      }).join('');
     }
 
     function syncDrawerSummaryFlags() {
@@ -4351,6 +5358,8 @@
         decreeRef: '',
         uploadedDocuments: [],
         note: '',
+        level2Progress: null,
+        level2Precheck: null,
         level3Escalation: null
       };
     }
@@ -4435,6 +5444,8 @@
         decreeRef: '',
         uploadedDocuments: [],
         note: '',
+        level2Progress: null,
+        level2Precheck: null,
         level3Escalation: null
       };
       syncDrawerSummaryFlags();
@@ -4993,40 +6004,111 @@
       if (!cloudQ) return apiQ;
       if (!apiQ) return cloudQ;
       const mergedSnap = mergeLevel3EscalationLocal(cloudQ.level2Snapshot, apiQ.level2Snapshot);
-      const quoteStatus = apiQ.quoteStatus || mergedSnap?.quoteStatus || cloudQ.quoteStatus || '';
+      const quoteStatus = normalizeQuoteStatusLocal(
+        apiQ.quoteStatus || apiQ.workflowStatus || mergedSnap?.quoteStatus || cloudQ.quoteStatus || cloudQ.workflowStatus || '',
+        'Quote Requested'
+      );
+      const workflowStatus = toCanonicalWorkflowStatusLocal(quoteStatus);
       const status = apiQ.status || cloudQ.status || 'submitted';
+      const approvedAt = apiQ.approvedAt || apiQ.acceptedAt || mergedSnap?.approvedAt || mergedSnap?.acceptedAt || cloudQ.approvedAt || cloudQ.acceptedAt || '';
       return {
         ...cloudQ,
         ...apiQ,
         status,
-        ...(quoteStatus ? { quoteStatus } : {}),
+        ...(quoteStatus ? { quoteStatus, workflowStatus } : {}),
         quoteAmountEur: apiQ.quoteAmountEur ?? mergedSnap?.quoteAmountEur ?? cloudQ.quoteAmountEur ?? null,
+        thirdPartyChargesEur: apiQ.thirdPartyChargesEur ?? mergedSnap?.thirdPartyChargesEur ?? cloudQ.thirdPartyChargesEur ?? null,
         adminScopeMessage: apiQ.adminScopeMessage || mergedSnap?.adminScopeMessage || cloudQ.adminScopeMessage || '',
+        userFeedback: apiQ.userFeedback || mergedSnap?.userFeedback || cloudQ.userFeedback || '',
+        rejectionReason: apiQ.rejectionReason || mergedSnap?.rejectionReason || cloudQ.rejectionReason || '',
+        revisionReason: apiQ.revisionReason || mergedSnap?.revisionReason || cloudQ.revisionReason || '',
+        callRequested: (quoteStatus === 'Quote Declined' || quoteStatus === 'Revision Requested')
+          ? false
+          : Boolean(apiQ.callRequested || mergedSnap?.callRequested || cloudQ.callRequested),
         quoteFile: apiQ.quoteFile || mergedSnap?.quoteFile || cloudQ.quoteFile || null,
         regimeType: apiQ.regimeType || mergedSnap?.regimeType || cloudQ.regimeType || getCatalogRegimeType(apiQ.procId || cloudQ.procId),
         sentAt: apiQ.sentAt || mergedSnap?.sentAt || cloudQ.sentAt || '',
-        acceptedAt: apiQ.acceptedAt || mergedSnap?.acceptedAt || cloudQ.acceptedAt || '',
+        respondedAt: apiQ.respondedAt || mergedSnap?.respondedAt || cloudQ.respondedAt || '',
+        acceptedAt: approvedAt,
+        approvedAt,
+        rejectedAt: apiQ.rejectedAt || mergedSnap?.rejectedAt || cloudQ.rejectedAt || '',
+        revisionRequestedAt: apiQ.revisionRequestedAt || mergedSnap?.revisionRequestedAt || cloudQ.revisionRequestedAt || '',
+        consultantCalledAt: apiQ.consultantCalledAt || mergedSnap?.consultantCalledAt || cloudQ.consultantCalledAt || '',
         level2Snapshot: mergedSnap || apiQ.level2Snapshot || cloudQ.level2Snapshot || null
       };
+    }
+
+    function renderCallQueuePanel(callQueueItems) {
+      const panel = document.getElementById('adminCallQueuePanel');
+      if (!panel) return;
+      if (!Array.isArray(callQueueItems) || !callQueueItems.length) {
+        panel.style.display = 'none';
+        panel.innerHTML = '';
+        return;
+      }
+      panel.style.display = 'flex';
+      panel.innerHTML = `
+        <div class="call-queue-header">
+          <div>
+            <strong style="color:#065F46; font-size:0.9rem;">☎ ${escapeHtml(t('callQueueTitle', callQueueItems.length))}</strong>
+            <div style="font-size:0.76rem; color:#047857; margin-top:0.12rem;">${escapeHtml(t('callQueueSubtitle'))}</div>
+          </div>
+          <span class="case-l3-badge accepted">${escapeHtml(t('quoteBadgeAccepted'))} · ${callQueueItems.length}</span>
+        </div>
+        <div class="call-queue-list">
+          ${callQueueItems.map(q => {
+            const snap = q.level2Snapshot || {};
+            const uDet = snap.userDetails || {};
+            const cName = uDet.displayName || q.name || '-';
+            const cEmail = uDet.email || q.contact || '-';
+            const procTitle = snap.procTitle || q.titolo || getCatalogProcTitle(q.procId);
+            const appAt = q.approvedAt || q.acceptedAt || snap.approvedAt || snap.acceptedAt || q.respondedAt || '';
+            const amt = (q.quoteAmountEur !== null && q.quoteAmountEur !== undefined)
+              ? `€${q.quoteAmountEur}`
+              : (snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined ? `€${snap.quoteAmountEur}` : '');
+            return `
+              <div class="call-queue-item">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.45rem; flex-wrap:wrap;">
+                  <span class="mono" style="font-weight:700; font-size:0.79rem; color:var(--text-primary);">${escapeHtml(q.ref || q.docId)} · ${escapeHtml(q.procId)}</span>
+                  ${amt ? `<span class="mono" style="font-weight:700; font-size:0.78rem; color:#065F46;">${escapeHtml(amt)}</span>` : ''}
+                </div>
+                <div style="font-size:0.79rem; font-weight:700; color:var(--text-primary);">${escapeHtml(cName)} <span style="font-weight:500; color:var(--text-muted);">(${escapeHtml(cEmail)})</span></div>
+                <div style="font-size:0.74rem; color:var(--text-secondary);">${escapeHtml(procTitle)}</div>
+                ${appAt ? `<div class="mono" style="font-size:0.71rem; color:#047857;">${escapeHtml(t('callQueueApprovedAt'))}: ${escapeHtml(formatTimestamp(appAt))}</div>` : ''}
+                <div class="call-queue-item-actions">
+                  <button type="button" class="btn btn-secondary" style="padding:0.25rem 0.55rem; font-size:0.73rem;" onclick="openQuoteDetail('${escapeHtml(q.docId || '')}')">${escapeHtml(t('callQueueOpenItemBtn'))}</button>
+                  <button type="button" class="btn btn-primary" style="padding:0.25rem 0.58rem; font-size:0.73rem;" onclick="markQuoteCallCompleted('${escapeHtml(q.docId || '')}')">${escapeHtml(t('btnMarkCallCompleted'))}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
     }
 
     function renderQuotesList() {
       const body = document.getElementById('adminQuotesBody');
       if (!body) return;
       if (!hasAdminAccess() || !window.FirebaseBridge) {
+        renderCallQueuePanel([]);
         body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Sign in as Admin to view client quote requests.</td></tr>';
         return;
       }
 
+      const callQueueItems = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'accepted');
+      renderCallQueuePanel(callQueueItems);
+
       const allCount = QUOTE_RECORDS.length;
       const pendingCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'pending').length;
       const sentCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'sent').length;
-      const acceptedCount = QUOTE_RECORDS.filter(q => normalizeQuoteStage(q) === 'accepted').length;
+      const acceptedCount = callQueueItems.length;
+      const declinedCount = QUOTE_RECORDS.filter(q => ['declined', 'call_completed'].includes(normalizeQuoteStage(q))).length;
 
       const fAll = document.getElementById('qFilterAll');
       const fPend = document.getElementById('qFilterPending');
       const fSent = document.getElementById('qFilterSent');
       const fAcc = document.getElementById('qFilterAccepted');
+      const fDec = document.getElementById('qFilterDeclined');
       if (fAll) {
         fAll.textContent = t('quoteFilterAll', allCount);
         fAll.className = quoteFilter === 'all' ? 'seg-btn active' : 'seg-btn';
@@ -5043,6 +6125,10 @@
         fAcc.textContent = t('quoteFilterAccepted', acceptedCount);
         fAcc.className = quoteFilter === 'accepted' ? 'seg-btn active' : 'seg-btn';
       }
+      if (fDec) {
+        fDec.textContent = t('quoteFilterDeclined', declinedCount);
+        fDec.className = quoteFilter === 'declined' ? 'seg-btn active' : 'seg-btn';
+      }
 
       const qSearch = (document.getElementById('quoteSearchInput')?.value || '').trim().toLowerCase();
       const filtered = QUOTE_RECORDS.filter(q => {
@@ -5050,10 +6136,11 @@
         if (quoteFilter === 'pending' && stg !== 'pending') return false;
         if (quoteFilter === 'sent' && stg !== 'sent') return false;
         if (quoteFilter === 'accepted' && stg !== 'accepted') return false;
+        if (quoteFilter === 'declined' && !['declined', 'call_completed'].includes(stg)) return false;
         if (qSearch) {
           const snap = q.level2Snapshot || {};
           const uDet = snap.userDetails || {};
-          const hay = `${q.ref} ${q.docId} ${q.procId} ${snap.procTitle || q.titolo} ${uDet.displayName || q.name} ${uDet.email || q.contact} ${snap.level2CompletionStatus || ''} ${q.quoteStatus || ''}`.toLowerCase();
+          const hay = `${q.ref} ${q.docId} ${q.procId} ${snap.procTitle || q.titolo} ${uDet.displayName || q.name} ${uDet.email || q.contact} ${snap.level2CompletionStatus || ''} ${q.quoteStatus || ''} ${q.workflowStatus || ''}`.toLowerCase();
           if (!hay.includes(qSearch)) return false;
         }
         return true;
@@ -5074,19 +6161,26 @@
         const remSteps = Array.isArray(snap.remainingSteps) ? snap.remainingSteps : [];
         const totalCount = snap.level2TotalCount || (doneSteps.length + remSteps.length);
         const doneCount = snap.level2CompletedCount || doneSteps.length;
+        const pct = totalCount > 0 ? Math.min(100, Math.max(0, Math.round((doneCount / totalCount) * 100))) : 0;
         const isFull = String(snap.level2CompletionStatus || '').toLowerCase().includes('fully') ||
           (totalCount > 0 && doneCount >= totalCount && remSteps.length === 0);
-        const handoverSummary = snap.level2CompletionStatus
-          ? `<span class="handover-pill ${isFull ? 'full' : 'partial'}">${escapeHtml(snap.level2CompletionStatus)}</span>`
-          : '<span style="color:var(--text-muted); font-size:0.76rem;">—</span>';
+        const handoverSummary = totalCount > 0
+          ? `<span class="handover-pill ${isFull ? 'full' : 'partial'}">${escapeHtml(t('l2PercentOnly', pct))} (${doneCount}/${totalCount})</span>`
+          : (snap.level2CompletionStatus
+            ? `<span class="handover-pill ${isFull ? 'full' : 'partial'}">${escapeHtml(snap.level2CompletionStatus)}</span>`
+            : '<span style="color:var(--text-muted); font-size:0.76rem;">—</span>');
         const rType = q.regimeType || snap.regimeType || getCatalogRegimeType(q.procId);
         const qFile = q.quoteFile || snap.quoteFile || null;
         const amtText = (q.quoteAmountEur !== null && q.quoteAmountEur !== undefined)
           ? `€${q.quoteAmountEur}`
           : (snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined ? `€${snap.quoteAmountEur}` : '');
-        const subMeta = [amtText, qFile ? qFile.fileName : ''].filter(Boolean).join(' · ');
+        const tpAmt = (q.thirdPartyChargesEur !== null && q.thirdPartyChargesEur !== undefined)
+          ? `+ €${q.thirdPartyChargesEur} spese`
+          : (snap.thirdPartyChargesEur !== null && snap.thirdPartyChargesEur !== undefined ? `+ €${snap.thirdPartyChargesEur} spese` : '');
+        const subMeta = [amtText, tpAmt, qFile ? qFile.fileName : ''].filter(Boolean).join(' · ');
         const procDisplayTitle = snap.procTitle || q.titolo || getCatalogProcTitle(q.procId);
         const reqTs = snap.requestedAt || q.createdAt;
+        const revOrRejReason = q.rejectionReason || snap.rejectionReason || q.revisionReason || snap.revisionReason || '';
 
         return `
           <tr class="quote-row-clickable ${isPending ? 'is-pending' : ''}" data-doc-id="${escapeHtml(q.docId || '')}" onclick="openQuoteDetail(this.dataset.docId)">
@@ -5106,6 +6200,7 @@
             <td>
               <div><span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span></div>
               ${subMeta ? `<div class="mono" style="font-size:0.72rem; color:var(--text-secondary); margin-top:0.22rem;">${escapeHtml(subMeta)}</div>` : ''}
+              ${revOrRejReason ? `<div style="font-size:0.71rem; color:var(--text-muted); margin-top:0.18rem; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(revOrRejReason)}</div>` : ''}
             </td>
             <td class="mono" style="font-size:0.76rem; color:var(--text-secondary);">${escapeHtml(formatTimestamp(reqTs))}</td>
             <td>
@@ -5123,21 +6218,45 @@
       const snap = q.level2Snapshot || {};
       const uDet = snap.userDetails || {};
       const uRec = USER_RECORDS.find(u => u.uid === q.uid);
-      const clientName = uDet.displayName || q.name || uRec?.displayName || '-';
-      const clientEmail = uDet.email || q.contact || uRec?.email || '-';
+      const clientName = q.name || uDet.displayName || uRec?.displayName || '-';
+      const clientEmail = q.contact || uDet.email || uRec?.email || '-';
       const clientPlan = uDet.plan || q.plan || '-';
       const procId = q.procId || snap.procId || '#01';
       const procTitle = snap.procTitle || q.titolo || getCatalogProcTitle(procId);
       const rType = q.regimeType || snap.regimeType || getCatalogRegimeType(procId);
       const badgeInfo = getQuoteBadgeInfo(q);
+      const effectiveQs = normalizeQuoteStatusLocal(q.quoteStatus || q.workflowStatus || snap.quoteStatus || snap.workflowStatus || 'Quote Requested', 'Quote Requested');
+      const approvedAtVal = q.approvedAt || q.acceptedAt || snap.approvedAt || snap.acceptedAt || '';
+      const rejectedAtVal = q.rejectedAt || snap.rejectedAt || q.respondedAt || snap.respondedAt || '';
+      const rejectionReasonVal = q.rejectionReason || snap.rejectionReason || '';
+      const revisionAtVal = q.revisionRequestedAt || snap.revisionRequestedAt || q.respondedAt || snap.respondedAt || '';
+      const revisionReasonVal = q.revisionReason || snap.revisionReason || '';
+      const isRejectedClosed = effectiveQs === 'Quote Declined';
+      const uCase = uRec?.procedures?.[procId] || null;
+      const downloadedSet = new Set(uRec?.downloadedTemplates || []);
+      const fallbackBreakdown = getCaseLevel2StepsBreakdown(procId, uCase, snap, downloadedSet);
 
-      const doneSteps = Array.isArray(snap.completedSteps) ? snap.completedSteps : [];
-      const remSteps = Array.isArray(snap.remainingSteps) ? snap.remainingSteps : [];
-      const totalCount = snap.level2TotalCount || (doneSteps.length + remSteps.length);
-      const doneCount = snap.level2CompletedCount || doneSteps.length;
+      const doneSteps = (Array.isArray(snap.completedSteps) && snap.completedSteps.length) || (Array.isArray(snap.remainingSteps) && snap.remainingSteps.length)
+        ? (snap.completedSteps || [])
+        : fallbackBreakdown.completedSteps;
+      const remSteps = (Array.isArray(snap.completedSteps) && snap.completedSteps.length) || (Array.isArray(snap.remainingSteps) && snap.remainingSteps.length)
+        ? (snap.remainingSteps || [])
+        : fallbackBreakdown.remainingSteps;
+      const totalCount = snap.level2TotalCount || (doneSteps.length + remSteps.length) || fallbackBreakdown.totalCount;
+      const doneCount = snap.level2CompletedCount ?? doneSteps.length;
+      const pct = totalCount > 0 ? Math.min(100, Math.max(0, Math.round((doneCount / totalCount) * 100))) : 0;
       const isFull = String(snap.level2CompletionStatus || '').toLowerCase().includes('fully') ||
         (totalCount > 0 && doneCount >= totalCount && remSteps.length === 0);
+      const tplDownloaded = Boolean(snap.templateDownloaded || downloadedSet.has(procId));
+      const snapDocs = (Array.isArray(snap.uploadedDocuments) && snap.uploadedDocuments.length)
+        ? snap.uploadedDocuments
+        : (Array.isArray(uCase?.uploadedDocuments) ? uCase.uploadedDocuments : []);
+      const pcObj = (snap.level2Precheck && snap.level2Precheck.requested)
+        ? snap.level2Precheck
+        : (uCase?.level2Precheck?.requested ? uCase.level2Precheck : null);
+      const l1Ctx = sanitizeLevel1ContextLocal(q.level1Context || snap.level1Context) || getCatalogLevel1Context(procId);
       const escNote = snap.escalationNote || q.notes || '';
+      const clientFeedback = q.userFeedback || snap.userFeedback || '';
       const draft = getQuoteDetailDraft(docId, q);
       const qFile = q.quoteFile || snap.quoteFile || null;
       const safeUidPath = String(q.uid || 'client').replace(/[^a-zA-Z0-9_\-]/g, '_');
@@ -5160,6 +6279,39 @@
         `
         : '';
 
+      const callNoticeHtml = effectiveQs === 'Quote Accepted'
+        ? `<div class="call-ready-banner">✓ ${escapeHtml(t('quoteClientCallRequestedNotice'))}${approvedAtVal ? ` (${escapeHtml(t('proposalApprovedAtLabel'))}: ${escapeHtml(formatTimestamp(approvedAtVal))})` : ''}</div>`
+        : (effectiveQs === 'Call Completed'
+          ? `<div class="call-ready-banner">✓ ${escapeHtml(t('proposalCallCompletedAt'))}${q.consultantCalledAt || snap.consultantCalledAt ? ` (${escapeHtml(formatTimestamp(q.consultantCalledAt || snap.consultantCalledAt))})` : ''}</div>`
+          : '');
+
+      const declinedBannerHtml = isRejectedClosed
+        ? `<div class="quote-declined-banner">
+            <strong>${escapeHtml(t('quoteDeclinedBannerTitle'))}</strong>
+            <span>${escapeHtml(t('quoteDeclinedBannerSub'))}</span>
+            ${rejectedAtVal ? `<span class="mono" style="font-size:0.73rem;"><strong>${escapeHtml(t('quoteDeclinedAtLbl'))}:</strong> ${escapeHtml(formatTimestamp(rejectedAtVal))}</span>` : ''}
+            ${rejectionReasonVal ? `<span><strong>${escapeHtml(t('quoteDeclinedReasonLbl'))}:</strong> ${escapeHtml(rejectionReasonVal)}</span>` : ''}
+          </div>`
+        : '';
+
+      const revisionBannerHtml = effectiveQs === 'Revision Requested'
+        ? `<div class="quote-revision-banner">
+            <strong>${escapeHtml(t('quoteRevisionBannerTitle'))}</strong>
+            ${revisionAtVal ? `<span class="mono" style="font-size:0.73rem;"><strong>${escapeHtml(t('quoteRevisionAtLbl'))}:</strong> ${escapeHtml(formatTimestamp(revisionAtVal))}</span>` : ''}
+            ${revisionReasonVal ? `<span><strong>${escapeHtml(t('quoteRevisionReasonLbl'))}:</strong> ${escapeHtml(revisionReasonVal)}</span>` : ''}
+          </div>`
+        : '';
+
+      const feedbackBoxHtml = clientFeedback && !isRejectedClosed && effectiveQs !== 'Revision Requested'
+        ? `<div class="quote-feedback-box"><strong>${escapeHtml(t('quoteClientFeedbackLabel'))}:</strong> ${escapeHtml(clientFeedback)}</div>`
+        : '';
+
+      const pcBadge = pcObj ? (() => {
+        const cls = pcObj.status === 'Docs Verified / Approved' ? 'approved' : (pcObj.status === 'Revisions Needed' ? 'revisions' : 'pending');
+        const lbl = pcObj.status === 'Docs Verified / Approved' ? t('precheckApproved') : (pcObj.status === 'Revisions Needed' ? t('precheckRevisions') : t('precheckPending'));
+        return `<span class="case-l2-precheck-pill ${cls}">${escapeHtml(lbl)}</span>`;
+      })() : '';
+
       pane.innerHTML = `
         <div class="quote-detail-topbar">
           <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
@@ -5167,6 +6319,7 @@
             <span class="mono" style="font-size:1.05rem; font-weight:800; color:var(--text-primary);">${escapeHtml(q.ref || docId)}</span>
             ${snap.isLocked !== false ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
             <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
+            <span class="lock-pill mono">${escapeHtml(toCanonicalWorkflowStatusLocal(effectiveQs))}</span>
           </div>
           <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
             <span style="font-size:0.78rem; font-weight:600; color:var(--text-secondary);">${escapeHtml(t('quoteWorkflowStatusLabel'))}:</span>
@@ -5181,54 +6334,74 @@
 
         <div class="quote-detail-layout">
           <div class="quote-detail-col">
+            <!-- CARD 1: SUBMITTED LEVEL 3 FORM FIELDS -->
             <div class="quote-detail-card">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
-                <span class="drawer-l3-title">${escapeHtml(t('quoteClientProcSummaryTitle'))}</span>
+                <span class="drawer-l3-title">${escapeHtml(t('quoteFormDetailsTitle'))}</span>
                 ${uRec ? `<button type="button" class="btn btn-secondary" style="padding:0.32rem 0.65rem; font-size:0.76rem;" onclick="openUserFromQuoteDetail('${escapeHtml(uRec.uid)}')">${escapeHtml(t('quoteOpenUserBtn'))}</button>` : ''}
               </div>
               <div class="quote-detail-kv-grid">
                 <div class="quote-kv-item">
-                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelClient'))}</span>
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLblName'))}</span>
                   <span class="quote-kv-val">${escapeHtml(clientName)}</span>
                 </div>
                 <div class="quote-kv-item">
-                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelEmail'))}</span>
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLblContact'))}</span>
                   <span class="quote-kv-val">${escapeHtml(clientEmail)}</span>
                 </div>
                 <div class="quote-kv-item">
-                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelPlan'))}</span>
-                  <span class="quote-kv-val mono">${escapeHtml(String(clientPlan).toUpperCase())}</span>
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLblAddress'))}</span>
+                  <span class="quote-kv-val">${escapeHtml(q.address || '-')}</span>
                 </div>
                 <div class="quote-kv-item">
-                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelSubmittedAt'))}</span>
-                  <span class="quote-kv-val mono">${escapeHtml(formatTimestamp(snap.requestedAt || q.createdAt))}</span>
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLblMetrics'))}</span>
+                  <span class="quote-kv-val">${escapeHtml(q.metrics || '-')}</span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLblReadiness'))}</span>
+                  <span class="quote-kv-val">${escapeHtml(q.readiness || '-')}</span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelPlan'))} / ${escapeHtml(t('quoteLabelSubmittedAt'))}</span>
+                  <span class="quote-kv-val mono">${escapeHtml(String(clientPlan).toUpperCase())} · ${escapeHtml(formatTimestamp(snap.requestedAt || q.createdAt))}</span>
                 </div>
                 <div class="quote-kv-item" style="grid-column: 1 / -1;">
                   <span class="quote-kv-label">${escapeHtml(t('quoteLabelProcedure'))}</span>
-                  <span class="quote-kv-val"><span class="mono" style="color:var(--accent-crimson);">${escapeHtml(procId)}</span> — ${escapeHtml(procTitle)}</span>
-                </div>
-                <div class="quote-kv-item">
-                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelRegime'))}</span>
-                  <span class="quote-kv-val"><span class="regime-tag ${escapeHtml(rType)}">${escapeHtml(getRegimeBadgeText(rType))}</span></span>
-                </div>
-                <div class="quote-kv-item">
-                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelReadiness'))}</span>
-                  <span class="quote-kv-val">${escapeHtml(q.readiness || '-')}</span>
+                  <span class="quote-kv-val"><span class="mono" style="color:var(--accent-crimson);">${escapeHtml(procId)}</span> — ${escapeHtml(procTitle)} <span class="regime-tag ${escapeHtml(rType)}" style="margin-left:0.35rem;">${escapeHtml(getRegimeBadgeText(rType))}</span></span>
                 </div>
                 <div class="quote-kv-item" style="grid-column: 1 / -1;">
-                  <span class="quote-kv-label">${escapeHtml(t('quoteLabelLocation'))}</span>
-                  <span class="quote-kv-val">${escapeHtml([q.address, q.metrics].filter(Boolean).join(' · ') || '-')}</span>
+                  <span class="quote-kv-label">${escapeHtml(t('quoteLblNotes'))}</span>
+                  <span class="quote-kv-val" style="font-weight:500;">${escapeHtml(escNote || '-')}</span>
                 </div>
               </div>
             </div>
 
+            <!-- CARD 2: LEVEL 2 HANDOVER & PRE-CHECK SNAPSHOT -->
             <div class="handover-card">
               <div class="handover-header">
                 <span class="handover-title">${escapeHtml(t('handoverTitle'))}</span>
                 <span class="handover-pill ${isFull ? 'full' : 'partial'}">
-                  ${escapeHtml(isFull ? t('handoverFullBadge', snap.level2CompletionStatus) : t('handoverPartialBadge', doneCount, totalCount || (doneCount + remSteps.length)))}
+                  ${escapeHtml(isFull ? t('handoverFullBadge', snap.level2CompletionStatus) : t('handoverPartialPctBadge', pct, doneCount, totalCount || (doneCount + remSteps.length)))}
                 </span>
               </div>
+              <div class="handover-progress-track">
+                <div class="handover-progress-fill ${isFull || pct >= 100 ? 'full' : ''}" style="width:${pct}%;"></div>
+              </div>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+                <span class="tpl-badge ${tplDownloaded ? 'downloaded' : ''}">${escapeHtml(tplDownloaded ? t('quoteL2TplYes') : t('quoteL2TplNo'))}</span>
+                ${pcBadge ? `<span style="font-size:0.75rem; font-weight:600; color:var(--text-secondary);">${escapeHtml(t('quoteL2PrecheckLbl'))}:</span> ${pcBadge}` : ''}
+              </div>
+              ${snapDocs.length ? `
+                <div style="font-size:0.76rem; background:#FFFFFF; border:1px solid var(--border-hairline); border-radius:6px; padding:0.45rem 0.65rem;">
+                  <strong>${escapeHtml(t('quoteL2DocsLbl'))}:</strong> ${snapDocs.map(d => escapeHtml(d)).join(', ')}
+                </div>
+              ` : ''}
+              ${pcObj && (pcObj.userNotes || pcObj.adminFeedback) ? `
+                <div class="handover-note" style="background:#FFFFFF; border-color:var(--border-hairline); color:var(--text-primary);">
+                  ${pcObj.userNotes ? `<div><strong>${escapeHtml(t('precheckClientNoteLbl'))}:</strong> ${escapeHtml(pcObj.userNotes)}</div>` : ''}
+                  ${pcObj.adminFeedback ? `<div style="margin-top:0.2rem;"><strong>${escapeHtml(t('precheckAdminFeedbackLbl'))}:</strong> ${escapeHtml(pcObj.adminFeedback)}</div>` : ''}
+                </div>
+              ` : ''}
               <div class="handover-cols">
                 <div class="handover-col">
                   <h5>${escapeHtml(t('handoverDoneSteps', doneSteps.length))}</h5>
@@ -5253,6 +6426,35 @@
                 </div>
               ` : ''}
             </div>
+
+            <!-- CARD 3: LEVEL 1 OFFICIAL PROCEDURE CONTEXT -->
+            ${l1Ctx ? `
+              <div class="quote-detail-card">
+                <span class="drawer-l3-title">${escapeHtml(t('quoteL1ContextTitle'))} — <span class="mono">${escapeHtml(procId)}</span></span>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteL1Nom'))}</span>
+                  <span class="quote-kv-val">${escapeHtml(l1Ctx.nomenclatura_ufficiale || '-')}</span>
+                </div>
+                <div class="quote-kv-item">
+                  <span class="quote-kv-label">${escapeHtml(t('quoteL1Desc'))}</span>
+                  <span class="quote-kv-val" style="font-weight:500;">${escapeHtml(l1Ctx.cos_e || '-')}</span>
+                </div>
+                <div class="handover-cols">
+                  <div class="handover-col">
+                    <h5>${escapeHtml(t('quoteL1Steps'))}</h5>
+                    <ol style="margin:0; padding-left:1.15rem; font-size:0.75rem; color:var(--text-primary); display:flex; flex-direction:column; gap:0.25rem;">
+                      ${(l1Ctx.ordine_cronologico || []).map(st => `<li>${escapeHtml(st)}</li>`).join('')}
+                    </ol>
+                  </div>
+                  <div class="handover-col">
+                    <h5>${escapeHtml(t('quoteL1Docs'))}</h5>
+                    <ul style="margin:0; padding-left:1.15rem; font-size:0.75rem; color:var(--text-primary); display:flex; flex-direction:column; gap:0.25rem;">
+                      ${(l1Ctx.documenti_necessari || []).map(doc => `<li>${escapeHtml(doc)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
           </div>
 
           <div class="quote-detail-col">
@@ -5261,6 +6463,10 @@
                 <span class="drawer-l3-title">${escapeHtml(t('proposalPanelTitle'))}${q.ref ? ` · <span class="mono">${escapeHtml(q.ref)}</span>` : ''}</span>
                 <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
               </div>
+              ${callNoticeHtml}
+              ${declinedBannerHtml}
+              ${revisionBannerHtml}
+              ${feedbackBoxHtml}
               <div class="proposal-grid">
                 <div class="case-field">
                   <label>${escapeHtml(t('proposalAmountLabel'))}</label>
@@ -5269,19 +6475,34 @@
                     step="0.01"
                     min="0"
                     class="mono"
+                    ${isRejectedClosed ? 'disabled' : ''}
                     value="${escapeHtml(draft.amountStr)}"
                     placeholder="${escapeHtml(t('proposalAmountPh'))}"
                     oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'amountStr', this.value)"
                   />
                 </div>
                 <div class="case-field">
-                  <label>${escapeHtml(t('proposalFileLabel'))}</label>
+                  <label>${escapeHtml(t('proposalThirdPartyLabel'))}</label>
                   <input
-                    type="file"
-                    accept=".pdf,.docx,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                    onchange="onQuoteDetailFileSelected('${escapeHtml(docId)}', this)"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    class="mono"
+                    ${isRejectedClosed ? 'disabled' : ''}
+                    value="${escapeHtml(draft.thirdPartyStr)}"
+                    placeholder="${escapeHtml(t('proposalThirdPartyPh'))}"
+                    oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'thirdPartyStr', this.value)"
                   />
                 </div>
+              </div>
+              <div class="case-field">
+                <label>${escapeHtml(t('proposalFileLabel'))}</label>
+                <input
+                  type="file"
+                  accept=".pdf,.docx,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                  ${isRejectedClosed ? 'disabled' : ''}
+                  onchange="onQuoteDetailFileSelected('${escapeHtml(docId)}', this)"
+                />
               </div>
               <div class="storage-path-hint">
                 <strong>${escapeHtml(t('quoteLabelStorageDest'))}:</strong> ${escapeHtml(expectedStoragePath)}
@@ -5292,18 +6513,23 @@
                 <label>${escapeHtml(t('proposalScopeLabel'))}</label>
                 <textarea
                   maxlength="2000"
+                  ${isRejectedClosed ? 'disabled' : ''}
                   placeholder="${escapeHtml(t('proposalScopePh'))}"
                   oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'scopeMsg', this.value)"
                 >${escapeHtml(draft.scopeMsg)}</textarea>
               </div>
               <div class="proposal-actions">
-                ${(q.acceptedAt || snap.acceptedAt) ? `<span style="font-size:0.74rem; color:#065F46; font-weight:600; margin-right:auto;">✓ ${escapeHtml(t('proposalAcceptedByClient'))} (${escapeHtml(formatTimestamp(q.acceptedAt || snap.acceptedAt))})</span>` : ''}
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  ${draft.sending ? 'disabled' : ''}
-                  onclick="submitAdminQuoteDetailProposal('${escapeHtml(docId)}')"
-                >${escapeHtml(draft.sending ? t('proposalSendingBtn') : t('proposalSendBtn'))}</button>
+                ${approvedAtVal ? `<span style="font-size:0.74rem; color:#065F46; font-weight:600; margin-right:auto;">✓ ${escapeHtml(t('proposalAcceptedByClient'))} (${escapeHtml(formatTimestamp(approvedAtVal))})</span>` : ''}
+                ${effectiveQs === 'Quote Accepted' ? `<button type="button" class="btn btn-secondary" onclick="markQuoteCallCompleted('${escapeHtml(docId)}')">${escapeHtml(t('btnMarkCallCompleted'))}</button>` : ''}
+                ${isRejectedClosed
+                  ? `<span style="font-size:0.74rem; color:#991B1B; font-weight:600;">${escapeHtml(t('quoteClosedNoResend'))}</span>`
+                  : `<button
+                      type="button"
+                      class="btn btn-primary"
+                      ${draft.sending ? 'disabled' : ''}
+                      onclick="submitAdminQuoteDetailProposal('${escapeHtml(docId)}')"
+                    >${escapeHtml(draft.sending ? t('proposalSendingBtn') : t('proposalSendBtn'))}</button>`
+                }
               </div>
             </div>
           </div>
@@ -5340,11 +6566,17 @@
       }
       const q = QUOTE_RECORDS.find(item => item.docId === docId);
       if (!q) return;
+      const curQs = normalizeQuoteStatusLocal(q.quoteStatus || q.workflowStatus || q.level2Snapshot?.quoteStatus || '', 'Quote Requested');
+      if (curQs === 'Quote Declined') {
+        showToast(t('quoteClosedNoResend'), true);
+        return;
+      }
       const uid = q.uid || q.level2Snapshot?.userDetails?.uid || '';
       const procId = q.procId || q.level2Snapshot?.procId || '#01';
       const procTitle = q.level2Snapshot?.procTitle || q.titolo || getCatalogProcTitle(procId);
       const draft = getQuoteDetailDraft(docId, q);
       const amountTrim = String(draft.amountStr || '').trim();
+      const tpTrim = String(draft.thirdPartyStr || '').trim();
       const scopeTrim = String(draft.scopeMsg || '').trim();
       const quoteFileExisting = q.quoteFile || q.level2Snapshot?.quoteFile || null;
 
@@ -5357,6 +6589,15 @@
       if (amountTrim !== '') {
         parsedAmt = Number(amountTrim);
         if (!Number.isFinite(parsedAmt) || parsedAmt < 0) {
+          showToast(t('proposalError'), true);
+          return;
+        }
+      }
+
+      let parsedThirdParty = null;
+      if (tpTrim !== '') {
+        parsedThirdParty = Number(tpTrim);
+        if (!Number.isFinite(parsedThirdParty) || parsedThirdParty < 0) {
           showToast(t('proposalError'), true);
           return;
         }
@@ -5383,6 +6624,7 @@
           docId,
           titolo: procTitle,
           quoteAmountEur: parsedAmt,
+          thirdPartyChargesEur: parsedThirdParty,
           adminScopeMessage: scopeTrim,
           quoteFile: finalFileMeta
         });
@@ -5425,6 +6667,59 @@
       }
     }
 
+    async function markQuoteCallCompleted(docId) {
+      if (!hasAdminAccess() || !window.FirebaseBridge || !docId) return;
+      const q = QUOTE_RECORDS.find(item => item.docId === docId);
+      const procId = q?.procId || '#01';
+      try {
+        let updatedQuote = null;
+        let updatedUser = null;
+        if (ADMIN_API_AUTHED) {
+          const apiRes = await window.FirebaseBridge.updateAdminQuoteStatusApi(docId, {
+            markCallCompleted: true,
+            quoteStatus: 'Call Completed',
+            status: 'closed'
+          });
+          updatedQuote = apiRes?.quote || null;
+          updatedUser = apiRes?.user || null;
+        }
+        if (ADMIN_AUTH.isAdmin) {
+          await window.FirebaseBridge.updateAdminQuoteStatus(docId, 'closed').catch(() => {});
+          if (updatedUser) {
+            await window.FirebaseBridge.saveAdminUserTrackingRecord(normalizeUserRecord({
+              ...updatedUser,
+              lastUpdated: new Date().toISOString()
+            })).catch(() => {});
+          }
+        }
+        if (updatedQuote) {
+          QUOTE_RECORDS = QUOTE_RECORDS.map(item => item.docId === docId ? updatedQuote : item);
+        } else if (q) {
+          const nowIso = new Date().toISOString();
+          QUOTE_RECORDS = QUOTE_RECORDS.map(item => item.docId === docId ? {
+            ...item,
+            status: 'closed',
+            quoteStatus: 'Call Completed',
+            consultantCalledAt: nowIso,
+            level2Snapshot: { ...(item.level2Snapshot || {}), quoteStatus: 'Call Completed', consultantCalledAt: nowIso }
+          } : item);
+        }
+        if (updatedUser) {
+          const idxApi = API_USER_RECORDS.findIndex(u => u.uid === updatedUser.uid);
+          if (idxApi >= 0) API_USER_RECORDS[idxApi] = updatedUser;
+          else API_USER_RECORDS.unshift(updatedUser);
+          rebuildMergedUsers();
+        }
+        updateQuotesNavBadge();
+        renderUserDirectory();
+        if (drawerDraft && !isDrawerActivelyEditing()) renderDrawerContents();
+        if (activeAdminView === 'quotes') renderQuotesTabContent();
+        showToast(t('quoteCallMarkedSuccess', procId));
+      } catch (err) {
+        showToast(err?.message || t('proposalError'), true);
+      }
+    }
+
     async function renderAdminQuotes() {
       if (!hasAdminAccess() || !window.FirebaseBridge) {
         QUOTE_RECORDS = [];
@@ -5459,10 +6754,12 @@
           const bMs = toMillisTs(b?.level2Snapshot?.requestedAt || b?.createdAt);
           return bMs - aMs;
         });
+        backfillMissingQuotesFromUsersClient();
         updateQuotesNavBadge();
         renderUserDirectory();
         renderQuotesTabContent();
       } catch (e) {
+        backfillMissingQuotesFromUsersClient();
         renderQuotesTabContent();
       }
     }
@@ -5471,13 +6768,22 @@
       if (!window.FirebaseBridge) return;
       try {
         let updatedQuote = null;
+        let updatedUser = null;
         if (ADMIN_API_AUTHED) {
-          updatedQuote = await window.FirebaseBridge.updateAdminQuoteStatusApi(docId, status);
+          const apiRes = await window.FirebaseBridge.updateAdminQuoteStatusApi(docId, status);
+          updatedQuote = apiRes?.quote || null;
+          updatedUser = apiRes?.user || null;
         }
         if (ADMIN_AUTH.isAdmin) {
           await window.FirebaseBridge.updateAdminQuoteStatus(docId, status);
         }
         QUOTE_RECORDS = QUOTE_RECORDS.map(q => q.docId === docId ? (updatedQuote || { ...q, status }) : q);
+        if (updatedUser) {
+          const idxApi = API_USER_RECORDS.findIndex(u => u.uid === updatedUser.uid);
+          if (idxApi >= 0) API_USER_RECORDS[idxApi] = updatedUser;
+          else API_USER_RECORDS.unshift(updatedUser);
+          rebuildMergedUsers();
+        }
         updateQuotesNavBadge();
         renderUserDirectory();
         if (drawerDraft && !isDrawerActivelyEditing()) renderDrawerContents();
@@ -5490,6 +6796,10 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (document.getElementById('l2StepsInfoModal')?.style.display === 'flex') {
+          closeL2StepsInfoModal();
+          return;
+        }
         if (document.getElementById('userDetailDrawer').classList.contains('open')) {
           closeUserDrawer();
           return;

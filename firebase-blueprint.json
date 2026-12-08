@@ -115,7 +115,7 @@
     },
     "QuoteRequest": {
       "title": "QuoteRequest",
-      "description": "Level 3 custom procedural engagement quote request submitted by a user.",
+      "description": "Level 3 custom procedural engagement quote request submitted by a user, including locked Level 1 procedure context, Level 2 handover snapshot, and Level 2 pre-check summary.",
       "type": "object",
       "properties": {
         "uid": {
@@ -144,6 +144,16 @@
           "description": "Procedure title at submission time.",
           "minLength": 1,
           "maxLength": 200
+        },
+        "procTitle": {
+          "type": "string",
+          "description": "Canonical procedure title stored on locked snapshot.",
+          "maxLength": 200
+        },
+        "regimeType": {
+          "type": "string",
+          "description": "Milan SUAP administrative regime.",
+          "enum": ["SCIA", "COMUNICAZIONE", "AUTORIZZAZIONE"]
         },
         "name": {
           "type": "string",
@@ -195,6 +205,99 @@
           "type": "string",
           "description": "Workflow status of the quote request.",
           "enum": ["submitted", "reviewed", "quoted", "closed"]
+        },
+        "quoteStatus": {
+          "type": "string",
+          "description": "Detailed Level 3 quote lifecycle state.",
+          "enum": ["Quote Requested", "Under Review", "Quote Sent", "Revision Requested", "Quote Declined", "Quote Accepted", "Call Completed", "REQUESTED", "UNDER_REVIEW", "QUOTE_SENT", "REVISION_REQUESTED", "REJECTED", "APPROVED", "CALL_COMPLETED"]
+        },
+        "workflowStatus": {
+          "type": "string",
+          "description": "Canonical Level 3 workflow state.",
+          "enum": ["REQUESTED", "UNDER_REVIEW", "QUOTE_SENT", "REVISION_REQUESTED", "REJECTED", "APPROVED", "CALL_COMPLETED"]
+        },
+        "isLocked": {
+          "type": "boolean",
+          "description": "Indicates the handover snapshot is frozen at submission time."
+        },
+        "lockedAt": {
+          "type": "string",
+          "description": "ISO timestamp when the snapshot was locked.",
+          "maxLength": 40
+        },
+        "adminScopeMessage": {
+          "type": "string",
+          "description": "Consultant scope and pricing notes sent with the quote.",
+          "maxLength": 2000
+        },
+        "userFeedback": {
+          "type": "string",
+          "description": "Latest client feedback note on a sent quote.",
+          "maxLength": 2000
+        },
+        "rejectionReason": {
+          "type": "string",
+          "description": "Optional reason provided by client when rejecting a quote.",
+          "maxLength": 2000
+        },
+        "rejectedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when the quote was rejected by the client.",
+          "maxLength": 40
+        },
+        "revisionReason": {
+          "type": "string",
+          "description": "Reason provided by client when requesting a quote revision.",
+          "maxLength": 2000
+        },
+        "revisionRequestedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when the client requested a revision.",
+          "maxLength": 40
+        },
+        "callRequested": {
+          "type": "boolean",
+          "description": "Whether the approved quote is queued for a consultant follow-up call."
+        },
+        "sentAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when admin reverted with the quote.",
+          "maxLength": 40
+        },
+        "respondedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of client accept/reject/revision action.",
+          "maxLength": 40
+        },
+        "acceptedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when the client accepted the quote.",
+          "maxLength": 40
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Canonical ISO timestamp when the quote was approved.",
+          "maxLength": 40
+        },
+        "consultantCalledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when the consultant call was completed.",
+          "maxLength": 40
+        },
+        "level1Context": {
+          "type": "object",
+          "description": "Snapshot of Level 1 official nomenclature, overview, chronological workflow, and required base documents."
+        },
+        "level2Snapshot": {
+          "type": "object",
+          "description": "Locked Level 2 handover snapshot including percentage, completed/remaining steps, templates, uploaded documents, and Level 2 pre-check status."
         },
         "createdAt": {
           "type": "string",

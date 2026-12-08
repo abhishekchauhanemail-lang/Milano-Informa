@@ -106,11 +106,22 @@ service cloud.firestore {
 
     function isValidQuoteRequest(data) {
       return data.keys().hasAll(['uid', 'ref', 'procId', 'titolo', 'name', 'contact', 'address', 'metrics', 'readiness', 'notes', 'plan', 'forbice', 'status', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'ref', 'procId', 'titolo', 'name', 'contact', 'address', 'metrics', 'readiness', 'notes', 'plan', 'forbice', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'ref', 'procId', 'titolo', 'procTitle', 'regimeType',
+          'name', 'contact', 'address', 'metrics', 'readiness', 'notes',
+          'plan', 'forbice', 'status', 'quoteStatus', 'workflowStatus', 'isLocked', 'lockedAt',
+          'level1Context', 'level2Snapshot', 'quoteAmountEur', 'thirdPartyChargesEur',
+          'adminScopeMessage', 'userFeedback', 'rejectionReason', 'rejectedAt',
+          'revisionReason', 'revisionRequestedAt', 'callRequested', 'quoteFile',
+          'sentAt', 'respondedAt', 'acceptedAt', 'approvedAt', 'consultantCalledAt',
+          'createdAt', 'updatedAt'
+        ])
         && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
         && data.ref is string && data.ref.size() >= 5 && data.ref.size() <= 24 && data.ref.matches('^PREV-[0-9]{6}$')
         && isValidProcId(data.procId)
         && data.titolo is string && data.titolo.size() >= 1 && data.titolo.size() <= 200
+        && (!('procTitle' in data) || (data.procTitle is string && data.procTitle.size() <= 200))
+        && (!('regimeType' in data) || data.regimeType in ['SCIA', 'COMUNICAZIONE', 'AUTORIZZAZIONE'])
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
         && data.contact is string && data.contact.size() >= 3 && data.contact.size() <= 160
         && data.address is string && data.address.size() >= 2 && data.address.size() <= 200
@@ -120,6 +131,32 @@ service cloud.firestore {
         && data.plan in ['free', 'base', 'pro']
         && data.forbice is string && data.forbice.size() >= 1 && data.forbice.size() <= 80
         && data.status in ['submitted', 'reviewed', 'quoted', 'closed']
+        && (!('quoteStatus' in data) || data.quoteStatus in [
+          'Quote Requested', 'Under Review', 'Quote Sent', 'Revision Requested',
+          'Quote Declined', 'Quote Accepted', 'Call Completed',
+          'REQUESTED', 'UNDER_REVIEW', 'QUOTE_SENT', 'REVISION_REQUESTED',
+          'REJECTED', 'APPROVED', 'CALL_COMPLETED'
+        ])
+        && (!('workflowStatus' in data) || data.workflowStatus in [
+          'REQUESTED', 'UNDER_REVIEW', 'QUOTE_SENT', 'REVISION_REQUESTED',
+          'REJECTED', 'APPROVED', 'CALL_COMPLETED'
+        ])
+        && (!('isLocked' in data) || data.isLocked is bool)
+        && (!('lockedAt' in data) || (data.lockedAt is string && data.lockedAt.size() <= 40))
+        && (!('level1Context' in data) || data.level1Context == null || (data.level1Context is map && data.level1Context.size() <= 10))
+        && (!('level2Snapshot' in data) || data.level2Snapshot == null || (data.level2Snapshot is map && data.level2Snapshot.size() <= 42))
+        && (!('adminScopeMessage' in data) || (data.adminScopeMessage is string && data.adminScopeMessage.size() <= 2000))
+        && (!('userFeedback' in data) || (data.userFeedback is string && data.userFeedback.size() <= 2000))
+        && (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 2000))
+        && (!('rejectedAt' in data) || (data.rejectedAt is string && data.rejectedAt.size() <= 40))
+        && (!('revisionReason' in data) || (data.revisionReason is string && data.revisionReason.size() <= 2000))
+        && (!('revisionRequestedAt' in data) || (data.revisionRequestedAt is string && data.revisionRequestedAt.size() <= 40))
+        && (!('sentAt' in data) || (data.sentAt is string && data.sentAt.size() <= 40))
+        && (!('respondedAt' in data) || (data.respondedAt is string && data.respondedAt.size() <= 40))
+        && (!('acceptedAt' in data) || (data.acceptedAt is string && data.acceptedAt.size() <= 40))
+        && (!('approvedAt' in data) || (data.approvedAt is string && data.approvedAt.size() <= 40))
+        && (!('consultantCalledAt' in data) || (data.consultantCalledAt is string && data.consultantCalledAt.size() <= 40))
+        && (!('callRequested' in data) || data.callRequested is bool)
         && data.updatedAt == request.time;
     }
 
@@ -219,12 +256,40 @@ service cloud.firestore {
         && isValidQuoteRequest(incoming())
         && incoming().uid == request.auth.uid
         && incoming().status == 'submitted'
+        && (!('quoteStatus' in incoming()) || incoming().quoteStatus in ['Quote Requested', 'REQUESTED'])
+        && (!('workflowStatus' in incoming()) || incoming().workflowStatus == 'REQUESTED')
         && incoming().createdAt == request.time;
-      allow update: if isAdmin() && isValidId(quoteId)
+      allow update: if isValidId(quoteId)
         && isValidQuoteRequest(incoming())
         && incoming().uid == existing().uid
+        && incoming().ref == existing().ref
+        && incoming().procId == existing().procId
         && incoming().createdAt == existing().createdAt
-        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'quoteStatus', 'workflowStatus', 'quoteAmountEur', 'thirdPartyChargesEur',
+              'adminScopeMessage', 'quoteFile', 'sentAt', 'consultantCalledAt',
+              'level2Snapshot', 'updatedAt'
+            ])
+          ) || (
+            isVerifiedUser()
+            && isOwner(existing().uid)
+            && (existing().status == 'quoted' || existing().quoteStatus in ['Quote Sent', 'QUOTE_SENT'])
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'quoteStatus', 'workflowStatus', 'userFeedback',
+              'rejectionReason', 'rejectedAt', 'revisionReason', 'revisionRequestedAt',
+              'callRequested', 'respondedAt', 'acceptedAt', 'approvedAt',
+              'level2Snapshot', 'updatedAt'
+            ])
+            && (
+              (incoming().quoteStatus in ['Quote Accepted', 'APPROVED'] && incoming().workflowStatus == 'APPROVED' && incoming().callRequested == true) ||
+              (incoming().quoteStatus in ['Quote Declined', 'REJECTED'] && incoming().workflowStatus == 'REJECTED' && incoming().status == 'closed' && incoming().callRequested == false) ||
+              (incoming().quoteStatus in ['Revision Requested', 'REVISION_REQUESTED'] && incoming().workflowStatus == 'REVISION_REQUESTED' && incoming().status == 'reviewed' && incoming().callRequested == false)
+            )
+          )
+        );
       allow delete: if false;
     }
 
