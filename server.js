@@ -546,8 +546,10 @@ function sanitizeLevel3Escalation(raw) {
   const callRequested = (quoteStatus === 'Quote Declined' || quoteStatus === 'Revision Requested')
     ? false
     : Boolean(raw.callRequested || quoteStatus === 'Quote Accepted' || quoteStatus === 'Call Completed');
+  const quoteVersion = Math.max(0, Math.min(999, Math.trunc(Number(raw.quoteVersion) || 0)));
   const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
   const sentAt = String(raw.sentAt || '').trim().slice(0, 40);
+  const quoteUpdatedAt = String(raw.quoteUpdatedAt || (sentAt || '')).trim().slice(0, 40);
   const respondedAt = String(raw.respondedAt || '').trim().slice(0, 40);
   const acceptedAt = String(raw.acceptedAt || raw.approvedAt || '').trim().slice(0, 40);
   const approvedAt = acceptedAt || String(raw.approvedAt || '').trim().slice(0, 40);
@@ -581,6 +583,7 @@ function sanitizeLevel3Escalation(raw) {
     requestedAt,
     quoteStatus: quoteStatus || 'Quote Requested',
     workflowStatus: workflowStatus || 'REQUESTED',
+    quoteVersion,
     quoteAmountEur,
     thirdPartyChargesEur,
     adminScopeMessage,
@@ -592,6 +595,7 @@ function sanitizeLevel3Escalation(raw) {
     callRequested,
     quoteFile,
     sentAt,
+    quoteUpdatedAt,
     respondedAt,
     acceptedAt,
     approvedAt,
@@ -615,14 +619,32 @@ function mergeLevel3Escalation(existingRaw, incomingRaw) {
     }
   }
 
-  // Allow admin re-sending Quote Sent after a Revision Requested
-  const revisionRequoted = ex.quoteStatus === 'Revision Requested' && inc.quoteStatus === 'Quote Sent';
   const exRank = getQuoteStatusRank(ex.quoteStatus);
   const incRank = getQuoteStatusRank(inc.quoteStatus);
-  const keepExStatus = !revisionRequoted && (exRank > incRank);
-  const pickPrimary = (!keepExStatus && (revisionRequoted || incRank >= exRank)) ? inc : ex;
+  const exTerm = exRank >= 5;
+  const incTerm = incRank >= 5;
+  const exVer = ex.quoteVersion || 0;
+  const incVer = inc.quoteVersion || 0;
+  const revisionRequoted = ex.quoteStatus === 'Revision Requested' && inc.quoteStatus === 'Quote Sent';
+  let pickPrimary = inc;
+  if (exTerm !== incTerm) {
+    pickPrimary = exTerm ? ex : inc;
+  } else if (exTerm && incTerm) {
+    pickPrimary = exRank > incRank ? ex : inc;
+  } else if (exVer !== incVer) {
+    pickPrimary = exVer > incVer ? ex : inc;
+  } else if (revisionRequoted) {
+    pickPrimary = inc;
+  } else if (exRank !== incRank) {
+    pickPrimary = exRank > incRank ? ex : inc;
+  } else {
+    const exTs = Date.parse(ex.quoteUpdatedAt || ex.sentAt || ex.updatedAt || '') || 0;
+    const incTs = Date.parse(inc.quoteUpdatedAt || inc.sentAt || inc.updatedAt || '') || 0;
+    pickPrimary = exTs > incTs ? ex : inc;
+  }
   const pickSecondary = pickPrimary === inc ? ex : inc;
-  const nextQuoteStatus = keepExStatus ? ex.quoteStatus : (pickPrimary.quoteStatus || pickSecondary.quoteStatus);
+  const nextQuoteStatus = pickPrimary.quoteStatus || pickSecondary.quoteStatus;
+  const primaryVerNewer = (pickPrimary.quoteVersion || 0) > (pickSecondary.quoteVersion || 0);
 
   if (ex.isLocked && (!inc.docId || !ex.docId || inc.docId === ex.docId)) {
     return sanitizeLevel3Escalation({
@@ -647,9 +669,16 @@ function mergeLevel3Escalation(existingRaw, incomingRaw) {
       requestedAt: ex.requestedAt,
       quoteStatus: nextQuoteStatus,
       workflowStatus: toCanonicalWorkflowStatus(nextQuoteStatus),
-      quoteAmountEur: inc.quoteAmountEur !== null ? inc.quoteAmountEur : ex.quoteAmountEur,
-      thirdPartyChargesEur: inc.thirdPartyChargesEur !== null ? inc.thirdPartyChargesEur : ex.thirdPartyChargesEur,
-      adminScopeMessage: inc.adminScopeMessage || ex.adminScopeMessage,
+      quoteVersion: Math.max(ex.quoteVersion || 0, inc.quoteVersion || 0),
+      quoteAmountEur: primaryVerNewer
+        ? pickPrimary.quoteAmountEur
+        : (pickPrimary.quoteAmountEur !== null ? pickPrimary.quoteAmountEur : pickSecondary.quoteAmountEur),
+      thirdPartyChargesEur: primaryVerNewer
+        ? pickPrimary.thirdPartyChargesEur
+        : (pickPrimary.thirdPartyChargesEur !== null ? pickPrimary.thirdPartyChargesEur : pickSecondary.thirdPartyChargesEur),
+      adminScopeMessage: primaryVerNewer
+        ? pickPrimary.adminScopeMessage
+        : (pickPrimary.adminScopeMessage || pickSecondary.adminScopeMessage),
       userFeedback: inc.userFeedback || ex.userFeedback,
       rejectionReason: inc.rejectionReason || ex.rejectionReason,
       rejectedAt: inc.rejectedAt || ex.rejectedAt,
@@ -660,6 +689,7 @@ function mergeLevel3Escalation(existingRaw, incomingRaw) {
         : Boolean(inc.callRequested || ex.callRequested),
       quoteFile: inc.quoteFile || ex.quoteFile,
       sentAt: inc.sentAt || ex.sentAt,
+      quoteUpdatedAt: inc.quoteUpdatedAt || ex.quoteUpdatedAt || inc.sentAt || ex.sentAt,
       respondedAt: inc.respondedAt || ex.respondedAt,
       acceptedAt: inc.acceptedAt || ex.acceptedAt,
       approvedAt: inc.approvedAt || ex.approvedAt || inc.acceptedAt || ex.acceptedAt,
@@ -690,9 +720,16 @@ function mergeLevel3Escalation(existingRaw, incomingRaw) {
     requestedAt: ex.requestedAt || inc.requestedAt,
     quoteStatus: nextQuoteStatus,
     workflowStatus: toCanonicalWorkflowStatus(nextQuoteStatus),
-    quoteAmountEur: inc.quoteAmountEur !== null ? inc.quoteAmountEur : ex.quoteAmountEur,
-    thirdPartyChargesEur: inc.thirdPartyChargesEur !== null ? inc.thirdPartyChargesEur : ex.thirdPartyChargesEur,
-    adminScopeMessage: inc.adminScopeMessage || ex.adminScopeMessage,
+    quoteVersion: Math.max(ex.quoteVersion || 0, inc.quoteVersion || 0),
+    quoteAmountEur: primaryVerNewer
+      ? pickPrimary.quoteAmountEur
+      : (pickPrimary.quoteAmountEur !== null ? pickPrimary.quoteAmountEur : pickSecondary.quoteAmountEur),
+    thirdPartyChargesEur: primaryVerNewer
+      ? pickPrimary.thirdPartyChargesEur
+      : (pickPrimary.thirdPartyChargesEur !== null ? pickPrimary.thirdPartyChargesEur : pickSecondary.thirdPartyChargesEur),
+    adminScopeMessage: primaryVerNewer
+      ? pickPrimary.adminScopeMessage
+      : (pickPrimary.adminScopeMessage || pickSecondary.adminScopeMessage),
     userFeedback: inc.userFeedback || ex.userFeedback,
     rejectionReason: inc.rejectionReason || ex.rejectionReason,
     rejectedAt: inc.rejectedAt || ex.rejectedAt,
@@ -703,6 +740,7 @@ function mergeLevel3Escalation(existingRaw, incomingRaw) {
       : Boolean(inc.callRequested || ex.callRequested),
     quoteFile: inc.quoteFile || ex.quoteFile,
     sentAt: inc.sentAt || ex.sentAt,
+    quoteUpdatedAt: inc.quoteUpdatedAt || ex.quoteUpdatedAt || inc.sentAt || ex.sentAt,
     respondedAt: inc.respondedAt || ex.respondedAt,
     acceptedAt: inc.acceptedAt || ex.acceptedAt,
     approvedAt: inc.approvedAt || ex.approvedAt || inc.acceptedAt || ex.acceptedAt,
@@ -1009,7 +1047,7 @@ function backfillMissingQuotesFromUsers(store) {
         q && (
           (esc.docId && q.docId === esc.docId) ||
           (esc.ref && q.ref === esc.ref) ||
-          (q.uid === u.uid && q.procId === procId)
+          (!esc.docId && !esc.ref && q.uid === u.uid && q.procId === procId)
         )
       ));
       if (alreadyExists) return;
@@ -1066,6 +1104,7 @@ function backfillMissingQuotesFromUsers(store) {
             : ((syncedEsc.quoteStatus === 'Under Review' || syncedEsc.quoteStatus === 'Revision Requested') ? 'reviewed' : 'submitted')),
         quoteStatus: syncedEsc.quoteStatus || 'Quote Requested',
         workflowStatus: syncedEsc.workflowStatus || 'REQUESTED',
+        quoteVersion: syncedEsc.quoteVersion || 0,
         quoteAmountEur: syncedEsc.quoteAmountEur ?? null,
         thirdPartyChargesEur: syncedEsc.thirdPartyChargesEur ?? null,
         adminScopeMessage: syncedEsc.adminScopeMessage || '',
@@ -1077,6 +1116,7 @@ function backfillMissingQuotesFromUsers(store) {
         callRequested: Boolean(syncedEsc.callRequested),
         quoteFile: syncedEsc.quoteFile || null,
         sentAt: syncedEsc.sentAt || '',
+        quoteUpdatedAt: syncedEsc.quoteUpdatedAt || syncedEsc.sentAt || '',
         respondedAt: syncedEsc.respondedAt || '',
         acceptedAt: syncedEsc.acceptedAt || '',
         approvedAt: syncedEsc.approvedAt || syncedEsc.acceptedAt || '',
@@ -1094,12 +1134,17 @@ function backfillMissingQuotesFromUsers(store) {
 }
 
 app.post('/api/tracking/sync', async (req, res) => {
+  let decoded;
   try {
     const authHeader = req.headers.authorization || '';
     if (!authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ ok: false, error: 'Missing Firebase authorization token.' });
     }
-    const decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+    decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+  } catch (err) {
+    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized tracking sync.' });
+  }
+  try {
     const store = readStore();
     const existing = store.users[decoded.sub] || null;
     const saved = sanitizeUserRecord(req.body || {}, {
@@ -1117,17 +1162,22 @@ app.post('/api/tracking/sync', async (req, res) => {
     writeStore(store);
     return res.json({ ok: true, user: saved });
   } catch (err) {
-    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized tracking sync.' });
+    return res.status(500).json({ ok: false, error: err?.message || 'Internal error saving tracking.' });
   }
 });
 
 app.get('/api/user/tracking', async (req, res) => {
+  let decoded;
   try {
     const authHeader = req.headers.authorization || '';
     if (!authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ ok: false, error: 'Missing Firebase authorization token.' });
     }
-    const decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+    decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+  } catch (err) {
+    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized tracking read.' });
+  }
+  try {
     const store = readStore();
     const u = store.users[decoded.sub] || null;
     if (!u) return res.json({ ok: true, user: null });
@@ -1137,17 +1187,22 @@ app.get('/api/user/tracking', async (req, res) => {
     });
     return res.json({ ok: true, user: { ...u, procedures } });
   } catch (err) {
-    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized tracking read.' });
+    return res.status(500).json({ ok: false, error: err?.message || 'Internal error reading tracking.' });
   }
 });
 
 app.get('/api/user/quotes', async (req, res) => {
+  let decoded;
   try {
     const authHeader = req.headers.authorization || '';
     if (!authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ ok: false, error: 'Missing Firebase authorization token.' });
     }
-    const decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+    decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+  } catch (err) {
+    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized quote read.' });
+  }
+  try {
     const store = readStore();
     if (backfillMissingQuotesFromUsers(store)) {
       writeStore(store);
@@ -1157,18 +1212,25 @@ app.get('/api/user/quotes', async (req, res) => {
       .sort((a, b) => (new Date(b.createdAt || 0).getTime() || 0) - (new Date(a.createdAt || 0).getTime() || 0));
     return res.json({ ok: true, quotes: rows });
   } catch (err) {
-    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized quote read.' });
+    return res.status(500).json({ ok: false, error: err?.message || 'Internal error reading quotes.' });
   }
 });
 
 app.post('/api/quotes/sync', async (req, res) => {
+  let decoded;
   try {
     const authHeader = req.headers.authorization || '';
     if (!authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ ok: false, error: 'Missing Firebase authorization token.' });
     }
-    const decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+    decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+  } catch (err) {
+    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized quote sync.' });
+  }
+
+  try {
     const raw = req.body || {};
+    const reconcileFromCloud = Boolean(raw.reconcileFromCloud);
     const docId = String(raw.docId || `qt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`)
       .replace(/[^a-zA-Z0-9_\-]/g, '_')
       .slice(0, 128);
@@ -1177,41 +1239,46 @@ app.post('/api/quotes/sync', async (req, res) => {
     const store = readStore();
     const nowIso = new Date().toISOString();
     const existingQuote = store.quotes[docId] || null;
+    const existingUser = store.users[decoded.sub] || null;
     if (existingQuote && existingQuote.isLocked) {
+      if (reconcileFromCloud && existingQuote.uid === decoded.sub) {
+        return res.json({ ok: true, quote: existingQuote, user: existingUser });
+      }
       return res.status(409).json({
         ok: false,
         error: 'Locked quote snapshot cannot be overwritten. Please submit a new quote request.'
       });
     }
 
-    const existingUser = store.users[decoded.sub] || null;
     const existingProc = existingUser?.procedures?.[procId] || {};
-
-    // Enforce submission lock while pending admin revert (REQUESTED / UNDER_REVIEW / REVISION_REQUESTED) or awaiting client decision (QUOTE_SENT)
     const activeProcQuotes = Object.values(store.quotes || {}).filter((q) => q && q.uid === decoded.sub && q.procId === procId);
-    const pendingRevertQ = activeProcQuotes.find((q) => isPendingAdminRevertQuoteStatus(q.quoteStatus || q.workflowStatus));
     const userCaseEsc = existingProc?.level3Escalation || null;
-    const hasPendingCaseEsc = Boolean(userCaseEsc && userCaseEsc.requested && isPendingAdminRevertQuoteStatus(userCaseEsc.quoteStatus || userCaseEsc.workflowStatus));
-    if (pendingRevertQ || hasPendingCaseEsc) {
-      return res.status(409).json({
-        ok: false,
-        code: 'PENDING_ADMIN_REVERT',
-        error: 'A custom quote request for this procedure is already pending admin revert. Please wait until the admin responds.'
-      });
-    }
-    const awaitingDecisionQ = activeProcQuotes.find((q) => normalizeQuoteStatusValue(q.quoteStatus || q.workflowStatus) === 'Quote Sent');
-    const hasSentCaseEsc = Boolean(userCaseEsc && userCaseEsc.requested && normalizeQuoteStatusValue(userCaseEsc.quoteStatus || userCaseEsc.workflowStatus) === 'Quote Sent');
-    if (awaitingDecisionQ || hasSentCaseEsc) {
-      return res.status(409).json({
-        ok: false,
-        code: 'AWAITING_USER_DECISION',
-        error: 'A quote proposal has already been sent for this procedure. Please Accept, Reject, or Request Revision on that quote first.'
-      });
+
+    if (!reconcileFromCloud) {
+      // Enforce submission lock while pending admin revert (REQUESTED / UNDER_REVIEW / REVISION_REQUESTED) or awaiting client decision (QUOTE_SENT)
+      const pendingRevertQ = activeProcQuotes.find((q) => isPendingAdminRevertQuoteStatus(q.quoteStatus || q.workflowStatus));
+      const hasPendingCaseEsc = Boolean(userCaseEsc && userCaseEsc.requested && isPendingAdminRevertQuoteStatus(userCaseEsc.quoteStatus || userCaseEsc.workflowStatus));
+      if (pendingRevertQ || hasPendingCaseEsc) {
+        return res.status(409).json({
+          ok: false,
+          code: 'PENDING_ADMIN_REVERT',
+          error: 'A custom quote request for this procedure is already pending admin revert. Please wait until the admin responds.'
+        });
+      }
+      const awaitingDecisionQ = activeProcQuotes.find((q) => normalizeQuoteStatusValue(q.quoteStatus || q.workflowStatus) === 'Quote Sent');
+      const hasSentCaseEsc = Boolean(userCaseEsc && userCaseEsc.requested && normalizeQuoteStatusValue(userCaseEsc.quoteStatus || userCaseEsc.workflowStatus) === 'Quote Sent');
+      if (awaitingDecisionQ || hasSentCaseEsc) {
+        return res.status(409).json({
+          ok: false,
+          code: 'AWAITING_USER_DECISION',
+          error: 'A quote proposal has already been sent for this procedure. Please Accept, Reject, or Request Revision on that quote first.'
+        });
+      }
     }
 
     const snapIn = (raw.level2Snapshot && typeof raw.level2Snapshot === 'object') ? raw.level2Snapshot : null;
     const level1Context = sanitizeLevel1Context(raw.level1Context);
-    const procTitle = String(snapIn?.procTitle || raw.titolo || 'Procedure').trim().slice(0, 200) || 'Procedure';
+    const procTitle = String(snapIn?.procTitle || raw.titolo || raw.procTitle || 'Procedure').trim().slice(0, 200) || 'Procedure';
     const rawReg = String(snapIn?.regimeType || raw.regimeType || '').trim().toUpperCase();
     const regimeType = ['SCIA', 'AUTORIZZAZIONE', 'COMUNICAZIONE'].includes(rawReg) ? rawReg : 'SCIA';
     const plan = ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : 'free';
@@ -1223,7 +1290,14 @@ app.post('/api/quotes/sync', async (req, res) => {
       email: userEmail,
       plan
     });
-    const requestedAt = String(snapIn?.requestedAt || raw.createdAt || nowIso).trim().slice(0, 40) || nowIso;
+    const toIsoSafe = (val, fb = '') => {
+      if (!val) return fb;
+      if (typeof val === 'string') return val.trim().slice(0, 40) || fb;
+      if (typeof val.seconds === 'number') return new Date(val.seconds * 1000).toISOString();
+      if (typeof val === 'number') return new Date(val).toISOString();
+      return fb;
+    };
+    const requestedAt = toIsoSafe(snapIn?.requestedAt || raw.createdAt, nowIso);
 
     const uploadedDocuments = sanitizeUploadedDocuments([
       ...(Array.isArray(snapIn?.uploadedDocuments) ? snapIn.uploadedDocuments : []),
@@ -1231,11 +1305,23 @@ app.post('/api/quotes/sync', async (req, res) => {
     ]);
     const mergedPrecheck = sanitizeLevel2Precheck(snapIn?.level2Precheck || existingProc?.level2Precheck);
 
+    const cloudQs = reconcileFromCloud
+      ? (normalizeQuoteStatusValue(raw.quoteStatus || raw.workflowStatus || snapIn?.quoteStatus || snapIn?.workflowStatus) || 'Quote Requested')
+      : 'Quote Requested';
+    const cloudWf = reconcileFromCloud ? toCanonicalWorkflowStatus(cloudQs, raw.workflowStatus) : 'REQUESTED';
+    const cloudDocStatus = reconcileFromCloud
+      ? (cloudQs === 'Call Completed' || cloudQs === 'Quote Declined'
+        ? 'closed'
+        : ((cloudQs === 'Quote Sent' || cloudQs === 'Quote Accepted')
+          ? 'quoted'
+          : ((cloudQs === 'Under Review' || cloudQs === 'Revision Requested') ? 'reviewed' : 'submitted')))
+      : 'submitted';
+
     const level2Escalation = sanitizeLevel3Escalation({
       ...(snapIn || {}),
       requested: true,
       isLocked: true,
-      lockedAt: nowIso,
+      lockedAt: toIsoSafe(raw.lockedAt || snapIn?.lockedAt, requestedAt),
       docId,
       ref,
       procId,
@@ -1246,24 +1332,26 @@ app.post('/api/quotes/sync', async (req, res) => {
       ...(mergedPrecheck ? { level2Precheck: mergedPrecheck } : {}),
       escalationNote: snapIn?.escalationNote ?? raw.escalationNote ?? raw.notes ?? '',
       requestedAt,
-      quoteStatus: 'Quote Requested',
-      workflowStatus: 'REQUESTED',
-      quoteAmountEur: null,
-      thirdPartyChargesEur: null,
-      adminScopeMessage: '',
-      userFeedback: '',
-      rejectionReason: '',
-      rejectedAt: '',
-      revisionReason: '',
-      revisionRequestedAt: '',
-      acceptedAt: '',
-      approvedAt: '',
-      respondedAt: '',
-      consultantCalledAt: '',
-      callRequested: false,
-      quoteFile: null,
-      sentAt: '',
-      updatedAt: nowIso
+      quoteStatus: cloudQs,
+      workflowStatus: cloudWf,
+      quoteVersion: reconcileFromCloud ? Math.max(0, Math.trunc(Number(raw.quoteVersion ?? snapIn?.quoteVersion) || 0)) : 0,
+      quoteAmountEur: reconcileFromCloud ? (raw.quoteAmountEur ?? snapIn?.quoteAmountEur ?? null) : null,
+      thirdPartyChargesEur: reconcileFromCloud ? (raw.thirdPartyChargesEur ?? snapIn?.thirdPartyChargesEur ?? null) : null,
+      adminScopeMessage: reconcileFromCloud ? (raw.adminScopeMessage || snapIn?.adminScopeMessage || '') : '',
+      userFeedback: reconcileFromCloud ? (raw.userFeedback || snapIn?.userFeedback || '') : '',
+      rejectionReason: reconcileFromCloud ? (raw.rejectionReason || snapIn?.rejectionReason || '') : '',
+      rejectedAt: reconcileFromCloud ? toIsoSafe(raw.rejectedAt || snapIn?.rejectedAt, '') : '',
+      revisionReason: reconcileFromCloud ? (raw.revisionReason || snapIn?.revisionReason || '') : '',
+      revisionRequestedAt: reconcileFromCloud ? toIsoSafe(raw.revisionRequestedAt || snapIn?.revisionRequestedAt, '') : '',
+      acceptedAt: reconcileFromCloud ? toIsoSafe(raw.acceptedAt || snapIn?.acceptedAt, '') : '',
+      approvedAt: reconcileFromCloud ? toIsoSafe(raw.approvedAt || raw.acceptedAt || snapIn?.approvedAt || snapIn?.acceptedAt, '') : '',
+      respondedAt: reconcileFromCloud ? toIsoSafe(raw.respondedAt || snapIn?.respondedAt, '') : '',
+      consultantCalledAt: reconcileFromCloud ? toIsoSafe(raw.consultantCalledAt || snapIn?.consultantCalledAt, '') : '',
+      callRequested: reconcileFromCloud ? Boolean(raw.callRequested || snapIn?.callRequested) : false,
+      quoteFile: reconcileFromCloud ? (raw.quoteFile || snapIn?.quoteFile || null) : null,
+      sentAt: reconcileFromCloud ? toIsoSafe(raw.sentAt || snapIn?.sentAt, '') : '',
+      quoteUpdatedAt: reconcileFromCloud ? toIsoSafe(raw.quoteUpdatedAt || snapIn?.quoteUpdatedAt, '') : '',
+      updatedAt: toIsoSafe(raw.updatedAt || snapIn?.updatedAt, nowIso)
     });
 
     store.quotes[docId] = {
@@ -1276,7 +1364,7 @@ app.post('/api/quotes/sync', async (req, res) => {
       regimeType,
       userDetails,
       isLocked: true,
-      lockedAt: nowIso,
+      lockedAt: level2Escalation.lockedAt || requestedAt,
       name: userName,
       contact: String(raw.contact || userEmail || '').trim().slice(0, 160),
       address: String(raw.address || '').trim().slice(0, 200),
@@ -1285,28 +1373,30 @@ app.post('/api/quotes/sync', async (req, res) => {
       notes: String(raw.notes || '').trim().slice(0, 2000),
       plan,
       forbice: String(raw.forbice || '-').trim().slice(0, 80) || '-',
-      status: 'submitted',
-      quoteStatus: 'Quote Requested',
-      workflowStatus: 'REQUESTED',
-      quoteAmountEur: null,
-      thirdPartyChargesEur: null,
-      adminScopeMessage: '',
-      userFeedback: '',
-      rejectionReason: '',
-      rejectedAt: '',
-      revisionReason: '',
-      revisionRequestedAt: '',
-      callRequested: false,
-      quoteFile: null,
-      sentAt: '',
-      respondedAt: '',
-      acceptedAt: '',
-      approvedAt: '',
-      consultantCalledAt: '',
+      status: cloudDocStatus,
+      quoteStatus: level2Escalation.quoteStatus,
+      workflowStatus: level2Escalation.workflowStatus,
+      quoteVersion: level2Escalation.quoteVersion || 0,
+      quoteAmountEur: level2Escalation.quoteAmountEur,
+      thirdPartyChargesEur: level2Escalation.thirdPartyChargesEur,
+      adminScopeMessage: level2Escalation.adminScopeMessage || '',
+      userFeedback: level2Escalation.userFeedback || '',
+      rejectionReason: level2Escalation.rejectionReason || '',
+      rejectedAt: level2Escalation.rejectedAt || '',
+      revisionReason: level2Escalation.revisionReason || '',
+      revisionRequestedAt: level2Escalation.revisionRequestedAt || '',
+      callRequested: Boolean(level2Escalation.callRequested),
+      quoteFile: level2Escalation.quoteFile || null,
+      sentAt: level2Escalation.sentAt || '',
+      quoteUpdatedAt: level2Escalation.quoteUpdatedAt || '',
+      respondedAt: level2Escalation.respondedAt || '',
+      acceptedAt: level2Escalation.acceptedAt || '',
+      approvedAt: level2Escalation.approvedAt || '',
+      consultantCalledAt: level2Escalation.consultantCalledAt || '',
       level1Context,
       level2Snapshot: level2Escalation,
       createdAt: requestedAt,
-      updatedAt: nowIso
+      updatedAt: level2Escalation.updatedAt || nowIso
     };
 
     const syncL2Prog = level2Escalation.level2TotalCount > 0 ? {
@@ -1329,7 +1419,7 @@ app.post('/api/quotes/sync', async (req, res) => {
             uploadedDocuments,
             ...(syncL2Prog ? { level2Progress: syncL2Prog } : {}),
             ...(mergedPrecheck ? { level2Precheck: mergedPrecheck } : {}),
-            level3Escalation
+            level3Escalation: level2Escalation
           }
         }
       },
@@ -1349,17 +1439,22 @@ app.post('/api/quotes/sync', async (req, res) => {
     writeStore(store);
     return res.json({ ok: true, quote: store.quotes[docId], user: patchUser });
   } catch (err) {
-    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized quote sync.' });
+    return res.status(500).json({ ok: false, error: err?.message || 'Internal error syncing quote.' });
   }
 });
 
 async function handleUserQuoteResponse(req, res, forcedAction = '') {
+  let decoded;
   try {
     const authHeader = req.headers.authorization || '';
     if (!authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ ok: false, error: 'Missing Firebase authorization token.' });
     }
-    const decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+    decoded = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+  } catch (err) {
+    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized quote response.' });
+  }
+  try {
     const docId = String(req.params.docId || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
     const reqProcId = /^#[0-9]{2}$/.test(String(req.body?.procId || '')) ? String(req.body.procId) : '';
     const rawAction = String(forcedAction || req.body?.action || 'approve').trim().toLowerCase();
@@ -1400,6 +1495,8 @@ async function handleUserQuoteResponse(req, res, forcedAction = '') {
       ref: quote?.ref || '',
       quoteStatus: nextQuoteStatus,
       workflowStatus: nextWorkflowStatus,
+      ...(quote?.quoteVersion ? { quoteVersion: quote.quoteVersion } : {}),
+      ...(quote?.quoteUpdatedAt ? { quoteUpdatedAt: quote.quoteUpdatedAt } : {}),
       ...(feedback ? { userFeedback: feedback } : {}),
       ...(action === 'decline' ? { rejectionReason: feedback, rejectedAt: nowIso, callRequested: false } : {}),
       ...(action === 'revision' ? { revisionReason: feedback, revisionRequestedAt: nowIso, callRequested: false } : {}),
@@ -1473,12 +1570,57 @@ async function handleUserQuoteResponse(req, res, forcedAction = '') {
     writeStore(store);
     return res.json({ ok: true, quote, user: updatedUser });
   } catch (err) {
-    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized quote response.' });
+    return res.status(500).json({ ok: false, error: err?.message || 'Internal error updating quote response.' });
   }
 }
 
 app.post('/api/user/quotes/:docId/accept', (req, res) => handleUserQuoteResponse(req, res, 'approve'));
 app.post('/api/user/quotes/:docId/respond', (req, res) => handleUserQuoteResponse(req, res, ''));
+
+app.post('/api/user/reset-all', async (req, res) => {
+  const authHeader = req.headers.authorization || '';
+  const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  let decoded;
+  try {
+    decoded = await verifyFirebaseIdToken(idToken);
+  } catch (err) {
+    return res.status(401).json({ ok: false, error: err?.message || 'Unauthorized' });
+  }
+  try {
+    const store = readStore();
+    let deletedQuotes = 0;
+    const removedFileIds = new Set();
+    Object.keys(store.quotes || {}).forEach((docId) => {
+      const q = store.quotes[docId];
+      if (q && q.uid === decoded.sub) {
+        if (q.quoteFile?.fileId) removedFileIds.add(q.quoteFile.fileId);
+        delete store.quotes[docId];
+        deletedQuotes++;
+      }
+    });
+    Object.keys(store.quoteFiles || {}).forEach((fid) => {
+      const meta = store.quoteFiles[fid];
+      if (removedFileIds.has(fid) || meta?.uid === decoded.sub) {
+        delete store.quoteFiles[fid];
+      }
+    });
+    const safeUid = String(decoded.sub || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+    if (safeUid) {
+      const userDir = path.resolve(QUOTES_STORAGE_DIR, safeUid);
+      const baseResolved = path.resolve(QUOTES_STORAGE_DIR);
+      if (userDir.startsWith(baseResolved + path.sep) && fs.existsSync(userDir)) {
+        fs.rmSync(userDir, { recursive: true, force: true });
+      }
+    }
+    if (store.users && store.users[decoded.sub]) {
+      delete store.users[decoded.sub];
+    }
+    writeStore(store);
+    return res.json({ ok: true, deletedQuotes });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err?.message || 'Failed to reset user data.' });
+  }
+});
 
 app.get('/api/public/tariffs', (req, res) => {
   const store = readStore();
@@ -1577,6 +1719,238 @@ app.get('/api/admin/quotes', requireAdminSession, (req, res) => {
   return res.json({ ok: true, quotes: rows });
 });
 
+app.post('/api/admin/users/sync-batch', requireAdminSession, (req, res) => {
+  const incoming = Array.isArray(req.body?.users) ? req.body.users.slice(0, 100) : [];
+  const store = readStore();
+  let count = 0;
+  incoming.forEach((raw) => {
+    const uid = String(raw?.uid || raw?.docId || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+    if (!uid) return;
+    const existing = store.users[uid] || null;
+    const saved = sanitizeUserRecord(raw, {
+      existing,
+      forcedUid: uid,
+      actor: req.adminSession?.operator || 'admin',
+      allowRoleEdit: true,
+      allowStatusFlagEdit: true,
+      allowAdminPrecheck: true,
+      replaceProcedures: false
+    });
+    store.users[uid] = saved;
+    count++;
+  });
+  backfillMissingQuotesFromUsers(store);
+  if (count > 0) writeStore(store);
+  return res.json({ ok: true, count });
+});
+
+app.post('/api/admin/quotes/sync-batch', requireAdminSession, (req, res) => {
+  const incoming = Array.isArray(req.body?.quotes) ? req.body.quotes.slice(0, 200) : [];
+  const store = readStore();
+  const toIsoVal = (v, fb = '') => {
+    if (!v) return fb;
+    if (typeof v === 'string') return v.trim().slice(0, 40) || fb;
+    if (typeof v.seconds === 'number') return new Date(v.seconds * 1000).toISOString();
+    if (typeof v === 'number') return new Date(v).toISOString();
+    return fb;
+  };
+  let count = 0;
+  incoming.forEach((raw) => {
+    if (!raw || typeof raw !== 'object') return;
+    const docId = String(raw.docId || raw.id || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+    const uid = String(raw.uid || raw.level2Snapshot?.userDetails?.uid || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+    const procId = /^#[0-9]{2}$/.test(String(raw.procId || raw.level2Snapshot?.procId || '')) ? String(raw.procId || raw.level2Snapshot?.procId) : '#01';
+    if (!docId || !uid) return;
+    const existingQ = store.quotes[docId] || null;
+    const nowIso = new Date().toISOString();
+    const rawCreated = toIsoVal(raw.createdAt || raw.level2Snapshot?.requestedAt, nowIso);
+    const rawUpdated = toIsoVal(raw.updatedAt || raw.level2Snapshot?.updatedAt, rawCreated);
+    const rawQs = normalizeQuoteStatusValue(raw.quoteStatus || raw.workflowStatus || raw.level2Snapshot?.quoteStatus || '') || 'Quote Requested';
+    const rawVer = Math.max(0, Math.min(999, Math.trunc(Number(raw.quoteVersion ?? raw.level2Snapshot?.quoteVersion) || 0)));
+
+    if (!existingQ) {
+      const ref = /^PREV-[0-9]{6}$/.test(String(raw.ref || '')) ? raw.ref : `PREV-${Math.floor(100000 + Math.random() * 900000)}`;
+      const procTitle = String(raw.titolo || raw.procTitle || raw.level2Snapshot?.procTitle || procId).trim().slice(0, 200) || procId;
+      const rawReg = String(raw.regimeType || raw.level2Snapshot?.regimeType || 'SCIA').trim().toUpperCase();
+      const regimeType = ['SCIA', 'AUTORIZZAZIONE', 'COMUNICAZIONE'].includes(rawReg) ? rawReg : 'SCIA';
+      const snap = sanitizeLevel3Escalation({
+        ...(raw.level2Snapshot || {}),
+        requested: true,
+        isLocked: Boolean(raw.isLocked ?? true),
+        lockedAt: toIsoVal(raw.lockedAt || raw.level2Snapshot?.lockedAt, rawCreated),
+        docId,
+        ref,
+        procId,
+        procTitle,
+        regimeType,
+        quoteStatus: rawQs,
+        workflowStatus: toCanonicalWorkflowStatus(rawQs, raw.workflowStatus),
+        quoteVersion: rawVer,
+        quoteAmountEur: raw.quoteAmountEur ?? raw.level2Snapshot?.quoteAmountEur ?? null,
+        thirdPartyChargesEur: raw.thirdPartyChargesEur ?? raw.level2Snapshot?.thirdPartyChargesEur ?? null,
+        adminScopeMessage: raw.adminScopeMessage ?? raw.level2Snapshot?.adminScopeMessage ?? '',
+        userFeedback: raw.userFeedback ?? raw.level2Snapshot?.userFeedback ?? '',
+        rejectionReason: raw.rejectionReason ?? raw.level2Snapshot?.rejectionReason ?? '',
+        rejectedAt: toIsoVal(raw.rejectedAt || raw.level2Snapshot?.rejectedAt, ''),
+        revisionReason: raw.revisionReason ?? raw.level2Snapshot?.revisionReason ?? '',
+        revisionRequestedAt: toIsoVal(raw.revisionRequestedAt || raw.level2Snapshot?.revisionRequestedAt, ''),
+        callRequested: Boolean(raw.callRequested || raw.level2Snapshot?.callRequested),
+        quoteFile: raw.quoteFile || raw.level2Snapshot?.quoteFile || null,
+        requestedAt: toIsoVal(raw.level2Snapshot?.requestedAt, rawCreated),
+        sentAt: toIsoVal(raw.sentAt || raw.level2Snapshot?.sentAt, ''),
+        quoteUpdatedAt: toIsoVal(raw.quoteUpdatedAt || raw.level2Snapshot?.quoteUpdatedAt, ''),
+        respondedAt: toIsoVal(raw.respondedAt || raw.level2Snapshot?.respondedAt, ''),
+        acceptedAt: toIsoVal(raw.acceptedAt || raw.approvedAt || raw.level2Snapshot?.acceptedAt, ''),
+        approvedAt: toIsoVal(raw.approvedAt || raw.acceptedAt || raw.level2Snapshot?.approvedAt, ''),
+        consultantCalledAt: toIsoVal(raw.consultantCalledAt || raw.level2Snapshot?.consultantCalledAt, ''),
+        updatedAt: rawUpdated
+      });
+      const mappedDocStatus = (rawQs === 'Call Completed' || rawQs === 'Quote Declined')
+        ? 'closed'
+        : ((rawQs === 'Quote Sent' || rawQs === 'Quote Accepted')
+          ? 'quoted'
+          : ((rawQs === 'Under Review' || rawQs === 'Revision Requested') ? 'reviewed' : 'submitted'));
+      store.quotes[docId] = {
+        docId,
+        uid,
+        ref,
+        procId,
+        titolo: procTitle,
+        procTitle,
+        regimeType,
+        userDetails: snap?.userDetails || {
+          uid,
+          displayName: String(raw.name || 'Client').slice(0, 120),
+          email: String(raw.contact || '').slice(0, 254),
+          plan: ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : 'free'
+        },
+        isLocked: Boolean(raw.isLocked ?? true),
+        lockedAt: snap?.lockedAt || rawCreated,
+        name: String(raw.name || snap?.userDetails?.displayName || 'Client').slice(0, 140),
+        contact: String(raw.contact || snap?.userDetails?.email || uid).slice(0, 160),
+        address: String(raw.address || 'Milano').slice(0, 200),
+        metrics: String(raw.metrics || '').slice(0, 200),
+        readiness: String(raw.readiness || 'Standard').slice(0, 140) || 'Standard',
+        notes: String(raw.notes || snap?.escalationNote || 'Custom quote request').slice(0, 2000),
+        plan: ['free', 'base', 'pro'].includes(raw.plan) ? raw.plan : 'free',
+        forbice: String(raw.forbice || '-').slice(0, 80) || '-',
+        status: mappedDocStatus,
+        quoteStatus: snap.quoteStatus,
+        workflowStatus: snap.workflowStatus,
+        quoteVersion: snap.quoteVersion || 0,
+        quoteAmountEur: snap.quoteAmountEur,
+        thirdPartyChargesEur: snap.thirdPartyChargesEur,
+        adminScopeMessage: snap.adminScopeMessage || '',
+        userFeedback: snap.userFeedback || '',
+        rejectionReason: snap.rejectionReason || '',
+        rejectedAt: snap.rejectedAt || '',
+        revisionReason: snap.revisionReason || '',
+        revisionRequestedAt: snap.revisionRequestedAt || '',
+        callRequested: Boolean(snap.callRequested),
+        quoteFile: snap.quoteFile || null,
+        sentAt: snap.sentAt || '',
+        quoteUpdatedAt: snap.quoteUpdatedAt || '',
+        respondedAt: snap.respondedAt || '',
+        acceptedAt: snap.acceptedAt || '',
+        approvedAt: snap.approvedAt || '',
+        consultantCalledAt: snap.consultantCalledAt || '',
+        level1Context: sanitizeLevel1Context(raw.level1Context),
+        level2Snapshot: snap,
+        createdAt: rawCreated,
+        updatedAt: rawUpdated
+      };
+      count++;
+    } else {
+      const exQs = normalizeQuoteStatusValue(existingQ.quoteStatus || existingQ.workflowStatus || '') || 'Quote Requested';
+      const exVer = Math.max(0, Math.trunc(Number(existingQ.quoteVersion) || 0));
+      const exRank = getQuoteStatusRank(exQs);
+      const rawRank = getQuoteStatusRank(rawQs);
+      const rawIsNewer = (rawVer > exVer) || (rawVer === exVer && ((rawRank > exRank) || (Date.parse(rawUpdated) > (Date.parse(existingQ.updatedAt || '') || 0))));
+      if (rawIsNewer && existingQ.level2Snapshot) {
+        const mergedSnap = mergeLevel3Escalation(existingQ.level2Snapshot, {
+          ...(raw.level2Snapshot || {}),
+          docId,
+          ref: existingQ.ref,
+          procId: existingQ.procId,
+          quoteStatus: rawQs,
+          workflowStatus: toCanonicalWorkflowStatus(rawQs, raw.workflowStatus),
+          quoteVersion: rawVer,
+          quoteAmountEur: raw.quoteAmountEur ?? raw.level2Snapshot?.quoteAmountEur ?? existingQ.quoteAmountEur,
+          thirdPartyChargesEur: raw.thirdPartyChargesEur ?? raw.level2Snapshot?.thirdPartyChargesEur ?? existingQ.thirdPartyChargesEur,
+          adminScopeMessage: raw.adminScopeMessage ?? raw.level2Snapshot?.adminScopeMessage ?? existingQ.adminScopeMessage,
+          userFeedback: raw.userFeedback || raw.level2Snapshot?.userFeedback || existingQ.userFeedback,
+          rejectionReason: raw.rejectionReason || raw.level2Snapshot?.rejectionReason || existingQ.rejectionReason,
+          rejectedAt: toIsoVal(raw.rejectedAt || raw.level2Snapshot?.rejectedAt, existingQ.rejectedAt),
+          revisionReason: raw.revisionReason || raw.level2Snapshot?.revisionReason || existingQ.revisionReason,
+          revisionRequestedAt: toIsoVal(raw.revisionRequestedAt || raw.level2Snapshot?.revisionRequestedAt, existingQ.revisionRequestedAt),
+          acceptedAt: toIsoVal(raw.acceptedAt || raw.approvedAt || raw.level2Snapshot?.acceptedAt, existingQ.acceptedAt),
+          approvedAt: toIsoVal(raw.approvedAt || raw.acceptedAt || raw.level2Snapshot?.approvedAt, existingQ.approvedAt),
+          respondedAt: toIsoVal(raw.respondedAt || raw.level2Snapshot?.respondedAt, existingQ.respondedAt),
+          sentAt: toIsoVal(raw.sentAt || raw.level2Snapshot?.sentAt, existingQ.sentAt),
+          quoteUpdatedAt: toIsoVal(raw.quoteUpdatedAt || raw.level2Snapshot?.quoteUpdatedAt, existingQ.quoteUpdatedAt),
+          consultantCalledAt: toIsoVal(raw.consultantCalledAt || raw.level2Snapshot?.consultantCalledAt, existingQ.consultantCalledAt),
+          callRequested: Boolean(raw.callRequested || raw.level2Snapshot?.callRequested),
+          quoteFile: raw.quoteFile || raw.level2Snapshot?.quoteFile || existingQ.quoteFile
+        });
+        existingQ.level2Snapshot = mergedSnap;
+        existingQ.quoteStatus = mergedSnap.quoteStatus;
+        existingQ.workflowStatus = mergedSnap.workflowStatus;
+        existingQ.quoteVersion = mergedSnap.quoteVersion;
+        existingQ.quoteAmountEur = mergedSnap.quoteAmountEur;
+        existingQ.thirdPartyChargesEur = mergedSnap.thirdPartyChargesEur;
+        existingQ.adminScopeMessage = mergedSnap.adminScopeMessage;
+        existingQ.userFeedback = mergedSnap.userFeedback;
+        existingQ.rejectionReason = mergedSnap.rejectionReason;
+        existingQ.rejectedAt = mergedSnap.rejectedAt;
+        existingQ.revisionReason = mergedSnap.revisionReason;
+        existingQ.revisionRequestedAt = mergedSnap.revisionRequestedAt;
+        existingQ.acceptedAt = mergedSnap.acceptedAt;
+        existingQ.approvedAt = mergedSnap.approvedAt;
+        existingQ.respondedAt = mergedSnap.respondedAt;
+        existingQ.sentAt = mergedSnap.sentAt;
+        existingQ.quoteUpdatedAt = mergedSnap.quoteUpdatedAt;
+        existingQ.consultantCalledAt = mergedSnap.consultantCalledAt;
+        existingQ.callRequested = mergedSnap.callRequested;
+        existingQ.quoteFile = mergedSnap.quoteFile;
+        existingQ.status = (mergedSnap.quoteStatus === 'Call Completed' || mergedSnap.quoteStatus === 'Quote Declined')
+          ? 'closed'
+          : ((mergedSnap.quoteStatus === 'Quote Sent' || mergedSnap.quoteStatus === 'Quote Accepted')
+            ? 'quoted'
+            : ((mergedSnap.quoteStatus === 'Under Review' || mergedSnap.quoteStatus === 'Revision Requested') ? 'reviewed' : 'submitted'));
+        existingQ.updatedAt = rawUpdated;
+        count++;
+      }
+    }
+
+    const qSaved = store.quotes[docId];
+    if (qSaved && !store.users[uid]) {
+      store.users[uid] = sanitizeUserRecord(
+        {
+          uid,
+          email: qSaved.userDetails?.email || qSaved.contact || '',
+          displayName: qSaved.userDetails?.displayName || qSaved.name || 'Client',
+          procedures: {
+            [procId]: {
+              enrolled: true,
+              stage: 1,
+              level3Escalation: qSaved.level2Snapshot
+            }
+          }
+        },
+        {
+          forcedUid: uid,
+          actor: req.adminSession?.operator || 'admin',
+          allowRoleEdit: false,
+          allowStatusFlagEdit: false,
+          replaceProcedures: false
+        }
+      );
+    }
+  });
+  if (count > 0) writeStore(store);
+  return res.json({ ok: true, count });
+});
+
 app.put('/api/admin/quotes/:docId', requireAdminSession, (req, res) => {
   const docId = String(req.params.docId || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
   const store = readStore();
@@ -1585,8 +1959,18 @@ app.put('/api/admin/quotes/:docId', requireAdminSession, (req, res) => {
     return res.status(404).json({ ok: false, error: 'Quote not found.' });
   }
   const nowIso = new Date().toISOString();
+  const curStatus = normalizeQuoteStatusValue(q.quoteStatus || q.workflowStatus || '', 'Quote Requested');
   const explicitQs = normalizeQuoteStatusValue(req.body?.quoteStatus || req.body?.workflowStatus || '', '');
   const markCallCompleted = Boolean(req.body?.markCallCompleted || explicitQs === 'Call Completed');
+
+  if (['Quote Accepted', 'Call Completed', 'Quote Declined'].includes(curStatus) && !markCallCompleted) {
+    return res.status(409).json({
+      ok: false,
+      code: 'QUOTE_LOCKED',
+      error: 'Accepted or closed quotes are locked against editing.'
+    });
+  }
+
   if (markCallCompleted) {
     q.status = 'closed';
     q.quoteStatus = 'Call Completed';
@@ -1615,9 +1999,20 @@ app.put('/api/admin/quotes/:docId', requireAdminSession, (req, res) => {
       if (!q.respondedAt) q.respondedAt = nowIso;
     } else if (explicitQs === 'Quote Sent') {
       q.status = 'quoted';
+      q.quoteVersion = Math.max(1, Math.trunc(Number(q.quoteVersion) || 0));
       if (!q.sentAt) q.sentAt = nowIso;
+      if (!q.quoteUpdatedAt) q.quoteUpdatedAt = nowIso;
     } else if (explicitQs === 'Under Review') {
       q.status = 'reviewed';
+    } else if (explicitQs === 'Revision Requested') {
+      q.status = 'reviewed';
+      q.callRequested = false;
+      if (!q.revisionRequestedAt) q.revisionRequestedAt = nowIso;
+      if (!q.respondedAt) q.respondedAt = nowIso;
+      if (req.body?.revisionReason !== undefined) {
+        q.revisionReason = String(req.body.revisionReason || '').trim().slice(0, 2000);
+        if (q.revisionReason) q.userFeedback = q.revisionReason;
+      }
     } else {
       q.status = ['submitted', 'reviewed', 'quoted', 'closed'].includes(req.body?.status) ? req.body.status : (q.status || 'submitted');
     }
@@ -1630,7 +2025,9 @@ app.put('/api/admin/quotes/:docId', requireAdminSession, (req, res) => {
       q.quoteStatus = 'Under Review';
     } else if (safeStatus === 'quoted' && !['Quote Accepted', 'Call Completed', 'Quote Declined'].includes(q.quoteStatus)) {
       q.quoteStatus = 'Quote Sent';
+      q.quoteVersion = Math.max(1, Math.trunc(Number(q.quoteVersion) || 0));
       if (!q.sentAt) q.sentAt = nowIso;
+      if (!q.quoteUpdatedAt) q.quoteUpdatedAt = nowIso;
     }
     q.workflowStatus = toCanonicalWorkflowStatus(q.quoteStatus, q.workflowStatus);
   }
@@ -1641,13 +2038,18 @@ app.put('/api/admin/quotes/:docId', requireAdminSession, (req, res) => {
     ref: q.ref,
     quoteStatus: q.quoteStatus || 'Quote Requested',
     workflowStatus: q.workflowStatus || 'REQUESTED',
-    callRequested: q.quoteStatus === 'Quote Declined' ? false : Boolean(q.callRequested),
+    quoteVersion: Math.max(0, Math.trunc(Number(q.quoteVersion ?? q.level2Snapshot?.quoteVersion) || 0)),
+    callRequested: (q.quoteStatus === 'Quote Declined' || q.quoteStatus === 'Revision Requested') ? false : Boolean(q.callRequested),
     rejectionReason: q.rejectionReason || '',
+    revisionReason: q.revisionReason || '',
+    userFeedback: q.userFeedback || '',
     sentAt: q.sentAt || '',
+    quoteUpdatedAt: q.quoteUpdatedAt || '',
     respondedAt: q.respondedAt || '',
     acceptedAt: q.acceptedAt || '',
     approvedAt: q.approvedAt || q.acceptedAt || '',
     rejectedAt: q.rejectedAt || '',
+    revisionRequestedAt: q.revisionRequestedAt || '',
     consultantCalledAt: q.consultantCalledAt || '',
     updatedAt: nowIso
   };
@@ -1776,13 +2178,29 @@ app.post('/api/admin/quotes/proposal', requireAdminSession, (req, res) => {
   if (curStatus === 'Quote Declined') {
     return res.status(409).json({
       ok: false,
+      code: 'QUOTE_REJECTED',
       error: 'This quote request was rejected by the client and closed. Wait for a new request from the client.'
     });
   }
-  const nextQuoteStatus = ['Quote Accepted', 'Call Completed'].includes(curStatus)
-    ? curStatus
-    : 'Quote Sent';
+  if (['Quote Accepted', 'Call Completed'].includes(curStatus)) {
+    return res.status(409).json({
+      ok: false,
+      code: 'QUOTE_ACCEPTED_LOCKED',
+      error: 'This quote has already been accepted by the client and is locked against modifications.'
+    });
+  }
+  const nextQuoteStatus = 'Quote Sent';
   const nextWorkflowStatus = toCanonicalWorkflowStatus(nextQuoteStatus);
+  const prevVersion = Math.max(0, Math.min(998, Math.trunc(Number(quote?.quoteVersion ?? baseEsc?.quoteVersion) || 0)));
+  const nextVersion = prevVersion > 0 ? prevVersion + 1 : 1;
+  const hasThirdPartyField = Object.prototype.hasOwnProperty.call(req.body || {}, 'thirdPartyChargesEur');
+  const nextThirdParty = hasThirdPartyField
+    ? thirdPartyChargesEur
+    : (quote?.thirdPartyChargesEur ?? baseEsc?.thirdPartyChargesEur ?? null);
+  const hasScopeField = Object.prototype.hasOwnProperty.call(req.body || {}, 'adminScopeMessage');
+  const nextScope = hasScopeField
+    ? adminScopeMessage
+    : (quote?.adminScopeMessage || baseEsc?.adminScopeMessage || '');
   const mergedEsc = mergeLevel3Escalation(
     {
       ...baseEsc,
@@ -1801,11 +2219,13 @@ app.post('/api/admin/quotes/proposal', requireAdminSession, (req, res) => {
       procId,
       quoteStatus: nextQuoteStatus,
       workflowStatus: nextWorkflowStatus,
+      quoteVersion: nextVersion,
       quoteAmountEur: quoteAmountEur !== null ? quoteAmountEur : (quote?.quoteAmountEur ?? baseEsc?.quoteAmountEur ?? null),
-      thirdPartyChargesEur: thirdPartyChargesEur !== null ? thirdPartyChargesEur : (quote?.thirdPartyChargesEur ?? baseEsc?.thirdPartyChargesEur ?? null),
-      adminScopeMessage: adminScopeMessage || quote?.adminScopeMessage || baseEsc?.adminScopeMessage || '',
+      thirdPartyChargesEur: nextThirdParty,
+      adminScopeMessage: nextScope,
       quoteFile: quoteFile || quote?.quoteFile || baseEsc?.quoteFile || null,
       sentAt: nowIso,
+      quoteUpdatedAt: nowIso,
       updatedAt: nowIso
     }
   );
@@ -1835,9 +2255,10 @@ app.post('/api/admin/quotes/proposal', requireAdminSession, (req, res) => {
     notes: quote?.notes || mergedEsc?.escalationNote || 'Custom quote proposal',
     plan: quote?.plan || 'free',
     forbice: quote?.forbice || '-',
-    status: nextQuoteStatus === 'Call Completed' ? 'closed' : 'quoted',
+    status: 'quoted',
     quoteStatus: mergedEsc.quoteStatus,
     workflowStatus: mergedEsc.workflowStatus,
+    quoteVersion: mergedEsc.quoteVersion || nextVersion,
     quoteAmountEur: mergedEsc.quoteAmountEur,
     thirdPartyChargesEur: mergedEsc.thirdPartyChargesEur,
     adminScopeMessage: mergedEsc.adminScopeMessage,
@@ -1848,7 +2269,8 @@ app.post('/api/admin/quotes/proposal', requireAdminSession, (req, res) => {
     revisionRequestedAt: mergedEsc.revisionRequestedAt || quote?.revisionRequestedAt || '',
     callRequested: Boolean(mergedEsc.callRequested),
     quoteFile: mergedEsc.quoteFile,
-    sentAt: mergedEsc.sentAt,
+    sentAt: mergedEsc.sentAt || nowIso,
+    quoteUpdatedAt: mergedEsc.quoteUpdatedAt || nowIso,
     respondedAt: mergedEsc.respondedAt || quote?.respondedAt || '',
     acceptedAt: mergedEsc.acceptedAt || quote?.acceptedAt || '',
     approvedAt: mergedEsc.approvedAt || mergedEsc.acceptedAt || quote?.approvedAt || quote?.acceptedAt || '',
@@ -1975,6 +2397,28 @@ app.put('/api/admin/tariffs', requireAdminSession, (req, res) => {
   store.tariffs = cleanOverrides;
   writeStore(store);
   return res.json({ ok: true, overrides: cleanOverrides });
+});
+
+app.post('/api/admin/reset-all', requireAdminSession, (req, res) => {
+  try {
+    const store = readStore();
+    const clearedQuotes = Object.keys(store.quotes || {}).length;
+    const clearedUsers = Object.keys(store.users || {}).filter((uid) => !uid.startsWith('admin_')).length;
+    store.quotes = {};
+    store.quoteFiles = {};
+    store.users = {};
+    ensureAdminOperatorRecord(store, req.adminSession?.operator || 'Andrea');
+    if (fs.existsSync(QUOTES_STORAGE_DIR)) {
+      fs.rmSync(QUOTES_STORAGE_DIR, { recursive: true, force: true });
+    }
+    if (fs.existsSync(QUOTE_FILES_DIR)) {
+      fs.rmSync(QUOTE_FILES_DIR, { recursive: true, force: true });
+    }
+    writeStore(store);
+    return res.json({ ok: true, clearedQuotes, clearedUsers });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err?.message || 'Failed to reset backend store.' });
+  }
 });
 
 app.use('/web', express.static(path.join(__dirname, 'web')));

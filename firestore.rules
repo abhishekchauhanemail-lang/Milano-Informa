@@ -113,7 +113,7 @@ service cloud.firestore {
           'level1Context', 'level2Snapshot', 'quoteAmountEur', 'thirdPartyChargesEur',
           'adminScopeMessage', 'userFeedback', 'rejectionReason', 'rejectedAt',
           'revisionReason', 'revisionRequestedAt', 'callRequested', 'quoteFile',
-          'sentAt', 'respondedAt', 'acceptedAt', 'approvedAt', 'consultantCalledAt',
+          'quoteVersion', 'quoteUpdatedAt', 'sentAt', 'respondedAt', 'acceptedAt', 'approvedAt', 'consultantCalledAt',
           'createdAt', 'updatedAt'
         ])
         && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
@@ -144,7 +144,9 @@ service cloud.firestore {
         && (!('isLocked' in data) || data.isLocked is bool)
         && (!('lockedAt' in data) || (data.lockedAt is string && data.lockedAt.size() <= 40))
         && (!('level1Context' in data) || data.level1Context == null || (data.level1Context is map && data.level1Context.size() <= 10))
-        && (!('level2Snapshot' in data) || data.level2Snapshot == null || (data.level2Snapshot is map && data.level2Snapshot.size() <= 42))
+        && (!('level2Snapshot' in data) || data.level2Snapshot == null || (data.level2Snapshot is map && data.level2Snapshot.size() <= 48))
+        && (!('quoteVersion' in data) || (data.quoteVersion is int && data.quoteVersion >= 0 && data.quoteVersion <= 999))
+        && (!('quoteUpdatedAt' in data) || (data.quoteUpdatedAt is string && data.quoteUpdatedAt.size() <= 40))
         && (!('adminScopeMessage' in data) || (data.adminScopeMessage is string && data.adminScopeMessage.size() <= 2000))
         && (!('userFeedback' in data) || (data.userFeedback is string && data.userFeedback.size() <= 2000))
         && (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 2000))
@@ -213,7 +215,7 @@ service cloud.firestore {
             ])
           )
         );
-      allow delete: if false;
+      allow delete: if isValidId(userId) && isVerifiedUser() && (isAdmin() || isOwner(userId));
     }
 
     // Isolated user PII profile
@@ -225,7 +227,7 @@ service cloud.firestore {
         && isValidUserPrivateProfile(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'providerId', 'updatedAt']);
-      allow delete: if false;
+      allow delete: if isValidId(quoteId) && isVerifiedUser() && (isAdmin() || isOwner(existing().uid));
     }
 
     // User subscription & checklist state
@@ -237,7 +239,7 @@ service cloud.firestore {
         && isValidUserAccessState(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'unlocked', 'alerts', 'prechecksUsed', 'checklist', 'singlePrechecksUsed', 'updatedAt']);
-      allow delete: if false;
+      allow delete: if isValidId(userId) && isVerifiedUser() && (isAdmin() || isOwner(userId));
     }
 
     // User pre-check logs
@@ -245,7 +247,8 @@ service cloud.firestore {
       allow get: if isValidId(userId) && isValidId(precheckId) && (isOwner(userId) || isAdmin());
       allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow create: if isVerifiedUser() && isValidId(userId) && isValidId(precheckId) && isOwner(userId) && isValidUserPrecheckLog(incoming(), userId);
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isValidId(userId) && isValidId(precheckId) && isVerifiedUser() && (isAdmin() || isOwner(userId));
     }
 
     // Custom quote requests
@@ -270,9 +273,20 @@ service cloud.firestore {
             isAdmin()
             && incoming().diff(existing()).affectedKeys().hasOnly([
               'status', 'quoteStatus', 'workflowStatus', 'quoteAmountEur', 'thirdPartyChargesEur',
-              'adminScopeMessage', 'quoteFile', 'sentAt', 'consultantCalledAt',
-              'level2Snapshot', 'updatedAt'
+              'adminScopeMessage', 'quoteFile', 'quoteVersion', 'quoteUpdatedAt', 'sentAt', 'consultantCalledAt',
+              'callRequested', 'level2Snapshot', 'updatedAt'
             ])
+            && (
+              !('quoteStatus' in existing()) ||
+              !(existing().quoteStatus in ['Quote Accepted', 'APPROVED', 'Call Completed', 'CALL_COMPLETED', 'Quote Declined', 'REJECTED']) ||
+              (
+                existing().quoteStatus in ['Quote Accepted', 'APPROVED']
+                && incoming().quoteStatus in ['Call Completed', 'CALL_COMPLETED']
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'status', 'quoteStatus', 'workflowStatus', 'callRequested', 'consultantCalledAt', 'level2Snapshot', 'updatedAt'
+                ])
+              )
+            )
           ) || (
             isVerifiedUser()
             && isOwner(existing().uid)

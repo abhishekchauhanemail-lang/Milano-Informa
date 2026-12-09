@@ -1228,6 +1228,83 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+    function openAdminResetModal() {
+      const modal = document.getElementById('adminResetModal');
+      if (!modal) return;
+      document.getElementById('resetModalBadge').textContent = t('resetModalBadge');
+      document.getElementById('resetModalTitle').textContent = t('resetModalTitle');
+      document.getElementById('resetModalDesc').textContent = t('resetModalDesc');
+      document.getElementById('btnResetModalCancel').textContent = t('resetModalCancel');
+      document.getElementById('btnResetModalConfirm').textContent = t('resetModalConfirm');
+      document.getElementById('btnResetModalConfirm').disabled = false;
+      const errEl = document.getElementById('resetModalError');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+
+      const warnEl = document.getElementById('resetCloudNotice');
+      const gBtn = document.getElementById('btnResetModalGoogle');
+      if (!ADMIN_AUTH.isAdmin) {
+        warnEl.textContent = t('resetCloudWarn');
+        warnEl.style.display = 'block';
+        gBtn.textContent = t('btnGoogleAdmin');
+        gBtn.style.display = 'inline-flex';
+      } else {
+        warnEl.style.display = 'none';
+        gBtn.style.display = 'none';
+      }
+      modal.style.display = 'flex';
+    }
+
+    function closeAdminResetModal() {
+      const modal = document.getElementById('adminResetModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    async function confirmAdminResetAll() {
+      if (!hasAdminAccess() || !window.FirebaseBridge) return;
+      const confirmBtn = document.getElementById('btnResetModalConfirm');
+      const errEl = document.getElementById('resetModalError');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = t('resetModalWorking');
+      try {
+        const res = await window.FirebaseBridge.clearAllAdminData();
+        CLOUD_QUOTE_RECORDS = [];
+        API_QUOTE_RECORDS = [];
+        QUOTE_RECORDS = [];
+        CLOUD_USER_RECORDS = [];
+        API_USER_RECORDS = [];
+        USER_RECORDS = [];
+        selectedQuoteDocId = '';
+        closeUserDrawer();
+        closeQuickQuoteModal();
+        backToQuotesList();
+        const qSearchEl = document.getElementById('quoteSearchInput');
+        if (qSearchEl) qSearchEl.value = '';
+        const uSearchEl = document.getElementById('userSearchInput');
+        if (uSearchEl) uSearchEl.value = '';
+        quoteFilter = 'all';
+        updateQuotesNavBadge();
+        renderUserDirectory();
+        renderQuotesList();
+        closeAdminResetModal();
+        await refreshUserDirectory();
+        await renderAdminQuotes();
+        showToast(
+          res.cloudCleared
+            ? t('resetSuccessCloud', res.quotesDeleted || 0, res.usersCleared || 0)
+            : t('resetSuccessLocal'),
+          !res.cloudCleared
+        );
+      } catch (err) {
+        errEl.textContent = err?.message || 'Unable to clear data.';
+        errEl.style.display = 'block';
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = t('resetModalConfirm');
+      }
+    }
     .case-field {
       display: flex;
       flex-direction: column;
@@ -1786,6 +1863,51 @@
     .quote-row-clickable.is-pending td:first-child {
       box-shadow: inset 3px 0 0 #C8102E;
     }
+    .quote-wait-line {
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 0.22rem;
+      color: var(--text-secondary);
+    }
+    .quote-wait-line.client {
+      color: #1D4ED8;
+    }
+    .quote-wait-line.admin-review {
+      color: #B45309;
+    }
+    .quote-wait-line.completed {
+      color: #065F46;
+    }
+    .quote-wait-line.blocked {
+      color: #991B1B;
+    }
+    .quote-version-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.08rem 0.4rem;
+      border-radius: 4px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+    }
+    .quote-list-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+    }
+    .quote-locked-notice {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 7px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
     .quote-detail-topbar {
       display: flex;
       align-items: center;
@@ -2214,6 +2336,7 @@
             </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <button id="btnRefreshUsers" type="button" class="btn btn-secondary" onclick="refreshUserDirectory()">Refresh</button>
+              <button id="btnResetAllUsers" type="button" class="btn btn-danger" onclick="openAdminResetModal()">Clear All Data</button>
             </div>
           </div>
 
@@ -2257,7 +2380,7 @@
 
               <div class="filter-inputs">
                 <select id="userStageFilter" class="select-field" onchange="renderUserDirectory()"></select>
-                <input type="text" id="userSearchInput" class="input-field search-input" oninput="renderUserDirectory()" />
+                <input type="text" id="userSearchInput" name="user_filter_search" autocomplete="off" class="input-field search-input" oninput="renderUserDirectory()" />
               </div>
             </div>
           </div>
@@ -2300,7 +2423,7 @@
               <div class="filter-inputs">
                 <select id="adminPhaseFilter" class="select-field" onchange="renderTable()"></select>
                 <select id="adminPortalFilter" class="select-field" onchange="renderTable()"></select>
-                <input type="text" id="adminSearch" class="input-field search-input" oninput="renderTable()" />
+                <input type="text" id="adminSearch" name="master_filter_search" autocomplete="off" class="input-field search-input" oninput="renderTable()" />
               </div>
             </div>
           </div>
@@ -2323,8 +2446,13 @@
                 <h1 class="page-title" id="adminQuotesTitle">Incoming Client Quote Requests</h1>
                 <p class="page-subtitle" id="adminQuotesSub">Level 3 custom procedural engagement requests with frozen Level 2 handover snapshots.</p>
               </div>
-              <button type="button" class="btn btn-secondary" onclick="renderAdminQuotes()" id="btnRefreshQuotes">Refresh</button>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" onclick="renderAdminQuotes()" id="btnRefreshQuotes">Refresh</button>
+                <button type="button" class="btn btn-danger" onclick="openAdminResetModal()" id="btnResetAllQuotes">Clear All Quotes &amp; Data</button>
+              </div>
             </div>
+
+            <div id="adminQuotesBanner" style="display:none; margin-bottom:0.9rem;"></div>
 
             <div id="adminCallQueuePanel" class="call-queue-panel" style="display:none;"></div>
 
@@ -2338,7 +2466,7 @@
                   <button type="button" id="qFilterDeclined" class="seg-btn" onclick="setQuoteFilter('declined')">Declined / Closed (0)</button>
                 </div>
                 <div class="filter-inputs">
-                  <input type="text" id="quoteSearchInput" class="input-field search-input" oninput="renderQuotesList()" />
+                  <input type="text" id="quoteSearchInput" name="quote_filter_search" autocomplete="off" class="input-field search-input" oninput="renderQuotesList()" />
                 </div>
               </div>
             </div>
@@ -2449,6 +2577,25 @@
     </div>
   </div>
 
+  <!-- ADMIN START FRESH / CLEAR ALL DATA MODAL -->
+  <div id="adminResetModal" class="modal-backdrop" style="z-index:340;" onclick="if (event.target === this) closeAdminResetModal();">
+    <div class="modal" style="max-width: 520px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <span class="badge-admin" id="resetModalBadge" style="background:#FEE2E2; color:#991B1B; border-color:#FECACA;"></span>
+        <button type="button" class="btn btn-secondary" style="padding:0.28rem 0.6rem;" onclick="closeAdminResetModal()" aria-label="Close">&times;</button>
+      </div>
+      <h3 id="resetModalTitle" style="margin-top:0.55rem;"></h3>
+      <p id="resetModalDesc" style="font-size:0.84rem; color:var(--text-secondary); line-height:1.5; margin:0 0 0.85rem;"></p>
+      <div id="resetCloudNotice" style="display:none; background:#FEF3C7; border:1px solid #FDE68A; color:#92400E; border-radius:7px; padding:0.65rem 0.8rem; font-size:0.8rem; margin-bottom:0.85rem;"></div>
+      <p id="resetModalError" style="display:none; color:#C8102E; font-size:0.81rem; font-weight:600; margin:0 0 0.75rem;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:0.55rem; flex-wrap:wrap; margin-top:0.5rem;">
+        <button type="button" class="btn btn-secondary" id="btnResetModalCancel" onclick="closeAdminResetModal()"></button>
+        <button type="button" class="btn btn-dark" id="btnResetModalGoogle" style="display:none;" onclick="loginAdminFirebase('google')"></button>
+        <button type="button" class="btn btn-danger" id="btnResetModalConfirm" onclick="confirmAdminResetAll()"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- LEVEL 2 STEPS INFO POPUP MODAL -->
   <div id="l2StepsInfoModal" class="modal-backdrop" style="z-index:300;" onclick="if (event.target === this) closeL2StepsInfoModal();">
     <div class="modal" style="max-width: 680px; max-height: 90vh; overflow-y: auto;">
@@ -2459,6 +2606,50 @@
       <h3 id="l2StepsModalTitle" style="margin-top:0.55rem;"></h3>
       <p id="l2StepsModalSub" style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 0.85rem;"></p>
       <div id="l2StepsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- QUICK QUOTE SEND / MODIFY MODAL (FROM QUOTE REQUESTS LISTING) -->
+  <div id="adminQuickQuoteModal" class="modal-backdrop" style="z-index:320;" onclick="if (event.target === this) closeQuickQuoteModal();">
+    <div class="modal" style="max-width: 560px; max-height: 92vh; overflow-y: auto;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <span class="badge-admin" id="quickQuoteBadge"></span>
+        <button type="button" class="btn btn-secondary" style="padding:0.28rem 0.6rem;" onclick="closeQuickQuoteModal()" aria-label="Close">&times;</button>
+      </div>
+      <h3 id="quickQuoteTitle" style="margin-top:0.55rem;"></h3>
+      <p id="quickQuoteSub" style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 0.75rem;"></p>
+      <div id="quickQuoteVersionBanner" style="display:none; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; border-radius:7px; padding:0.5rem 0.7rem; font-size:0.78rem; font-weight:600; margin-bottom:0.85rem;"></div>
+      <form onsubmit="submitQuickQuoteProposal(event)">
+        <div class="proposal-grid" style="margin-bottom:0.75rem;">
+          <div class="case-field">
+            <label for="quickQuoteAmount" id="lblQuickQuoteAmount"></label>
+            <input type="number" step="0.01" min="0" class="mono" id="quickQuoteAmount" />
+          </div>
+          <div class="case-field">
+            <label for="quickQuoteThirdParty" id="lblQuickQuoteThirdParty"></label>
+            <input type="number" step="0.01" min="0" class="mono" id="quickQuoteThirdParty" />
+          </div>
+        </div>
+        <div class="case-field" style="margin-bottom:0.65rem;">
+          <label for="quickQuoteFileInput" id="lblQuickQuoteFile"></label>
+          <input
+            type="file"
+            id="quickQuoteFileInput"
+            accept=".pdf,.docx,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            onchange="onQuickQuoteFileSelected(this)"
+          />
+        </div>
+        <div id="quickQuoteExistingFile" style="margin-bottom:0.65rem;"></div>
+        <div class="case-field" style="margin-bottom:0.75rem;">
+          <label for="quickQuoteScope" id="lblQuickQuoteScope"></label>
+          <textarea id="quickQuoteScope" rows="4" maxlength="2000" style="width:100%; padding:0.48rem 0.65rem; border:1px solid var(--border-strong); border-radius:6px; font-family:inherit; font-size:0.82rem; resize:vertical;"></textarea>
+        </div>
+        <p id="quickQuoteError" style="display:none; color:#C8102E; font-size:0.81rem; font-weight:600; margin:0 0 0.75rem;"></p>
+        <div style="display:flex; justify-content:flex-end; gap:0.55rem; margin-top:0.5rem;">
+          <button type="button" class="btn btn-secondary" id="btnQuickQuoteCancel" onclick="closeQuickQuoteModal()"></button>
+          <button type="submit" class="btn btn-primary" id="btnQuickQuoteSubmit"></button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2612,11 +2803,15 @@
     let API_USER_RECORDS = [];
     let CLOUD_USER_RECORDS = [];
     let QUOTE_RECORDS = [];
+    let API_QUOTE_RECORDS = [];
+    let CLOUD_QUOTE_RECORDS = [];
+    let QUOTE_LOAD_STATUS = { apiError: '', cloudError: '' };
     let userDirectoryUnsub = null;
+    let adminQuoteUnsub = null;
     let adminApiPollTimer = null;
     let selectedUserUid = null;
     let selectedQuoteDocId = null;
-    let quoteFilter = 'all'; // 'all' | 'pending' | 'sent' | 'accepted'
+    let quoteFilter = 'all'; // 'all' | 'pending' | 'sent' | 'accepted' | 'declined'
 
     function hasAdminAccess() {
       return Boolean(ADMIN_API_AUTHED || ADMIN_AUTH.isAdmin);
@@ -2707,8 +2902,8 @@
         btnLoginSubmit: 'Sign In',
         orDivider: '— OR —',
         btnGoogleAdmin: 'Continue with Google (Admin)',
-        cloudConnected: (email) => `Live Firestore Sync Active (${email}): Real-time User Directory, active cases, template downloads, and Master tariffs.`,
-        cloudApiConnected: 'Admin Session Active (Andrea): Shared backend User Directory, active procedure tracking, quotes & Master tariffs active.',
+        cloudConnected: (email) => `Live Firestore Sync Active (${email}): Real-time User Directory, Quote Requests, active cases, and Master tariffs.`,
+        cloudApiConnected: 'Local Admin Session Active (Andrea): Reading shared backend store. Click "Continue with Google (Admin)" to sync live Firestore clients & quotes.',
         cloudLocalOnly: 'Google Admin Optional: Signed in locally. Click "Continue with Google (Admin)" if you also want direct Firestore sync.',
         cloudWrongUser: (email) => `Admin Google tab signed in as ${email} (Client role). Click "Continue with Google (Admin)" to switch to abhishekchauhanemail@gmail.com.`,
         quotesTitle: 'Incoming Client Quote Requests',
@@ -2911,7 +3106,45 @@
         quoteRevisionReasonLbl: 'Revision Reason',
         quoteRevisionAtLbl: 'Revision Requested At',
         quoteClosedNoResend: 'This quote thread was rejected and closed. The client can submit a new quote request if needed.',
-        proposalApprovedAtLabel: 'Approved by client'
+        proposalApprovedAtLabel: 'Approved by client',
+        waitPrefix: 'Waiting on',
+        waitOnAdmin: 'Waiting on Admin',
+        waitOnClient: 'Waiting on Client',
+        waitOnCall: 'Waiting on Consultant Call',
+        waitOnCallDone: 'Call Completed',
+        waitClosedRejected: 'Closed / Rejected',
+        quoteModifyBtn: 'Modify Quote',
+        quoteSendBtn: 'Send Quote',
+        quoteLockedAcceptedBtn: 'Locked (Accepted)',
+        quoteLockedRejectedBtn: 'Closed / Rejected',
+        quoteLockedAcceptedNotice: 'Accepted by client — quote amounts and scope are locked. Use "Mark Consultant Call Completed" after the follow-up call.',
+        quoteVersionLbl: (v) => `v${v}`,
+        quoteLastUpdatedLbl: 'Last quote update',
+        proposalModifySendBtn: 'Modify & Resend Quote',
+        quickQuoteBadge: 'Custom Quote Proposal',
+        quickQuoteTitleSend: (ref, procId) => `Send Custom Quote — ${ref} (${procId})`,
+        quickQuoteTitleModify: (ref, procId) => `Modify Custom Quote — ${ref} (${procId})`,
+        quickQuoteSub: (name, title) => `Client: ${name} · ${title}`,
+        quickQuoteUpdatingBanner: (vCur, vNext) => `Updating existing quote (v${vCur} → v${vNext}). Saving returns to the listing and updates the client's view immediately.`,
+        quickQuoteInitialBanner: 'Sending initial quote (v1). Saving returns to the listing and changes status to Waiting on Client.',
+        quickQuoteCancelBtn: 'Cancel',
+        quoteBannerLocalTitle: 'Connect Google Admin to Sync Firestore Quotes',
+        quoteBannerLocalDesc: 'You are viewing local backend storage only. Connect your Google Admin account (abhishekchauhanemail@gmail.com) to load & sync all live client quote requests from Firestore.',
+        quoteBannerErrorTitle: 'Quote Sync Notice',
+        quoteBannerRetryBtn: 'Retry Refresh',
+        quoteClearFilterBtn: 'Show All Quotes & Clear Search',
+        quoteActiveFilterHint: (f, qStr) => `Active filter: "${f}"${qStr ? ` · search: "${qStr}"` : ''}.`,
+        quoteEmptyNone: 'No client quote requests yet.',
+        btnClearAllData: 'Clear All Data / Start Fresh',
+        resetModalBadge: 'Fresh Start Reset',
+        resetModalTitle: 'Clear All Quotes, Subscriptions & Client Data?',
+        resetModalDesc: 'This permanently deletes all pending/sent/approved quote requests, uploaded quote files, pre-check logs, active client procedure progress, and user subscriptions (resetting accounts to Free). The 54 Master Procedures and tariffs remain untouched.',
+        resetCloudWarn: 'Google Admin is not connected yet — only the local backend store can be cleared right now. Click "Continue with Google (Admin)" first to also wipe Firestore cloud quotes and subscriptions.',
+        resetModalCancel: 'Cancel',
+        resetModalConfirm: 'Yes, Clear Everything & Start Fresh',
+        resetModalWorking: 'Clearing all data...',
+        resetSuccessCloud: (qCnt, uCnt) => `Fresh start complete: cleared ${qCnt} quote request(s), ${uCnt} user account/subscription record(s), and backend store.`,
+        resetSuccessLocal: 'Backend store cleared. Connect Google Admin and click Clear All Data again if cloud records remain.'
       },
       it: {
         sidebarBrandSub: 'Operazioni Admin',
@@ -2994,8 +3227,8 @@
         btnLoginSubmit: 'Accedi',
         orDivider: '— OPPURE —',
         btnGoogleAdmin: 'Continua con Google (Admin)',
-        cloudConnected: (email) => `Sync Real-Time Firestore Attivo (${email}): Directory utenti live, pratiche attive, modulistica e listino Master.`,
-        cloudApiConnected: 'Sessione Admin Attiva (Andrea): Directory utenti condivisa, tracciamento pratiche attive, preventivi e listino Master attivi.',
+        cloudConnected: (email) => `Sync Real-Time Firestore Attivo (${email}): Directory utenti live, Richieste Preventivo, pratiche attive e listino Master.`,
+        cloudApiConnected: 'Sessione Admin Locale Attiva (Andrea): Lettura store backend locale. Clicca "Continua con Google (Admin)" per sincronizzare clienti e preventivi da Firestore.',
         cloudLocalOnly: 'Google Admin Opzionale: Connesso come Andrea. Clicca "Continua con Google (Admin)" per sincronizzazione diretta Firestore.',
         cloudWrongUser: (email) => `Sessione Google Admin connessa come ${email} (ruolo Client). Clicca "Continua con Google (Admin)" per passare ad abhishekchauhanemail@gmail.com.`,
         quotesTitle: 'Richieste Preventivo Clienti',
@@ -3198,7 +3431,45 @@
         quoteRevisionReasonLbl: 'Motivo della Revisione',
         quoteRevisionAtLbl: 'Revisione Richiesta il',
         quoteClosedNoResend: 'Questa richiesta è stata rifiutata e chiusa. Il cliente potrà inviarne una nuova.',
-        proposalApprovedAtLabel: 'Approvato dal cliente'
+        proposalApprovedAtLabel: 'Approvato dal cliente',
+        waitPrefix: 'In attesa di',
+        waitOnAdmin: 'In Attesa dell\'Admin',
+        waitOnClient: 'In Attesa del Cliente',
+        waitOnCall: 'In Attesa di Chiamata Consulente',
+        waitOnCallDone: 'Chiamata Completata',
+        waitClosedRejected: 'Chiuso / Rifiutato',
+        quoteModifyBtn: 'Modifica Preventivo',
+        quoteSendBtn: 'Invia Preventivo',
+        quoteLockedAcceptedBtn: 'Bloccato (Accettato)',
+        quoteLockedRejectedBtn: 'Chiuso / Rifiutato',
+        quoteLockedAcceptedNotice: 'Accettato dal cliente — importi e dettagli sono bloccati. Usa "Segna Chiamata Consulente Completata" dopo la chiamata.',
+        quoteVersionLbl: (v) => `v${v}`,
+        quoteLastUpdatedLbl: 'Ultimo aggiornamento',
+        proposalModifySendBtn: 'Modifica & Reinvia Preventivo',
+        quickQuoteBadge: 'Proposta Preventivo Personalizzato',
+        quickQuoteTitleSend: (ref, procId) => `Invia Preventivo — ${ref} (${procId})`,
+        quickQuoteTitleModify: (ref, procId) => `Modifica Preventivo — ${ref} (${procId})`,
+        quickQuoteSub: (name, title) => `Cliente: ${name} · ${title}`,
+        quickQuoteUpdatingBanner: (vCur, vNext) => `Aggiornamento preventivo esistente (v${vCur} → v${vNext}). Al salvataggio tornerai all'elenco e il cliente vedrà subito la versione aggiornata.`,
+        quickQuoteInitialBanner: 'Invio prima versione del preventivo (v1). Al salvataggio tornerai all\'elenco con stato In Attesa del Cliente.',
+        quickQuoteCancelBtn: 'Annulla',
+        quoteBannerLocalTitle: 'Connetti Google Admin per Sincronizzare i Preventivi Firestore',
+        quoteBannerLocalDesc: 'Stai visualizzando solo lo store locale del server. Connetti l\'account Google Admin (abhishekchauhanemail@gmail.com) per caricare e sincronizzare tutte le richieste cliente da Firestore.',
+        quoteBannerErrorTitle: 'Avviso Sincronizzazione Preventivi',
+        quoteBannerRetryBtn: 'Riprova',
+        quoteClearFilterBtn: 'Mostra Tutti i Preventivi & Azzera Ricerca',
+        quoteActiveFilterHint: (f, qStr) => `Filtro attivo: "${f}"${qStr ? ` · ricerca: "${qStr}"` : ''}.`,
+        quoteEmptyNone: 'Nessuna richiesta di preventivo presente.',
+        btnClearAllData: 'Azzera Tutti i Dati / Riparti da Zero',
+        resetModalBadge: 'Reset Completo',
+        resetModalTitle: 'Cancellare Preventivi, Abbonamenti e Dati Clienti?',
+        resetModalDesc: 'Questa azione elimina definitivamente tutte le richieste di preventivo (in attesa, inviate, approvate), i file allegati, i log pre-check, l\'avanzamento pratiche e gli abbonamenti utente (riportandoli a Free). Le 54 Pratiche Master e le tariffe restano invariate.',
+        resetCloudWarn: 'Google Admin non è ancora connesso: al momento verrà azzerato solo lo store locale. Clicca prima "Continua con Google (Admin)" per cancellare anche i preventivi e gli abbonamenti su Firestore.',
+        resetModalCancel: 'Annulla',
+        resetModalConfirm: 'Sì, Cancella Tutto & Riparti da Zero',
+        resetModalWorking: 'Azzeramento in corso...',
+        resetSuccessCloud: (qCnt, uCnt) => `Reset completato: eliminat${qCnt === 1 ? 'o' : 'i'} ${qCnt} preventiv${qCnt === 1 ? 'o' : 'i'}, ${uCnt} account/abbonament${uCnt === 1 ? 'o' : 'i'} e store backend.`,
+        resetSuccessLocal: 'Store backend azzerato. Connetti Google Admin e ripeti per azzerare anche eventuali record cloud.'
       }
     };
 
@@ -3325,6 +3596,10 @@
       if (c.blocked || userStatusFlag === 'Blocked') {
         return { text: t('ownerBlocked'), cls: 'blocked' };
       }
+      if (c?.effectiveQuote?.requested) {
+        const wInfo = getDynamicAdminQuoteWaitingInfo(c.effectiveQuote);
+        return { text: wInfo.waitingOnText, cls: wInfo.ownerCls };
+      }
       if (c.stage >= 5 || c.statusFlag === 'Completed') {
         return { text: t('ownerCompleted'), cls: 'completed' };
       }
@@ -3427,6 +3702,78 @@
       if (norm === 'Under Review') return 2;
       if (norm === 'Quote Requested') return 1;
       return 0;
+    }
+
+    function getDynamicAdminQuoteWaitingInfo(qObj) {
+      const qs = normalizeQuoteStatusLocal(
+        qObj?.quoteStatus || qObj?.workflowStatus || qObj?.level2Snapshot?.quoteStatus || qObj?.level2Snapshot?.workflowStatus || '',
+        (!qObj?.quoteStatus && qObj?.status === 'closed')
+          ? 'Call Completed'
+          : ((!qObj?.quoteStatus && qObj?.status === 'quoted')
+            ? 'Quote Sent'
+            : ((!qObj?.quoteStatus && qObj?.status === 'reviewed') ? 'Under Review' : 'Quote Requested'))
+      );
+      const wf = toCanonicalWorkflowStatusLocal(qs);
+      const quoteVersion = Math.max(
+        0,
+        Math.min(
+          999,
+          Math.trunc(Number(qObj?.quoteVersion ?? qObj?.level2Snapshot?.quoteVersion) || (qs === 'Quote Sent' || qs === 'Quote Accepted' || qs === 'Call Completed' || qs === 'Quote Declined' || qs === 'Revision Requested' ? 1 : 0))
+        )
+      );
+      if (qs === 'Call Completed') {
+        return {
+          quoteStatus: qs,
+          workflowStatus: wf,
+          quoteVersion,
+          waitingOnText: t('waitOnCallDone'),
+          ownerCls: 'completed',
+          isFinalized: true,
+          isEditable: false
+        };
+      }
+      if (qs === 'Quote Accepted') {
+        return {
+          quoteStatus: qs,
+          workflowStatus: wf,
+          quoteVersion,
+          waitingOnText: t('waitOnCall'),
+          ownerCls: 'completed',
+          isFinalized: true,
+          isEditable: false
+        };
+      }
+      if (qs === 'Quote Declined') {
+        return {
+          quoteStatus: qs,
+          workflowStatus: wf,
+          quoteVersion,
+          waitingOnText: t('waitClosedRejected'),
+          ownerCls: 'blocked',
+          isFinalized: true,
+          isEditable: false
+        };
+      }
+      if (qs === 'Quote Sent') {
+        return {
+          quoteStatus: qs,
+          workflowStatus: wf,
+          quoteVersion,
+          waitingOnText: t('waitOnClient'),
+          ownerCls: 'client',
+          isFinalized: false,
+          isEditable: true
+        };
+      }
+      return {
+        quoteStatus: qs,
+        workflowStatus: wf,
+        quoteVersion,
+        waitingOnText: t('waitOnAdmin'),
+        ownerCls: 'admin-review',
+        isFinalized: false,
+        isEditable: true
+      };
     }
 
     const VALID_PRECHECK_STATUSES_LOCAL = [
@@ -3624,6 +3971,7 @@
       const callRequested = (quoteStatus === 'Quote Declined' || quoteStatus === 'Revision Requested')
         ? false
         : Boolean(raw.callRequested || quoteStatus === 'Quote Accepted' || quoteStatus === 'Call Completed');
+      const quoteVersion = Math.max(0, Math.min(999, Math.trunc(Number(raw.quoteVersion) || 0)));
       const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
       const sentAt = String(raw.sentAt || '').trim().slice(0, 40);
       const respondedAt = String(raw.respondedAt || '').trim().slice(0, 40);
@@ -3633,6 +3981,7 @@
       const revisionRequestedAt = String(raw.revisionRequestedAt || '').trim().slice(0, 40);
       const consultantCalledAt = String(raw.consultantCalledAt || '').trim().slice(0, 40);
       const updatedAt = String(raw.updatedAt || '').trim().slice(0, 40);
+      const quoteUpdatedAt = String(raw.quoteUpdatedAt || sentAt || updatedAt || '').trim().slice(0, 40);
       const isLocked = Boolean(raw.isLocked || (requested && (docId || ref || requestedAt)));
       const lockedAt = String(raw.lockedAt || requestedAt || '').trim().slice(0, 40);
       const procId = /^#[0-9]{2}$/.test(String(raw.procId || '')) ? String(raw.procId) : '';
@@ -3666,6 +4015,7 @@
         requestedAt,
         quoteStatus: quoteStatus || 'Quote Requested',
         workflowStatus,
+        quoteVersion,
         quoteAmountEur,
         thirdPartyChargesEur,
         adminScopeMessage,
@@ -3675,6 +4025,7 @@
         callRequested,
         quoteFile,
         sentAt,
+        quoteUpdatedAt,
         respondedAt,
         acceptedAt,
         approvedAt,
@@ -3695,18 +4046,44 @@
         const bTime = toMillisTs(b.requestedAt || b.lockedAt);
         return bTime >= aTime ? b : a;
       }
-      let win = getQuoteRankLocal(b.quoteStatus) >= getQuoteRankLocal(a.quoteStatus) ? b : a;
+      const rankA = getQuoteRankLocal(a.quoteStatus);
+      const rankB = getQuoteRankLocal(b.quoteStatus);
+      const termA = rankA >= 5;
+      const termB = rankB >= 5;
+      const verA = a.quoteVersion || 0;
+      const verB = b.quoteVersion || 0;
+      const tsA = toMillisTs(a.quoteUpdatedAt || a.sentAt || a.updatedAt);
+      const tsB = toMillisTs(b.quoteUpdatedAt || b.sentAt || b.updatedAt);
+      let win = a;
+      if (termA !== termB) {
+        win = termB ? b : a;
+      } else if (termA && termB && rankB !== rankA) {
+        win = rankB > rankA ? b : a;
+      } else if (verB !== verA) {
+        win = verB > verA ? b : a;
+      } else if (rankB !== rankA) {
+        win = rankB > rankA ? b : a;
+      } else {
+        win = tsB >= tsA ? b : a;
+      }
       if ((a.quoteStatus === 'Revision Requested' && b.quoteStatus === 'Quote Sent') ||
           (b.quoteStatus === 'Revision Requested' && a.quoteStatus === 'Quote Sent')) {
         const qSent = a.quoteStatus === 'Quote Sent' ? a : b;
         const qRev = a.quoteStatus === 'Revision Requested' ? a : b;
-        const sentMs = toMillisTs(qSent.sentAt || qSent.updatedAt);
-        const revMs = toMillisTs(qRev.revisionRequestedAt || qRev.respondedAt || qRev.updatedAt);
-        win = sentMs > revMs ? qSent : qRev;
+        if ((qSent.quoteVersion || 0) !== (qRev.quoteVersion || 0)) {
+          win = (qSent.quoteVersion || 0) > (qRev.quoteVersion || 0) ? qSent : qRev;
+        } else {
+          const sentMs = toMillisTs(qSent.quoteUpdatedAt || qSent.sentAt || qSent.updatedAt);
+          const revMs = toMillisTs(qRev.revisionRequestedAt || qRev.respondedAt || qRev.updatedAt);
+          win = sentMs > revMs ? qSent : qRev;
+        }
       }
       const lose = win === b ? a : b;
+      const winHasNewerVersion = (win.quoteVersion || 0) > (lose.quoteVersion || 0)
+        || ((win.quoteVersion || 0) === (lose.quoteVersion || 0) && (win.quoteVersion || 0) > 0 && toMillisTs(win.quoteUpdatedAt || win.sentAt) > toMillisTs(lose.quoteUpdatedAt || lose.sentAt));
       const lockBase = a.isLocked ? a : (b.isLocked ? b : null);
       const winApprovedAt = win.approvedAt || win.acceptedAt || lose.approvedAt || lose.acceptedAt || '';
+      const mergedVer = Math.max(a.quoteVersion || 0, b.quoteVersion || 0);
       return sanitizeLevel3EscalationLocal({
         ...lose,
         ...win,
@@ -3728,9 +4105,16 @@
         level2Precheck: mergeLevel2PrecheckLocal(a.level2Precheck, b.level2Precheck),
         level1Context: (lockBase && lockBase.level1Context) || b.level1Context || a.level1Context,
         escalationNote: lockBase ? lockBase.escalationNote : (b.escalationNote || a.escalationNote),
-        quoteAmountEur: win.quoteAmountEur !== null ? win.quoteAmountEur : lose.quoteAmountEur,
-        thirdPartyChargesEur: win.thirdPartyChargesEur !== null ? win.thirdPartyChargesEur : lose.thirdPartyChargesEur,
-        adminScopeMessage: win.adminScopeMessage || lose.adminScopeMessage,
+        quoteVersion: mergedVer,
+        quoteAmountEur: winHasNewerVersion
+          ? win.quoteAmountEur
+          : (win.quoteAmountEur !== null ? win.quoteAmountEur : lose.quoteAmountEur),
+        thirdPartyChargesEur: winHasNewerVersion
+          ? win.thirdPartyChargesEur
+          : (win.thirdPartyChargesEur !== null ? win.thirdPartyChargesEur : lose.thirdPartyChargesEur),
+        adminScopeMessage: winHasNewerVersion
+          ? (win.adminScopeMessage || '')
+          : (win.adminScopeMessage || lose.adminScopeMessage),
         userFeedback: win.userFeedback || lose.userFeedback,
         rejectionReason: win.rejectionReason || lose.rejectionReason,
         revisionReason: win.revisionReason || lose.revisionReason,
@@ -3740,6 +4124,7 @@
         quoteFile: win.quoteFile || lose.quoteFile,
         requestedAt: (lockBase && lockBase.requestedAt) || a.requestedAt || b.requestedAt,
         sentAt: win.sentAt || lose.sentAt,
+        quoteUpdatedAt: win.quoteUpdatedAt || win.sentAt || lose.quoteUpdatedAt || lose.sentAt || '',
         respondedAt: win.respondedAt || lose.respondedAt,
         acceptedAt: winApprovedAt,
         approvedAt: winApprovedAt,
@@ -3832,18 +4217,26 @@
         userDetails: q.level2Snapshot?.userDetails || null,
         level1Context: q.level1Context || q.level2Snapshot?.level1Context || null,
         quoteStatus: q.quoteStatus || q.level2Snapshot?.quoteStatus || (q.status === 'quoted' ? 'Quote Sent' : (q.status === 'reviewed' ? 'Under Review' : (q.status === 'closed' ? 'Call Completed' : 'Quote Requested'))),
+        quoteVersion: Number(q.quoteVersion ?? q.level2Snapshot?.quoteVersion ?? 0) || 0,
         quoteAmountEur: q.quoteAmountEur ?? q.level2Snapshot?.quoteAmountEur ?? null,
         thirdPartyChargesEur: q.thirdPartyChargesEur ?? q.level2Snapshot?.thirdPartyChargesEur ?? null,
         adminScopeMessage: q.adminScopeMessage || q.level2Snapshot?.adminScopeMessage || '',
         userFeedback: q.userFeedback || q.level2Snapshot?.userFeedback || '',
+        rejectionReason: q.rejectionReason || q.level2Snapshot?.rejectionReason || '',
+        revisionReason: q.revisionReason || q.level2Snapshot?.revisionReason || '',
         callRequested: Boolean(q.callRequested || q.level2Snapshot?.callRequested),
         quoteFile: q.quoteFile || q.level2Snapshot?.quoteFile || null,
         escalationNote: q.level2Snapshot?.escalationNote || q.notes || '',
         requestedAt: q.level2Snapshot?.requestedAt || q.createdAt || '',
         sentAt: q.sentAt || q.level2Snapshot?.sentAt || '',
+        quoteUpdatedAt: q.quoteUpdatedAt || q.level2Snapshot?.quoteUpdatedAt || q.sentAt || q.level2Snapshot?.sentAt || '',
         respondedAt: q.respondedAt || q.level2Snapshot?.respondedAt || '',
-        acceptedAt: q.acceptedAt || q.level2Snapshot?.acceptedAt || '',
-        consultantCalledAt: q.consultantCalledAt || q.level2Snapshot?.consultantCalledAt || ''
+        acceptedAt: q.acceptedAt || q.approvedAt || q.level2Snapshot?.acceptedAt || q.level2Snapshot?.approvedAt || '',
+        approvedAt: q.approvedAt || q.acceptedAt || q.level2Snapshot?.approvedAt || q.level2Snapshot?.acceptedAt || '',
+        rejectedAt: q.rejectedAt || q.level2Snapshot?.rejectedAt || '',
+        revisionRequestedAt: q.revisionRequestedAt || q.level2Snapshot?.revisionRequestedAt || '',
+        consultantCalledAt: q.consultantCalledAt || q.level2Snapshot?.consultantCalledAt || '',
+        updatedAt: q.updatedAt || q.level2Snapshot?.updatedAt || ''
       }) : null;
       return mergeLevel3EscalationLocal(esc, snap);
     }
@@ -4084,6 +4477,10 @@
       document.getElementById('adminQuotesHead').innerHTML = t('quotesCols').map(c => `<th>${escapeHtml(c)}</th>`).join('');
       const qSearchEl = document.getElementById('quoteSearchInput');
       if (qSearchEl) qSearchEl.placeholder = t('quoteSearchPh');
+      const rUsersBtn = document.getElementById('btnResetAllUsers');
+      if (rUsersBtn) rUsersBtn.textContent = t('btnClearAllData');
+      const rQuotesBtn = document.getElementById('btnResetAllQuotes');
+      if (rQuotesBtn) rQuotesBtn.textContent = t('btnClearAllData');
 
       document.getElementById('lblDrawerRole').textContent = t('drawerRole');
       document.getElementById('lblDrawerFlag').textContent = t('drawerFlag');
@@ -4198,6 +4595,10 @@
         try { userDirectoryUnsub(); } catch (_) {}
       }
       userDirectoryUnsub = null;
+      if (typeof adminQuoteUnsub === 'function') {
+        try { adminQuoteUnsub(); } catch (_) {}
+      }
+      adminQuoteUnsub = null;
       if (adminApiPollTimer) {
         clearInterval(adminApiPollTimer);
         adminApiPollTimer = null;
@@ -4282,6 +4683,9 @@
       USER_RECORDS = [...byUid.values()].sort((a, b) => toMillisTs(b.lastUpdated) - toMillisTs(a.lastUpdated));
       backfillMissingQuotesFromUsersClient();
       renderUserDirectory();
+      if (activeAdminView === 'quotes') {
+        renderQuotesTabContent();
+      }
       if (selectedUserUid && !isDrawerActivelyEditing()) {
         const latest = USER_RECORDS.find(u => u.uid === selectedUserUid);
         if (latest) {
@@ -4291,12 +4695,49 @@
       }
     }
 
+    function rebuildMergedQuotes() {
+      const byId = new Map();
+      (Array.isArray(CLOUD_QUOTE_RECORDS) ? CLOUD_QUOTE_RECORDS : []).forEach(q => {
+        const k = q?.docId || q?.ref;
+        if (k) byId.set(k, mergeQuoteRecordPair(byId.get(k), q));
+      });
+      (Array.isArray(API_QUOTE_RECORDS) ? API_QUOTE_RECORDS : []).forEach(q => {
+        const k = q?.docId || q?.ref;
+        if (k) byId.set(k, mergeQuoteRecordPair(byId.get(k), q));
+      });
+      QUOTE_RECORDS = [...byId.values()].sort((a, b) => {
+        const aMs = toMillisTs(a?.level2Snapshot?.requestedAt || a?.createdAt);
+        const bMs = toMillisTs(b?.level2Snapshot?.requestedAt || b?.createdAt);
+        return bMs - aMs;
+      });
+      backfillMissingQuotesFromUsersClient();
+      updateQuotesNavBadge();
+      renderUserDirectory();
+      if (activeAdminView === 'quotes') {
+        renderQuotesTabContent();
+      } else {
+        renderQuotesBanner();
+      }
+    }
+
+    async function reconcileCloudRecordsToServerQuiet(cloudUsers, cloudQuotes) {
+      if (!ADMIN_AUTH.isAdmin || !window.FirebaseBridge) return;
+      try {
+        if (Array.isArray(cloudUsers) && cloudUsers.length) {
+          await window.FirebaseBridge.syncAdminUsersBatchToApi(cloudUsers).catch(() => {});
+        }
+        if (Array.isArray(cloudQuotes) && cloudQuotes.length) {
+          await window.FirebaseBridge.syncAdminQuotesBatchToApi(cloudQuotes).catch(() => {});
+        }
+      } catch (_) {}
+    }
+
     async function fetchAdminApiUsersQuiet() {
       if (!ADMIN_API_AUTHED || !window.FirebaseBridge) return;
       try {
         API_USER_RECORDS = await window.FirebaseBridge.loadAdminUsersFromApi();
-        await renderAdminQuotes();
         rebuildMergedUsers();
+        await renderAdminQuotes();
       } catch (err) {
         if (String(err?.message || '').toLowerCase().includes('authentication')) {
           ADMIN_API_AUTHED = false;
@@ -4312,7 +4753,12 @@
         API_USER_RECORDS = [];
         CLOUD_USER_RECORDS = [];
         USER_RECORDS = [];
+        API_QUOTE_RECORDS = [];
+        CLOUD_QUOTE_RECORDS = [];
+        QUOTE_RECORDS = [];
+        QUOTE_LOAD_STATUS = { apiError: '', cloudError: '' };
         renderUserDirectory();
+        updateQuotesNavBadge();
         return;
       }
       if (ADMIN_API_AUTHED) {
@@ -4325,13 +4771,35 @@
             (rows) => {
               CLOUD_USER_RECORDS = rows || [];
               rebuildMergedUsers();
+              if (CLOUD_USER_RECORDS.length) {
+                void reconcileCloudRecordsToServerQuiet(CLOUD_USER_RECORDS, []);
+              }
             },
-            () => {
-              if (!ADMIN_API_AUTHED) showToast(t('userCloudReadErr'), true);
+            (err) => {
+              if (!ADMIN_API_AUTHED) showToast(err?.message || t('userCloudReadErr'), true);
             }
           );
         } catch (err) {
-          if (!ADMIN_API_AUTHED) showToast(t('userCloudReadErr'), true);
+          if (!ADMIN_API_AUTHED) showToast(err?.message || t('userCloudReadErr'), true);
+        }
+        try {
+          adminQuoteUnsub = await window.FirebaseBridge.subscribeAdminQuoteRequests(
+            (rows) => {
+              CLOUD_QUOTE_RECORDS = rows || [];
+              QUOTE_LOAD_STATUS.cloudError = '';
+              rebuildMergedQuotes();
+              if (CLOUD_QUOTE_RECORDS.length) {
+                void reconcileCloudRecordsToServerQuiet([], CLOUD_QUOTE_RECORDS);
+              }
+            },
+            (err) => {
+              QUOTE_LOAD_STATUS.cloudError = err?.message || 'Unable to subscribe to Firestore quote requests.';
+              renderQuotesBanner();
+            }
+          );
+        } catch (err) {
+          QUOTE_LOAD_STATUS.cloudError = err?.message || 'Unable to subscribe to Firestore quote requests.';
+          renderQuotesBanner();
         }
       }
     }
@@ -4718,9 +5186,12 @@
       const rType = esc.regimeType || getCatalogRegimeType(procId);
       const reqAt = esc.requestedAt || esc.lockedAt || esc.updatedAt || u.lastUpdated || new Date().toISOString();
       const l1Ctx = sanitizeLevel1ContextLocal(esc.level1Context) || getCatalogLevel1Context(procId);
-      const statusMapped = esc.quoteStatus === 'Quote Sent'
+      const normQs = normalizeQuoteStatusLocal(esc.quoteStatus || esc.workflowStatus || '', 'Quote Requested');
+      const statusMapped = (normQs === 'Quote Sent' || normQs === 'Quote Accepted')
         ? 'quoted'
-        : (esc.quoteStatus === 'Under Review' ? 'reviewed' : (esc.quoteStatus === 'Call Completed' ? 'closed' : 'submitted'));
+        : ((normQs === 'Under Review' || normQs === 'Revision Requested')
+          ? 'reviewed'
+          : ((normQs === 'Call Completed' || normQs === 'Quote Declined') ? 'closed' : 'submitted'));
       return {
         docId,
         ref,
@@ -4732,15 +5203,19 @@
         contact: esc.userDetails?.email || u.email || u.uid,
         address: esc.address || 'Milano',
         metrics: esc.level2CompletionStatus || '',
-        readiness: esc.level2CompletionStatus || '',
-        notes: esc.escalationNote || '',
+        readiness: esc.level2CompletionStatus || 'Standard',
+        notes: esc.escalationNote || 'Custom quote request',
         plan: esc.userDetails?.plan || (u.activatedLevels?.includes('level2_pro') ? 'pro' : (u.activatedLevels?.includes('level2_base') ? 'base' : 'free')),
         status: statusMapped,
         quoteStatus: esc.quoteStatus || 'Quote Requested',
+        workflowStatus: esc.workflowStatus || toCanonicalWorkflowStatusLocal(esc.quoteStatus || 'Quote Requested'),
+        quoteVersion: Number(esc.quoteVersion || 0),
         quoteAmountEur: esc.quoteAmountEur ?? null,
         thirdPartyChargesEur: esc.thirdPartyChargesEur ?? null,
         adminScopeMessage: esc.adminScopeMessage || '',
         userFeedback: esc.userFeedback || '',
+        rejectionReason: esc.rejectionReason || '',
+        revisionReason: esc.revisionReason || '',
         callRequested: Boolean(esc.callRequested),
         quoteFile: esc.quoteFile || null,
         level1Context: l1Ctx,
@@ -4763,8 +5238,12 @@
         lockedAt: esc.lockedAt || reqAt,
         createdAt: reqAt,
         sentAt: esc.sentAt || '',
+        quoteUpdatedAt: esc.quoteUpdatedAt || esc.sentAt || esc.updatedAt || '',
         respondedAt: esc.respondedAt || '',
-        acceptedAt: esc.acceptedAt || '',
+        acceptedAt: esc.acceptedAt || esc.approvedAt || '',
+        approvedAt: esc.approvedAt || esc.acceptedAt || '',
+        rejectedAt: esc.rejectedAt || '',
+        revisionRequestedAt: esc.revisionRequestedAt || '',
         consultantCalledAt: esc.consultantCalledAt || ''
       };
     }
@@ -5956,6 +6435,13 @@
       API_USER_RECORDS = [];
       CLOUD_USER_RECORDS = [];
       USER_RECORDS = [];
+      API_QUOTE_RECORDS = [];
+      CLOUD_QUOTE_RECORDS = [];
+      QUOTE_RECORDS = [];
+      QUOTE_LOAD_STATUS = { apiError: '', cloudError: '' };
+      PROPOSAL_FORM_DRAFTS = {};
+      selectedQuoteDocId = null;
+      updateQuotesNavBadge();
       checkAdminAuth();
     }
 
@@ -6004,37 +6490,70 @@
       if (!cloudQ) return apiQ;
       if (!apiQ) return cloudQ;
       const mergedSnap = mergeLevel3EscalationLocal(cloudQ.level2Snapshot, apiQ.level2Snapshot);
+      const rankC = getQuoteRankLocal(cloudQ.quoteStatus || cloudQ.workflowStatus || cloudQ.level2Snapshot?.quoteStatus || '');
+      const rankA = getQuoteRankLocal(apiQ.quoteStatus || apiQ.workflowStatus || apiQ.level2Snapshot?.quoteStatus || '');
+      const termC = rankC >= 5;
+      const termA = rankA >= 5;
+      const verC = Math.max(Number(cloudQ.quoteVersion || 0), Number(cloudQ.level2Snapshot?.quoteVersion || 0));
+      const verA = Math.max(Number(apiQ.quoteVersion || 0), Number(apiQ.level2Snapshot?.quoteVersion || 0));
+      const tsC = toMillisTs(cloudQ.quoteUpdatedAt || cloudQ.sentAt || cloudQ.updatedAt || cloudQ.level2Snapshot?.quoteUpdatedAt);
+      const tsA = toMillisTs(apiQ.quoteUpdatedAt || apiQ.sentAt || apiQ.updatedAt || apiQ.level2Snapshot?.quoteUpdatedAt);
+      let primaryQ = apiQ;
+      if (termC !== termA) {
+        primaryQ = termC ? cloudQ : apiQ;
+      } else if (termC && termA && rankC !== rankA) {
+        primaryQ = rankC > rankA ? cloudQ : apiQ;
+      } else if (verC !== verA) {
+        primaryQ = verC > verA ? cloudQ : apiQ;
+      } else if (rankC !== rankA) {
+        primaryQ = rankC > rankA ? cloudQ : apiQ;
+      } else {
+        primaryQ = tsC > tsA ? cloudQ : apiQ;
+      }
+      const secondaryQ = primaryQ === apiQ ? cloudQ : apiQ;
       const quoteStatus = normalizeQuoteStatusLocal(
-        apiQ.quoteStatus || apiQ.workflowStatus || mergedSnap?.quoteStatus || cloudQ.quoteStatus || cloudQ.workflowStatus || '',
+        primaryQ.quoteStatus || primaryQ.workflowStatus || mergedSnap?.quoteStatus || secondaryQ.quoteStatus || secondaryQ.workflowStatus || '',
         'Quote Requested'
       );
       const workflowStatus = toCanonicalWorkflowStatusLocal(quoteStatus);
-      const status = apiQ.status || cloudQ.status || 'submitted';
-      const approvedAt = apiQ.approvedAt || apiQ.acceptedAt || mergedSnap?.approvedAt || mergedSnap?.acceptedAt || cloudQ.approvedAt || cloudQ.acceptedAt || '';
+      const status = primaryQ.status || secondaryQ.status || 'submitted';
+      const approvedAt = primaryQ.approvedAt || primaryQ.acceptedAt || mergedSnap?.approvedAt || mergedSnap?.acceptedAt || secondaryQ.approvedAt || secondaryQ.acceptedAt || '';
+      const quoteVersion = Math.max(verA, verC, Number(mergedSnap?.quoteVersion || 0));
+      const winHasNewerVersion = Math.max(Number(primaryQ.quoteVersion || 0), 0) > Math.max(Number(secondaryQ.quoteVersion || 0), 0);
+      const resolvedSentAt = primaryQ.sentAt || mergedSnap?.sentAt || secondaryQ.sentAt || '';
+      const resolvedQuoteUpdatedAt = primaryQ.quoteUpdatedAt || mergedSnap?.quoteUpdatedAt || resolvedSentAt || primaryQ.updatedAt || secondaryQ.quoteUpdatedAt || '';
       return {
-        ...cloudQ,
-        ...apiQ,
+        ...secondaryQ,
+        ...primaryQ,
         status,
         ...(quoteStatus ? { quoteStatus, workflowStatus } : {}),
-        quoteAmountEur: apiQ.quoteAmountEur ?? mergedSnap?.quoteAmountEur ?? cloudQ.quoteAmountEur ?? null,
-        thirdPartyChargesEur: apiQ.thirdPartyChargesEur ?? mergedSnap?.thirdPartyChargesEur ?? cloudQ.thirdPartyChargesEur ?? null,
-        adminScopeMessage: apiQ.adminScopeMessage || mergedSnap?.adminScopeMessage || cloudQ.adminScopeMessage || '',
-        userFeedback: apiQ.userFeedback || mergedSnap?.userFeedback || cloudQ.userFeedback || '',
-        rejectionReason: apiQ.rejectionReason || mergedSnap?.rejectionReason || cloudQ.rejectionReason || '',
-        revisionReason: apiQ.revisionReason || mergedSnap?.revisionReason || cloudQ.revisionReason || '',
+        quoteVersion,
+        quoteAmountEur: winHasNewerVersion
+          ? (primaryQ.quoteAmountEur ?? mergedSnap?.quoteAmountEur ?? null)
+          : (primaryQ.quoteAmountEur ?? mergedSnap?.quoteAmountEur ?? secondaryQ.quoteAmountEur ?? null),
+        thirdPartyChargesEur: winHasNewerVersion
+          ? (primaryQ.thirdPartyChargesEur ?? mergedSnap?.thirdPartyChargesEur ?? null)
+          : (primaryQ.thirdPartyChargesEur ?? mergedSnap?.thirdPartyChargesEur ?? secondaryQ.thirdPartyChargesEur ?? null),
+        adminScopeMessage: winHasNewerVersion
+          ? (primaryQ.adminScopeMessage || mergedSnap?.adminScopeMessage || '')
+          : (primaryQ.adminScopeMessage || mergedSnap?.adminScopeMessage || secondaryQ.adminScopeMessage || ''),
+        userFeedback: primaryQ.userFeedback || mergedSnap?.userFeedback || secondaryQ.userFeedback || '',
+        rejectionReason: primaryQ.rejectionReason || mergedSnap?.rejectionReason || secondaryQ.rejectionReason || '',
+        revisionReason: primaryQ.revisionReason || mergedSnap?.revisionReason || secondaryQ.revisionReason || '',
         callRequested: (quoteStatus === 'Quote Declined' || quoteStatus === 'Revision Requested')
           ? false
-          : Boolean(apiQ.callRequested || mergedSnap?.callRequested || cloudQ.callRequested),
-        quoteFile: apiQ.quoteFile || mergedSnap?.quoteFile || cloudQ.quoteFile || null,
-        regimeType: apiQ.regimeType || mergedSnap?.regimeType || cloudQ.regimeType || getCatalogRegimeType(apiQ.procId || cloudQ.procId),
-        sentAt: apiQ.sentAt || mergedSnap?.sentAt || cloudQ.sentAt || '',
-        respondedAt: apiQ.respondedAt || mergedSnap?.respondedAt || cloudQ.respondedAt || '',
+          : Boolean(primaryQ.callRequested || mergedSnap?.callRequested || secondaryQ.callRequested),
+        quoteFile: primaryQ.quoteFile || mergedSnap?.quoteFile || secondaryQ.quoteFile || null,
+        regimeType: primaryQ.regimeType || mergedSnap?.regimeType || secondaryQ.regimeType || getCatalogRegimeType(primaryQ.procId || secondaryQ.procId),
+        sentAt: resolvedSentAt,
+        quoteUpdatedAt: resolvedQuoteUpdatedAt,
+        respondedAt: primaryQ.respondedAt || mergedSnap?.respondedAt || secondaryQ.respondedAt || '',
         acceptedAt: approvedAt,
         approvedAt,
-        rejectedAt: apiQ.rejectedAt || mergedSnap?.rejectedAt || cloudQ.rejectedAt || '',
-        revisionRequestedAt: apiQ.revisionRequestedAt || mergedSnap?.revisionRequestedAt || cloudQ.revisionRequestedAt || '',
-        consultantCalledAt: apiQ.consultantCalledAt || mergedSnap?.consultantCalledAt || cloudQ.consultantCalledAt || '',
-        level2Snapshot: mergedSnap || apiQ.level2Snapshot || cloudQ.level2Snapshot || null
+        rejectedAt: primaryQ.rejectedAt || mergedSnap?.rejectedAt || secondaryQ.rejectedAt || '',
+        revisionRequestedAt: primaryQ.revisionRequestedAt || mergedSnap?.revisionRequestedAt || secondaryQ.revisionRequestedAt || '',
+        consultantCalledAt: primaryQ.consultantCalledAt || mergedSnap?.consultantCalledAt || secondaryQ.consultantCalledAt || '',
+        level2Snapshot: mergedSnap || primaryQ.level2Snapshot || secondaryQ.level2Snapshot || null
       };
     }
 
@@ -6086,10 +6605,51 @@
       `;
     }
 
+    function clearQuotesFilterAndSearch() {
+      quoteFilter = 'all';
+      const searchEl = document.getElementById('quoteSearchInput');
+      if (searchEl) searchEl.value = '';
+      renderQuotesTabContent();
+    }
+
+    function renderQuotesBanner() {
+      const bannerEl = document.getElementById('adminQuotesBanner');
+      if (!bannerEl) return;
+      const errMsgs = [QUOTE_LOAD_STATUS.cloudError, QUOTE_LOAD_STATUS.apiError].filter(Boolean);
+      if (errMsgs.length) {
+        bannerEl.style.display = 'block';
+        bannerEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:0.75rem 0.95rem; border-radius:9px; font-size:0.82rem;">
+            <div>
+              <strong>${escapeHtml(t('quoteBannerErrorTitle'))}:</strong> ${escapeHtml(errMsgs.join(' · '))}
+            </div>
+            <button type="button" class="btn btn-secondary" style="padding:0.32rem 0.7rem; font-size:0.76rem;" onclick="renderAdminQuotes()">${escapeHtml(t('quoteBannerRetryBtn'))}</button>
+          </div>
+        `;
+        return;
+      }
+      if (ADMIN_API_AUTHED && !ADMIN_AUTH.isAdmin) {
+        bannerEl.style.display = 'block';
+        bannerEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; padding:0.75rem 0.95rem; border-radius:9px; font-size:0.82rem;">
+            <div>
+              <strong>${escapeHtml(t('quoteBannerLocalTitle'))}</strong>
+              <div style="font-size:0.76rem; margin-top:0.15rem; color:#1D4ED8;">${escapeHtml(t('quoteBannerLocalDesc'))}</div>
+            </div>
+            <button type="button" class="btn btn-primary" style="padding:0.36rem 0.75rem; font-size:0.76rem;" onclick="loginAdminFirebase('google')">${escapeHtml(t('btnGoogleAdmin'))}</button>
+          </div>
+        `;
+        return;
+      }
+      bannerEl.style.display = 'none';
+      bannerEl.innerHTML = '';
+    }
+
     function renderQuotesList() {
       const body = document.getElementById('adminQuotesBody');
       if (!body) return;
-      if (!hasAdminAccess() || !window.FirebaseBridge) {
+      renderQuotesBanner();
+      if (!hasAdminAccess()) {
         renderCallQueuePanel([]);
         body.innerHTML = '<tr><td colspan="7" style="color:#64748B;">Sign in as Admin to view client quote requests.</td></tr>';
         return;
@@ -6147,8 +6707,23 @@
       });
 
       if (!filtered.length) {
-        const emptyMsg = QUOTE_RECORDS.length ? t('quoteNoRequestsFiltered') : 'No client quote requests yet.';
-        body.innerHTML = `<tr><td colspan="7" style="color:#64748B;">${escapeHtml(emptyMsg)}</td></tr>`;
+        if (QUOTE_RECORDS.length > 0) {
+          body.innerHTML = `
+            <tr>
+              <td colspan="7" style="color:#475569;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                  <div>
+                    <strong>${escapeHtml(t('quoteNoRequestsFiltered'))}</strong>
+                    <span style="font-size:0.78rem; color:#64748B; margin-left:0.4rem;">${escapeHtml(t('quoteActiveFilterHint', quoteFilter, qSearch))}</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.76rem;" onclick="clearQuotesFilterAndSearch()">${escapeHtml(t('quoteClearFilterBtn'))}</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        } else {
+          body.innerHTML = `<tr><td colspan="7" style="color:#64748B;">${escapeHtml(t('quoteEmptyNone'))}</td></tr>`;
+        }
         return;
       }
 
@@ -6179,8 +6754,18 @@
           : (snap.thirdPartyChargesEur !== null && snap.thirdPartyChargesEur !== undefined ? `+ €${snap.thirdPartyChargesEur} spese` : '');
         const subMeta = [amtText, tpAmt, qFile ? qFile.fileName : ''].filter(Boolean).join(' · ');
         const procDisplayTitle = snap.procTitle || q.titolo || getCatalogProcTitle(q.procId);
+        const waitInfo = getDynamicAdminQuoteWaitingInfo(q);
+        const qVer = waitInfo.quoteVersion;
+        const sentOrUpdatedTs = q.quoteUpdatedAt || snap.quoteUpdatedAt || q.sentAt || snap.sentAt || '';
         const reqTs = snap.requestedAt || q.createdAt;
         const revOrRejReason = q.rejectionReason || snap.rejectionReason || q.revisionReason || snap.revisionReason || '';
+        const canModify = waitInfo.isEditable;
+        const quickBtnLabel = (qVer > 0 || waitInfo.quoteStatus === 'Quote Sent' || waitInfo.quoteStatus === 'Revision Requested')
+          ? t('quoteModifyBtn')
+          : t('quoteSendBtn');
+        const lockedLabel = (waitInfo.quoteStatus === 'Quote Declined')
+          ? t('quoteLockedRejectedBtn')
+          : t('quoteLockedAcceptedBtn');
 
         return `
           <tr class="quote-row-clickable ${isPending ? 'is-pending' : ''}" data-doc-id="${escapeHtml(q.docId || '')}" onclick="openQuoteDetail(this.dataset.docId)">
@@ -6198,13 +6783,26 @@
             </td>
             <td>${handoverSummary}</td>
             <td>
-              <div><span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span></div>
-              ${subMeta ? `<div class="mono" style="font-size:0.72rem; color:var(--text-secondary); margin-top:0.22rem;">${escapeHtml(subMeta)}</div>` : ''}
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
+                ${qVer > 0 ? `<span class="quote-version-pill">${escapeHtml(t('quoteVersionLbl', qVer))}</span>` : ''}
+              </div>
+              <div class="quote-wait-line ${waitInfo.ownerCls}">${escapeHtml(t('waitPrefix'))}: <strong>${escapeHtml(waitInfo.waitingOnText)}</strong></div>
+              ${subMeta ? `<div class="mono" style="font-size:0.72rem; color:var(--text-secondary); margin-top:0.2rem;">${escapeHtml(subMeta)}</div>` : ''}
               ${revOrRejReason ? `<div style="font-size:0.71rem; color:var(--text-muted); margin-top:0.18rem; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(revOrRejReason)}</div>` : ''}
             </td>
-            <td class="mono" style="font-size:0.76rem; color:var(--text-secondary);">${escapeHtml(formatTimestamp(reqTs))}</td>
+            <td class="mono" style="font-size:0.75rem; color:var(--text-secondary);">
+              <div>${escapeHtml(formatTimestamp(reqTs))}</div>
+              ${sentOrUpdatedTs ? `<div style="font-size:0.7rem; color:#1D4ED8; margin-top:0.18rem;">${escapeHtml(t('quoteLastUpdatedLbl'))}: ${escapeHtml(formatTimestamp(sentOrUpdatedTs))}</div>` : ''}
+            </td>
             <td>
-              <button type="button" class="btn btn-secondary" style="padding:0.32rem 0.65rem; font-size:0.76rem;" onclick="event.stopPropagation(); openQuoteDetail('${escapeHtml(q.docId || '')}')">${escapeHtml(t('quoteViewDetailsBtn'))}</button>
+              <div class="quote-list-actions">
+                ${canModify
+                  ? `<button type="button" class="btn btn-primary" style="padding:0.32rem 0.65rem; font-size:0.75rem;" onclick="event.stopPropagation(); openQuickQuoteModal('${escapeHtml(q.docId || '')}')">${escapeHtml(quickBtnLabel)}</button>`
+                  : `<span class="lock-pill">${escapeHtml(lockedLabel)}</span>`
+                }
+                <button type="button" class="btn btn-secondary" style="padding:0.32rem 0.65rem; font-size:0.75rem;" onclick="event.stopPropagation(); openQuoteDetail('${escapeHtml(q.docId || '')}')">${escapeHtml(t('quoteViewDetailsBtn'))}</button>
+              </div>
             </td>
           </tr>
         `;
@@ -6231,7 +6829,12 @@
       const rejectionReasonVal = q.rejectionReason || snap.rejectionReason || '';
       const revisionAtVal = q.revisionRequestedAt || snap.revisionRequestedAt || q.respondedAt || snap.respondedAt || '';
       const revisionReasonVal = q.revisionReason || snap.revisionReason || '';
+      const waitInfo = getDynamicAdminQuoteWaitingInfo(q);
+      const qVer = waitInfo.quoteVersion;
+      const lastUpdatedTs = q.quoteUpdatedAt || snap.quoteUpdatedAt || q.sentAt || snap.sentAt || '';
       const isRejectedClosed = effectiveQs === 'Quote Declined';
+      const isAcceptedLocked = effectiveQs === 'Quote Accepted' || effectiveQs === 'Call Completed';
+      const isLockedFinalized = isRejectedClosed || isAcceptedLocked;
       const uCase = uRec?.procedures?.[procId] || null;
       const downloadedSet = new Set(uRec?.downloadedTemplates || []);
       const fallbackBreakdown = getCaseLevel2StepsBreakdown(procId, uCase, snap, downloadedSet);
@@ -6319,11 +6922,13 @@
             <span class="mono" style="font-size:1.05rem; font-weight:800; color:var(--text-primary);">${escapeHtml(q.ref || docId)}</span>
             ${snap.isLocked !== false ? `<span class="lock-pill">${escapeHtml(t('quoteLockedBadge'))}</span>` : ''}
             <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
+            ${qVer > 0 ? `<span class="quote-version-pill">${escapeHtml(t('quoteVersionLbl', qVer))}</span>` : ''}
+            <span class="owner-pill ${waitInfo.ownerCls}">${escapeHtml(t('waitPrefix'))}: ${escapeHtml(waitInfo.waitingOnText)}</span>
             <span class="lock-pill mono">${escapeHtml(toCanonicalWorkflowStatusLocal(effectiveQs))}</span>
           </div>
           <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
             <span style="font-size:0.78rem; font-weight:600; color:var(--text-secondary);">${escapeHtml(t('quoteWorkflowStatusLabel'))}:</span>
-            <select class="select-field" onchange="changeQuoteStatus('${escapeHtml(docId)}', this.value)">
+            <select class="select-field" ${isLockedFinalized ? 'disabled' : ''} onchange="changeQuoteStatus('${escapeHtml(docId)}', this.value)">
               <option value="submitted" ${q.status === 'submitted' ? 'selected' : ''}>submitted</option>
               <option value="reviewed" ${q.status === 'reviewed' ? 'selected' : ''}>reviewed</option>
               <option value="quoted" ${q.status === 'quoted' ? 'selected' : ''}>quoted</option>
@@ -6460,13 +7065,21 @@
           <div class="quote-detail-col">
             <div class="proposal-panel">
               <div class="proposal-head">
-                <span class="drawer-l3-title">${escapeHtml(t('proposalPanelTitle'))}${q.ref ? ` · <span class="mono">${escapeHtml(q.ref)}</span>` : ''}</span>
+                <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                  <span class="drawer-l3-title">${escapeHtml(t('proposalPanelTitle'))}${q.ref ? ` · <span class="mono">${escapeHtml(q.ref)}</span>` : ''}</span>
+                  ${qVer > 0 ? `<span class="quote-version-pill">${escapeHtml(t('quoteVersionLbl', qVer))}</span>` : ''}
+                </div>
                 <span class="case-l3-badge ${badgeInfo.cls}">${escapeHtml(badgeInfo.text)}</span>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; font-size:0.75rem; color:var(--text-secondary);">
+                <span class="owner-pill ${waitInfo.ownerCls}">${escapeHtml(t('waitPrefix'))}: ${escapeHtml(waitInfo.waitingOnText)}</span>
+                ${lastUpdatedTs ? `<span class="mono" style="font-size:0.72rem;">${escapeHtml(t('quoteLastUpdatedLbl'))}: ${escapeHtml(formatTimestamp(lastUpdatedTs))}</span>` : ''}
               </div>
               ${callNoticeHtml}
               ${declinedBannerHtml}
               ${revisionBannerHtml}
               ${feedbackBoxHtml}
+              ${isAcceptedLocked ? `<div class="quote-locked-notice">${escapeHtml(t('quoteLockedAcceptedNotice'))}</div>` : ''}
               <div class="proposal-grid">
                 <div class="case-field">
                   <label>${escapeHtml(t('proposalAmountLabel'))}</label>
@@ -6475,7 +7088,7 @@
                     step="0.01"
                     min="0"
                     class="mono"
-                    ${isRejectedClosed ? 'disabled' : ''}
+                    ${isLockedFinalized ? 'disabled' : ''}
                     value="${escapeHtml(draft.amountStr)}"
                     placeholder="${escapeHtml(t('proposalAmountPh'))}"
                     oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'amountStr', this.value)"
@@ -6488,7 +7101,7 @@
                     step="0.01"
                     min="0"
                     class="mono"
-                    ${isRejectedClosed ? 'disabled' : ''}
+                    ${isLockedFinalized ? 'disabled' : ''}
                     value="${escapeHtml(draft.thirdPartyStr)}"
                     placeholder="${escapeHtml(t('proposalThirdPartyPh'))}"
                     oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'thirdPartyStr', this.value)"
@@ -6500,7 +7113,7 @@
                 <input
                   type="file"
                   accept=".pdf,.docx,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                  ${isRejectedClosed ? 'disabled' : ''}
+                  ${isLockedFinalized ? 'disabled' : ''}
                   onchange="onQuoteDetailFileSelected('${escapeHtml(docId)}', this)"
                 />
               </div>
@@ -6513,7 +7126,7 @@
                 <label>${escapeHtml(t('proposalScopeLabel'))}</label>
                 <textarea
                   maxlength="2000"
-                  ${isRejectedClosed ? 'disabled' : ''}
+                  ${isLockedFinalized ? 'disabled' : ''}
                   placeholder="${escapeHtml(t('proposalScopePh'))}"
                   oninput="onQuoteDetailDraftInput('${escapeHtml(docId)}', 'scopeMsg', this.value)"
                 >${escapeHtml(draft.scopeMsg)}</textarea>
@@ -6523,12 +7136,14 @@
                 ${effectiveQs === 'Quote Accepted' ? `<button type="button" class="btn btn-secondary" onclick="markQuoteCallCompleted('${escapeHtml(docId)}')">${escapeHtml(t('btnMarkCallCompleted'))}</button>` : ''}
                 ${isRejectedClosed
                   ? `<span style="font-size:0.74rem; color:#991B1B; font-weight:600;">${escapeHtml(t('quoteClosedNoResend'))}</span>`
-                  : `<button
-                      type="button"
-                      class="btn btn-primary"
-                      ${draft.sending ? 'disabled' : ''}
-                      onclick="submitAdminQuoteDetailProposal('${escapeHtml(docId)}')"
-                    >${escapeHtml(draft.sending ? t('proposalSendingBtn') : t('proposalSendBtn'))}</button>`
+                  : (isAcceptedLocked
+                    ? `<span class="lock-pill">${escapeHtml(t('quoteLockedAcceptedBtn'))}</span>`
+                    : `<button
+                        type="button"
+                        class="btn btn-primary"
+                        ${draft.sending ? 'disabled' : ''}
+                        onclick="submitAdminQuoteDetailProposal('${escapeHtml(docId)}')"
+                      >${escapeHtml(draft.sending ? t('proposalSendingBtn') : ((qVer > 0 || effectiveQs === 'Quote Sent' || effectiveQs === 'Revision Requested') ? t('proposalModifySendBtn') : t('proposalSendBtn')))}</button>`)
                 }
               </div>
             </div>
@@ -6559,6 +7174,261 @@
       renderQuotesList();
     }
 
+    let QUICK_QUOTE_MODAL_STATE = { docId: '', pendingFile: null, sending: false };
+
+    function renderQuickQuoteModalFilePreview(q) {
+      const box = document.getElementById('quickQuoteExistingFile');
+      if (!box) return;
+      const existingFile = q?.quoteFile || q?.level2Snapshot?.quoteFile || null;
+      const parts = [];
+      if (QUICK_QUOTE_MODAL_STATE.pendingFile) {
+        parts.push(`<div class="proposal-file-row" style="border-color:#93C5FD; background:#EFF6FF;"><span><strong>${escapeHtml(t('proposalSelectedFile', QUICK_QUOTE_MODAL_STATE.pendingFile.fileName))}</strong></span><span class="mono" style="font-size:0.72rem; color:#1D4ED8;">${Math.max(1, Math.round(QUICK_QUOTE_MODAL_STATE.pendingFile.sizeBytes / 1024))} KB</span></div>`);
+      }
+      if (existingFile) {
+        parts.push(`<div class="proposal-file-row"><span><strong>${escapeHtml(t('proposalCurrentFileLabel'))}:</strong> <span class="mono">${escapeHtml(existingFile.fileName)}</span></span></div>`);
+      }
+      box.innerHTML = parts.join('');
+    }
+
+    function openQuickQuoteModal(docId) {
+      const q = QUOTE_RECORDS.find(item => item.docId === docId);
+      if (!q) return;
+      const waitInfo = getDynamicAdminQuoteWaitingInfo(q);
+      if (waitInfo.isFinalized) {
+        showToast(waitInfo.quoteStatus === 'Quote Declined' ? t('quoteClosedNoResend') : t('quoteLockedAcceptedNotice'), true);
+        return;
+      }
+      const snap = q.level2Snapshot || {};
+      const uDet = snap.userDetails || {};
+      const procId = q.procId || snap.procId || '#01';
+      const procTitle = snap.procTitle || q.titolo || getCatalogProcTitle(procId);
+      const clientName = uDet.displayName || q.name || '-';
+      const curVer = waitInfo.quoteVersion;
+      const isModify = curVer > 0 || waitInfo.quoteStatus === 'Quote Sent' || waitInfo.quoteStatus === 'Revision Requested';
+
+      QUICK_QUOTE_MODAL_STATE = { docId, pendingFile: null, sending: false };
+      document.getElementById('quickQuoteBadge').textContent = t('quickQuoteBadge');
+      document.getElementById('quickQuoteTitle').textContent = isModify
+        ? t('quickQuoteTitleModify', q.ref || docId, procId)
+        : t('quickQuoteTitleSend', q.ref || docId, procId);
+      document.getElementById('quickQuoteSub').textContent = t('quickQuoteSub', clientName, procTitle);
+
+      const verBanner = document.getElementById('quickQuoteVersionBanner');
+      if (verBanner) {
+        verBanner.style.display = 'block';
+        verBanner.textContent = isModify
+          ? t('quickQuoteUpdatingBanner', Math.max(1, curVer), Math.max(1, curVer) + 1)
+          : t('quickQuoteInitialBanner');
+      }
+
+      document.getElementById('lblQuickQuoteAmount').textContent = t('proposalAmountLabel');
+      document.getElementById('quickQuoteAmount').placeholder = t('proposalAmountPh');
+      document.getElementById('quickQuoteAmount').value = (q.quoteAmountEur !== null && q.quoteAmountEur !== undefined)
+        ? String(q.quoteAmountEur)
+        : ((snap.quoteAmountEur !== null && snap.quoteAmountEur !== undefined) ? String(snap.quoteAmountEur) : '');
+
+      document.getElementById('lblQuickQuoteThirdParty').textContent = t('proposalThirdPartyLabel');
+      document.getElementById('quickQuoteThirdParty').placeholder = t('proposalThirdPartyPh');
+      document.getElementById('quickQuoteThirdParty').value = (q.thirdPartyChargesEur !== null && q.thirdPartyChargesEur !== undefined)
+        ? String(q.thirdPartyChargesEur)
+        : ((snap.thirdPartyChargesEur !== null && snap.thirdPartyChargesEur !== undefined) ? String(snap.thirdPartyChargesEur) : '');
+
+      document.getElementById('lblQuickQuoteFile').textContent = t('proposalFileLabel');
+      const fileInp = document.getElementById('quickQuoteFileInput');
+      if (fileInp) fileInp.value = '';
+      renderQuickQuoteModalFilePreview(q);
+
+      document.getElementById('lblQuickQuoteScope').textContent = t('proposalScopeLabel');
+      document.getElementById('quickQuoteScope').placeholder = t('proposalScopePh');
+      document.getElementById('quickQuoteScope').value = q.adminScopeMessage || snap.adminScopeMessage || '';
+
+      const errEl = document.getElementById('quickQuoteError');
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
+      document.getElementById('btnQuickQuoteCancel').textContent = t('quickQuoteCancelBtn');
+      const submitBtn = document.getElementById('btnQuickQuoteSubmit');
+      submitBtn.disabled = false;
+      submitBtn.textContent = isModify ? t('proposalModifySendBtn') : t('proposalSendBtn');
+
+      document.getElementById('adminQuickQuoteModal').style.display = 'flex';
+    }
+
+    function closeQuickQuoteModal() {
+      QUICK_QUOTE_MODAL_STATE = { docId: '', pendingFile: null, sending: false };
+      const modal = document.getElementById('adminQuickQuoteModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function onQuickQuoteFileSelected(inputEl) {
+      const file = inputEl?.files?.[0];
+      const q = QUOTE_RECORDS.find(item => item.docId === QUICK_QUOTE_MODAL_STATE.docId);
+      if (!file) {
+        QUICK_QUOTE_MODAL_STATE.pendingFile = null;
+        renderQuickQuoteModalFilePreview(q);
+        return;
+      }
+      const lower = String(file.name || '').toLowerCase();
+      const validExt = lower.endsWith('.pdf') || lower.endsWith('.docx') || lower.endsWith('.xlsx');
+      if (!validExt || file.size <= 0 || file.size > 8 * 1024 * 1024) {
+        showToast(t('proposalInvalidFile'), true);
+        if (inputEl) inputEl.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        QUICK_QUOTE_MODAL_STATE.pendingFile = {
+          fileName: file.name,
+          mimeType: file.type || '',
+          sizeBytes: file.size,
+          contentBase64: String(reader.result || '')
+        };
+        renderQuickQuoteModalFilePreview(q);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitQuickQuoteProposal(event) {
+      event.preventDefault();
+      if (QUICK_QUOTE_MODAL_STATE.sending) return;
+      const docId = QUICK_QUOTE_MODAL_STATE.docId;
+      const q = QUOTE_RECORDS.find(item => item.docId === docId);
+      if (!q || !hasAdminAccess() || !window.FirebaseBridge) {
+        showToast(t('userRequiresGoogleAdmin'), true);
+        return;
+      }
+      const waitInfo = getDynamicAdminQuoteWaitingInfo(q);
+      if (waitInfo.isFinalized) {
+        showToast(waitInfo.quoteStatus === 'Quote Declined' ? t('quoteClosedNoResend') : t('quoteLockedAcceptedNotice'), true);
+        closeQuickQuoteModal();
+        return;
+      }
+      const uid = q.uid || q.level2Snapshot?.userDetails?.uid || '';
+      const procId = q.procId || q.level2Snapshot?.procId || '#01';
+      const procTitle = q.level2Snapshot?.procTitle || q.titolo || getCatalogProcTitle(procId);
+      const amountTrim = String(document.getElementById('quickQuoteAmount')?.value || '').trim();
+      const tpTrim = String(document.getElementById('quickQuoteThirdParty')?.value || '').trim();
+      const scopeTrim = String(document.getElementById('quickQuoteScope')?.value || '').trim();
+      const quoteFileExisting = q.quoteFile || q.level2Snapshot?.quoteFile || null;
+      const errEl = document.getElementById('quickQuoteError');
+
+      if (!QUICK_QUOTE_MODAL_STATE.pendingFile && !quoteFileExisting && !amountTrim && !scopeTrim) {
+        if (errEl) {
+          errEl.textContent = t('proposalNeedContent');
+          errEl.style.display = 'block';
+        }
+        return;
+      }
+
+      let parsedAmt = null;
+      if (amountTrim !== '') {
+        parsedAmt = Number(amountTrim);
+        if (!Number.isFinite(parsedAmt) || parsedAmt < 0) {
+          if (errEl) { errEl.textContent = t('proposalError'); errEl.style.display = 'block'; }
+          return;
+        }
+      }
+      let parsedThirdParty = null;
+      if (tpTrim !== '') {
+        parsedThirdParty = Number(tpTrim);
+        if (!Number.isFinite(parsedThirdParty) || parsedThirdParty < 0) {
+          if (errEl) { errEl.textContent = t('proposalError'); errEl.style.display = 'block'; }
+          return;
+        }
+      }
+
+      QUICK_QUOTE_MODAL_STATE.sending = true;
+      const submitBtn = document.getElementById('btnQuickQuoteSubmit');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('proposalSendingBtn');
+      }
+      if (errEl) errEl.style.display = 'none';
+
+      try {
+        let finalFileMeta = quoteFileExisting;
+        if (QUICK_QUOTE_MODAL_STATE.pendingFile) {
+          finalFileMeta = await window.FirebaseBridge.uploadAdminQuoteFile({
+            uid,
+            procId,
+            fileName: QUICK_QUOTE_MODAL_STATE.pendingFile.fileName,
+            mimeType: QUICK_QUOTE_MODAL_STATE.pendingFile.mimeType,
+            contentBase64: QUICK_QUOTE_MODAL_STATE.pendingFile.contentBase64
+          });
+        }
+        const res = await window.FirebaseBridge.sendAdminQuoteProposal({
+          uid,
+          procId,
+          docId,
+          titolo: procTitle,
+          quoteAmountEur: parsedAmt,
+          thirdPartyChargesEur: parsedThirdParty,
+          adminScopeMessage: scopeTrim,
+          quoteFile: finalFileMeta
+        });
+
+        if (res?.user) {
+          const idxApi = API_USER_RECORDS.findIndex(u => u.uid === uid);
+          if (idxApi >= 0) API_USER_RECORDS[idxApi] = res.user;
+          else API_USER_RECORDS.unshift(res.user);
+        }
+        if (res?.quote) {
+          const idxQ = QUOTE_RECORDS.findIndex(item => item.docId === res.quote.docId);
+          if (idxQ >= 0) QUOTE_RECORDS[idxQ] = res.quote;
+          else QUOTE_RECORDS.unshift(res.quote);
+        }
+
+        if (ADMIN_AUTH.isAdmin) {
+          try {
+            if (res?.user) {
+              await window.FirebaseBridge.saveAdminUserTrackingRecord(normalizeUserRecord({
+                ...res.user,
+                lastUpdated: new Date().toISOString()
+              }));
+            }
+            if (docId) {
+              const sentIso = res?.quote?.sentAt || new Date().toISOString();
+              const updIso = res?.quote?.quoteUpdatedAt || sentIso;
+              await window.FirebaseBridge.updateAdminQuoteStatus(docId, 'quoted', {
+                quoteStatus: res?.quote?.quoteStatus || 'Quote Sent',
+                workflowStatus: 'QUOTE_SENT',
+                quoteVersion: res?.quote?.quoteVersion || 1,
+                quoteAmountEur: res?.quote?.quoteAmountEur ?? parsedAmt,
+                thirdPartyChargesEur: res?.quote?.thirdPartyChargesEur ?? parsedThirdParty,
+                adminScopeMessage: res?.quote?.adminScopeMessage ?? scopeTrim,
+                quoteFile: res?.quote?.quoteFile ?? finalFileMeta,
+                callRequested: false,
+                sentAt: sentIso,
+                quoteUpdatedAt: updIso,
+                level2Snapshot: res?.quote?.level2Snapshot || null
+              }).catch((fsErr) => {
+                console.warn('Firestore quick quote update failed:', fsErr?.message || fsErr);
+              });
+            }
+          } catch (fsUserErr) {
+            console.warn('Firestore quick quote user sync failed:', fsUserErr?.message || fsUserErr);
+          }
+        }
+
+        delete PROPOSAL_FORM_DRAFTS[docId];
+        closeQuickQuoteModal();
+        selectedQuoteDocId = null;
+        updateQuotesNavBadge();
+        rebuildMergedUsers();
+        renderQuotesTabContent();
+        showToast(t('proposalSentSuccess', procId));
+      } catch (err) {
+        QUICK_QUOTE_MODAL_STATE.sending = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = waitInfo.quoteVersion > 0 ? t('proposalModifySendBtn') : t('proposalSendBtn');
+        }
+        if (errEl) {
+          errEl.textContent = err?.message || t('proposalError');
+          errEl.style.display = 'block';
+        }
+      }
+    }
+
     async function submitAdminQuoteDetailProposal(docId) {
       if (!hasAdminAccess() || !window.FirebaseBridge) {
         showToast(t('userRequiresGoogleAdmin'), true);
@@ -6569,6 +7439,10 @@
       const curQs = normalizeQuoteStatusLocal(q.quoteStatus || q.workflowStatus || q.level2Snapshot?.quoteStatus || '', 'Quote Requested');
       if (curQs === 'Quote Declined') {
         showToast(t('quoteClosedNoResend'), true);
+        return;
+      }
+      if (curQs === 'Quote Accepted' || curQs === 'Call Completed') {
+        showToast(t('quoteLockedAcceptedNotice'), true);
         return;
       }
       const uid = q.uid || q.level2Snapshot?.userDetails?.uid || '';
@@ -6649,12 +7523,31 @@
               }));
             }
             if (docId) {
-              await window.FirebaseBridge.updateAdminQuoteStatus(docId, 'quoted').catch(() => {});
+              const sentIso = res?.quote?.sentAt || new Date().toISOString();
+              const updIso = res?.quote?.quoteUpdatedAt || sentIso;
+              await window.FirebaseBridge.updateAdminQuoteStatus(docId, 'quoted', {
+                quoteStatus: res?.quote?.quoteStatus || 'Quote Sent',
+                workflowStatus: 'QUOTE_SENT',
+                quoteVersion: res?.quote?.quoteVersion || 1,
+                quoteAmountEur: res?.quote?.quoteAmountEur ?? parsedAmt,
+                thirdPartyChargesEur: res?.quote?.thirdPartyChargesEur ?? parsedThirdParty,
+                adminScopeMessage: res?.quote?.adminScopeMessage ?? scopeTrim,
+                quoteFile: res?.quote?.quoteFile ?? finalFileMeta,
+                callRequested: false,
+                sentAt: sentIso,
+                quoteUpdatedAt: updIso,
+                level2Snapshot: res?.quote?.level2Snapshot || null
+              }).catch((fsErr) => {
+                console.warn('Firestore detail quote update failed:', fsErr?.message || fsErr);
+              });
             }
-          } catch (_) {}
+          } catch (fsUserErr) {
+            console.warn('Firestore detail quote user sync failed:', fsUserErr?.message || fsUserErr);
+          }
         }
 
         delete PROPOSAL_FORM_DRAFTS[docId];
+        selectedQuoteDocId = null;
         updateQuotesNavBadge();
         rebuildMergedUsers();
         renderQuotesTabContent();
@@ -6674,6 +7567,7 @@
       try {
         let updatedQuote = null;
         let updatedUser = null;
+        const nowIso = new Date().toISOString();
         if (ADMIN_API_AUTHED) {
           const apiRes = await window.FirebaseBridge.updateAdminQuoteStatusApi(docId, {
             markCallCompleted: true,
@@ -6684,24 +7578,42 @@
           updatedUser = apiRes?.user || null;
         }
         if (ADMIN_AUTH.isAdmin) {
-          await window.FirebaseBridge.updateAdminQuoteStatus(docId, 'closed').catch(() => {});
+          const snapForCall = updatedQuote?.level2Snapshot || {
+            ...(q?.level2Snapshot || {}),
+            quoteStatus: 'Call Completed',
+            workflowStatus: 'CALL_COMPLETED',
+            callRequested: true,
+            consultantCalledAt: updatedQuote?.consultantCalledAt || nowIso
+          };
+          await window.FirebaseBridge.updateAdminQuoteStatus(docId, 'closed', {
+            quoteStatus: 'Call Completed',
+            workflowStatus: 'CALL_COMPLETED',
+            callRequested: true,
+            consultantCalledAt: updatedQuote?.consultantCalledAt || nowIso,
+            level2Snapshot: snapForCall
+          }).catch((fsErr) => {
+            console.warn('Firestore call-completed update failed:', fsErr?.message || fsErr);
+          });
           if (updatedUser) {
             await window.FirebaseBridge.saveAdminUserTrackingRecord(normalizeUserRecord({
               ...updatedUser,
-              lastUpdated: new Date().toISOString()
-            })).catch(() => {});
+              lastUpdated: nowIso
+            })).catch((fsErr) => {
+              console.warn('Firestore user call-completed sync failed:', fsErr?.message || fsErr);
+            });
           }
         }
         if (updatedQuote) {
           QUOTE_RECORDS = QUOTE_RECORDS.map(item => item.docId === docId ? updatedQuote : item);
         } else if (q) {
-          const nowIso = new Date().toISOString();
           QUOTE_RECORDS = QUOTE_RECORDS.map(item => item.docId === docId ? {
             ...item,
             status: 'closed',
             quoteStatus: 'Call Completed',
+            workflowStatus: 'CALL_COMPLETED',
+            callRequested: true,
             consultantCalledAt: nowIso,
-            level2Snapshot: { ...(item.level2Snapshot || {}), quoteStatus: 'Call Completed', consultantCalledAt: nowIso }
+            level2Snapshot: { ...(item.level2Snapshot || {}), quoteStatus: 'Call Completed', workflowStatus: 'CALL_COMPLETED', callRequested: true, consultantCalledAt: nowIso }
           } : item);
         }
         if (updatedUser) {
@@ -6722,50 +7634,54 @@
 
     async function renderAdminQuotes() {
       if (!hasAdminAccess() || !window.FirebaseBridge) {
+        API_QUOTE_RECORDS = [];
+        CLOUD_QUOTE_RECORDS = [];
         QUOTE_RECORDS = [];
+        QUOTE_LOAD_STATUS = { apiError: '', cloudError: '' };
         updateQuotesNavBadge();
         renderQuotesTabContent();
         return;
       }
+      QUOTE_LOAD_STATUS = { apiError: '', cloudError: '' };
       try {
-        let apiQuotes = [];
-        let cloudQuotes = [];
         if (ADMIN_API_AUTHED) {
           try {
-            apiQuotes = await window.FirebaseBridge.loadAdminQuotesFromApi();
-          } catch (_) {}
+            API_QUOTE_RECORDS = await window.FirebaseBridge.loadAdminQuotesFromApi();
+          } catch (apiErr) {
+            QUOTE_LOAD_STATUS.apiError = apiErr?.message || 'Unable to load server quote records.';
+          }
         }
         if (ADMIN_AUTH.isAdmin) {
           try {
-            cloudQuotes = await window.FirebaseBridge.loadAdminQuoteRequests();
-          } catch (_) {}
+            CLOUD_QUOTE_RECORDS = await window.FirebaseBridge.loadAdminQuoteRequests();
+            if (CLOUD_QUOTE_RECORDS.length) {
+              void reconcileCloudRecordsToServerQuiet([], CLOUD_QUOTE_RECORDS);
+            }
+          } catch (fsErr) {
+            QUOTE_LOAD_STATUS.cloudError = fsErr?.message || 'Unable to load Firestore quote requests.';
+          }
         }
-        const byId = new Map();
-        (Array.isArray(cloudQuotes) ? cloudQuotes : []).forEach(q => {
-          const k = q?.docId || q?.ref;
-          if (k) byId.set(k, q);
-        });
-        (Array.isArray(apiQuotes) ? apiQuotes : []).forEach(q => {
-          const k = q?.docId || q?.ref;
-          if (k) byId.set(k, mergeQuoteRecordPair(byId.get(k), q));
-        });
-        QUOTE_RECORDS = [...byId.values()].sort((a, b) => {
-          const aMs = toMillisTs(a?.level2Snapshot?.requestedAt || a?.createdAt);
-          const bMs = toMillisTs(b?.level2Snapshot?.requestedAt || b?.createdAt);
-          return bMs - aMs;
-        });
-        backfillMissingQuotesFromUsersClient();
-        updateQuotesNavBadge();
-        renderUserDirectory();
-        renderQuotesTabContent();
+        rebuildMergedQuotes();
       } catch (e) {
-        backfillMissingQuotesFromUsersClient();
-        renderQuotesTabContent();
+        QUOTE_LOAD_STATUS.apiError = e?.message || 'Unable to load quote requests.';
+        rebuildMergedQuotes();
       }
     }
 
     async function changeQuoteStatus(docId, status) {
       if (!window.FirebaseBridge) return;
+      const curQ = QUOTE_RECORDS.find(item => item.docId === docId);
+      const curQs = curQ ? normalizeQuoteStatusLocal(curQ.quoteStatus || curQ.workflowStatus || curQ.level2Snapshot?.quoteStatus || '', 'Quote Requested') : '';
+      if (curQs === 'Quote Declined') {
+        showToast(t('quoteClosedNoResend'), true);
+        if (activeAdminView === 'quotes') renderQuotesTabContent();
+        return;
+      }
+      if (curQs === 'Quote Accepted' || curQs === 'Call Completed') {
+        showToast(t('quoteLockedAcceptedNotice'), true);
+        if (activeAdminView === 'quotes') renderQuotesTabContent();
+        return;
+      }
       try {
         let updatedQuote = null;
         let updatedUser = null;
@@ -6775,7 +7691,15 @@
           updatedUser = apiRes?.user || null;
         }
         if (ADMIN_AUTH.isAdmin) {
-          await window.FirebaseBridge.updateAdminQuoteStatus(docId, status);
+          const mappedStatus = updatedQuote?.quoteStatus || (status === 'quoted' ? 'Quote Sent' : (status === 'reviewed' ? 'Under Review' : (status === 'closed' ? 'Call Completed' : 'Quote Requested')));
+          const mappedWf = updatedQuote?.workflowStatus || toCanonicalWorkflowStatusLocal(mappedStatus);
+          await window.FirebaseBridge.updateAdminQuoteStatus(docId, status, {
+            quoteStatus: mappedStatus,
+            workflowStatus: mappedWf,
+            ...(updatedQuote?.quoteVersion !== undefined ? { quoteVersion: updatedQuote.quoteVersion } : {}),
+            ...(updatedQuote?.quoteUpdatedAt ? { quoteUpdatedAt: updatedQuote.quoteUpdatedAt } : {}),
+            ...(updatedQuote?.sentAt ? { sentAt: updatedQuote.sentAt } : {})
+          });
         }
         QUOTE_RECORDS = QUOTE_RECORDS.map(q => q.docId === docId ? (updatedQuote || { ...q, status }) : q);
         if (updatedUser) {
@@ -6790,12 +7714,21 @@
         if (activeAdminView === 'quotes') renderQuotesTabContent();
         showToast(`Quote ${docId} -> ${status}`);
       } catch (e) {
-        showToast('Unable to update quote status.', true);
+        showToast(e?.message || 'Unable to update quote status.', true);
+        if (activeAdminView === 'quotes') renderQuotesTabContent();
       }
     }
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (document.getElementById('adminResetModal')?.style.display === 'flex') {
+          closeAdminResetModal();
+          return;
+        }
+        if (document.getElementById('adminQuickQuoteModal')?.style.display === 'flex') {
+          closeQuickQuoteModal();
+          return;
+        }
         if (document.getElementById('l2StepsInfoModal')?.style.display === 'flex') {
           closeL2StepsInfoModal();
           return;

@@ -1364,7 +1364,7 @@
       </div>
 
       <div class="filters">
-        <input type="text" id="searchInput" oninput="renderCatalog()" />
+        <input type="text" id="searchInput" name="catalog_filter_search" autocomplete="off" oninput="renderCatalog()" />
         <select id="portalFilter" onchange="renderCatalog()"></select>
         <select id="compFilter" onchange="renderCatalog()"></select>
         <button id="btnClearFilters" class="btn-clear-filters" onclick="resetFilters()"></button>
@@ -1572,6 +1572,16 @@
           </div>
         </div>
         <button type="button" class="btn-primary" style="width:100%;" id="btnModalSignOut" onclick="handleSignOut()"></button>
+        <div style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn-secondary" style="width:100%; color:#B91C1C; border-color:#FECACA; background:#FEF2F2;" id="btnModalStartFresh" onclick="toggleUserResetConfirm(true)"></button>
+          <div id="userResetConfirmBox" style="display:none; margin-top:0.65rem; padding:0.75rem; border-radius:8px; background:#FEF2F2; border:1px solid #FECACA;">
+            <p id="userResetConfirmText" style="font-size:0.8rem; color:#7F1D1D; line-height:1.45; margin:0 0 0.65rem;"></p>
+            <div style="display:flex; gap:0.5rem; justify-content:flex-end; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" id="btnUserResetCancel" onclick="toggleUserResetConfirm(false)"></button>
+              <button type="button" class="btn-primary" style="background:#B91C1C; border-color:#B91C1C;" id="btnUserResetConfirm" onclick="handleResetMyAccountData()"></button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div id="authErrorBox" class="auth-notice-box"></div>
@@ -1623,6 +1633,12 @@
         btnGoogleSignIn: 'Continue with Google',
         authAccountHeading: 'Signed-In Account',
         authSignedInAs: (name, email) => `${name} (${email})`,
+        btnStartFreshUser: 'Clear My Quotes & Subscription (Start Fresh)',
+        userResetConfirmText: 'This clears all your pending/sent/approved quote requests, cancels your active subscription back to Free, and resets your procedure progress.',
+        userResetCancel: 'Cancel',
+        userResetConfirm: 'Yes, Start Fresh',
+        userResetWorking: 'Clearing...',
+        userResetSuccess: 'All quote requests, subscriptions, and procedure progress have been cleared.',
         loginRequiredL2Title: (id) => `User Login Required for Level 2 Detail (${id})`,
         loginRequiredL2Desc: 'Level 1 orientation info is free for everyone. Please sign in with your Google account to access Level 2 Procedural Detail, unlock this card, or activate a subscription.',
         loginRequiredL3Title: (id) => `User Login Required for Level 3 Engagement (${id})`,
@@ -1847,10 +1863,10 @@
         escSubmitBtn: 'Submit Custom Quote Request',
         escSubmitting: 'Submitting...',
         escSubmitErr: 'Could not submit custom quote right now. Please try again.',
-        qPendingTitle: 'Waiting for Admin Revert — Quote Request Under Review',
+        qPendingTitle: 'Waiting on Admin — Quote Request Under Review',
         qPendingMeta: (ref, statusLbl) => `Ref. ${ref} • Snapshot: ${statusLbl}`,
-        qPendingSub: 'Your Level 2 progress and request note have been received. New submissions for this procedure are locked until the admin responds with your custom quote.',
-        qReadyTitle: 'Admin Revert — Your Custom Quote is Ready',
+        qPendingSub: 'Your Level 2 progress and request note have been received. New submissions for this procedure are locked while waiting on Admin.',
+        qReadyTitle: 'Admin Quote Proposal',
         qAcceptedTitle: 'Quote Approved ✓',
         qReadyAmountLabel: 'Custom Quote Fee:',
         qReadyAmountTbd: 'See attached proposal',
@@ -1869,18 +1885,18 @@
         qCompletedCountLbl: (n) => `Completed (${n})`,
         qRemainingCountLbl: (n) => `Remaining / Skipped (${n})`,
         l3SubmitNewNote: 'Submitting this form creates a new locked quote request record without altering your previous requests above.',
-        wsQuoteRequested: 'Quote Requested',
-        wsQuoteSent: 'Your Custom Quote is Ready',
-        wsQuoteAccepted: 'Quote Approved ✓',
+        wsQuoteRequested: 'Waiting on Admin',
+        wsQuoteSent: 'Waiting on Client · Quote Ready',
+        wsQuoteAccepted: 'Waiting on Consultant Call ✓',
         l2PercentShort: (pct) => `${pct}% completed`,
         l2PercentCompleted: (pct, done, tot) => `Level 2: ${pct}% completed (${done}/${tot} steps)`,
-        lvl3RequestedBtn: (stateLabel) => `Level 3 Requested · ${stateLabel} →`,
-        qStatePending: 'Waiting for Admin Revert',
-        qStateReview: 'Under Review · Locked',
-        qStateSent: 'Quote Sent',
-        qStateRevision: 'Revision Requested · Waiting Revert',
-        qStateDeclined: 'Rejected · Closed',
-        qStateAcceptedCall: 'Approved · Call Queued',
+        lvl3RequestedBtn: (stateLabel) => `Level 3 · ${stateLabel} →`,
+        qStatePending: 'Waiting on Admin',
+        qStateReview: 'Waiting on Admin · Under Review',
+        qStateSent: 'Waiting on Client · Quote Sent',
+        qStateRevision: 'Waiting on Admin · Revision',
+        qStateDeclined: 'Closed / Rejected',
+        qStateAcceptedCall: 'Waiting on Consultant Call',
         qStateCallDone: 'Call Completed ✓',
         handoverTopTitle: 'Level 2 Handover Summary',
         handoverLiveSub: 'Live Level 2 progress that will carry over into your Level 3 Custom Quote request.',
@@ -1895,26 +1911,26 @@
         btnConfirmDecline: 'Confirm Reject Quote',
         btnCancelAction: 'Cancel',
         revisionFeedbackReq: 'Please write a few words explaining why you are requesting a revision.',
-        callScheduledNotice: (dt) => `Approved on ${dt}. Our consultant team will call you soon to discuss further details and launch your Level 3 engagement.`,
+        callScheduledNotice: (dt) => `Approved on ${dt}. Waiting on Consultant Call — our team will call you soon to launch your Level 3 engagement.`,
         callCompletedNotice: (dt) => `Consultant follow-up call completed${dt ? ' on ' + dt : ''} ✓`,
         clientFeedbackSavedLabel: 'Your Quote Note:',
         cardLvl3BtnActive: 'View Custom Quote',
-        qRevisionSentTitle: 'Waiting for Admin Revert — Revision Requested',
+        qRevisionSentTitle: 'Waiting on Admin — Revision Requested',
         qRevisionSentSub: 'Your revision notes have been sent. New requests for this procedure remain locked until the consultant sends an updated quote.',
-        qDeclinedTitle: 'Quote Rejected — Thread Closed',
+        qDeclinedTitle: 'Closed / Rejected',
         qDeclinedSub: 'This quote request thread is closed with no consultant call triggered. All your Level 1 and Level 2 progress remains preserved, and you can submit a new custom quote request below anytime.',
         qCallDoneTitle: 'Approved & Consultant Call Completed ✓',
-        waitingAdminRevertBadge: 'Waiting for Admin Revert',
-        waitingAdminRevertTitle: 'Waiting for Admin Revert — New Submissions Locked',
-        waitingAdminRevertDesc: (ref, statusLbl) => `Your custom quote request (${ref || 'Pending'} · ${statusLbl}) is currently awaiting consultant response. Submitting another request for this procedure is disabled until the admin reverts.`,
-        awaitingDecisionLockTitle: 'Admin Quote Ready — Response Required Above',
-        awaitingDecisionLockDesc: 'Review the sent quote details above and click Accept Quote, Reject Quote, or Request Revision before opening a new request.',
-        approvedLockTitle: 'Quote Approved — Consultant Call Queued ✓',
+        waitingAdminRevertBadge: 'Waiting on Admin',
+        waitingAdminRevertTitle: 'Waiting on Admin — Consultant Reviewing Request',
+        waitingAdminRevertDesc: (ref, statusLbl) => `Your custom quote request (${ref || 'Pending'} · ${statusLbl}) is waiting on Admin review. New requests for this procedure are disabled until Admin sends your quote.`,
+        awaitingDecisionLockTitle: 'Waiting on Client — Response Required Above',
+        awaitingDecisionLockDesc: 'Review the latest quote above and click Accept Quote, Reject Quote, or Request Revision before opening a new request.',
+        approvedLockTitle: 'Waiting on Consultant Call — Quote Approved ✓',
         approvedLockDesc: 'Your quote is approved and surfaced in our consultant call queue. All your Level 1 and Level 2 progress remains saved.',
-        l2EscalateLockedBtn: 'Waiting for Admin Revert',
-        l2EscalateLockedDesc: 'You already have an active Level 3 quote request awaiting admin response for this procedure.',
+        l2EscalateLockedBtn: 'Waiting on Admin',
+        l2EscalateLockedDesc: 'Your Level 3 quote request for this procedure is currently waiting on Admin review.',
         l2EscalateViewStatusBtn: 'View Request Status →',
-        l2EscalateRejectedNote: 'Previous quote was rejected & closed (Level 1 & 2 preserved). You may request a new custom quote.',
+        l2EscalateRejectedNote: 'Previous quote closed / rejected (Level 1 & 2 preserved). You may request a new custom quote.',
         l3RejectedReenableNote: 'Previous quote rejected & closed (Level 1 & 2 progress preserved). You can submit a new custom quote request below if your requirements changed.',
         l3RejectedReasonLbl: 'Rejection Reason:',
         l3RevisionReasonLbl: 'Revision Reason:',
@@ -1969,6 +1985,22 @@
         l3L2SnapshotPrecheckLbl: 'Level 2 Pre-Check',
         quoteSubmitErr: 'Could not save your custom quote request right now. Please try again.',
         quoteSendingBtn: 'Submitting...',
+        waitLabel: 'Waiting on',
+        nextStepLabel: 'Next step',
+        waitOnAdmin: 'Waiting on Admin',
+        waitOnClient: 'Waiting on Client',
+        waitOnCall: 'Waiting on Consultant Call',
+        waitOnCallDone: 'Call Completed',
+        waitClosedRejected: 'Closed / Rejected',
+        nextStepPending: 'Consultant is reviewing your request and Level 2 snapshot.',
+        nextStepReview: 'Consultant review is in progress — custom quote coming soon.',
+        nextStepRevision: 'Consultant is updating the quote based on your feedback.',
+        nextStepSent: 'Review the latest quote above and click Accept Quote or Reject Quote.',
+        nextStepApproved: 'Quote accepted — our consultant team will call you soon.',
+        nextStepCallDone: 'Consultant follow-up call completed.',
+        nextStepRejected: 'Closed & rejected. Level 1 & 2 progress is preserved; you may request a new quote anytime.',
+        quoteVersionPill: (v) => `v${v}`,
+        quoteUpdatedOn: (dt) => `Updated ${dt}`,
         footerText: '<strong>cosa serve Milano</strong> — 54 Procedures Catalog &bull; 11 Portals &bull; 3-Level Hybrid Pricing Architecture. Private technical-administrative orientation & consulting service, not affiliated with the Municipality of Milan.'
       },
       it: {
@@ -1986,6 +2018,12 @@
         btnGoogleSignIn: 'Continua con Google',
         authAccountHeading: 'Account Connesso',
         authSignedInAs: (name, email) => `${name} (${email})`,
+        btnStartFreshUser: 'Cancella Preventivi & Abbonamento (Riparti da Zero)',
+        userResetConfirmText: 'Questa azione elimina tutte le tue richieste di preventivo, annulla l\'abbonamento attivo riportandolo a Free e azzera l\'avanzamento pratiche.',
+        userResetCancel: 'Annulla',
+        userResetConfirm: 'Sì, Riparti da Zero',
+        userResetWorking: 'Azzeramento...',
+        userResetSuccess: 'Tutte le richieste di preventivo, l\'abbonamento e l\'avanzamento pratiche sono stati azzerati.',
         loginRequiredL2Title: (id) => `Accesso Richiesto per Livello 2 (${id})`,
         loginRequiredL2Desc: 'Le informazioni orientative di Livello 1 sono gratuite senza accesso. Accedi con il tuo account Google per vedere il Dettaglio Procedurale (Livello 2), sbloccare la scheda o attivare un abbonamento.',
         loginRequiredL3Title: (id) => `Accesso Richiesto per Livello 3 (${id})`,
@@ -2210,10 +2248,10 @@
         escSubmitBtn: 'Invia Richiesta Preventivo',
         escSubmitting: 'Invio in corso...',
         escSubmitErr: 'Impossibile inviare la richiesta in questo momento. Riprova.',
-        qPendingTitle: 'In Attesa Risposta Admin — Richiesta Preventivo in Esame',
+        qPendingTitle: 'In Attesa dell\'Admin — Richiesta Preventivo in Esame',
         qPendingMeta: (ref, statusLbl) => `Rif. ${ref} • Riepilogo: ${statusLbl}`,
-        qPendingSub: 'Il tuo avanzamento Livello 2 e le note sono stati ricevuti. L\'invio di nuove richieste per questa pratica è bloccato finché l\'admin non risponde con il preventivo.',
-        qReadyTitle: 'Risposta Admin — Il Tuo Preventivo su Misura è Pronto',
+        qPendingSub: 'Il tuo avanzamento Livello 2 e le note sono stati ricevuti. L\'invio di nuove richieste per questa pratica è bloccato mentre attendi la risposta admin.',
+        qReadyTitle: 'Proposta Preventivo Admin',
         qAcceptedTitle: 'Preventivo Approvato ✓',
         qReadyAmountLabel: 'Importo Preventivo:',
         qReadyAmountTbd: 'Vedi file allegato',
@@ -2232,18 +2270,18 @@
         qCompletedCountLbl: (n) => `Completati (${n})`,
         qRemainingCountLbl: (n) => `Mancanti / Saltati (${n})`,
         l3SubmitNewNote: 'L\'invio di questo modulo crea una nuova richiesta di preventivo bloccata senza modificare le richieste precedenti qui sopra.',
-        wsQuoteRequested: 'Preventivo Richiesto',
-        wsQuoteSent: 'Il Tuo Preventivo è Pronto',
-        wsQuoteAccepted: 'Preventivo Approvato ✓',
+        wsQuoteRequested: 'In Attesa dell\'Admin',
+        wsQuoteSent: 'In Attesa del Cliente · Preventivo Pronto',
+        wsQuoteAccepted: 'In Attesa Chiamata Consulente ✓',
         l2PercentShort: (pct) => `${pct}% completato`,
         l2PercentCompleted: (pct, done, tot) => `Livello 2: ${pct}% completato (${done}/${tot} passaggi)`,
-        lvl3RequestedBtn: (stateLabel) => `Livello 3 Richiesto · ${stateLabel} →`,
-        qStatePending: 'In Attesa Risposta Admin',
-        qStateReview: 'In Esame · Bloccato',
-        qStateSent: 'Preventivo Inviato',
-        qStateRevision: 'Revisione Richiesta · In Attesa',
-        qStateDeclined: 'Rifiutato · Chiuso',
-        qStateAcceptedCall: 'Approvato · Chiamata in Coda',
+        lvl3RequestedBtn: (stateLabel) => `Livello 3 · ${stateLabel} →`,
+        qStatePending: 'In Attesa dell\'Admin',
+        qStateReview: 'In Attesa dell\'Admin · In Esame',
+        qStateSent: 'In Attesa del Cliente · Inviato',
+        qStateRevision: 'In Attesa dell\'Admin · Revisione',
+        qStateDeclined: 'Chiuso / Rifiutato',
+        qStateAcceptedCall: 'In Attesa Chiamata Consulente',
         qStateCallDone: 'Chiamata Completata ✓',
         handoverTopTitle: 'Riepilogo Passaggio Livello 2',
         handoverLiveSub: 'Avanzamento attuale del Livello 2 che verrà trasferito nella richiesta di Preventivo Livello 3.',
@@ -2258,26 +2296,26 @@
         btnConfirmDecline: 'Conferma Rifiuto',
         btnCancelAction: 'Annulla',
         revisionFeedbackReq: 'Inserisci poche parole per spiegare il motivo della revisione.',
-        callScheduledNotice: (dt) => `Approvato il ${dt}. Il nostro team di consulenti ti chiamerà a breve per approfondire e avviare l\'incarico Livello 3.`,
+        callScheduledNotice: (dt) => `Approvato il ${dt}. In attesa chiamata consulente — il nostro team ti chiamerà a breve per avviare la pratica Livello 3.`,
         callCompletedNotice: (dt) => `Chiamata di consulenza completata${dt ? ' il ' + dt : ''} ✓`,
         clientFeedbackSavedLabel: 'Tua Nota sul Preventivo:',
         cardLvl3BtnActive: 'Vedi Preventivo',
-        qRevisionSentTitle: 'In Attesa Risposta Admin — Revisione Richiesta',
+        qRevisionSentTitle: 'In Attesa dell\'Admin — Revisione Richiesta',
         qRevisionSentSub: 'Le tue note di revisione sono state inviate. Nuove richieste restano bloccate finché il consulente non aggiorna il preventivo.',
-        qDeclinedTitle: 'Preventivo Rifiutato — Richiesta Chiusa',
+        qDeclinedTitle: 'Chiuso / Rifiutato',
         qDeclinedSub: 'Questa richiesta è chiusa e non verrà effettuata alcuna chiamata. Tutti i progressi Livello 1 e Livello 2 restano salvati e puoi inviare una nuova richiesta qui sotto in qualsiasi momento.',
         qCallDoneTitle: 'Approvato & Chiamata Consulente Completata ✓',
-        waitingAdminRevertBadge: 'In Attesa Risposta Admin',
-        waitingAdminRevertTitle: 'In Attesa Risposta Admin — Nuovi Invii Bloccati',
-        waitingAdminRevertDesc: (ref, statusLbl) => `Hai già una richiesta attiva (${ref || 'In Attesa'} · ${statusLbl}) in attesa del riscontro del consulente. L'invio di un'ulteriore richiesta per questa pratica è bloccato fino alla risposta admin.`,
-        awaitingDecisionLockTitle: 'Proposta Admin Pronta — Risposta Richiesta Sopra',
-        awaitingDecisionLockDesc: 'Esamina i dettagli del preventivo qui sopra e clicca Accetta Preventivo, Rifiuta Preventivo o Richiedi Revisione prima di inviare una nuova richiesta.',
-        approvedLockTitle: 'Preventivo Approvato — Chiamata Consulente in Coda ✓',
+        waitingAdminRevertBadge: 'In Attesa dell\'Admin',
+        waitingAdminRevertTitle: 'In Attesa dell\'Admin — Pratica in Esame',
+        waitingAdminRevertDesc: (ref, statusLbl) => `La richiesta (${ref || 'In Attesa'} · ${statusLbl}) è in attesa dell'Admin. L'invio di nuove richieste per questa pratica è bloccato finché l'admin non invia il preventivo.`,
+        awaitingDecisionLockTitle: 'In Attesa del Cliente — Risposta Richiesta Sopra',
+        awaitingDecisionLockDesc: 'Esamina l\'ultimo preventivo qui sopra e clicca Accetta Preventivo, Rifiuta Preventivo o Richiedi Revisione prima di inviare una nuova richiesta.',
+        approvedLockTitle: 'In Attesa Chiamata Consulente — Approvato ✓',
         approvedLockDesc: 'Il preventivo è stato approvato ed è nella coda chiamate dei consulenti. Tutti i tuoi progressi Livello 1 e Livello 2 restano salvati.',
-        l2EscalateLockedBtn: 'In Attesa Risposta Admin',
-        l2EscalateLockedDesc: 'Una richiesta di preventivo Livello 3 per questa pratica è già in attesa di riscontro admin.',
+        l2EscalateLockedBtn: 'In Attesa dell\'Admin',
+        l2EscalateLockedDesc: 'Una richiesta di preventivo Livello 3 per questa pratica è attualmente in attesa dell\'Admin.',
         l2EscalateViewStatusBtn: 'Vedi Stato Richiesta →',
-        l2EscalateRejectedNote: 'Preventivo precedente rifiutato e chiuso (Livello 1 e 2 salvati). Puoi richiedere un nuovo preventivo.',
+        l2EscalateRejectedNote: 'Preventivo precedente chiuso / rifiutato (Livello 1 e 2 salvati). Puoi richiedere un nuovo preventivo.',
         l3RejectedReenableNote: 'Preventivo precedente rifiutato e chiuso (progressi Livello 1 e 2 preservati). Invia un nuovo preventivo qui sotto se le esigenze sono cambiate.',
         l3RejectedReasonLbl: 'Motivo Rifiuto:',
         l3RevisionReasonLbl: 'Motivo Revisione:',
@@ -2332,6 +2370,22 @@
         l3L2SnapshotPrecheckLbl: 'Pre-Check Livello 2',
         quoteSubmitErr: 'Impossibile salvare la richiesta di preventivo ora. Riprova.',
         quoteSendingBtn: 'Invio in corso...',
+        waitLabel: 'In attesa di',
+        nextStepLabel: 'Prossimo passo',
+        waitOnAdmin: 'In Attesa dell\'Admin',
+        waitOnClient: 'In Attesa del Cliente',
+        waitOnCall: 'In Attesa Chiamata Consulente',
+        waitOnCallDone: 'Chiamata Completata',
+        waitClosedRejected: 'Chiuso / Rifiutato',
+        nextStepPending: 'Il consulente sta esaminando la richiesta e il riepilogo Livello 2.',
+        nextStepReview: 'Revisione tecnica in corso — preventivo su misura in arrivo.',
+        nextStepRevision: 'Il consulente sta aggiornando il preventivo in base alle tue note.',
+        nextStepSent: 'Esamina l\'ultimo preventivo qui sopra e clicca Accetta o Rifiuta Preventivo.',
+        nextStepApproved: 'Preventivo accettato — il nostro team di consulenti ti chiamerà a breve.',
+        nextStepCallDone: 'Chiamata di consulenza completata.',
+        nextStepRejected: 'Chiuso e rifiutato. I progressi Livello 1 e 2 restano salvati; puoi inviare una nuova richiesta.',
+        quoteVersionPill: (v) => `v${v}`,
+        quoteUpdatedOn: (dt) => `Aggiornato il ${dt}`,
         footerText: '<strong>cosa serve Milano</strong> — Catalogo 54 Pratiche &bull; 11 Portali &bull; Architettura Tariffaria Ibrida a 3 Livelli. Servizio privato di orientamento tecnico-amministrativo e consulenza professionale non affiliato al Comune di Milano.'
       }
     };
@@ -2526,6 +2580,14 @@
       document.getElementById('btnGoogleSignIn').textContent = t('btnGoogleSignIn');
       document.getElementById('authAccountHeading').textContent = t('authAccountHeading');
       document.getElementById('btnModalSignOut').textContent = t('signOut');
+      const startFreshBtn = document.getElementById('btnModalStartFresh');
+      if (startFreshBtn) startFreshBtn.textContent = t('btnStartFreshUser');
+      const resetConfirmTxt = document.getElementById('userResetConfirmText');
+      if (resetConfirmTxt) resetConfirmTxt.textContent = t('userResetConfirmText');
+      const resetCancelBtn = document.getElementById('btnUserResetCancel');
+      if (resetCancelBtn) resetCancelBtn.textContent = t('userResetCancel');
+      const resetConfirmBtn = document.getElementById('btnUserResetConfirm');
+      if (resetConfirmBtn) resetConfirmBtn.textContent = t('userResetConfirm');
       updateAuthHeaderUI();
 
       document.getElementById('heroTitle').innerHTML = t('heroTitle');
@@ -2689,7 +2751,10 @@
       return t(`stageShort${s}`);
     }
 
-    function getClientCaseStatusText(entry) {
+    function getClientCaseStatusText(entry, procEsc = null) {
+      if (procEsc && procEsc.requested) {
+        return getDynamicQuoteWaitingInfo(procEsc).waitingOn;
+      }
       if (!entry) return t('ownerClientShort');
       if (entry.blocked || entry.statusFlag === 'Blocked') return t('ownerBlockedShort');
       if ((entry.stage || 1) >= 5 || entry.statusFlag === 'Completed') return t('ownerCompletedShort');
@@ -2724,10 +2789,16 @@
             if (!found) return '';
             const eff = getEffectiveProcedure(found);
             const c = USER_CASE_MAP[pid] || { enrolled: true, stage: 1, statusFlag: 'Active', blocked: false };
-            const statusText = getClientCaseStatusText(c);
-            const statusCls = (c.blocked || c.statusFlag === 'Blocked')
-              ? 'status-blocked'
-              : ((c.stage >= 5 || c.statusFlag === 'Completed') ? 'status-done' : (c.stage >= 3 ? 'status-admin' : ''));
+            const procEsc = getEffectiveProcQuoteState(pid);
+            const qWaitInfo = procEsc ? getDynamicQuoteWaitingInfo(procEsc) : null;
+            const statusText = getClientCaseStatusText(c, procEsc);
+            const statusCls = procEsc
+              ? (['Quote Accepted', 'Call Completed'].includes(procEsc.quoteStatus)
+                ? 'status-done'
+                : (procEsc.quoteStatus === 'Quote Declined' ? 'status-blocked' : (procEsc.quoteStatus === 'Quote Sent' ? '' : 'status-admin')))
+              : ((c.blocked || c.statusFlag === 'Blocked')
+                ? 'status-blocked'
+                : ((c.stage >= 5 || c.statusFlag === 'Completed') ? 'status-done' : (c.stage >= 3 ? 'status-admin' : '')));
             const regText = eff.regimeType === 'AUTORIZZAZIONE'
               ? t('regimeAuthBadge')
               : (eff.regimeType === 'COMUNICAZIONE' ? t('regimeComBadge') : t('regimeSciaBadge'));
@@ -2735,33 +2806,34 @@
               ? ` · Prot. ${escapeHtml(c.protocolloNumber)}`
               : (c.decreeRef ? ` · ${escapeHtml(c.decreeRef)}` : '');
             const l2Metrics = getCaseLevel2Metrics(eff);
-            const procEsc = getEffectiveProcQuoteState(pid);
             const quoteLc = getProcQuoteLifecycleState(pid);
             const hasQuoteReceived = Boolean(quoteLc && quoteLc.isAwaitingDecision);
-            const receivedAmtStr = (hasQuoteReceived && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== null && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== undefined)
-              ? formatEur(quoteLc.awaitingDecisionQuote.quoteAmountEur)
+            const latestSentQuote = hasQuoteReceived ? (quoteLc.awaitingDecisionQuote || procEsc) : procEsc;
+            const verTag = (latestSentQuote && latestSentQuote.quoteVersion > 0) ? t('quoteVersionPill', latestSentQuote.quoteVersion) : '';
+            const receivedAmtStr = (hasQuoteReceived && latestSentQuote?.quoteAmountEur !== null && latestSentQuote?.quoteAmountEur !== undefined)
+              ? formatEur(latestSentQuote.quoteAmountEur)
               : ((procEsc && procEsc.quoteAmountEur !== null && procEsc.quoteAmountEur !== undefined) ? formatEur(procEsc.quoteAmountEur) : '');
             const receivedAlertBarHtml = hasQuoteReceived
               ? `
                 <button type="button" class="quote-received-alert-bar" onclick="openModal('${escapeHtml(eff.id)}', 3)">
                   <span class="quote-received-alert-left">
                     <span class="quote-pulse-dot" aria-hidden="true"></span>
-                    <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
+                    <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${verTag ? ` · ${escapeHtml(verTag)}` : ''}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
                   </span>
                   <span class="quote-received-alert-tag">${escapeHtml(t('quoteReceivedActionBadge'))}</span>
                 </button>
               `
               : '';
             let quoteSegmentHtml = '';
-            if (procEsc) {
+            if (procEsc && qWaitInfo) {
               const qBadge = getQuoteDisplayBadge(procEsc);
               const qBtnLabel = hasQuoteReceived
-                ? t('lvl3ReceivedAmtBtn', receivedAmtStr)
+                ? t('lvl3ReceivedAmtBtn', [verTag, receivedAmtStr].filter(Boolean).join(' · '))
                 : t('lvl3RequestedBtn', qBadge.stateText);
               quoteSegmentHtml = `
                 <div style="margin-top:0.35rem;">
                   <button type="button" class="ws-quote-pill ws-quote-pill-btn ${qBadge.cls}" onclick="openModal('${escapeHtml(eff.id)}', 3)">
-                    ${escapeHtml(qBtnLabel)}
+                    ${escapeHtml(qBtnLabel)}${!hasQuoteReceived && procEsc.quoteVersion > 0 ? ` (${escapeHtml(t('quoteVersionPill', procEsc.quoteVersion))})` : ''}
                   </button>
                 </div>
               `;
@@ -2934,8 +3006,10 @@
         const procEsc = AUTH_STATE.user ? getEffectiveProcQuoteState(item.id) : null;
         const quoteLc = AUTH_STATE.user ? getProcQuoteLifecycleState(item.id) : null;
         const hasQuoteReceived = Boolean(quoteLc && quoteLc.isAwaitingDecision);
-        const receivedAmtStr = (hasQuoteReceived && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== null && quoteLc.awaitingDecisionQuote?.quoteAmountEur !== undefined)
-          ? formatEur(quoteLc.awaitingDecisionQuote.quoteAmountEur)
+        const latestSentQuote = hasQuoteReceived ? (quoteLc.awaitingDecisionQuote || procEsc) : procEsc;
+        const verTag = (latestSentQuote && latestSentQuote.quoteVersion > 0) ? t('quoteVersionPill', latestSentQuote.quoteVersion) : '';
+        const receivedAmtStr = (hasQuoteReceived && latestSentQuote?.quoteAmountEur !== null && latestSentQuote?.quoteAmountEur !== undefined)
+          ? formatEur(latestSentQuote.quoteAmountEur)
           : ((procEsc && procEsc.quoteAmountEur !== null && procEsc.quoteAmountEur !== undefined) ? formatEur(procEsc.quoteAmountEur) : '');
         const isCaseActive = Boolean((activeCase && activeCase.enrolled) || procEsc);
         const l2Metrics = AUTH_STATE.user ? getCaseLevel2Metrics(item) : null;
@@ -2972,7 +3046,7 @@
               ${qBadge ? `
                 <div style="margin-top:0.25rem;">
                   <button type="button" class="ws-quote-pill ws-quote-pill-btn ${qBadge.cls}" onclick="openModal('${escapeHtml(item.id)}', 3)">
-                    ${escapeHtml(hasQuoteReceived ? t('lvl3ReceivedAmtBtn', receivedAmtStr) : t('lvl3RequestedBtn', qBadge.stateText))}
+                    ${escapeHtml(hasQuoteReceived ? t('lvl3ReceivedAmtBtn', [verTag, receivedAmtStr].filter(Boolean).join(' · ')) : t('lvl3RequestedBtn', qBadge.stateText))}${!hasQuoteReceived && procEsc?.quoteVersion > 0 ? ` (${escapeHtml(t('quoteVersionPill', procEsc.quoteVersion))})` : ''}
                   </button>
                 </div>
               ` : ''}
@@ -2984,7 +3058,7 @@
             <button type="button" class="quote-received-alert-bar" onclick="openModal('${escapeHtml(item.id)}', 3)">
               <span class="quote-received-alert-left">
                 <span class="quote-pulse-dot" aria-hidden="true"></span>
-                <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
+                <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${verTag ? ` · ${escapeHtml(verTag)}` : ''}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
               </span>
               <span class="quote-received-alert-tag">${escapeHtml(t('quoteReceivedActionBadge'))}</span>
             </button>
@@ -3625,29 +3699,6 @@
       syncPrecheckDocumentsToCloud(procId, docs);
     }
 
-    function getQuoteDisplayBadge(st) {
-      const qStatus = st?.quoteStatus || '';
-      if (qStatus === 'Call Completed') {
-        return { cls: 'called', stateText: t('qStateCallDone') };
-      }
-      if (qStatus === 'Quote Accepted') {
-        return { cls: 'accepted', stateText: t('qStateAcceptedCall') };
-      }
-      if (qStatus === 'Quote Declined') {
-        return { cls: 'declined', stateText: t('qStateDeclined') };
-      }
-      if (qStatus === 'Revision Requested') {
-        return { cls: 'revision', stateText: t('qStateRevision') };
-      }
-      if (qStatus === 'Quote Sent' || st?.status === 'quoted' || st?.quoteFile) {
-        return { cls: 'ready', stateText: t('qStateSent') };
-      }
-      if (qStatus === 'Under Review' || st?.status === 'reviewed') {
-        return { cls: 'review', stateText: t('qStateReview') };
-      }
-      return { cls: 'pending', stateText: t('qStatePending') };
-    }
-
     function normalizeClientQuoteStatus(raw) {
       const s = String(raw || '').trim();
       const up = s.toUpperCase();
@@ -3661,24 +3712,151 @@
       return '';
     }
 
+    function clientQuoteStatusRank(st) {
+      if (st === 'Call Completed') return 6;
+      if (st === 'Quote Accepted' || st === 'Quote Declined') return 5;
+      if (st === 'Revision Requested') return 4;
+      if (st === 'Quote Sent') return 3;
+      if (st === 'Under Review') return 2;
+      if (st === 'Quote Requested') return 1;
+      return 0;
+    }
+
+    function getDynamicQuoteWaitingInfo(st) {
+      const qStatus = normalizeClientQuoteStatus(st?.quoteStatus || st?.workflowStatus || '') || (st?.quoteStatus || '');
+      if (qStatus === 'Call Completed') {
+        return {
+          canonical: 'CALL_COMPLETED',
+          waitingOn: t('waitOnCallDone'),
+          nextStep: t('nextStepCallDone'),
+          badgeCls: 'called',
+          stateText: t('qStateCallDone')
+        };
+      }
+      if (qStatus === 'Quote Accepted') {
+        return {
+          canonical: 'APPROVED',
+          waitingOn: t('waitOnCall'),
+          nextStep: t('nextStepApproved'),
+          badgeCls: 'accepted',
+          stateText: t('qStateAcceptedCall')
+        };
+      }
+      if (qStatus === 'Quote Declined') {
+        return {
+          canonical: 'REJECTED',
+          waitingOn: t('waitClosedRejected'),
+          nextStep: t('nextStepRejected'),
+          badgeCls: 'declined',
+          stateText: t('qStateDeclined')
+        };
+      }
+      if (qStatus === 'Revision Requested') {
+        return {
+          canonical: 'REVISION_REQUESTED',
+          waitingOn: t('waitOnAdmin'),
+          nextStep: t('nextStepRevision'),
+          badgeCls: 'revision',
+          stateText: t('qStateRevision')
+        };
+      }
+      if (qStatus === 'Quote Sent' || (!qStatus && (st?.status === 'quoted' || st?.quoteFile))) {
+        return {
+          canonical: 'QUOTE_SENT',
+          waitingOn: t('waitOnClient'),
+          nextStep: t('nextStepSent'),
+          badgeCls: 'ready',
+          stateText: t('qStateSent')
+        };
+      }
+      if (qStatus === 'Under Review' || (!qStatus && st?.status === 'reviewed')) {
+        return {
+          canonical: 'UNDER_REVIEW',
+          waitingOn: t('waitOnAdmin'),
+          nextStep: t('nextStepReview'),
+          badgeCls: 'review',
+          stateText: t('qStateReview')
+        };
+      }
+      return {
+        canonical: 'REQUESTED',
+        waitingOn: t('waitOnAdmin'),
+        nextStep: t('nextStepPending'),
+        badgeCls: 'pending',
+        stateText: t('qStatePending')
+      };
+    }
+
+    function getQuoteDisplayBadge(st) {
+      const info = getDynamicQuoteWaitingInfo(st);
+      return { cls: info.badgeCls, stateText: info.stateText, waitingOn: info.waitingOn, nextStep: info.nextStep };
+    }
+
+    function quoteTsToMs(ts) {
+      if (!ts) return 0;
+      if (typeof ts === 'string' || typeof ts === 'number') {
+        const ms = Date.parse(ts);
+        return Number.isFinite(ms) ? ms : 0;
+      }
+      if (ts && typeof ts.seconds === 'number') return ts.seconds * 1000;
+      return 0;
+    }
+
+    function isTerminalClientQuoteStatus(st) {
+      return st === 'Call Completed' || st === 'Quote Accepted' || st === 'Quote Declined';
+    }
+
+    function pickNewerQuoteRecord(a, b) {
+      if (!a) return b;
+      if (!b) return a;
+      const aQs = normalizeClientQuoteStatus(a.quoteStatus || a.workflowStatus || a.level2Snapshot?.quoteStatus || '');
+      const bQs = normalizeClientQuoteStatus(b.quoteStatus || b.workflowStatus || b.level2Snapshot?.quoteStatus || '');
+      const aTerm = isTerminalClientQuoteStatus(aQs);
+      const bTerm = isTerminalClientQuoteStatus(bQs);
+      if (aTerm !== bTerm) return bTerm ? b : a;
+      const aRank = clientQuoteStatusRank(aQs);
+      const bRank = clientQuoteStatusRank(bQs);
+      if (aTerm && bTerm && bRank !== aRank) return bRank > aRank ? b : a;
+      const aVer = Number(a.quoteVersion ?? a.level2Snapshot?.quoteVersion ?? 0) || 0;
+      const bVer = Number(b.quoteVersion ?? b.level2Snapshot?.quoteVersion ?? 0) || 0;
+      if (bVer !== aVer) return bVer > aVer ? b : a;
+      if (bRank !== aRank) return bRank > aRank ? b : a;
+      const aMs = Math.max(quoteTsToMs(a.quoteUpdatedAt), quoteTsToMs(a.sentAt), quoteTsToMs(a.updatedAt));
+      const bMs = Math.max(quoteTsToMs(b.quoteUpdatedAt), quoteTsToMs(b.sentAt), quoteTsToMs(b.updatedAt));
+      return bMs >= aMs ? b : a;
+    }
+
     function normalizeProcQuoteRecord(q, caseEsc = null) {
       const qSnap = q?.level2Snapshot || {};
       const srcEsc = (caseEsc && (!caseEsc.docId || !q?.docId || caseEsc.docId === q.docId)) ? caseEsc : null;
-      const quoteFile = srcEsc?.quoteFile || q?.quoteFile || qSnap.quoteFile || null;
-      const rawStatus = normalizeClientQuoteStatus(srcEsc?.quoteStatus || srcEsc?.workflowStatus || q?.quoteStatus || q?.workflowStatus || qSnap.quoteStatus || qSnap.workflowStatus);
+      const rawDocStatus = normalizeClientQuoteStatus(q?.quoteStatus || q?.workflowStatus || qSnap.quoteStatus || qSnap.workflowStatus);
+      const rawEscStatus = normalizeClientQuoteStatus(srcEsc?.quoteStatus || srcEsc?.workflowStatus);
       const mappedFromStatus = q?.status === 'quoted'
         ? 'Quote Sent'
-        : (q?.status === 'reviewed' ? 'Under Review' : (q?.status === 'closed' && !rawStatus ? 'Call Completed' : (q ? 'Quote Requested' : '')));
-      const rank = (st) => {
-        if (st === 'Call Completed') return 6;
-        if (st === 'Quote Accepted' || st === 'Quote Declined') return 5;
-        if (st === 'Revision Requested') return 4;
-        if (st === 'Quote Sent') return 3;
-        if (st === 'Under Review') return 2;
-        if (st === 'Quote Requested') return 1;
-        return 0;
-      };
-      const bestStatus = rank(rawStatus) >= rank(mappedFromStatus) ? rawStatus : mappedFromStatus;
+        : (q?.status === 'reviewed' ? 'Under Review' : (q?.status === 'closed' && !rawDocStatus ? 'Call Completed' : (q ? 'Quote Requested' : '')));
+      const docStatus = clientQuoteStatusRank(rawDocStatus) >= clientQuoteStatusRank(mappedFromStatus) ? rawDocStatus : mappedFromStatus;
+      const docVer = Math.max(0, Math.trunc(Number(q?.quoteVersion ?? qSnap.quoteVersion) || 0));
+      const escVer = Math.max(0, Math.trunc(Number(srcEsc?.quoteVersion) || 0));
+      const docMs = Math.max(quoteTsToMs(q?.quoteUpdatedAt || qSnap.quoteUpdatedAt), quoteTsToMs(q?.sentAt || qSnap.sentAt), quoteTsToMs(q?.updatedAt || qSnap.updatedAt));
+      const escMs = Math.max(quoteTsToMs(srcEsc?.quoteUpdatedAt), quoteTsToMs(srcEsc?.sentAt), quoteTsToMs(srcEsc?.updatedAt));
+      const docTerm = isTerminalClientQuoteStatus(docStatus);
+      const escTerm = isTerminalClientQuoteStatus(rawEscStatus);
+      const escWins = Boolean(srcEsc) && (
+        (escTerm && !docTerm) ||
+        (escTerm === docTerm && escTerm && clientQuoteStatusRank(rawEscStatus) > clientQuoteStatusRank(docStatus)) ||
+        (escTerm === docTerm && !escTerm && (
+          escVer > docVer ||
+          (escVer === docVer && clientQuoteStatusRank(rawEscStatus) > clientQuoteStatusRank(docStatus)) ||
+          (escVer === docVer && clientQuoteStatusRank(rawEscStatus) === clientQuoteStatusRank(docStatus) && escMs > docMs)
+        ))
+      );
+      const primary = escWins ? srcEsc : (q || srcEsc || {});
+      const secondary = escWins ? (q || {}) : (srcEsc || {});
+      const quoteFile = primary?.quoteFile || qSnap.quoteFile || secondary?.quoteFile || null;
+      const bestStatus = escWins
+        ? (rawEscStatus || docStatus)
+        : (docStatus || rawEscStatus);
+      const bestVersion = Math.max(docVer, escVer, bestStatus === 'Quote Sent' ? 1 : 0);
       const completedSteps = (qSnap.completedSteps && qSnap.completedSteps.length) ? qSnap.completedSteps : (srcEsc?.completedSteps || []);
       const remainingSteps = (qSnap.remainingSteps && qSnap.remainingSteps.length) ? qSnap.remainingSteps : (srcEsc?.remainingSteps || []);
       const uploadedDocuments = Array.isArray(qSnap.uploadedDocuments) && qSnap.uploadedDocuments.length
@@ -3686,6 +3864,12 @@
         : (Array.isArray(srcEsc?.uploadedDocuments) ? srcEsc.uploadedDocuments : []);
       const level2Precheck = qSnap.level2Precheck || srcEsc?.level2Precheck || null;
       const level1Context = q?.level1Context || qSnap.level1Context || srcEsc?.level1Context || null;
+      const resolvedSentAt = escWins
+        ? (srcEsc?.sentAt || q?.sentAt || qSnap.sentAt || '')
+        : (q?.sentAt || qSnap.sentAt || srcEsc?.sentAt || '');
+      const resolvedQuoteUpdatedAt = escWins
+        ? (srcEsc?.quoteUpdatedAt || srcEsc?.sentAt || q?.quoteUpdatedAt || qSnap.quoteUpdatedAt || resolvedSentAt)
+        : (q?.quoteUpdatedAt || qSnap.quoteUpdatedAt || srcEsc?.quoteUpdatedAt || resolvedSentAt);
       return {
         requested: true,
         isLocked: Boolean(q?.isLocked || qSnap.isLocked || srcEsc?.isLocked || true),
@@ -3694,9 +3878,16 @@
         ref: q?.ref || srcEsc?.ref || '',
         status: q?.status || 'submitted',
         quoteStatus: bestStatus || (quoteFile ? 'Quote Sent' : 'Quote Requested'),
-        quoteAmountEur: q?.quoteAmountEur ?? qSnap.quoteAmountEur ?? srcEsc?.quoteAmountEur ?? null,
-        thirdPartyChargesEur: q?.thirdPartyChargesEur ?? qSnap.thirdPartyChargesEur ?? srcEsc?.thirdPartyChargesEur ?? null,
-        adminScopeMessage: q?.adminScopeMessage || qSnap.adminScopeMessage || srcEsc?.adminScopeMessage || '',
+        quoteVersion: bestVersion,
+        quoteAmountEur: escWins
+          ? (srcEsc?.quoteAmountEur ?? q?.quoteAmountEur ?? qSnap.quoteAmountEur ?? null)
+          : (q?.quoteAmountEur ?? qSnap.quoteAmountEur ?? srcEsc?.quoteAmountEur ?? null),
+        thirdPartyChargesEur: escWins
+          ? (srcEsc?.thirdPartyChargesEur !== undefined ? srcEsc.thirdPartyChargesEur : (q?.thirdPartyChargesEur ?? qSnap.thirdPartyChargesEur ?? null))
+          : (q?.thirdPartyChargesEur !== undefined ? q.thirdPartyChargesEur : (qSnap.thirdPartyChargesEur ?? srcEsc?.thirdPartyChargesEur ?? null)),
+        adminScopeMessage: escWins
+          ? (srcEsc?.adminScopeMessage ?? q?.adminScopeMessage ?? qSnap.adminScopeMessage ?? '')
+          : ((q?.adminScopeMessage !== undefined ? q.adminScopeMessage : qSnap.adminScopeMessage) ?? srcEsc?.adminScopeMessage ?? ''),
         userFeedback: q?.userFeedback || qSnap.userFeedback || srcEsc?.userFeedback || '',
         rejectionReason: q?.rejectionReason || qSnap.rejectionReason || srcEsc?.rejectionReason || '',
         rejectedAt: q?.rejectedAt || qSnap.rejectedAt || srcEsc?.rejectedAt || '',
@@ -3721,7 +3912,8 @@
         level1Context,
         escalationNote: qSnap.escalationNote || q?.notes || srcEsc?.escalationNote || '',
         requestedAt: qSnap.requestedAt || q?.createdAt || srcEsc?.requestedAt || '',
-        sentAt: q?.sentAt || qSnap.sentAt || srcEsc?.sentAt || '',
+        sentAt: resolvedSentAt,
+        quoteUpdatedAt: resolvedQuoteUpdatedAt,
         respondedAt: q?.respondedAt || qSnap.respondedAt || srcEsc?.respondedAt || '',
         acceptedAt: q?.acceptedAt || q?.approvedAt || qSnap.acceptedAt || qSnap.approvedAt || srcEsc?.acceptedAt || srcEsc?.approvedAt || '',
         approvedAt: q?.approvedAt || q?.acceptedAt || qSnap.approvedAt || qSnap.acceptedAt || srcEsc?.approvedAt || srcEsc?.acceptedAt || '',
@@ -3783,6 +3975,21 @@
         day: '2-digit',
         month: 'short',
         year: 'numeric'
+      });
+    }
+
+    function formatShortDateTime(ts) {
+      if (!ts) return '';
+      let d = null;
+      if (typeof ts === 'string' || typeof ts === 'number') d = new Date(ts);
+      else if (ts.seconds) d = new Date(ts.seconds * 1000);
+      if (!d || Number.isNaN(d.getTime())) return '';
+      return d.toLocaleString(currentLang === 'it' ? 'it-IT' : 'en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
       });
     }
 
@@ -3979,8 +4186,11 @@
 
     function renderSingleQuoteCardHtml(item, st, includeExpandedDetails = true) {
       const qStatus = st.quoteStatus;
-      const qBadge = getQuoteDisplayBadge(st);
+      const qWaitInfo = getDynamicQuoteWaitingInfo(st);
+      const qBadge = { cls: qWaitInfo.badgeCls, stateText: qWaitInfo.stateText };
       const reqDate = formatShortDate(st.requestedAt || st.lockedAt);
+      const sentOrUpdDate = formatShortDateTime(st.quoteUpdatedAt || st.sentAt);
+      const verNum = Math.max(0, Math.trunc(Number(st.quoteVersion) || 0));
       const doneCnt = st.level2CompletedCount || (st.completedSteps || []).length;
       const totCnt = st.level2TotalCount || ((st.completedSteps || []).length + (st.remainingSteps || []).length);
       const pct = totCnt > 0 ? Math.min(100, Math.max(0, Math.round((doneCnt / totCnt) * 100))) : 0;
@@ -3989,8 +4199,15 @@
       const snapshotMetaBar = `
         <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-top:0.35rem;">
           <span class="lock-badge">${escapeHtml(t('qLockedSnapshotBadge'))}</span>
+          ${verNum > 0 ? `<span class="l2-pct-pill full">${escapeHtml(t('quoteVersionPill', verNum))}</span>` : ''}
           ${totCnt > 0 ? `<span class="esc-badge ${isFull ? 'full' : 'partial'}">${escapeHtml(t('l2PercentShort', pct))} (${doneCnt}/${totCnt})</span>` : ''}
           ${reqDate ? `<span style="font-size:0.74rem; color:var(--muted);">${escapeHtml(t('qRequestedOn', reqDate))}</span>` : ''}
+          ${sentOrUpdDate ? `<span style="font-size:0.74rem; color:var(--charcoal); font-weight:600;">· ${escapeHtml(t('quoteUpdatedOn', sentOrUpdDate))}</span>` : ''}
+        </div>
+        <div style="margin-top:0.35rem; font-size:0.78rem; color:var(--charcoal-dark); display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+          <strong>${escapeHtml(t('waitLabel'))}:</strong> <span>${escapeHtml(qWaitInfo.waitingOn)}</span>
+          <span style="color:var(--muted);">·</span>
+          <span><strong>${escapeHtml(t('nextStepLabel'))}:</strong> ${escapeHtml(qWaitInfo.nextStep)}</span>
         </div>
       `;
 
@@ -4028,7 +4245,7 @@
             <div class="quote-ready-top">
               <div>
                 <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.35px; color:${isAccepted ? '#166534' : (isRevision ? '#9A3412' : (isDeclined ? '#475569' : '#1E40AF'))};">
-                  ${escapeHtml(headerText)}${st.ref ? ` · ${escapeHtml(st.ref)}` : ''}
+                  ${escapeHtml(headerText)}${verNum > 0 ? ` · ${escapeHtml(t('quoteVersionPill', verNum))}` : ''}${st.ref ? ` · ${escapeHtml(st.ref)}` : ''}
                 </div>
                 <div class="quote-ready-amt" style="margin-top:0.2rem;">${escapeHtml(t('qReadyAmountLabel'))} ${escapeHtml(amtText)}</div>
                 <div style="font-size:0.8rem; color:var(--charcoal); margin-top:0.15rem;">
@@ -4305,8 +4522,10 @@
             window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid).catch(() => [])
           ]);
           const qMap = new Map();
-          [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested' }, ...(fsQuotes || []), ...(srvQuotes || [])].forEach((q) => {
-            if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+          [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested', quoteVersion: 0 }, ...(fsQuotes || []), ...(srvQuotes || [])].forEach((q) => {
+            if (!q || (!q.docId && !q.ref)) return;
+            const k = q.docId || q.ref;
+            qMap.set(k, pickNewerQuoteRecord(qMap.get(k), q));
           });
           CLOUD_QUOTES = [...qMap.values()];
         }
@@ -4423,7 +4642,9 @@
         ]);
         const qMap = new Map();
         [...(fsQuotes || []), ...(srvQuotes || []), ...(res?.quote ? [res.quote] : [])].forEach((q) => {
-          if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+          if (!q || (!q.docId && !q.ref)) return;
+          const k = q.docId || q.ref;
+          qMap.set(k, pickNewerQuoteRecord(qMap.get(k), q));
         });
         if (qMap.size) CLOUD_QUOTES = [...qMap.values()];
         renderMyWorkspace();
@@ -5038,8 +5259,10 @@
             window.FirebaseBridge.loadUserQuoteRequests(AUTH_STATE.user.uid).catch(() => [])
           ]);
           const qMap = new Map();
-          [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested' }, ...(fsQuotes || []), ...(srvQuotes || [])].forEach((q) => {
-            if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+          [{ ...payload, status: 'submitted', quoteStatus: 'Quote Requested', quoteVersion: 0 }, ...(fsQuotes || []), ...(srvQuotes || [])].forEach((q) => {
+            if (!q || (!q.docId && !q.ref)) return;
+            const k = q.docId || q.ref;
+            qMap.set(k, pickNewerQuoteRecord(qMap.get(k), q));
           });
           CLOUD_QUOTES = [...qMap.values()];
         }
@@ -5484,28 +5707,123 @@
       }
     }
 
+    function toggleUserResetConfirm(show) {
+      const box = document.getElementById('userResetConfirmBox');
+      if (box) box.style.display = show ? 'block' : 'none';
+    }
+
+    async function handleResetMyAccountData() {
+      if (!AUTH_STATE.user || !window.FirebaseBridge) return;
+      const btn = document.getElementById('btnUserResetConfirm');
+      const errBox = document.getElementById('authErrorBox');
+      if (errBox) {
+        errBox.style.display = 'none';
+        errBox.textContent = '';
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = t('userResetWorking');
+      }
+      try {
+        const uid = AUTH_STATE.user.uid;
+        await window.FirebaseBridge.resetOwnUserData();
+        const key = getAccessStorageKeyForUser(uid);
+        const freshAccess = {
+          plan: 'free',
+          unlocked: [],
+          checklist: {},
+          alerts: [],
+          prechecksUsed: 0,
+          singlePrechecksUsed: {},
+          prechecksHistory: []
+        };
+        if (key) localStorage.setItem(key, JSON.stringify(freshAccess));
+        CLOUD_QUOTES = [];
+        CLOUD_PRECHECKS = [];
+        ENROLLED_PROCEDURES.clear();
+        DOWNLOADED_TEMPLATES.clear();
+        USER_CASE_MAP = {};
+        catalogScope = 'all';
+        toggleUserResetConfirm(false);
+        closeAuthModal();
+        if (document.getElementById('detailModal')?.style.display === 'flex') {
+          closeModal();
+        }
+        updatePlanHeaderBanner();
+        renderMyWorkspace();
+        renderCatalog();
+        renderPlansView();
+        runEventWizard();
+        showToast(t('userResetSuccess'));
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err?.message || 'Unable to reset account data.';
+          errBox.style.display = 'block';
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = t('userResetConfirm');
+        }
+      }
+    }
+
     async function refreshUserQuotesQuiet() {
       if (!AUTH_STATE.user || !window.FirebaseBridge) return;
       try {
-        const [srvUser, srvQuotes] = await Promise.all([
-          window.FirebaseBridge.loadUserServerTracking(),
+        const uid = AUTH_STATE.user.uid;
+        const [srvUser, srvQuotesRes, fsQuotesRes, cloudAccess] = await Promise.all([
+          window.FirebaseBridge.loadUserServerTracking().catch(() => null),
           window.FirebaseBridge.loadUserServerQuotes()
+            .then((rows) => ({ ok: Array.isArray(rows), rows: Array.isArray(rows) ? rows : [] }))
+            .catch(() => ({ ok: false, rows: [] })),
+          window.FirebaseBridge.loadUserQuoteRequests(uid)
+            .then((rows) => ({ ok: Array.isArray(rows), rows: Array.isArray(rows) ? rows : [] }))
+            .catch(() => ({ ok: false, rows: [] })),
+          window.FirebaseBridge.loadUserAccessState(uid).catch(() => undefined)
         ]);
         if (srvUser) applySyncedUserProcedures(srvUser);
-        if (Array.isArray(srvQuotes) && srvQuotes.length) {
-          CLOUD_QUOTES = srvQuotes;
+        if (cloudAccess === null) {
+          const key = getAccessStorageKeyForUser(uid);
+          if (key) {
+            localStorage.setItem(key, JSON.stringify({
+              plan: 'free',
+              unlocked: [],
+              checklist: {},
+              alerts: [],
+              prechecksUsed: 0,
+              singlePrechecksUsed: {},
+              prechecksHistory: []
+            }));
+            updatePlanHeaderBanner();
+          }
+        }
+        const bothSucceeded = srvQuotesRes.ok && fsQuotesRes.ok;
+        const qMap = new Map();
+        const seedList = bothSucceeded
+          ? [...fsQuotesRes.rows, ...srvQuotesRes.rows]
+          : [...CLOUD_QUOTES, ...fsQuotesRes.rows, ...srvQuotesRes.rows];
+        seedList.forEach((q) => {
+          if (!q || (!q.docId && !q.ref)) return;
+          const k = q.docId || q.ref;
+          qMap.set(k, pickNewerQuoteRecord(qMap.get(k), q));
+        });
+        if (bothSucceeded || qMap.size) {
+          CLOUD_QUOTES = [...qMap.values()];
         }
         renderMyWorkspace();
+        renderCatalog();
         renderPlansView();
         if (activeProcedureId && currentModalTab === 3 && document.getElementById('detailModal').style.display === 'flex') {
-          const activeFormNotes = document.getElementById('qNotes');
-          const userTyping = activeFormNotes && document.activeElement === activeFormNotes;
+          const activeEl = document.activeElement;
+          const modalEl = document.getElementById('modalTabContent');
+          const userTyping = Boolean(activeEl && modalEl && modalEl.contains(activeEl) && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName));
           if (!userTyping) {
             const box = document.getElementById('detailModalBox');
             const prevTop = box ? box.scrollTop : 0;
             const found = BASE_PRATICHE.find(p => p.id === activeProcedureId);
             if (found) {
-              document.getElementById('modalTabContent').innerHTML = renderTab3(getEffectiveProcedure(found));
+              modalEl.innerHTML = renderTab3(getEffectiveProcedure(found));
               if (box) box.scrollTop = prevTop;
             }
           }
@@ -5518,8 +5836,8 @@
       try {
         const [cloudAccess, cloudQuotes, cloudPrechecks, srvUser, srvQuotes] = await Promise.all([
           window.FirebaseBridge.loadUserAccessState(user.uid),
-          window.FirebaseBridge.loadUserQuoteRequests(user.uid),
-          window.FirebaseBridge.loadUserPrechecks(user.uid),
+          window.FirebaseBridge.loadUserQuoteRequests(user.uid).catch(() => []),
+          window.FirebaseBridge.loadUserPrechecks(user.uid).catch(() => []),
           window.FirebaseBridge.loadUserServerTracking(),
           window.FirebaseBridge.loadUserServerQuotes()
         ]);
@@ -5548,11 +5866,30 @@
           await window.FirebaseBridge.saveUserAccessState(user.uid, baseState);
         }
         if (srvUser) applySyncedUserProcedures(srvUser);
+        const srvByKey = new Map();
+        (Array.isArray(srvQuotes) ? srvQuotes : []).forEach((sq) => {
+          if (!sq || (!sq.docId && !sq.ref)) return;
+          srvByKey.set(sq.docId || sq.ref, sq);
+        });
         const qMap = new Map();
-        [...(cloudQuotes || []), ...(srvQuotes || [])].forEach((q) => {
-          if (q && (q.docId || q.ref)) qMap.set(q.docId || q.ref, q);
+        [...(Array.isArray(cloudQuotes) ? cloudQuotes : []), ...(Array.isArray(srvQuotes) ? srvQuotes : [])].forEach((q) => {
+          if (!q || (!q.docId && !q.ref)) return;
+          const k = q.docId || q.ref;
+          qMap.set(k, pickNewerQuoteRecord(qMap.get(k), q));
         });
         CLOUD_QUOTES = [...qMap.values()];
+        if (Array.isArray(cloudQuotes) && cloudQuotes.length && typeof window.FirebaseBridge.reconcileUserQuoteToServer === 'function') {
+          const toReconcile = cloudQuotes.filter((cq) => {
+            if (!cq || (!cq.docId && !cq.ref)) return false;
+            const k = cq.docId || cq.ref;
+            const sq = srvByKey.get(k);
+            if (!sq) return true;
+            return pickNewerQuoteRecord(sq, cq) === cq && sq !== cq;
+          });
+          if (toReconcile.length) {
+            Promise.allSettled(toReconcile.map((cq) => window.FirebaseBridge.reconcileUserQuoteToServer(cq))).catch(() => {});
+          }
+        }
         CLOUD_PRECHECKS = cloudPrechecks || [];
         updatePlanHeaderBanner();
         renderMyWorkspace();

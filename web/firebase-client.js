@@ -15,6 +15,7 @@ import {
   getDocs,
   setDoc,
   updateDoc,
+  deleteDoc,
   collection,
   query,
   where,
@@ -431,8 +432,10 @@ export function sanitizeLevel3Escalation(raw) {
   const callRequested = (quoteStatus === 'Quote Declined' || quoteStatus === 'Revision Requested')
     ? false
     : Boolean(raw.callRequested || quoteStatus === 'Quote Accepted' || quoteStatus === 'Call Completed');
+  const quoteVersion = Math.max(0, Math.min(999, Math.trunc(Number(raw.quoteVersion) || 0)));
   const requestedAt = String(raw.requestedAt || '').trim().slice(0, 40);
   const sentAt = String(raw.sentAt || '').trim().slice(0, 40);
+  const quoteUpdatedAt = String(raw.quoteUpdatedAt || (sentAt || '')).trim().slice(0, 40);
   const respondedAt = String(raw.respondedAt || '').trim().slice(0, 40);
   const acceptedAt = String(raw.acceptedAt || raw.approvedAt || '').trim().slice(0, 40);
   const approvedAt = acceptedAt || String(raw.approvedAt || '').trim().slice(0, 40);
@@ -466,6 +469,7 @@ export function sanitizeLevel3Escalation(raw) {
     requestedAt,
     quoteStatus: quoteStatus || 'Quote Requested',
     workflowStatus: workflowStatus || 'REQUESTED',
+    quoteVersion,
     quoteAmountEur,
     thirdPartyChargesEur,
     adminScopeMessage,
@@ -477,6 +481,7 @@ export function sanitizeLevel3Escalation(raw) {
     callRequested,
     quoteFile,
     sentAt,
+    quoteUpdatedAt,
     respondedAt,
     acceptedAt,
     approvedAt,
@@ -1142,6 +1147,8 @@ export async function submitUserQuoteRequest(uid, raw) {
     status: 'submitted',
     quoteStatus: 'Quote Requested',
     workflowStatus: 'REQUESTED',
+    quoteVersion: 0,
+    quoteUpdatedAt: '',
     isLocked: true,
     lockedAt: cleanSnap?.lockedAt || nowIso,
     ...(cleanL1 ? { level1Context: cleanL1 } : {}),
@@ -1295,6 +1302,7 @@ export async function respondToUserQuoteProposal(docId, procId, action = 'approv
     updatedAt: nowIso
   });
 
+  let firestoreSynced = true;
   if (db && targetDocId && targetDocId !== 'by-proc') {
     try {
       await updateDoc(doc(db, 'quoteRequests', targetDocId), {
@@ -1309,7 +1317,10 @@ export async function respondToUserQuoteProposal(docId, procId, action = 'approv
         ...(updatedEsc ? { level2Snapshot: updatedEsc } : {}),
         updatedAt: serverTimestamp()
       });
-    } catch (_) {}
+    } catch (fsErr) {
+      firestoreSynced = false;
+      console.warn('Firestore quote proposal update failed:', fsErr?.message || fsErr);
+    }
   }
 
   try {
@@ -1317,8 +1328,10 @@ export async function respondToUserQuoteProposal(docId, procId, action = 'approv
       quoteProcId: procId,
       level3Escalation: updatedEsc
     });
-  } catch (_) {}
-  return data;
+  } catch (trackErr) {
+    console.warn('Firestore user quote tracking sync failed:', trackErr?.message || trackErr);
+  }
+  return { ...data, firestoreSynced };
 }
 
 export async function acceptUserQuoteProposal(docId, procId, existingEsc = null) {
@@ -1358,6 +1371,27 @@ export async function downloadQuoteProposalFile(fileId, suggestedName = 'custom_
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function toTsMs(ts) {
+  if (!ts) return 0;
+  if (typeof ts === 'number') return Number.isFinite(ts) ? ts : 0;
+  if (typeof ts.seconds === 'number') return ts.seconds * 1000;
+  if (typeof ts.toDate === 'function') {
+    try { return ts.toDate().getTime() || 0; } catch (_) { return 0; }
+  }
+  const ms = Date.parse(String(ts));
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+export async function reconcileUserQuoteToServer(quotePayload) {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user || typeof user.getIdToken !== 'function' || !quotePayload) return { ok: false };
+  return postQuoteSnapshotToServer(user, {
+    ...quotePayload,
+    reconcileFromCloud: true
+  });
+}
+
 export async function loadUserQuoteRequests(uid) {
   await initFirebase();
   if (!uid) return [];
@@ -1366,12 +1400,12 @@ export async function loadUserQuoteRequests(uid) {
     const q = query(
       collection(db, 'quoteRequests'),
       where('uid', '==', uid),
-      limit(25)
+      limit(100)
     );
     const snap = await getDocs(q);
     return snap.docs
       .map((d) => ({ docId: d.id, ...d.data() }))
-      .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      .sort((a, b) => toTsMs(b.level2Snapshot?.requestedAt || b.createdAt) - toTsMs(a.level2Snapshot?.requestedAt || a.createdAt));
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, path);
   }
@@ -1382,14 +1416,37 @@ export async function loadAdminQuoteRequests() {
   const targetDb = adminDb || db;
   const path = 'quoteRequests';
   try {
-    const q = query(collection(targetDb, 'quoteRequests'), limit(50));
+    const q = query(collection(targetDb, 'quoteRequests'), limit(200));
     const snap = await getDocs(q);
     return snap.docs
       .map((d) => ({ docId: d.id, ...d.data() }))
-      .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      .sort((a, b) => toTsMs(b.level2Snapshot?.requestedAt || b.createdAt) - toTsMs(a.level2Snapshot?.requestedAt || a.createdAt));
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, path);
   }
+}
+
+export async function subscribeAdminQuoteRequests(onData, onError) {
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
+  const path = 'quoteRequests';
+  const q = query(collection(targetDb, 'quoteRequests'), limit(200));
+  return onSnapshot(
+    q,
+    (snap) => {
+      const rows = snap.docs
+        .map((d) => ({ docId: d.id, ...d.data() }))
+        .sort((a, b) => toTsMs(b.level2Snapshot?.requestedAt || b.createdAt) - toTsMs(a.level2Snapshot?.requestedAt || a.createdAt));
+      if (typeof onData === 'function') onData(rows);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, path);
+      } catch (wrapped) {
+        if (typeof onError === 'function') onError(wrapped);
+      }
+    }
+  );
 }
 
 export async function updateAdminQuoteStatus(quoteId, status, extra = {}) {
@@ -1400,12 +1457,23 @@ export async function updateAdminQuoteStatus(quoteId, status, extra = {}) {
   const fallbackWorkflow = safeStatus === 'closed'
     ? 'CALL_COMPLETED'
     : (safeStatus === 'quoted' ? 'QUOTE_SENT' : (safeStatus === 'reviewed' ? 'UNDER_REVIEW' : 'REQUESTED'));
+  const hasVer = extra.quoteVersion !== undefined && extra.quoteVersion !== null && Number.isFinite(Number(extra.quoteVersion));
+  const cleanSnap = extra.level2Snapshot ? sanitizeLevel3Escalation(extra.level2Snapshot) : null;
+  const cleanFile = Object.prototype.hasOwnProperty.call(extra, 'quoteFile') ? sanitizeQuoteFileMeta(extra.quoteFile) : undefined;
   const patch = {
     status: safeStatus,
     workflowStatus: extra.workflowStatus || fallbackWorkflow,
     ...(extra.quoteStatus ? { quoteStatus: extra.quoteStatus } : {}),
-    ...(extra.consultantCalledAt ? { consultantCalledAt: extra.consultantCalledAt } : {}),
-    ...(extra.sentAt ? { sentAt: extra.sentAt } : {}),
+    ...(hasVer ? { quoteVersion: Math.max(0, Math.min(999, Math.trunc(Number(extra.quoteVersion)))) } : {}),
+    ...(Object.prototype.hasOwnProperty.call(extra, 'quoteAmountEur') ? { quoteAmountEur: extra.quoteAmountEur } : {}),
+    ...(Object.prototype.hasOwnProperty.call(extra, 'thirdPartyChargesEur') ? { thirdPartyChargesEur: extra.thirdPartyChargesEur } : {}),
+    ...(Object.prototype.hasOwnProperty.call(extra, 'adminScopeMessage') ? { adminScopeMessage: String(extra.adminScopeMessage || '').slice(0, 2000) } : {}),
+    ...(cleanFile !== undefined ? { quoteFile: cleanFile } : {}),
+    ...(Object.prototype.hasOwnProperty.call(extra, 'callRequested') ? { callRequested: Boolean(extra.callRequested) } : {}),
+    ...(extra.consultantCalledAt ? { consultantCalledAt: String(extra.consultantCalledAt).slice(0, 40) } : {}),
+    ...(extra.sentAt ? { sentAt: String(extra.sentAt).slice(0, 40) } : {}),
+    ...(extra.quoteUpdatedAt ? { quoteUpdatedAt: String(extra.quoteUpdatedAt).slice(0, 40) } : {}),
+    ...(cleanSnap ? { level2Snapshot: cleanSnap } : {}),
     updatedAt: serverTimestamp()
   };
   try {
@@ -1702,6 +1770,32 @@ export async function loadAdminQuotesFromApi() {
   return data.quotes || [];
 }
 
+export async function syncAdminUsersBatchToApi(users) {
+  if (!Array.isArray(users) || !users.length) return { ok: true, count: 0 };
+  const res = await fetch('/api/admin/users/sync-batch', {
+    method: 'POST',
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
+    credentials: 'include',
+    body: JSON.stringify({ users })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to sync admin users batch');
+  return data;
+}
+
+export async function syncAdminQuotesBatchToApi(quotes) {
+  if (!Array.isArray(quotes) || !quotes.length) return { ok: true, count: 0 };
+  const res = await fetch('/api/admin/quotes/sync-batch', {
+    method: 'POST',
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
+    credentials: 'include',
+    body: JSON.stringify({ quotes })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to sync admin quotes batch');
+  return data;
+}
+
 export async function updateAdminQuoteStatusApi(docId, statusOrPayload) {
   const bodyObj = (statusOrPayload && typeof statusOrPayload === 'object')
     ? statusOrPayload
@@ -1792,4 +1886,121 @@ export async function loadPublicTariffsFromApi() {
   } catch (_) {
     return null;
   }
+}
+
+export async function clearAllAdminData() {
+  await initAdminPanelFirebase();
+  const targetDb = adminDb || db;
+  let quotesDeleted = 0;
+  let usersCleared = 0;
+  let cloudCleared = false;
+
+  if (targetDb && adminAuth?.currentUser) {
+    const qSnap = await getDocs(query(collection(targetDb, 'quoteRequests'), limit(500)));
+    for (let i = 0; i < qSnap.docs.length; i += 20) {
+      const batch = qSnap.docs.slice(i, i + 20);
+      await Promise.all(batch.map((d) => deleteDoc(doc(targetDb, 'quoteRequests', d.id))));
+      quotesDeleted += batch.length;
+    }
+
+    const uSnap = await getDocs(query(collection(targetDb, 'users'), limit(500)));
+    for (const uDoc of uSnap.docs) {
+      const uid = uDoc.id;
+      try {
+        await deleteDoc(doc(targetDb, 'users', uid, 'state', 'access'));
+      } catch (err) {
+        console.warn('Unable to delete access state for user:', uid, err);
+      }
+      try {
+        const pSnap = await getDocs(query(collection(targetDb, 'users', uid, 'prechecks'), limit(500)));
+        for (let i = 0; i < pSnap.docs.length; i += 20) {
+          const pBatch = pSnap.docs.slice(i, i + 20);
+          await Promise.all(pBatch.map((pd) => deleteDoc(doc(targetDb, 'users', uid, 'prechecks', pd.id))));
+        }
+      } catch (err) {
+        console.warn('Unable to delete prechecks for user:', uid, err);
+      }
+      await deleteDoc(doc(targetDb, 'users', uid));
+      usersCleared += 1;
+    }
+    cloudCleared = true;
+  }
+
+  const srvRes = await fetch('/api/admin/reset-all', {
+    method: 'POST',
+    headers: await getAdminApiHeadersAsync({ 'Content-Type': 'application/json' }),
+    credentials: 'include'
+  });
+  const srvData = await srvRes.json().catch(() => ({}));
+  if (!srvRes.ok || !srvData.ok) {
+    throw new Error(srvData.error || 'Unable to reset backend server store');
+  }
+
+  return {
+    ok: true,
+    cloudCleared,
+    quotesDeleted,
+    usersCleared,
+    serverCleared: srvData
+  };
+}
+
+export async function resetOwnUserData() {
+  await initFirebase();
+  const user = auth?.currentUser;
+  if (!user) throw new Error('User must be signed in to reset account data');
+  const uid = user.uid;
+  let quotesDeleted = 0;
+
+  try {
+    const qSnap = await getDocs(query(collection(db, 'quoteRequests'), where('uid', '==', uid), limit(200)));
+    for (let i = 0; i < qSnap.docs.length; i += 20) {
+      const batch = qSnap.docs.slice(i, i + 20);
+      await Promise.all(batch.map((d) => deleteDoc(doc(db, 'quoteRequests', d.id))));
+      quotesDeleted += batch.length;
+    }
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, 'quoteRequests');
+  }
+
+  try {
+    const pSnap = await getDocs(query(collection(db, 'users', uid, 'prechecks'), limit(200)));
+    for (let i = 0; i < pSnap.docs.length; i += 20) {
+      const batch = pSnap.docs.slice(i, i + 20);
+      await Promise.all(batch.map((d) => deleteDoc(doc(db, 'users', uid, 'prechecks', d.id))));
+    }
+  } catch (err) {
+    console.warn('Precheck cleanup warning:', err);
+  }
+
+  try {
+    await deleteDoc(doc(db, 'users', uid, 'state', 'access'));
+  } catch (err) {
+    console.warn('Access state cleanup warning:', err);
+  }
+
+  try {
+    await deleteDoc(doc(db, 'users', uid));
+  } catch (err) {
+    console.warn('Directory state cleanup warning:', err);
+  }
+
+  try {
+    const idToken = await user.getIdToken();
+    const res = await fetch('/api/user/reset-all', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`
+      }
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      console.warn('Backend user reset warning:', d.error || res.status);
+    }
+  } catch (err) {
+    console.warn('Backend user reset failed:', err);
+  }
+
+  return { ok: true, quotesDeleted };
 }

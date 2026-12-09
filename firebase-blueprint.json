@@ -225,6 +225,18 @@
           "description": "ISO timestamp when the snapshot was locked.",
           "maxLength": 40
         },
+        "quoteAmountEur": {
+          "type": ["number", "null"],
+          "description": "Professional consulting fee proposed by Admin in EUR."
+        },
+        "thirdPartyChargesEur": {
+          "type": ["number", "null"],
+          "description": "Estimated third-party charges and duties in EUR."
+        },
+        "quoteFile": {
+          "type": ["object", "null"],
+          "description": "Attached quote proposal file metadata (PDF/DOCX/XLSX)."
+        },
         "adminScopeMessage": {
           "type": "string",
           "description": "Consultant scope and pricing notes sent with the quote.",
@@ -260,6 +272,16 @@
         "callRequested": {
           "type": "boolean",
           "description": "Whether the approved quote is queued for a consultant follow-up call."
+        },
+        "quoteVersion": {
+          "type": "integer",
+          "description": "Revision counter starting at 1 when admin sends a quote and incrementing on each admin modification prior to client acceptance."
+        },
+        "quoteUpdatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when admin last sent or modified the quote proposal.",
+          "maxLength": 40
         },
         "sentAt": {
           "type": "string",
