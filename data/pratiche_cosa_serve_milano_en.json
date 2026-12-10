@@ -188,8 +188,9 @@
           "Check commercial protection restrictions in specific Milan zones (e.g., central/monumental districts for mini-markets)."
         ],
         "allegati_tecnici": [
-          "Technician-signed 1:100 plan indicating sales vs storage, refrigerated counters, hands-free sinks, restrooms, and locker room.",
-          "Certified technical hygiene report & HACCP/waste workflow + SUAP & ATS PagoPA payment receipts."
+          "Technician-signed 1:100 floor plan indicating sales vs storage areas, refrigerated counters, hands-free sinks, restrooms, and locker room.",
+          "Certified technical hygiene report covering premise suitability and HACCP/waste workflow.",
+          "SUAP PagoPA filing receipt and ATS Milano health notification fee receipt."
         ],
         "tempi_criticita": "Immediate effect; spot ATS inspection within weeks. Typical Milan pitfall: missing double-compartment lockers or restroom anteroom in small historic ground-floor units."
       },
@@ -225,8 +226,9 @@
           "For food retail: confirm zero layout alterations vs the filed ATS floor plan (otherwise file structural change notification)."
         ],
         "allegati_tecnici": [
-          "Digitally signed (.p7m) notarial deed in PDF/A or notary certificate.",
-          "Declaration of no structural modification + buyer moral/SAB requirements + SUAP & ATS PagoPA receipts."
+          "Digitally signed (.p7m) notarial transfer deed in PDF/A format or notary certification.",
+          "Signed declaration confirming zero structural or layout changes against previously approved plans.",
+          "Buyer moral/professional (SAB) qualifications + SUAP PagoPA receipt and ATS health transfer fee (for food activities)."
         ],
         "tempi_criticita": "Immediate effect upon filing (within 30 days of deed). Typical Milan pitfall: buying a shop closed for >12 months without a formal suspension notice, rendering the license lapsed."
       },
@@ -335,7 +337,8 @@
           "For suspensions: closing >12 consecutive months without reopening (absent prior force-majeure extension) causes automatic license forfeiture."
         ],
         "allegati_tecnici": [
-          "Completed SUAP form citing original authorization protocol + digitally signed power of attorney & ID. Municipal filing fee is exempt for mere cessations."
+          "Completed SUAP cessation notification citing original authorization or SCIA protocol number.",
+          "Digitally signed special power of attorney and ID copy (municipal filing fees are exempt for mere cessations)."
         ],
         "tempi_criticita": "Immediate acknowledgment. Typical Milan pitfall: failing to file separate TARI waste tax cessation (SUAP closure does NOT stop TARI billing)."
       },
@@ -373,8 +376,9 @@
           "Check DPR 227/2011 (Acoustics): self-declaration only if zero music & zero noisy outdoor equipment; otherwise full TCAA forecast report."
         ],
         "allegati_tecnici": [
-          "Certified 1:100 plan with dining vs kitchen areas, clean/dirty flow, hands-free sinks, extractor hoods, and flue routing.",
-          "Signed hygiene report + acoustic form (.p7m) + SUAP and ATS PagoPA receipts."
+          "Certified 1:100 floor plan with dining vs kitchen areas, clean/dirty flow, hands-free sinks, extractor hoods, and flue routing.",
+          "Signed technical hygiene report + acoustic compliance filing (DSAN or TCAA report in .p7m).",
+          "SUAP PagoPA filing receipt and ATS Milano health notification fee receipt."
         ],
         "tempi_criticita": "Immediate effect; ATS inspection within 30–60 days. Typical Milan pitfall: missing condominium approval/feasibility for a roof-level kitchen flue or insufficient kitchen air/light ratios."
       },
@@ -409,8 +413,9 @@
           "Ensure all commitments declared in the application are technically feasible and maintainable (non-compliance triggers license revocation)."
         ],
         "allegati_tecnici": [
-          "Certified technical report proving structural compliance and district scoring thresholds.",
-          "Dimensioned 1:100 plan + TCAA acoustic report + premises deed/lease + revenue stamps (application + issuance)."
+          "Certified technical report proving structural compliance and district qualitative scoring thresholds.",
+          "Dimensioned 1:100 floor plan and predictive acoustic assessment signed by a registered TCAA technician.",
+          "Notarial/lease proof of premises availability + two €16.00 revenue stamps (application and issuance)."
         ],
         "tempi_criticita": "60-day review period; operation CANNOT begin before formal Authorization and subsequent ATS Notification. Typical Milan pitfall: underestimating minimum district points or opening prematurely."
       },
@@ -446,8 +451,9 @@
           "Check lease reversion clauses when a business lease expires."
         ],
         "allegati_tecnici": [
-          "Digitally signed (.p7m) notarial deed + SAB certificate / preposto acceptance.",
-          "Non-modification certification vs filed ATS/SUAP plans + SUAP & ATS PagoPA receipts."
+          "Digitally signed (.p7m) notarial transfer deed or notary certificate with registration details.",
+          "SAB professional qualification certificate and designated manager (preposto) acceptance, if appointed.",
+          "Non-modification certification against filed ATS/SUAP plans + SUAP and ATS PagoPA payment receipts."
         ],
         "tempi_criticita": "Immediate effect upon filing. Typical Milan pitfall: buying 'dormant licenses' of venues shuttered for years in protected zones, unaware the title already lapsed."
       },
@@ -781,8 +787,9 @@
           "Check zero arrears on prior CUP/COSAP accounts (outstanding debt blocks issuance)."
         ],
         "allegati_tecnici": [
-          "Technician-signed (.p7m) drawing pack: 1:1000 site locator, 1:100 existing survey with utility manholes, 1:50/1:100 design plan & cross-section.",
-          "Photo dossier + realistic photomontage (in heritage zones) + furniture fire-rating sheets + two €16.00 stamps + SUAP PagoPA receipt."
+          "Technician-signed (.p7m) drawing pack: 1:1000 site locator, 1:100 existing survey with utility manholes, and 1:50/1:100 design plan & cross-section.",
+          "Photo dossier with sightlines, heritage photomontage (in protected zones), and Class 1 fire-rating datasheets.",
+          "Two €16.00 revenue stamps (application + issuance) and SUAP OSP PagoPA processing receipt."
         ],
         "tempi_criticita": "30–60 days standard (90–120 days if Superintendency review applies). Typical Milan pitfall: incomplete sidewalk survey omitting A2A/Unareti/MM utility manholes or tree pits."
       },
@@ -891,7 +898,8 @@
           "Outdoor food displays (produce): must comply with ATS hygiene (min 70–80 cm off ground, dust/weather protection)."
         ],
         "allegati_tecnici": [
-          "1:100 storefront plan + site photos + photo/drawing of fixture + €16.00 stamps (exempt for RUNTS ETS/ONLUS)."
+          "1:100 dimensioned storefront plan + current site photos + dimensioned fixture/planter drawing or datasheet.",
+          "€16.00 revenue stamps (unless legally exempt under DPR 642/72 for RUNTS-registered ETS/ONLUS)."
         ],
         "tempi_criticita": "15–30 days. Typical Milan pitfall: placing unauthorized 'daily menu' A-frames outside restaurants (frequent Art. 20 CdS + advertising fines)."
       },
@@ -1102,11 +1110,13 @@
         "piano_consigliato": "Base Plan € 29/month",
         "portale_riferimento": "Milan Advertising Portal.",
         "verifiche_preliminari": [
-          "Transfer boundary: valid ONLY if position, dimensions, projection, and illumination type remain identical. Any dimension/lighting change requires new application (#24).",
-          "Cessation rule: filing cancellation without physically dismantling the sign triggers illegal-advertising fines upon inspection."
+          "Transfer boundary: valid ONLY if position, dimensions, projection, and illumination type remain identical. Any dimension or lighting change requires a new application (#24).",
+          "Cessation rule: filing cancellation without physically dismantling the sign triggers illegal-advertising fines upon municipal inspection.",
+          "CUP tax ledger check: verify zero outstanding CUP arrears on the sign ID before transferring or closing the Advertising Portal record."
         ],
         "allegati_tecnici": [
-          "Original permit copy + recent facade photo + replacement panel sketch (if applicable)."
+          "Original advertising permit copy or reference protocol number and issue date.",
+          "Recent facade photo dossier (unchanged sign for transfer, or clean restored wall for cessation) + replacement panel graphic layout if applicable."
         ],
         "tempi_criticita": "Immediate acknowledgment for cessation; 15–30 days for transfer. Typical Milan pitfall: still receiving annual CUP sign bills after closure because SUAP closure does NOT cancel Advertising Portal records."
       },
@@ -1136,11 +1146,13 @@
         "piano_consigliato": "Base Plan € 29/month",
         "portale_riferimento": "Advertising Portal / Public Posters Online Service Municipality of Milan.",
         "verifiche_preliminari": [
-          "Check Milan CUP fee reductions/exemptions (50% reduction for non-profit associations/committees, city-sponsored cultural or sports events).",
-          "Verify physical paper delivery lead times to municipal poster depot (3–4 working days before campaign start)."
+          "Fee exemption/discount check under Milan CUP rules (50% reduction for non-profit committees, associations, foundations, or municipally patronized events).",
+          "Physical poster delivery deadline check: printed stock must reach Milan’s distribution depot 3–4 business days prior to campaign launch.",
+          "Zone & format slot availability check: verify 10-day/14-day cycle capacity and regulatory quotas across requested Milan districts."
         ],
         "allegati_tecnici": [
-          "Color PDF artwork with declared dimensions + municipal patronage decree or ETS/ONLUS bylaws (if claiming 50% discount)."
+          "Color PDF artwork showing exact declared sheet dimensions (70x100, 100x140, or 6x3) and mandatory sponsor credits.",
+          "Municipal patronage decree or ETS/ONLUS bylaws (if claiming 50% discount) + PagoPA public-posting fee receipt."
         ],
         "tempi_criticita": "Processed in 3–5 working days subject to board availability. Typical Milan pitfall: unauthorized flyposting on walls or poles ('affissione abusiva'), incurring heavy fines plus tax recovery."
       },
@@ -1247,11 +1259,13 @@
         "piano_consigliato": "Base Plan € 29/month",
         "portale_riferimento": "Impresainungiorno (SUAP Milan) – Ancillary Entertainment in Public Venues.",
         "verifiche_preliminari": [
-          "Strict boundary vs Public Entertainment Venue (Art. 68 TULPS): zero ticket/cover charge, zero dancefloor, no nightclub-style event promotion, capacity <100–200.",
-          "Mandatory acoustic study: under DPR 227/2011, live/DJ music CANNOT use self-declaration; a TCAA noise report (often with sealed sound limiter) is mandatory."
+          "Boundary between minor entertainment and public venue licensing (Art. 68 TULPS): no entry tickets, no dance floor, no nightclub promotion, and capacity under 100–200 persons.",
+          "Mandatory acoustic assessment: under DPR 227/2011, live or amplified music bars self-certification and requires a TCAA report (often with a sealed sound limiter).",
+          "Fire safety & egress check: confirm unobstructed emergency exits, no stages/temporary rigging requiring CPI, and compliance with occupant load limits."
         ],
         "allegati_tecnici": [
-          "Digitally signed (.p7m) TCAA Acoustic Impact Report + 1:100 plan locating speakers."
+          "Digitally signed (.p7m) Predictive Acoustic Impact Report prepared by an ENTECA-registered TCAA technician.",
+          "1:100 dimensioned plan marking speaker/limiter locations + sound limiter calibration certificate + SUAP/SIAE/SCF receipts."
         ],
         "tempi_criticita": "Immediate effect upon SUAP filing. Typical Milan pitfall: closure & criminal fines for 'unlicensed disco' (Art. 68/80 TULPS) when patrons dance after clearing tables, or breaching the +3 dB night differential limit after 22:00."
       },
@@ -1617,11 +1631,13 @@
         "piano_consigliato": "Pro Plan € 59/month",
         "portale_riferimento": "GeoWorks Platform – Municipality of Milan (Emergency Intervention Section).",
         "verifiche_preliminari": [
-          "Legitimate use rule: heavy fines apply if Emergency track is abused for planned connections to bypass the 30-day wait. Must photograph broken pipe BEFORE backfilling.",
-          "Immediate Local Police alert if emergency pit affects traffic lanes or ATM transit."
+          "Legitimate emergency-only scope: heavy fines apply if misused for new connections or scheduled works bypassing the 30-day review. Broken utility pipes must be photographed before backfilling.",
+          "Immediate Local Police notification if the emergency trench impacts vehicle lanes or ATM tram/bus corridors.",
+          "Underground utility interference check (gas, power, fiber, district heating): consult GeoWorks utility layers and set up Highway Code Art. 21 roadwork signage."
         ],
         "allegati_tecnici": [
-          "Geolocated, timestamped before/after pipe-repair photo dossier + 1:200 dimensioned trench plan + surety deposit."
+          "Geolocated, timestamped photo dossier documenting the utility failure before, during, and after temporary repair.",
+          "1:200 dimensioned trench location plan on GeoWorks + surety deposit/bond covering final road surface restoration."
         ],
         "tempi_criticita": "Immediate start for hazard control; full regularization within 5 working days. Typical Milan pitfall: leaving temporary backfill past deadlines without final milling and hot-mix resurfacing."
       },
@@ -1758,11 +1774,13 @@
         "piano_consigliato": "Base Plan € 29/month",
         "portale_riferimento": "Area B / Area C / ZTL Portal (AMAT Milan) & Local Police Portal for Pedestrian Zones (APU).",
         "verifiche_preliminari": [
-          "Distinguish Area C (freight ban 08:00–10:00 weekdays unless exempt + ticket), Area B (Euro rules + blind-spot sensors for heavy M2/M3, N2/N3 vehicles), and APU Pedestrian Zones (24/7 ban -> requires plate-specific Local Police permit).",
-          "Check remaining annual exemption days before activating extraordinary permits."
+          "Distinguish Area C (weekday freight ban 08:00–10:00 unless exempted + ticket), Area B (Euro class + mandatory blind-spot sensors for heavy M2/M3 & N2/N3), and 24/7 APU Pedestrian Zones (plate-specific Police permit).",
+          "Check remaining annual exemption entries linked to the license plate before triggering special access quotas.",
+          "Verify electric/hybrid exemptions and mandatory blind-spot warning decals where required by vehicle gross weight."
         ],
         "allegati_tecnici": [
-          "PDF vehicle registration front/back + OSP / CILA / SCIA or work-order reference + revenue stamp (for multi-day APU permits)."
+          "Legible front/back PDF vehicle registration certificate confirming license plate and Euro emissions class.",
+          "Linked OSP / CILA / SCIA permit or urgent work-order reference + €16.00 revenue stamp (for multi-day APU passes)."
         ],
         "tempi_criticita": "Immediate online activation for Area B/C; 5–10 working days for Local Police ZTL/APU permits. Typical Milan pitfall: assuming an OSP site permit auto-whitelists plates under APU cameras (separate plate registration is always required)."
       },
@@ -1794,10 +1812,12 @@
         "portale_riferimento": "TE Online Portal Lombardy / Heavy Transport Desk Municipality of Milan.",
         "verifiche_preliminari": [
           "ATM overhead wire clearance (trams/trolleybuses at 4.80–5.50 m): heights >4.30–4.50 m require advance ATM Spa clearance (and wire-lifting crew if needed).",
-          "Check slab load ratings over Metro stations/underground garages and coordinate with OSP (#19) at staging location."
+          "Check slab load ratings over Metro stations/underground garages and coordinate with OSP (#19) at the crane/staging point.",
+          "Verify whether certified technical escort or Local Police escort and night-time transit windows apply along the Milan urban corridor."
         ],
         "allegati_tecnici": [
-          "Load/dimension diagram + street-by-street route + registration copies + RCA heavy-transport insurance + road-wear fee receipt."
+          "Technical diagram showing axle loads and convoy dimensions + street-by-street route corridor map.",
+          "Vehicle registration copies + RCA insurance policy with abnormal-load endorsement + road-wear indemnity payment receipt."
         ],
         "tempi_criticita": "15–30 working days. Typical Milan pitfall: convoy stopped at city entry due to missing advance ATM overhead-wire clearance."
       },
@@ -1900,10 +1920,12 @@
         "portale_riferimento": "Environment Portal / Impresainungiorno (SUAP / SUEV) Municipality of Milan.",
         "verifiche_preliminari": [
           "Milan Acoustic Regulation: standard site hours 08:00–13:00 & 14:00–19:00; night works or proximity to hospitals/RSA/schools require ordinary derogation with ARPA Lombardia review.",
-          "Temporary Event Derogations: annual cap on derogated days per venue and music curfew at 23:00 / 24:00."
+          "Temporary Event Derogations: annual cap on derogated days per venue and music curfew at 23:00 / 24:00.",
+          "Check PGT acoustic zoning class (Class I–VI) and map residential facades or sensitive receptors within 100 meters."
         ],
         "allegati_tecnici": [
-          "TCAA technical report (.p7m) with 1:500 source/receiver plan, facade dB calculations, work schedule, two stamps, and PagoPA receipt."
+          "Digitally signed (.p7m) TCAA technical report with 1:500 source/receiver plan and facade decibel calculations.",
+          "Detailed schedule of noisy phases/event slots + two €16.00 revenue stamps + PagoPA processing fee receipt."
         ],
         "tempi_criticita": "15 days simplified; 30 days ordinary (ARPA opinion). Typical Milan pitfall: interior condo demolitions carried out without derogation or during the protected 13:00–14:00 lunch break."
       },
@@ -1970,10 +1992,12 @@
         "portale_riferimento": "ARPA Lombardia Portal (Earth & Rock App) + Milan Remediation Office / SUE (Title V D.Lgs. 152/2006).",
         "verifiche_preliminari": [
           "Site environmental history (Milan PGT Constraints & Environmental Susceptibility): beware historic fill soils (PAHs, hydrocarbons, heavy metals) and decommissioned heating-oil tanks.",
-          "Small Sites (<= 6,000 mc: Art. 21 DPR 120/2017, declaration 15 days ahead) vs Large Sites (> 6,000 mc in EIA/IPPC: Utilization Plan 90 days ahead)."
+          "Small Sites (<= 6,000 mc: Art. 21 DPR 120/2017, declaration 15 days ahead) vs Large Sites (> 6,000 mc in EIA/IPPC: Utilization Plan 90 days ahead).",
+          "Verify destination site or authorized treatment facility availability (on-site reuse, receiving construction site, or licensed recovery plant)."
         ],
         "allegati_tecnici": [
-          "DPR 120/2017 Declaration + lab test report + origin & destination site plans (.p7m) + transport DDT & end-of-use DAU."
+          "DPR 120/2017 Utilization Declaration form + accredited lab chemical test report checked against CSC thresholds.",
+          "Origin & destination site plans (.p7m) + haulage DDT transport logs and final End-of-Use Declaration (DAU)."
         ],
         "tempi_criticita": "15 days prior to excavation (<=6,000 mc). Typical Milan pitfall: digging before filing the declaration, forcing all soil to be classified and hauled as waste under FIR manifests."
       },
@@ -2005,10 +2029,12 @@
         "portale_riferimento": "DIRE Platform – Chamber of Commerce Milan Monza Brianza Lodi (integrated with SUAP / ComUnica).",
         "verifiche_preliminari": [
           "Verify alignment between Company Corporate Purpose (Oggetto Sociale), ATECO Code, and REA activity description (mismatch requires notarial bylaw amendment).",
-          "Regulated Trades (MEP Installers DM 37/08, Auto Mechanics L. 122/92, Cleaning Firms L. 82/94, Brokers): file regulated SCIA directly inside DIRE with Technical Manager qualifications."
+          "Regulated Trades (MEP Installers DM 37/08, Auto Mechanics L. 122/92, Cleaning Firms L. 82/94, Brokers): file regulated SCIA directly inside DIRE with Technical Manager qualifications.",
+          "Check valid digital signature token, active PEC certified email recorded in the Business Register, and the 30-day statutory filing deadline."
         ],
         "allegati_tecnici": [
-          "Fedra/DIRE summary (.p7m) + regulated SCIA if applicable + Technical Manager credentials + SUAP filing receipt + Chamber fees (€18/30) & stamp (€17.50/59/65)."
+          "Digitally signed (.p7m) Fedra/DIRE filing summary with regulated-trade SCIA and Technical Manager appointment if required.",
+          "Milan SUAP protocol receipt (if applicable) + Chamber of Commerce fees (€18/30) and statutory stamp duty receipt."
         ],
         "tempi_criticita": "Processed by Milan Chamber of Commerce in 3–7 working days. Typical Milan pitfall: filing SUAP SCIA while forgetting the 30-day REA notice (automatic administrative fine from day 31)."
       },
@@ -2074,10 +2100,12 @@
         "portale_riferimento": "Tax Portal / Citizen File Municipality of Milan – Finance & Revenue Office (CUP Desk) / Revenue PEC.",
         "verifiche_preliminari": [
           "Verify <=5 sqm Shop Sign Exemption (Art. 1 c. 833 lett. l L. 160/2019): full exemption if combined shop signs total <= 5.00 sqm.",
-          "Verify Milan Street Classification (Special vs Normal Category) and rounding rules (next full sqm for OSP, next half-sqm for signs)."
+          "Verify Milan Street Classification (Special vs Normal Category) and rounding rules (next full sqm for OSP, next half-sqm for signs).",
+          "Cross-check SUAP cessation filings against Advertising/Revenue Portal cancellations to catch erroneous post-closure charges."
         ],
         "allegati_tecnici": [
-          "Reasoned self-review rectification or refund petition (.p7m) + comparative calculation sheet + PagoPA notice + permits/closure receipts."
+          "Reasoned self-review rectification or refund petition (.p7m) supported by a comparative surface/fee calculation sheet.",
+          "Copy of disputed PagoPA notice + original concession permits or timestamped closure/removal protocol receipts."
         ],
         "tempi_criticita": "30–90 days for administrative review. Typical Milan pitfall: chronic sync gaps between technical portals (SUAP / Advertising / OSP) and the Finance billing database."
       },

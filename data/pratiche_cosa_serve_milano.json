@@ -1356,10 +1356,12 @@
         "portale_riferimento": "Portale Pubblicità Comune di Milano.",
         "verifiche_preliminari": [
           "Limite della voltura: ammessa solo se l'impianto resta identico per posizione, dimensione, sporgenza e tipologia luminosa. Se si cambia misura o luminosità, occorre nuova istanza (Scheda #24).",
-          "In caso di cessazione: presentare cessazione senza aver materialmente rimosso l'insegna espone a sanzione per pubblicità abusiva al primo passaggio degli accertatori comunali."
+          "In caso di cessazione: presentare cessazione senza aver materialmente rimosso l'insegna espone a sanzione per pubblicità abusiva al primo passaggio degli accertatori comunali.",
+          "Verifica posizione tributaria CUP: controllare assenza di pendenze pregresse sul codice impianto prima di trasferire o chiudere la posizione pubblicitaria."
         ],
         "allegati_tecnici": [
-          "Copia autorizzazione originaria + foto recente della facciata + eventuale bozzetto sostituzione pannello (stesse dimensioni)."
+          "Copia dell'autorizzazione pubblicitaria originaria o estremi protocollo di rilascio.",
+          "Documentazione fotografica recente della facciata (stato attuale invariato per subentro o muro ripristinato per cessazione) + bozzetto grafico nuovo pannello se sostituito."
         ],
         "tempi_criticita": "Presa d'atto immediata per cessazione; 15-30 giorni per voltura. Criticità tipica Milano: continuare a ricevere bollettini CUP negli anni successivi alla chiusura perché la cessazione al SUAP non cancella automaticamente le insegne censite al Portale Pubblicità."
       },
@@ -1399,10 +1401,12 @@
         "portale_riferimento": "Portale Pubblicità / Servizi Online Pubbliche Affissioni Comune di Milano.",
         "verifiche_preliminari": [
           "Verifica riduzioni ed esenzioni tariffarie previste dal Regolamento CUP Milano (riduzione 50% per comitati, associazioni, fondazioni senza scopo di lucro, manifestazioni culturali/sportive patrocinate dal Comune).",
-          "Verifica tempistiche di consegna materiale cartaceo al centro smistamento affissioni (3-4 giorni lavorativi antecedenti la data di uscita)."
+          "Verifica tempistiche di consegna materiale cartaceo al centro smistamento affissioni (3-4 giorni lavorativi antecedenti la data di uscita).",
+          "Verifica disponibilità formati e impianti per zona: controllare copertura dei turni decadali/quattordicinali e rispetto quote di legge per affissioni commerciali vs istituzionali."
         ],
         "allegati_tecnici": [
-          "Bozzza grafica PDF a colori con dimensioni dichiarate + eventuale provvedimento di patrocinio comunale o statuto ETS/ONLUS per riduzione 50%."
+          "Bozza grafica PDF a colori con dimensioni esatte dichiarate (70x100, 100x140 o 6x3) e diciture obbligatorie di committenza.",
+          "Provvedimento di patrocinio comunale o statuto ETS/ONLUS (per riduzione 50%) + distinta pagamento diritti PagoPA."
         ],
         "tempi_criticita": "Evasione in 3-5 giorni lavorativi secondo disponibilità impianti. Criticità tipica Milano: affissione diretta su muri, pali o spazi non autorizzati ('affissione abusiva') che comporta sanzioni salate oltre al recupero del canone."
       },
@@ -1537,10 +1541,12 @@
         "portale_riferimento": "Impresainungiorno (SUAP Milano) – Procedimento Trattenimenti Accessori in Pubblici Esercizi.",
         "verifiche_preliminari": [
           "Confine tra piccolo trattenimento e locale di pubblico spettacolo (art. 68 TULPS): nessun biglietto d'ingresso, nessuna pista da ballo, nessuna pubblicizzazione come serata discoteca, capienza < 100-200 persone.",
-          "Impatto acustico obbligatorio: ai sensi del D.P.R. 227/2011 la presenza di diffusione musicale esclude la dichiarazione sostitutiva; serve relazione fonometrica TCAA (spesso con limitatore acustico piombato)."
+          "Impatto acustico obbligatorio: ai sensi del D.P.R. 227/2011 la presenza di diffusione musicale esclude la dichiarazione sostitutiva; serve relazione fonometrica TCAA (spesso con limitatore acustico piombato).",
+          "Verifica conformità prevenzione incendi ed esodo: verificare assenza di sovraffollamento, vie d'uscita libere e assenza di palchi o impianti elettrici temporanei soggetti a CPI."
         ],
         "allegati_tecnici": [
-          "Relazione di Valutazione Previsionale di Impatto Acustico firmata digitalmente (.p7m) da TCAA iscritto ENTECA + planimetria 1:100 con posizione casse/diffusori."
+          "Valutazione Previsionale di Impatto Acustico firmata digitalmente (.p7m) da TCAA iscritto all'elenco ENTECA.",
+          "Planimetria quotata 1:100 con posizionamento diffusori/limitatore + certificato di taratura eventuale limitatore + ricevute diritti SUAP/SIAE/SCF."
         ],
         "tempi_criticita": "Efficacia immediata dalla trasmissione al SUAP. Criticità tipica Milano: sanzioni per 'discoteca abusiva' (art. 68/80 TULPS + chiusura locale) quando i clienti iniziano a ballare spostando i tavoli, o superamento limiti differenziali notturni (3 dB dopo le 22:00)."
       },
@@ -1997,10 +2003,12 @@
         "portale_riferimento": "Piattaforma GeoWorks – Comune di Milano (Sezione Pronto Intervento).",
         "verifiche_preliminari": [
           "Uso legittimo del Pronto Intervento: severamente sanzionato l'uso improprio per eseguire nuovi allacci o lavori programmabili eludendo i 30 giorni istruttori. Obbligatorio documentare fotograficamente la tubazione rotta prima del rinterro.",
-          "Avviso immediato Polizia Locale di zona se lo scavo urgente impatta sulla circolazione o linee ATM."
+          "Avviso immediato Polizia Locale di zona se lo scavo urgente impatta sulla circolazione o linee ATM.",
+          "Verifica sottoservizi interferenti (reti elettriche, gas, fibra, teleriscaldamento): consultazione preventiva mappe GeoWorks e segnaletica di cantiere stradale art. 21 CdS."
         ],
         "allegati_tecnici": [
-          "Dossier fotografico georeferenziato e datato del guasto prima e dopo riparazione + planimetria quotata 1:200 + costituzione cauzione."
+          "Dossier fotografico georeferenziato e datato del guasto prima, durante e dopo la riparazione provvisoria.",
+          "Planimetria quotata 1:200 dello scavo su GeoWorks + costituzione garanzia fideiussoria/cauzione per ripristino definitivo."
         ],
         "tempi_criticita": "Avvio immediato per messa in sicurezza; regolarizzazione documentale entro 5 giorni lavorativi. Criticità tipica Milano: lasciare il rinterro provvisorio oltre i termini senza eseguire la fresatura e il tappetino definitivo a caldo."
       },
@@ -2174,10 +2182,12 @@
         "portale_riferimento": "Portale Area B / Area C / ZTL Comune di Milano (AMAT) e Portale Polizia Locale Milano per Aree Pedonali (APU).",
         "verifiche_preliminari": [
           "Distinzione Area C (divieto trasporto cose 08:00–10:00 feriali salvo deroghe registrate + ticket), Area B (classi Euro + sensori angolo cieco mezzi pesanti M2/M3, N2/N3) e Aree Pedonali APU (divieto h24 -> serve autorizzazione nominativa per targa rilasciata dalla Polizia Locale di zona).",
-          "Verifica numero ingressi in deroga residui annui prima di attivare deroghe straordinarie."
+          "Verifica numero ingressi in deroga residui annui prima di attivare deroghe straordinarie.",
+          "Verifica segnaletica verticale ed esenzione mezzi elettrici/ibridi o dotazione obbligatoria adesivi angolo cieco secondo soglia massa."
         ],
         "allegati_tecnici": [
-          "Copia libretto circolazione fronte/retro in PDF + estremi concessione OSP / CILA / SCIA o ordine di lavoro + marca da bollo (per APU plurigiornaliere)."
+          "Copia carta di circolazione (libretto) fronte/retro leggibile in PDF con targa e classe ambientale Euro.",
+          "Estremi concessione OSP / CILA / SCIA o ordine di lavoro di intervento urgente + marca da bollo da 16,00 € (per permessi APU plurigiornaliere)."
         ],
         "tempi_criticita": "Attivazione immediata online Area B/C; 5-10 giorni lavorativi per permessi ZTL/APU Polizia Locale. Criticità tipica Milano: la concessione OSP non abilita automaticamente la targa sotto i varchi APU; occorre sempre la registrazione separata della targa."
       },
@@ -2218,10 +2228,12 @@
         "portale_riferimento": "Portale TE Online Regione Lombardia / Sportello Trasporti Eccezionali Comune di Milano.",
         "verifiche_preliminari": [
           "Interferenze con linea aerea ATM (tram e filobus, altezza cavi 4,80–5,50 m): per trasporti con altezza > 4,30-4,50 m è obbligatorio preventivo nulla osta tecnico ATM Spa (con eventuale squadra sollevamento cavi).",
-          "Portata impalcati e solette sotterranee (stazioni metropolitane/parcheggi interrati) e coordinamento con concessione OSP (Scheda #19) nel punto di stazionamento."
+          "Portata impalcati e solette sotterranee (stazioni metropolitane/parcheggi interrati) e coordinamento con concessione OSP (Scheda #19) nel punto di stazionamento.",
+          "Verifica necessità scorta tecnica abilitata o scorta Polizia Locale e fasce orarie notturne di circolazione sulle direttrici urbane."
         ],
         "allegati_tecnici": [
-          "Schema di carico e ingombro convoglio + elenco vie percorse + copia libretto + polizza RCA estensione trasporto eccezionale + quietanza indennizzo usura strada."
+          "Schema grafico di carico, pesi per asse e ingombro convoglio + planimetria analitica elenco vie percorse.",
+          "Copia libretti circolazione + polizza RCA con estensione trasporto eccezionale + quietanza indennizzo usura strada."
         ],
         "tempi_criticita": "15-30 giorni lavorativi. Criticità tipica Milano: blocco del convoglio all'ingresso in città per mancata richiesta preventiva del nulla osta ATM sulla linea aerea."
       },
@@ -2351,10 +2363,12 @@
         "portale_riferimento": "Portale Ambiente / Impresainungiorno (SUAP / SUEV) Comune di Milano.",
         "verifiche_preliminari": [
           "Regolamento Acustico Comune di Milano: fasce cantiere 08:00–13:00 e 14:00–19:00; per lavori notturni o vicino a ricettori sensibili (ospedali, RSA, scuole) obbligatoria deroga ordinaria con parere ARPA Lombardia.",
-          "Deroghe Manifestazioni Temporanee: limite giorni annui in deroga per singolo sito e cessazione musica entro le 23:00 / 24:00."
+          "Deroghe Manifestazioni Temporanee: limite giorni annui in deroga per singolo sito e cessazione musica entro le 23:00 / 24:00.",
+          "Verifica classificazione acustica PGT dell'area (Classe I–VI) e stima preventiva ricettori abitativi esposti in facciata entro 100 metri."
         ],
         "allegati_tecnici": [
-          "Relazione tecnica TCAA (.p7m) con planimetria 1:500 sorgenti/ricettori, calcolo livelli sonori in facciata, cronoprogramma lavorazioni, due marche da bollo e diritti PagoPA."
+          "Relazione tecnica TCAA firmata digitalmente (.p7m) con planimetria 1:500 sorgenti/ricettori e calcolo livelli sonori in facciata.",
+          "Cronoprogramma dettagliato lavorazioni/eventi rumorosi + due marche da bollo da 16,00 € + ricevuta diritti PagoPA."
         ],
         "tempi_criticita": "15 giorni deroga semplificata; 30 giorni deroga ordinaria (parere ARPA). Criticità tipica Milano: demolizioni interne in condominio senza deroga o nella fascia protetta 13:00–14:00."
       },
@@ -2439,10 +2453,12 @@
         "portale_riferimento": "Portale ARPA Lombardia (Applicativo Terre e Rocce da Scavo) + Area Bonifiche / SUE Comune di Milano (via PEC/portale dedicato ex Titolo V D.Lgs. 152/2006).",
         "verifiche_preliminari": [
           "Storico ambientale del sito (PGT Milano – Tavola Vincoli e Suscettibilità Ambientale): attenzione a terreni di riporto storici contaminati (idrocarburi, IPA, metalli) e vecchi serbatoi gasolio dismessi.",
-          "Distinzione Piccoli Cantieri (<= 6.000 mc: art. 21 D.P.R. 120/2017, dichiarazione 15 giorni prima) vs Grandi Cantieri (> 6.000 mc in VIA/AIA: Piano di Utilizzo 90 giorni prima)."
+          "Distinzione Piccoli Cantieri (<= 6.000 mc: art. 21 D.P.R. 120/2017, dichiarazione 15 giorni prima) vs Grandi Cantieri (> 6.000 mc in VIA/AIA: Piano di Utilizzo 90 giorni prima).",
+          "Verifica disponibilità impianto o sito di destinazione autorizzato (riutilizzo in sito, altro cantiere o conferimento a impianto recupero rifiuti)."
         ],
         "allegati_tecnici": [
-          "Modulo Dichiarazione D.P.R. 120/2017 + rapporto di prova analitico + planimetria cantiere produzione e destinazione (.p7m) + DDT trasporto e DAU a fine lavori."
+          "Modulo Dichiarazione di Utilizzo D.P.R. 120/2017 + rapporto di prova analitico chimico su set standard CSC.",
+          "Planimetria di scavo (produzione) e sito di destinazione (.p7m) + tracciatura DDT trasporto e Dichiarazione Avvenuto Utilizzo (DAU)."
         ],
         "tempi_criticita": "15 giorni prima dell'avvio scavi (<= 6.000 mc). Criticità tipica Milano: iniziare gli scavi senza dichiarazione preventiva, riqualificando tutta la terra come rifiuto speciale con formulario FIR."
       },
@@ -2483,10 +2499,12 @@
         "portale_riferimento": "Piattaforma DIRE (Depositi e Istanze Registro Imprese) – Camera di Commercio Milano Monza Brianza Lodi (integrata con SUAP / ComUnica).",
         "verifiche_preliminari": [
           "Coerenza tra Oggetto Sociale (per società), Codice ATECO e Descrizione Attività REA (se non coerente serve atto notarile modifica statuto).",
-          "Attività Regolamentate (Impiantisti D.M. 37/08, Autoriparatori L. 122/92, Imprese Pulizia L. 82/94, Agenti/Mediatori): compilazione SCIA regolamentata direttamente in DIRE con requisiti Responsabile Tecnico."
+          "Attività Regolamentate (Impiantisti D.M. 37/08, Autoriparatori L. 122/92, Imprese Pulizia L. 82/94, Agenti/Mediatori): compilazione SCIA regolamentata direttamente in DIRE con requisiti Responsabile Tecnico.",
+          "Verifica firma digitale valida del legale rappresentante / titolare, domicilio digitale PEC attivo iscritto al Registro Imprese e rispetto termine 30 giorni."
         ],
         "allegati_tecnici": [
-          "Distinta Fedra/DIRE (.p7m) + eventuale modello SCIA regolamentata + requisiti Responsabile Tecnico + ricevuta protocollazione SUAP Milano + diritti CCIAA (18/30 €) e bollo (17,50/59/65 €)."
+          "Distinta pratica Fedra/DIRE firmata digitalmente (.p7m) con eventuale SCIA attività regolamentate e nomina Responsabile Tecnico.",
+          "Ricevuta di protocollazione SUAP Milano (se attività soggetta) + ricevute diritti di segreteria CCIAA (18/30 €) e imposta di bollo."
         ],
         "tempi_criticita": "Evasione istruttoria CCIAA Milano in 3-7 giorni lavorativi. Criticità tipica Milano: inviare la SCIA al SUAP ma dimenticare la denuncia REA entro 30 giorni (sanzione amministrativa automatica dal 31° giorno)."
       },
@@ -2570,10 +2588,12 @@
         "portale_riferimento": "Portale Tributi / Fascicolo del Cittadino Comune di Milano – Area Finanze e Oneri Tributari (Ufficio Canone Unico Patrimoniale) / PEC Area Entrate.",
         "verifiche_preliminari": [
           "Verifica Esenzione Insegne d'Esercizio fino a 5 mq (art. 1 c. 833 lett. l L. 160/2019): esenzione totale se la somma delle insegne dell'esercizio <= 5,00 mq.",
-          "Verifica Categoria Viaria Comune di Milano (Categoria Speciale vs Normale) e criteri di arrotondamento regolamentari (mq superiore OSP, mezzo mq superiore pubblicità)."
+          "Verifica Categoria Viaria Comune di Milano (Categoria Speciale vs Normale) e criteri di arrotondamento regolamentari (mq superiore OSP, mezzo mq superiore pubblicità).",
+          "Incrocio tra cessazioni presentate al SUAP e cancellazione sul Portale Pubblicità/Entrate per rilevare eventuali addebiti post-chiusura."
         ],
         "allegati_tecnici": [
-          "Istanza motivata di rettifica/sgravio in autotutela o rimborso (.p7m) + prospetto calcolo comparativo + copia avviso PagoPA + titoli concessori/ricevute cessazione protocollate."
+          "Istanza motivata di rettifica/sgravio in autotutela o rimborso (.p7m) con prospetto di calcolo comparativo delle superfici.",
+          "Copia avviso di pagamento PagoPA contestato + titoli concessori originari o ricevute di cessazione protocollate."
         ],
         "tempi_criticita": "30-90 giorni per lavorazione istanze. Criticità tipica Milano: disallineamento cronico tra banche dati tecniche (SUAP / Portale Pubblicità / OSP) e Area Finanze."
       },

@@ -134,7 +134,6 @@
     .login-gate-box {
       background: #FFF5F6;
       border: 1px solid #FECDD3;
-      border-left: 4px solid var(--milan-red);
       border-radius: 10px;
       padding: 1.35rem 1.25rem;
       text-align: center;
@@ -181,7 +180,6 @@
       display: none;
       background: #FFFBEB;
       border: 1px solid #FDE68A;
-      border-left: 4px solid var(--amber);
       border-radius: 8px;
       padding: 0.75rem 0.9rem;
       font-size: 0.8rem;
@@ -191,33 +189,33 @@
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #2B2E33 0%, #43474E 100%);
+      background: linear-gradient(135deg, #2B2E33 0%, #3F434A 100%);
       color: #fff;
-      padding: 2rem 2rem 1.8rem;
+      padding: 1.55rem 2rem 1.4rem;
       border-bottom: 1px solid var(--border);
     }
     .hero-inner { max-width: 1280px; margin: 0 auto; }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
-    .hero-copy { max-width: 780px; }
-    .hero-copy h2 { font-size: 1.65rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.5rem; }
+    .hero-copy { max-width: 760px; }
+    .hero-copy h2 { font-size: 1.55rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.4rem; text-wrap: balance; }
     .hero-copy h2 strong { color: #FF6B81; }
-    .hero-copy p { font-size: 0.93rem; opacity: 0.92; }
+    .hero-copy p { font-size: 0.91rem; opacity: 0.92; }
 
     .plan-status-card {
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 10px;
-      padding: 0.85rem 1.1rem;
-      min-width: 295px;
+      padding: 0.8rem 1.05rem;
+      min-width: 285px;
       font-size: 0.84rem;
     }
     .plan-status-card.plan-subscribed {
       background: rgba(200, 16, 46, 0.16);
       border-color: rgba(255, 117, 137, 0.55);
     }
-    .plan-status-card .plan-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: #D1D5DB; }
-    .plan-status-card .plan-name { font-size: 1rem; font-weight: 700; color: #fff; margin: 0.15rem 0; }
-    .plan-status-card .plan-meta { font-size: 0.78rem; color: #E5E7EB; margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+    .plan-status-card .plan-label { font-size: 0.72rem; letter-spacing: 0.3px; color: #D1D5DB; }
+    .plan-status-card .plan-name { font-size: 0.98rem; font-weight: 700; color: #fff; margin: 0.15rem 0; }
+    .plan-status-card .plan-meta { font-size: 0.78rem; color: #E5E7EB; margin-bottom: 0.55rem; font-variant-numeric: tabular-nums; }
     .plan-status-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .plan-status-card button {
       background: var(--milan-red);
@@ -238,18 +236,22 @@
 
     .levels-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.35rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+    @media (max-width: 820px) {
+      .levels-strip { grid-template-columns: 1fr; }
     }
     .level-pill-card {
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 8px;
-      padding: 0.75rem 0.95rem;
-      font-size: 0.82rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
     }
-    .level-pill-card strong { color: #FF7589; display: block; margin-bottom: 0.2rem; font-size: 0.86rem; }
+    .level-pill-card strong { color: #FF7589; display: block; margin-bottom: 0.15rem; font-size: 0.84rem; }
 
     /* Container & Filters */
     .container { max-width: 1280px; margin: 0 auto; padding: 1.6rem 1.5rem 2.5rem; }
@@ -308,13 +310,7 @@
     }
     .my-case-row.has-quote-received {
       border: 2px solid #2563EB;
-      border-left: 5px solid var(--milan-red);
-      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 65%, #FEF3C7 140%);
-      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.22);
-    }
-    @keyframes quoteDotPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.68; }
+      background: #F5F9FF;
     }
     .quote-received-alert-bar {
       width: 100%;
@@ -326,8 +322,8 @@
       background: #1E40AF;
       color: #FFFFFF;
       border-radius: 6px;
-      padding: 0.34rem 0.6rem;
-      font-size: 0.72rem;
+      padding: 0.36rem 0.65rem;
+      font-size: 0.74rem;
       font-weight: 700;
       margin-bottom: 0.45rem;
       cursor: pointer;
@@ -344,23 +340,13 @@
       align-items: center;
       gap: 0.4rem;
     }
-    .quote-pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FDE047;
-      display: inline-block;
-      flex-shrink: 0;
-      animation: quoteDotPulse 1.8s ease-in-out infinite;
-    }
     .quote-received-alert-tag {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
-      padding: 0.1rem 0.42rem;
+      padding: 0.1rem 0.45rem;
       border-radius: 4px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      font-size: 0.7rem;
+      font-weight: 700;
     }
     .my-case-head {
       display: flex;
@@ -441,58 +427,230 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
 
-    .filters {
-      display: grid;
-      grid-template-columns: 1.6fr 1.2fr 1.2fr auto;
+    .catalog-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 0.85rem;
+      flex-wrap: wrap;
       background: var(--card);
-      padding: 1.1rem;
+      border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .search-box-wrap {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #F8F9FA;
       border: 1px solid var(--border);
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      border-radius: 8px;
+      padding: 0.2rem 0.45rem 0.2rem 0.75rem;
     }
-    @media (max-width: 900px) {
-      .filters { grid-template-columns: 1fr; }
+    .search-box-wrap:focus-within {
+      border-color: var(--milan-red);
+      background: #FFFFFF;
     }
-    .filters input, .filters select {
+    .search-box-icon {
+      color: var(--muted);
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+    .search-box-wrap input {
       width: 100%;
-      padding: 0.62rem 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.9rem;
-      background: #fff;
+      border: none;
+      background: transparent;
+      padding: 0.48rem 0.25rem;
+      font-size: 0.91rem;
       color: var(--text);
+      outline: none;
     }
     .btn-clear-filters {
       background: #F3F4F6;
       border: 1px solid var(--border);
       color: var(--charcoal);
-      padding: 0.62rem 0.95rem;
+      padding: 0.36rem 0.72rem;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-clear-filters:hover { background: #E5E7EB; }
+
+    .category-context-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+    .cat-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #F8F9FA;
+      border: 1px solid var(--border);
+      color: var(--charcoal-dark);
+      padding: 0.44rem 0.8rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-clear-filters:hover { background: #E5E7EB; }
+    .cat-back-btn:hover { background: #EEF0F4; border-color: var(--charcoal); }
+    .cat-context-info {
+      flex: 1;
+      min-width: 220px;
+    }
+    .cat-context-info h3 {
+      font-size: 1.05rem;
+      color: var(--charcoal-dark);
+      margin-bottom: 0.12rem;
+    }
+    .cat-context-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .complexity-pills {
+      display: inline-flex;
+      background: #ECEEF2;
+      padding: 0.2rem;
+      border-radius: 7px;
+      gap: 0.2rem;
+    }
+    .complexity-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--charcoal);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.36rem 0.68rem;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .complexity-pill-btn.active {
+      background: #FFFFFF;
+      color: var(--milan-red);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
 
     .stats-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.1rem;
-      font-size: 0.86rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
       color: var(--muted);
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
+    /* 11 Categories Grid (Step 0 Visual Entry) */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 440px) {
+      .categories-grid { grid-template-columns: 1fr; }
+    }
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .category-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--milan-red);
+      background: #FFFFFF;
+    }
+    .category-card.has-quote-alert {
+      border: 2px solid #2563EB;
+      background: #F5F9FF;
+    }
+    .cat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .cat-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: #FFF5F6;
+      border: 1px solid #FECDD3;
+      color: var(--milan-red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cat-card-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .cat-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+    }
+    .cat-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cat-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid #ECEEF2;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--milan-red);
+    }
+    .cat-active-status {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #166534;
+    }
+    .cat-active-status.quote-ready {
+      color: #1D4ED8;
+      font-weight: 700;
+    }
+
     /* Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.05rem;
     }
     @media (max-width: 440px) {
       .grid { grid-template-columns: 1fr; }
@@ -505,56 +663,180 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-      border-top: 3px solid var(--charcoal);
-      transition: border-color 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .card.card-enrolled {
       border-color: #93C5FD;
-      border-top-color: var(--blue);
     }
     .card.card-quote-received {
       border: 2px solid #2563EB;
-      border-top: 4px solid var(--milan-red);
-      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 34%);
-      box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.22);
+      background: #F5F9FF;
     }
-    .card:hover { border-top-color: var(--milan-red); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.55rem; gap: 0.5rem; }
-    .card-id-portal { display: flex; flex-direction: column; gap: 0.25rem; }
-    .proc-num { font-size: 0.74rem; font-weight: 800; color: var(--milan-red); letter-spacing: 0.3px; }
+    .card:hover { border-color: var(--milan-red); transform: translateY(-1px); }
+    .card:focus-visible { outline: 2px solid var(--milan-red); outline-offset: 2px; }
+    .card-foot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-top: 0.7rem;
+      margin-top: 0.35rem;
+      border-top: 1px solid #ECEEF2;
+    }
+    .card-free-cta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--milan-red);
+    }
+    .card:hover .card-free-cta {
+      text-decoration: underline;
+    }
+    .card-secondary-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .card-secondary-btn {
+      background: transparent;
+      color: var(--charcoal);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.58rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .card-secondary-btn:hover {
+      background: #F3F4F6;
+      border-color: var(--charcoal);
+    }
+    .l2-preview-banner {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .l2-preview-lock-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .l2-preview-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px dashed #E5E7EB;
+      background: #FFFFFF;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+      border: 1px solid #E5E7EB;
+    }
+    .l2-preview-step-row:hover {
+      border-color: var(--charcoal);
+      background: #F8FAFC;
+    }
+    .l2-preview-step-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .l2-preview-step-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .l2-preview-step-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .l2-preview-step-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--charcoal-dark);
+    }
+    .l2-preview-locked-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .card-meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-meta-line strong {
+      color: var(--milan-red);
+      font-weight: 800;
+    }
+    .card-status-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #166534;
+      margin-left: auto;
+    }
     .badge-portal {
       background: #F3F4F6;
       color: var(--charcoal);
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 600;
       padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      border-left: 3px solid var(--milan-red);
+      border-radius: 5px;
+      border: 1px solid #E5E7EB;
       display: inline-block;
     }
-    .badges-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; flex-shrink: 0; }
     .badge-tier {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 600;
       padding: 0.2rem 0.55rem;
-      border-radius: 999px;
+      border-radius: 5px;
       white-space: nowrap;
     }
     .tier-Standard { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
     .tier-Complessa { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
     .badge-unlocked {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
+      padding: 0.18rem 0.52rem;
+      border-radius: 5px;
       background: var(--blue-bg);
       color: var(--blue);
     }
     .badge-regime {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 0.16rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.52rem;
       border-radius: 5px;
       white-space: nowrap;
       display: inline-block;
@@ -563,13 +845,13 @@
     .regime-COMUNICAZIONE { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
     .regime-AUTORIZZAZIONE { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
 
-    .card h3 { font-size: 1.03rem; color: var(--charcoal-dark); margin-bottom: 0.4rem; line-height: 1.3; }
+    .card h3 { font-size: 1.04rem; color: var(--charcoal-dark); margin-bottom: 0.38rem; line-height: 1.32; }
     .card-desc {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: #4B5563;
       margin-bottom: 0.85rem;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -578,29 +860,82 @@
       background: #F8F9FA;
       border: 1px solid #E5E7EB;
       border-radius: 8px;
-      padding: 0.65rem 0.75rem;
+      padding: 0.62rem 0.72rem;
       margin-bottom: 0.75rem;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.4rem;
       text-align: left;
+      font-variant-numeric: tabular-nums;
     }
     .lvl-cell { border-right: 1px solid #E5E7EB; padding-right: 0.35rem; }
     .lvl-cell:last-child { border-right: none; padding-right: 0; }
-    .lvl-cell span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .lvl-cell span { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
     .lvl-cell strong { display: block; font-size: 0.84rem; color: var(--charcoal-dark); margin-top: 0.1rem; }
-    .lvl-cell small { display: block; font-size: 0.69rem; color: var(--muted); line-height: 1.2; margin-top: 0.1rem; }
+    .lvl-cell small { display: block; font-size: 0.7rem; color: var(--muted); line-height: 1.25; margin-top: 0.1rem; }
     .lvl-cell strong.red { color: var(--milan-red); }
     .lvl-cell strong.green { color: var(--green); }
 
-    .nota-tariffaria {
-      font-size: 0.77rem;
-      color: var(--muted);
-      background: #FCFCFD;
-      border-left: 3px solid var(--border);
-      padding: 0.4rem 0.55rem;
+    .l2-guide-details {
+      background: #F8F9FA;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
       margin-bottom: 0.85rem;
-      border-radius: 0 4px 4px 0;
+    }
+    .l2-guide-details summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+      user-select: none;
+    }
+    .l2-guide-details .l2-guide-body {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .l2-guide-details h5 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+      margin-bottom: 0.25rem;
+    }
+    .l2-guide-details ul { padding-left: 1.15rem; }
+    .l2-guide-details li { margin-bottom: 0.25rem; }
+
+    .unlock-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 1rem;
+      margin: 0.9rem 0;
+    }
+    @media (max-width: 720px) {
+      .unlock-split-grid { grid-template-columns: 1fr; }
+    }
+    .unlock-group-box {
+      border: 1px solid var(--border);
+      background: #FAFBFD;
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+    .unlock-group-header {
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .unlock-group-header h5 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+    }
+    .unlock-group-header p {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
     }
 
     .card-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
@@ -674,7 +1009,6 @@
     .spese-box {
       background: #FFFBEB;
       border: 1px solid #FDE68A;
-      border-left: 4px solid var(--amber);
       border-radius: 8px;
       padding: 1rem 1.15rem;
       margin-top: 1.25rem;
@@ -696,7 +1030,6 @@
     .bundle-summary {
       background: #FFF5F6;
       border: 1px solid #FECDD3;
-      border-left: 4px solid var(--milan-red);
       padding: 1.25rem;
       border-radius: 8px;
       margin-top: 1.25rem;
@@ -843,12 +1176,11 @@
     .quote-header-box {
       background: #FFF5F6;
       border: 1px solid #FECDD3;
-      border-left: 4px solid var(--milan-red);
       border-radius: 8px;
       padding: 1rem;
       margin-bottom: 1rem;
     }
-    .quote-range { font-size: 1.4rem; font-weight: 800; color: var(--milan-red); }
+    .quote-range { font-size: 1.4rem; font-weight: 800; color: var(--milan-red); font-variant-numeric: tabular-nums; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
     .form-field { margin-bottom: 0.8rem; }
@@ -865,7 +1197,6 @@
     .l2-escalate-card {
       background: #FFF5F6;
       border: 1px solid #FECDD3;
-      border-left: 4px solid var(--milan-red);
       border-radius: 10px;
       padding: 0.95rem 1.05rem;
       margin-top: 0.95rem;
@@ -903,7 +1234,7 @@
       max-height: 155px;
       overflow-y: auto;
     }
-    .esc-steps-col h5 { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 0.35rem; color: var(--charcoal-dark); }
+    .esc-steps-col h5 { font-size: 0.74rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--charcoal-dark); }
     .esc-steps-col ul { padding-left: 1.05rem; }
     .esc-steps-col li { margin-bottom: 0.25rem; }
     .quote-status-card {
@@ -915,22 +1246,18 @@
     .quote-status-card.pending {
       background: #FFFBEB;
       border-color: #FDE68A;
-      border-left: 4px solid var(--amber);
     }
     .quote-status-card.ready {
       background: #EFF6FF;
       border-color: #93C5FD;
-      border-left: 4px solid var(--blue);
     }
     .quote-status-card.accepted {
       background: #ECFDF5;
       border-color: #86EFAC;
-      border-left: 4px solid var(--green);
     }
     .quote-lock-banner {
       background: #FFFBEB;
       border: 1px solid #FDE68A;
-      border-left: 4px solid #D97706;
       border-radius: 10px;
       padding: 0.95rem 1.05rem;
       margin-top: 0.5rem;
@@ -941,12 +1268,10 @@
     .quote-lock-banner.approved {
       background: #ECFDF5;
       border-color: #86EFAC;
-      border-left-color: var(--green);
     }
     .quote-lock-banner.awaiting {
       background: #EFF6FF;
       border-color: #93C5FD;
-      border-left-color: var(--blue);
     }
     .quote-accepted-popup-icon {
       width: 48px;
@@ -1088,7 +1413,6 @@
     .handover-summary-card {
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
-      border-left: 4px solid var(--blue);
       border-radius: 10px;
       padding: 0.95rem 1.05rem;
       margin-bottom: 1rem;
@@ -1304,7 +1628,7 @@
 </head>
 <body>
   <header>
-    <div class="brand-lockup" onclick="switchView('catalog')">
+    <div class="brand-lockup" onclick="resetToCategoriesHome()">
       <img src="/assets/aistudio/logo_f558f3f7.png" alt="cosa serve Milano" class="brand-logo" />
       <div class="brand-text">
         <h1>cosa <span>ti</span> serve <strong>Milano</strong></h1>
@@ -1356,18 +1680,31 @@
     <div id="catalogView">
       <section id="myWorkspacePanel" class="my-workspace-panel" aria-live="polite"></section>
 
-      <div class="scope-bar">
+      <div class="catalog-topbar">
+        <div class="search-box-wrap">
+          <span class="search-box-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="text" id="searchInput" name="catalog_filter_search" autocomplete="off" oninput="renderCatalog()" />
+          <button id="btnClearFilters" type="button" class="btn-clear-filters" style="display:none;" onclick="resetFilters()"></button>
+        </div>
         <div class="scope-tabs" role="tablist" aria-label="Catalog view filter">
           <button id="scopeAllBtn" type="button" class="scope-tab-btn active" onclick="setCatalogScope('all')"></button>
           <button id="scopeMineBtn" type="button" class="scope-tab-btn" onclick="setCatalogScope('mine')"></button>
         </div>
       </div>
 
-      <div class="filters">
-        <input type="text" id="searchInput" name="catalog_filter_search" autocomplete="off" oninput="renderCatalog()" />
-        <select id="portalFilter" onchange="renderCatalog()"></select>
-        <select id="compFilter" onchange="renderCatalog()"></select>
-        <button id="btnClearFilters" class="btn-clear-filters" onclick="resetFilters()"></button>
+      <div id="categoryContextBar" class="category-context-bar">
+        <button id="btnCatBackAll" type="button" class="cat-back-btn" onclick="clearCategorySelection()"></button>
+        <div class="cat-context-info">
+          <h3 id="categoryContextTitle"></h3>
+          <p id="categoryContextSub"></p>
+        </div>
+        <div class="complexity-pills" role="group" aria-label="Complexity filter">
+          <button id="compAllBtn" type="button" class="complexity-pill-btn active" onclick="setComplexityFilter('all')"></button>
+          <button id="compStdBtn" type="button" class="complexity-pill-btn" onclick="setComplexityFilter('Standard')"></button>
+          <button id="compCmpBtn" type="button" class="complexity-pill-btn" onclick="setComplexityFilter('Complessa')"></button>
+        </div>
       </div>
 
       <div class="stats-bar">
@@ -1375,7 +1712,7 @@
         <span id="statsDisclaimer"></span>
       </div>
 
-      <div id="cardsGrid" class="grid"></div>
+      <div id="cardsGrid" class="categories-grid"></div>
     </div>
 
     <!-- PLANS & SUBSCRIPTIONS VIEW -->
@@ -1462,6 +1799,19 @@
       <h3 id="l2StepsModalTitle" style="margin-top:0.65rem; margin-bottom:0.35rem; color:var(--charcoal-dark);"></h3>
       <p id="l2StepsModalSub" style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;"></p>
       <div id="l2StepsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- LEVEL 2 PROGRESSIVE UNLOCK OPTIONS MODAL -->
+  <div id="l2UnlockModal" class="modal-backdrop" style="z-index:150;" onclick="if(event.target===this) closeL2UnlockModal()">
+    <div class="modal" style="max-width: 740px;">
+      <div class="modal-header">
+        <span class="badge-portal" id="l2UnlockBadge"></span>
+        <button type="button" class="modal-close" onclick="closeL2UnlockModal()" aria-label="Close">&times;</button>
+      </div>
+      <h3 id="l2UnlockTitle" style="margin-top:0.65rem; margin-bottom:0.35rem; color:var(--charcoal-dark);"></h3>
+      <p id="l2UnlockSub" style="font-size:0.86rem; color:var(--muted); margin-bottom:0.85rem;"></p>
+      <div id="l2UnlockBody"></div>
     </div>
   </div>
 
@@ -1614,8 +1964,91 @@
     let DOWNLOADED_TEMPLATES = new Set();
     let USER_CASE_MAP = {};
     let catalogScope = 'all';
+    let activeCategoryPortal = null;
+    let activeComplexityFilter = 'all';
     let escTargetProcId = null;
     let userSyncPollTimer = null;
+    let PENDING_UNLOCK_INTENT = null;
+
+    const CATEGORY_META = {
+      1: {
+        enTitle: 'Retail & Neighborhood Shops',
+        itTitle: 'Commercio & Negozi di Vicinato',
+        enDesc: 'Open, transfer, or modify retail stores, e-commerce, and temporary pop-ups.',
+        itDesc: 'Apri, subentra o modifica negozi al dettaglio, e-commerce e temporary shop.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-4h16l1 4"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>'
+      },
+      2: {
+        enTitle: 'Bars, Restaurants & Food',
+        itTitle: 'Bar, Ristoranti & Somministrazione',
+        enDesc: 'Food and beverage licensing, health filings, artisanal food, and kitchen compliance.',
+        itDesc: 'Avvio bar, ristoranti, gastronomia da asporto e notifiche sanitarie ATS.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>'
+      },
+      3: {
+        enTitle: 'Crafts, Personal Care & Hospitality',
+        itTitle: 'Artigianato, Cura Persona & Ospitalità',
+        enDesc: 'Hairdressers, beauty salons, gyms, hotels, B&Bs, and short-term rental properties.',
+        itDesc: 'Parrucchieri, centri estetici, palestre, strutture ricettive e affitti brevi.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>'
+      },
+      4: {
+        enTitle: 'Outdoor Seating & Public Space (OSP)',
+        itTitle: 'Dehors & Occupazione Suolo Pubblico',
+        enDesc: 'Outdoor tables, gazebos, scaffolding permits, and temporary street occupation.',
+        itDesc: 'Tavolini esterni, dehors, ponteggi e occupazione temporanea di suolo pubblico.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 11v11"/><path d="M8 22h8"/></svg>'
+      },
+      5: {
+        enTitle: 'Shop Signs & Advertising',
+        itTitle: 'Insegne, Vetrine & Pubblicità',
+        enDesc: 'Storefront signs, illuminated banners, totems, posters, and window graphics.',
+        itDesc: 'Insegne d\'esercizio, tende con logo, bacheche, cartelli e pubblicità temporanea.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>'
+      },
+      6: {
+        enTitle: 'Events, Fairs & Entertainment',
+        itTitle: 'Eventi, Fiere & Pubblico Spettacolo',
+        enDesc: 'Public shows, Fuorisalone events, markets, and temporary entertainment safety checks.',
+        itDesc: 'Manifestazioni, eventi privati o in piazza, sagre e commissioni pubblico spettacolo.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>'
+      },
+      7: {
+        enTitle: 'Renovations & Building Permits (SUE)',
+        itTitle: 'Edilizia Privata & Ristrutturazioni (SUE)',
+        enDesc: 'CILA, SCIA, building permits, change of use, and structural completion filings.',
+        itDesc: 'CILA, SCIA edilizia, permesso di costruire, cambio d\'uso e agibilità locali.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>'
+      },
+      8: {
+        enTitle: 'Excavations, Utilities & Roadworks',
+        itTitle: 'Scavi, Sottoservizi & Lavori Stradali',
+        enDesc: 'GeoWorks road cuts, sewer/water connections, fiber trenches, and road restoration.',
+        itDesc: 'Manomissione suolo GeoWorks, allacci fognari/idrici, fibra e cantieri stradali.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+      },
+      9: {
+        enTitle: 'Mobility, ZTL & Driveways',
+        itTitle: 'Mobilità, ZTL & Passi Carrabili',
+        enDesc: 'New driveway permits, Area C / ZTL exemptions, and temporary loading/traffic bans.',
+        itDesc: 'Passi carrabili, deroghe ZTL/Area C e ordinanze temporanee di viabilità.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>'
+      },
+      10: {
+        enTitle: 'Environment, Acoustics & Emissions',
+        itTitle: 'Ambiente, Acustica & Scarichi',
+        enDesc: 'Acoustic impact assessments, temporary music derogations, and AUA environmental permits.',
+        itDesc: 'Impatto acustico, deroghe rumore eventi/cantieri e autorizzazioni ambientali AUA.',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+      },
+      11: {
+        enTitle: 'Chamber of Commerce & Local Taxes',
+        itTitle: 'Camera di Commercio & Tributi Locali',
+        enDesc: 'ComUnica business start, municipal waste tax (TARI) filings, and annual occupation tax.',
+        itDesc: 'Pratiche ComUnica, dichiarazione rifiuti TARI e gestione Canone Unico (CUP).',
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>'
+      }
+    };
 
     const UI = {
       en: {
@@ -1697,7 +2130,7 @@
         tab1Sub: '€ 0 • Always accessible',
         tab2Title: 'Level 2 — Procedural Detail',
         tab2SubActive: 'Access unlocked',
-        tab2SubLocked: (eur, plan) => `€ ${eur} single • ${plan}`,
+        tab2SubLocked: () => 'Checklist & operational guide',
         tab3Title: 'Level 3 — Engagement & Quote',
         l1Nom: 'Official Nomenclature',
         l1Desc: 'What it is & how it works',
@@ -2001,6 +2434,52 @@
         nextStepRejected: 'Closed & rejected. Level 1 & 2 progress is preserved; you may request a new quote anytime.',
         quoteVersionPill: (v) => `v${v}`,
         quoteUpdatedOn: (dt) => `Updated ${dt}`,
+        catBackAllBtn: '← All 11 Categories',
+        catExploreBtn: 'Explore procedures →',
+        catProcCount: (n) => `${n} ${n === 1 ? 'procedure' : 'procedures'}`,
+        catRangeLabel: (rng) => `Procedures #${rng}`,
+        catActiveStatus: (activeN, quotesReadyN) => quotesReadyN > 0 ? `${quotesReadyN} quote received` : `${activeN} active`,
+        catHomeHeading: (catsN, procsN) => `Choose a category (${catsN} areas · ${procsN} Milan procedures)`,
+        catFilterSearchCount: (vis, tot) => `${vis} matching ${vis === 1 ? 'procedure' : 'procedures'} across ${tot} active`,
+        compAllPill: (n) => `All (${n})`,
+        compStdPill: (n) => `Standard (${n})`,
+        compCmpPill: (n) => `Complex (${n})`,
+        l1TechRefSummary: 'Official municipal classification & portal code',
+        l2GuideSummary: 'Reference portal, preliminary checks & Milan pitfalls',
+        unlockPathSingleTitle: 'Single-Card Unlock (One-Time)',
+        unlockPathSingleSub: 'Pay once to unlock only this procedure forever.',
+        unlockPathMonthlyTitle: 'Monthly Subscriptions (All 54 Procedures)',
+        unlockPathMonthlySub: 'Unlimited access across every Milan category + consulting discounts.',
+        l2InteractiveFirstDesc: 'Track each required step and request document pre-check review directly below.',
+        btnOpenGuide: 'Open 3-Step Guide',
+        cardFreeGuideCta: 'Free guide & steps →',
+        btnLvl2Short: 'Level 2 Guide',
+        tab2SubPreview: 'Checklist & operational guide',
+        l2PreviewBannerTitle: 'Operational Detail & Checklist Preview',
+        l2PreviewBannerDesc: (id) => `Explore the reference portal and preview the operational workflow for ${id} first. Unlock whenever you are ready for full step-by-step instructions, interactive progress tracking, templates, and pre-checks.`,
+        l2PreviewUnlockBtn: 'Unlock / View Plans',
+        l2PreviewChecklistTitle: (tot) => `Operational Checklist (${tot} actionable steps)`,
+        l2PreviewChecklistSub: 'Previewing the first 2 step titles below. Unlock Level 2 to access interactive step tracking, full step-by-step instructions, preliminary due diligence, and mandatory technical formats.',
+        l2PreviewLockedCount: (rem, tot) => `Steps 3–${tot} locked (${rem} more actionable steps)`,
+        l2PreviewLockedDesc: 'Full instructions, technical format specs (.p7m / CAD), interactive checking, templates, and document pre-checks are unlocked with Level 2.',
+        l2PreviewUnlockStepsBtn: (tot) => `Unlock All ${tot} Steps`,
+        l2StepCatDD: 'Preliminary Check',
+        l2StepCatTech: 'Technical Attachment',
+        l2StepCatFiling: 'Filing Sequence',
+        l2StepsModalLockedTitle: (tot) => `Level 2 Checklist Preview (${tot} actionable steps)`,
+        l2StepsModalLockedBody: (rem, tot) => `Showing the first 2 step titles for engagement. Unlock Level 2 to view full step-by-step instructions and check off all ${tot} steps (${rem} steps currently locked).`,
+        l2PreviewToolBadge: 'Preview · 2 steps shown',
+        l2PreviewPrecheckDesc: 'Upload floor plans and supporting documents for a formal consultant compliance pre-check.',
+        l2PreviewTemplatesDesc: 'Download pre-filled SUAP/SUE special powers of attorney and mandatory attachment checklists.',
+        l2PreviewAlertsDesc: 'Track statutory compliance windows (60-day SCIA audit, CUP/OSP renewals, 90-day TARI deadlines).',
+        l2UnlockModalBadge: 'Level 2 Unlock Options',
+        l2UnlockModalTitle: (id) => `Unlock Level 2 Operational Tools — ${id}`,
+        l2UnlockReasonChecklist: 'Choose how you would like to unlock interactive checklist tracking and operational tools:',
+        l2UnlockReasonPrecheck: 'Unlock this procedure or activate a monthly plan to submit documents for a formal pre-check:',
+        l2UnlockReasonTemplate: 'Unlock this procedure or activate a monthly plan to download templates and powers of attorney:',
+        l2UnlockReasonAlert: 'Unlock this procedure or activate a monthly plan to enable compliance and renewal alerts:',
+        l2UnlockReasonPlans: 'Choose between a one-time unlock for this procedure or an all-access monthly subscription across all 54 procedures:',
+        l2UnlockAuthHint: 'You will sign in with Google when confirming your selection so your unlock stays synced across sessions.',
         footerText: '<strong>cosa serve Milano</strong> — 54 Procedures Catalog &bull; 11 Portals &bull; 3-Level Hybrid Pricing Architecture. Private technical-administrative orientation & consulting service, not affiliated with the Municipality of Milan.'
       },
       it: {
@@ -2082,7 +2561,7 @@
         tab1Sub: '0 € • Sempre accessibile',
         tab2Title: 'Livello 2 — Dettaglio Procedurale',
         tab2SubActive: 'Accesso attivo',
-        tab2SubLocked: (eur, plan) => `${eur} € singola • ${plan}`,
+        tab2SubLocked: () => 'Checklist e guida operativa',
         tab3Title: 'Livello 3 — Incarico Procedurale',
         l1Nom: 'Nomenclatura Ufficiale',
         l1Desc: 'Cos\'è e come funziona',
@@ -2386,6 +2865,52 @@
         nextStepRejected: 'Chiuso e rifiutato. I progressi Livello 1 e 2 restano salvati; puoi inviare una nuova richiesta.',
         quoteVersionPill: (v) => `v${v}`,
         quoteUpdatedOn: (dt) => `Aggiornato il ${dt}`,
+        catBackAllBtn: '← Tutte le 11 Categorie',
+        catExploreBtn: 'Apri pratiche →',
+        catProcCount: (n) => `${n} ${n === 1 ? 'pratica' : 'pratiche'}`,
+        catRangeLabel: (rng) => `Pratiche #${rng}`,
+        catActiveStatus: (activeN, quotesReadyN) => quotesReadyN > 0 ? `${quotesReadyN} preventivo ricevuto` : `${activeN} ${activeN === 1 ? 'attiva' : 'attive'}`,
+        catHomeHeading: (catsN, procsN) => `Scegli una categoria (${catsN} aree · ${procsN} pratiche Milano)`,
+        catFilterSearchCount: (vis, tot) => `${vis} ${vis === 1 ? 'pratica trovata' : 'pratiche trovate'} su ${tot} attive`,
+        compAllPill: (n) => `Tutte (${n})`,
+        compStdPill: (n) => `Standard (${n})`,
+        compCmpPill: (n) => `Complesse (${n})`,
+        l1TechRefSummary: 'Nomenclatura ufficiale e codice amministrativo',
+        l2GuideSummary: 'Portale di riferimento, verifiche preliminari, formati e criticità Milano',
+        unlockPathSingleTitle: 'Sblocco Singola Scheda (Una Tantum)',
+        unlockPathSingleSub: 'Paga una sola volta per sbloccare per sempre questa pratica.',
+        unlockPathMonthlyTitle: 'Abbonamenti Mensili (Tutte le 54 Pratiche)',
+        unlockPathMonthlySub: 'Accesso illimitato su tutte le categorie + sconti sugli incarichi.',
+        l2InteractiveFirstDesc: 'Spunta i passaggi completati e richiedi il pre-check documentale qui sotto.',
+        btnOpenGuide: 'Apri Guida (3 Step)',
+        cardFreeGuideCta: 'Guida gratuita e passaggi →',
+        btnLvl2Short: 'Dettaglio Liv. 2',
+        tab2SubPreview: 'Checklist e guida operativa',
+        l2PreviewBannerTitle: 'Anteprima Dettaglio Procedurale e Checklist',
+        l2PreviewBannerDesc: (id) => `Esplora prima il portale di riferimento e l'anteprima operativa per ${id}. Sblocca quando vuoi accedere alle istruzioni complete passo-passo, spuntare la checklist, scaricare i modelli o richiedere un pre-check.`,
+        l2PreviewUnlockBtn: 'Sblocca / Vedi Piani',
+        l2PreviewChecklistTitle: (tot) => `Checklist Operativa (${tot} passaggi operativi)`,
+        l2PreviewChecklistSub: 'Anteprima dei primi 2 titoli qui sotto. Sblocca il Livello 2 per sbloccare il salvataggio interattivo, tutte le istruzioni complete, la due diligence preliminare e i formati tecnici.',
+        l2PreviewLockedCount: (rem, tot) => `Passaggi 3–${tot} bloccati (${rem} altri passaggi operativi)`,
+        l2PreviewLockedDesc: 'Le istruzioni complete, le specifiche tecniche (.p7m / CAD), la checklist interattiva, la modulistica e i pre-check si sbloccano con il Livello 2.',
+        l2PreviewUnlockStepsBtn: (tot) => `Sblocca Tutti i ${tot} Passaggi`,
+        l2StepCatDD: 'Verifica Preliminare',
+        l2StepCatTech: 'Allegato Tecnico',
+        l2StepCatFiling: 'Sequenza Invio',
+        l2StepsModalLockedTitle: (tot) => `Anteprima Checklist Livello 2 (${tot} passaggi operativi)`,
+        l2StepsModalLockedBody: (rem, tot) => `Anteprima dei primi 2 titoli di passaggio. Sblocca il Livello 2 per leggere le istruzioni operative complete e gestire tutti i ${tot} passaggi (${rem} passaggi bloccati).`,
+        l2PreviewToolBadge: 'Anteprima · 2 passaggi visibili',
+        l2PreviewPrecheckDesc: 'Carica planimetrie e documenti per una pre-verifica formale da parte del consulente.',
+        l2PreviewTemplatesDesc: 'Scarica procure speciali SUAP/SUE precompilate e distinte allegati per la pratica.',
+        l2PreviewAlertsDesc: 'Monitora le scadenze di legge (controllo SCIA 60gg, rinnovi CUP/OSP, dichiarazione TARI).',
+        l2UnlockModalBadge: 'Opzioni di Sblocco Livello 2',
+        l2UnlockModalTitle: (id) => `Sblocca Strumenti Operativi Livello 2 — ${id}`,
+        l2UnlockReasonChecklist: 'Scegli come sbloccare il salvataggio della checklist e tutti gli strumenti operativi:',
+        l2UnlockReasonPrecheck: 'Sblocca questa scheda o attiva un piano mensile per caricare documenti e richiedere il pre-check:',
+        l2UnlockReasonTemplate: 'Sblocca questa scheda o attiva un piano mensile per scaricare modulistica e procure:',
+        l2UnlockReasonAlert: 'Sblocca questa scheda o attiva un piano mensile per attivare gli alert sulle scadenze:',
+        l2UnlockReasonPlans: 'Scegli tra lo sblocco singolo una tantum per questa pratica o un abbonamento mensile su tutte le 54 procedure:',
+        l2UnlockAuthHint: 'Al momento della conferma potrai accedere con Google per salvare il profilo e i progressi su ogni dispositivo.',
         footerText: '<strong>cosa serve Milano</strong> — Catalogo 54 Pratiche &bull; 11 Portali &bull; Architettura Tariffaria Ibrida a 3 Livelli. Servizio privato di orientamento tecnico-amministrativo e consulenza professionale non affiliato al Comune di Milano.'
       }
     };
@@ -2626,6 +3151,9 @@
       document.getElementById('btnAdminSubmit').textContent = t('btnAdminSubmit');
       document.getElementById('footerText').innerHTML = t('footerText');
 
+      const backCatBtn = document.getElementById('btnCatBackAll');
+      if (backCatBtn) backCatBtn.textContent = t('catBackAllBtn');
+
       populateFilters();
       updatePlanHeaderBanner();
       renderMyWorkspace();
@@ -2639,33 +3167,31 @@
     }
 
     function populateFilters() {
-      const prevPortal = document.getElementById('portalFilter').value;
-      const prevComp = document.getElementById('compFilter').value;
-      const meta = getActiveMeta();
-      const total = BASE_PRATICHE.length;
-
-      const pSel = document.getElementById('portalFilter');
-      pSel.innerHTML = `<option value="">${escapeHtml(t('allPortals', total))}</option>`;
-      if (meta && meta.portals) {
-        meta.portals.forEach(pt => {
-          const opt = document.createElement('option');
-          opt.value = String(pt.id);
-          opt.textContent = `${t('portalPrefix')} ${pt.id}. ${pt.nome} (#${pt.range} • ${pt.count})`;
-          pSel.appendChild(opt);
-        });
-      }
-      pSel.value = prevPortal;
+      const backCatBtn = document.getElementById('btnCatBackAll');
+      if (backCatBtn) backCatBtn.textContent = t('catBackAllBtn');
 
       const allEff = BASE_PRATICHE.map(getEffectiveProcedure).filter(p => p.attivo);
-      const stdN = allEff.filter(p => p.complessita === 'Standard').length;
-      const cmpN = allEff.filter(p => p.complessita === 'Complessa').length;
-      const cSel = document.getElementById('compFilter');
-      cSel.innerHTML = `
-        <option value="">${escapeHtml(t('allComp', allEff.length))}</option>
-        <option value="Standard">${escapeHtml(t('compStd', stdN))}</option>
-        <option value="Complessa">${escapeHtml(t('compCmp', cmpN))}</option>
-      `;
-      cSel.value = prevComp;
+      const scopedList = activeCategoryPortal !== null
+        ? allEff.filter(p => Number(p.portale_num) === Number(activeCategoryPortal))
+        : allEff;
+      const stdN = scopedList.filter(p => p.complessita === 'Standard').length;
+      const cmpN = scopedList.filter(p => p.complessita === 'Complessa').length;
+
+      const compAllBtn = document.getElementById('compAllBtn');
+      const compStdBtn = document.getElementById('compStdBtn');
+      const compCmpBtn = document.getElementById('compCmpBtn');
+      if (compAllBtn) {
+        compAllBtn.textContent = t('compAllPill', scopedList.length);
+        compAllBtn.classList.toggle('active', activeComplexityFilter === 'all');
+      }
+      if (compStdBtn) {
+        compStdBtn.textContent = t('compStdPill', stdN);
+        compStdBtn.classList.toggle('active', activeComplexityFilter === 'Standard');
+      }
+      if (compCmpBtn) {
+        compCmpBtn.textContent = t('compCmpPill', cmpN);
+        compCmpBtn.classList.toggle('active', activeComplexityFilter === 'Complessa');
+      }
     }
 
     function populateWizardSelects() {
@@ -2762,10 +3288,13 @@
       return t('ownerClientShort');
     }
 
+    const QUOTE_BELL_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+
     function renderMyWorkspace() {
       const panel = document.getElementById('myWorkspacePanel');
       if (!panel) return;
-      if (!AUTH_STATE.user) {
+      const myIds = AUTH_STATE.user ? getMyProcedureIds() : [];
+      if (!AUTH_STATE.user || !myIds.length) {
         panel.style.display = 'none';
         panel.innerHTML = '';
         return;
@@ -2775,7 +3304,6 @@
       const ctrl = getAdminControls();
       const disc = ctrl.subscriber_incarico_discount_pct;
       const totalPre = ctrl.pro_monthly_prechecks;
-      const myIds = getMyProcedureIds();
       const planTitle = access.plan === 'pro'
         ? t('tierProName')
         : (access.plan === 'base' ? t('tierBaseName') : t('tierFreeName'));
@@ -2817,7 +3345,7 @@
               ? `
                 <button type="button" class="quote-received-alert-bar" onclick="openModal('${escapeHtml(eff.id)}', 3)">
                   <span class="quote-received-alert-left">
-                    <span class="quote-pulse-dot" aria-hidden="true"></span>
+                    ${QUOTE_BELL_SVG}
                     <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${verTag ? ` · ${escapeHtml(verTag)}` : ''}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
                   </span>
                   <span class="quote-received-alert-tag">${escapeHtml(t('quoteReceivedActionBadge'))}</span>
@@ -2897,8 +3425,57 @@
         return;
       }
       catalogScope = scope === 'mine' ? 'mine' : 'all';
+      if (catalogScope === 'mine') {
+        activeCategoryPortal = null;
+        activeComplexityFilter = 'all';
+      }
+      populateFilters();
       renderMyWorkspace();
       renderCatalog();
+    }
+
+    function selectCategory(portalNum) {
+      activeCategoryPortal = Number(portalNum);
+      activeComplexityFilter = 'all';
+      catalogScope = 'all';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      populateFilters();
+      renderCatalog();
+      const ctxBar = document.getElementById('categoryContextBar');
+      if (ctxBar && typeof ctxBar.scrollIntoView === 'function') {
+        ctxBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function clearCategorySelection() {
+      activeCategoryPortal = null;
+      activeComplexityFilter = 'all';
+      populateFilters();
+      renderCatalog();
+    }
+
+    function setComplexityFilter(comp) {
+      activeComplexityFilter = comp || 'all';
+      populateFilters();
+      renderCatalog();
+    }
+
+    function resetToCategoriesHome() {
+      switchView('catalog');
+      resetFilters();
+    }
+
+    function getCategoryDisplayInfo(pt) {
+      const metaCat = CATEGORY_META[pt.id];
+      const title = metaCat
+        ? (currentLang === 'en' ? metaCat.enTitle : metaCat.itTitle)
+        : pt.nome;
+      const desc = metaCat
+        ? (currentLang === 'en' ? metaCat.enDesc : metaCat.itDesc)
+        : pt.nome;
+      const svg = metaCat ? metaCat.svg : '';
+      return { title, desc, svg };
     }
 
     function focusMyCases() {
@@ -2909,6 +3486,11 @@
       switchView('catalog');
       const myIds = getMyProcedureIds();
       catalogScope = myIds.length ? 'mine' : 'all';
+      if (catalogScope === 'mine') {
+        activeCategoryPortal = null;
+        activeComplexityFilter = 'all';
+      }
+      populateFilters();
       renderMyWorkspace();
       renderCatalog();
       const panel = document.getElementById('myWorkspacePanel');
@@ -2928,19 +3510,109 @@
     }
 
     function resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('portalFilter').value = '';
-      document.getElementById('compFilter').value = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      activeCategoryPortal = null;
+      activeComplexityFilter = 'all';
       catalogScope = 'all';
+      populateFilters();
       renderMyWorkspace();
       renderCatalog();
     }
 
+    function renderProcedureCardsHtml(list, isSubscriber, disc) {
+      return list.map(item => {
+        const unlocked = hasLevel2Access(item.id);
+        const activeCase = AUTH_STATE.user ? USER_CASE_MAP[item.id] : null;
+        const procEsc = AUTH_STATE.user ? getEffectiveProcQuoteState(item.id) : null;
+        const quoteLc = AUTH_STATE.user ? getProcQuoteLifecycleState(item.id) : null;
+        const hasQuoteReceived = Boolean(quoteLc && quoteLc.isAwaitingDecision);
+        const latestSentQuote = hasQuoteReceived ? (quoteLc.awaitingDecisionQuote || procEsc) : procEsc;
+        const verTag = (latestSentQuote && latestSentQuote.quoteVersion > 0) ? t('quoteVersionPill', latestSentQuote.quoteVersion) : '';
+        const receivedAmtStr = (hasQuoteReceived && latestSentQuote?.quoteAmountEur !== null && latestSentQuote?.quoteAmountEur !== undefined)
+          ? formatEur(latestSentQuote.quoteAmountEur)
+          : ((procEsc && procEsc.quoteAmountEur !== null && procEsc.quoteAmountEur !== undefined) ? formatEur(procEsc.quoteAmountEur) : '');
+        const isCaseActive = Boolean((activeCase && activeCase.enrolled) || procEsc);
+        const l2Metrics = AUTH_STATE.user ? getCaseLevel2Metrics(item) : null;
+        const qBadge = procEsc ? getQuoteDisplayBadge(procEsc) : null;
+        const regimeBadgeText = item.regimeType === 'AUTORIZZAZIONE'
+          ? t('regimeAuthBadge')
+          : (item.regimeType === 'COMUNICAZIONE' ? t('regimeComBadge') : t('regimeSciaBadge'));
+        const nestedServiceStatusHtml = ((isCaseActive || unlocked || procEsc) && l2Metrics)
+          ? `
+            <div class="l2-progress-row" style="margin-bottom:0.7rem;" onclick="event.stopPropagation()">
+              <div class="l2-progress-head">
+                <span>${escapeHtml(t('l2PercentCompleted', l2Metrics.percent, l2Metrics.doneCount, l2Metrics.totalCount))}</span>
+                <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+                  <span class="l2-pct-pill ${l2Metrics.percent >= 100 ? 'full' : ''}">${escapeHtml(t('l2PercentShort', l2Metrics.percent))}</span>
+                  <button type="button" class="l2-info-icon-btn" onclick="event.stopPropagation(); openL2StepsInfoModal('${escapeHtml(item.id)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
+                </span>
+              </div>
+              <div class="l2-progress-track">
+                <div class="l2-progress-fill ${l2Metrics.percent >= 100 ? 'full' : ''}" style="width:${l2Metrics.percent}%;"></div>
+              </div>
+              ${renderLevel2PrecheckBannerHtml(activeCase)}
+              ${qBadge ? `
+                <div style="margin-top:0.25rem;">
+                  <button type="button" class="ws-quote-pill ws-quote-pill-btn ${qBadge.cls}" onclick="event.stopPropagation(); openModal('${escapeHtml(item.id)}', 3)">
+                    ${escapeHtml(hasQuoteReceived ? t('lvl3ReceivedAmtBtn', [verTag, receivedAmtStr].filter(Boolean).join(' · ')) : t('lvl3RequestedBtn', qBadge.stateText))}${!hasQuoteReceived && procEsc?.quoteVersion > 0 ? ` (${escapeHtml(t('quoteVersionPill', procEsc.quoteVersion))})` : ''}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `
+          : '';
+        const cardQuoteAlertHtml = hasQuoteReceived
+          ? `
+            <button type="button" class="quote-received-alert-bar" onclick="event.stopPropagation(); openModal('${escapeHtml(item.id)}', 3)">
+              <span class="quote-received-alert-left">
+                ${QUOTE_BELL_SVG}
+                <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${verTag ? ` · ${escapeHtml(verTag)}` : ''}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
+              </span>
+              <span class="quote-received-alert-tag">${escapeHtml(t('quoteReceivedActionBadge'))}</span>
+            </button>
+          `
+          : '';
+        const statusTagHtml = isCaseActive
+          ? `<span class="card-status-tag">${escapeHtml(t('cardStageBadge', activeCase?.stage || 1))}</span>`
+          : (unlocked ? `<span class="card-status-tag" style="color:var(--blue);">${escapeHtml(isSubscriber ? t('badgeIncludedPlan') : t('badgeUnlockedSingle'))}</span>` : '');
+        return `
+          <article class="card ${isCaseActive ? 'card-enrolled' : ''} ${hasQuoteReceived ? 'card-quote-received' : ''}" role="button" tabindex="0" onclick="openModal('${escapeHtml(item.id)}', 1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${escapeHtml(item.id)}', 1);}">
+            <div>
+              ${cardQuoteAlertHtml}
+              <div class="card-meta-line">
+                <strong>${escapeHtml(item.id)}</strong>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(item.complessita_label)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(regimeBadgeText)}</span>
+                ${statusTagHtml}
+              </div>
+
+              <h3>${escapeHtml(item.titolo)}</h3>
+              <p class="card-desc">${escapeHtml(item.livello_1.cos_e)}</p>
+            </div>
+
+            <div>
+              ${nestedServiceStatusHtml}
+
+              <div class="card-foot-bar">
+                <span class="card-free-cta">${escapeHtml(t('cardFreeGuideCta'))}</span>
+                <div class="card-secondary-actions" onclick="event.stopPropagation()">
+                  <button type="button" class="card-secondary-btn" onclick="event.stopPropagation(); openModal('${escapeHtml(item.id)}', 2)">${escapeHtml(t('btnLvl2Short'))}</button>
+                  <button type="button" class="${procEsc ? 'btn-primary' : 'card-secondary-btn'}" style="${procEsc ? 'padding:0.28rem 0.62rem;font-size:0.75rem;' : ''}" onclick="event.stopPropagation(); openModal('${escapeHtml(item.id)}', 3)">${escapeHtml(procEsc ? t('cardLvl3BtnActive') : t('btnLvl3'))}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     function renderCatalog() {
       if (!BASE_PRATICHE.length) return;
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const pNum = document.getElementById('portalFilter').value;
-      const comp = document.getElementById('compFilter').value;
+      const searchEl = document.getElementById('searchInput');
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
       const access = getAccessState();
       const ctrl = getAdminControls();
       const disc = ctrl.subscriber_incarico_discount_pct;
@@ -2962,10 +3634,78 @@
         scopeMineBtn.classList.toggle('active', catalogScope === 'mine');
       }
 
+      const clearBtn = document.getElementById('btnClearFilters');
+      if (clearBtn) {
+        clearBtn.style.display = q ? 'inline-block' : 'none';
+      }
+
+      const ctxBar = document.getElementById('categoryContextBar');
+      const grid = document.getElementById('cardsGrid');
+      const meta = getActiveMeta();
+      const portals = (meta && Array.isArray(meta.portals)) ? meta.portals : [];
+
+      if (catalogScope === 'all' && activeCategoryPortal === null && !q) {
+        if (ctxBar) ctxBar.style.display = 'none';
+        grid.className = 'categories-grid';
+        document.getElementById('resultsCount').textContent = t('catHomeHeading', portals.length || 11, allActive.length);
+
+        grid.innerHTML = portals.map(pt => {
+          const info = getCategoryDisplayInfo(pt);
+          const procsInCat = allActive.filter(p => Number(p.portale_num) === Number(pt.id));
+          const activeCountInCat = AUTH_STATE.user
+            ? procsInCat.filter(p => myIdsSet.has(p.id) || (USER_CASE_MAP[p.id] && USER_CASE_MAP[p.id].enrolled) || getEffectiveProcQuoteState(p.id)).length
+            : 0;
+          const quotesReadyInCat = AUTH_STATE.user
+            ? procsInCat.filter(p => {
+                const lc = getProcQuoteLifecycleState(p.id);
+                return Boolean(lc && lc.isAwaitingDecision);
+              }).length
+            : 0;
+          const statusLine = (activeCountInCat > 0 || quotesReadyInCat > 0)
+            ? `<span class="cat-active-status ${quotesReadyInCat > 0 ? 'quote-ready' : ''}">${escapeHtml(t('catActiveStatus', activeCountInCat, quotesReadyInCat))}</span>`
+            : `<span class="cat-card-meta">${escapeHtml(t('catRangeLabel', pt.range))}</span>`;
+
+          return `
+            <button type="button" class="category-card ${quotesReadyInCat > 0 ? 'has-quote-alert' : ''}" onclick="selectCategory(${pt.id})">
+              <div>
+                <div class="cat-card-top">
+                  <span class="cat-icon-box" aria-hidden="true">${info.svg}</span>
+                  <span class="cat-card-meta">${escapeHtml(t('catProcCount', procsInCat.length))} · #${escapeHtml(pt.range)}</span>
+                </div>
+                <div class="cat-title" style="margin-top:0.75rem;">${escapeHtml(info.title)}</div>
+                <p class="cat-desc">${escapeHtml(info.desc)}</p>
+              </div>
+              <div class="cat-foot">
+                ${statusLine}
+                <span>${escapeHtml(t('catExploreBtn'))}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+        return;
+      }
+
+      if (ctxBar) {
+        if (activeCategoryPortal !== null && catalogScope === 'all') {
+          const activePt = portals.find(pt => Number(pt.id) === Number(activeCategoryPortal));
+          if (activePt) {
+            const info = getCategoryDisplayInfo(activePt);
+            document.getElementById('categoryContextTitle').textContent = info.title;
+            document.getElementById('categoryContextSub').textContent = info.desc;
+          }
+          ctxBar.style.display = 'flex';
+          populateFilters();
+        } else {
+          ctxBar.style.display = 'none';
+        }
+      }
+
+      grid.className = 'grid';
+
       const list = allActive.filter(item => {
         if (catalogScope === 'mine' && !myIdsSet.has(item.id)) return false;
-        if (pNum && String(item.portale_num) !== pNum) return false;
-        if (comp && item.complessita !== comp) return false;
+        if (activeCategoryPortal !== null && catalogScope === 'all' && Number(item.portale_num) !== Number(activeCategoryPortal)) return false;
+        if (activeCategoryPortal !== null && catalogScope === 'all' && activeComplexityFilter !== 'all' && item.complessita !== activeComplexityFilter) return false;
         if (!q) return true;
         const raw = item._rawIt;
         const normalizedQ = q.replace(/^#/, '');
@@ -2991,135 +3731,17 @@
 
       const stdCount = list.filter(i => i.complessita === 'Standard').length;
       const cmpCount = list.filter(i => i.complessita === 'Complessa').length;
-      document.getElementById('resultsCount').textContent = t('resultsCount', list.length, allActive.length, stdCount, cmpCount);
+      document.getElementById('resultsCount').textContent = q
+        ? t('catFilterSearchCount', list.length, allActive.length)
+        : t('resultsCount', list.length, allActive.length, stdCount, cmpCount);
 
-      const grid = document.getElementById('cardsGrid');
       if (!list.length) {
         const emptyMsg = catalogScope === 'mine' ? t('scopeMineEmpty') : t('noResults');
         grid.innerHTML = `<div class="section-block" style="grid-column:1/-1;text-align:center;">${escapeHtml(emptyMsg)} <button class="btn-outline" style="margin-left:0.5rem;" onclick="resetFilters()">${escapeHtml(t('showAllBtn'))}</button></div>`;
         return;
       }
 
-      grid.innerHTML = list.map(item => {
-        const unlocked = hasLevel2Access(item.id);
-        const activeCase = USER_CASE_MAP[item.id];
-        const procEsc = AUTH_STATE.user ? getEffectiveProcQuoteState(item.id) : null;
-        const quoteLc = AUTH_STATE.user ? getProcQuoteLifecycleState(item.id) : null;
-        const hasQuoteReceived = Boolean(quoteLc && quoteLc.isAwaitingDecision);
-        const latestSentQuote = hasQuoteReceived ? (quoteLc.awaitingDecisionQuote || procEsc) : procEsc;
-        const verTag = (latestSentQuote && latestSentQuote.quoteVersion > 0) ? t('quoteVersionPill', latestSentQuote.quoteVersion) : '';
-        const receivedAmtStr = (hasQuoteReceived && latestSentQuote?.quoteAmountEur !== null && latestSentQuote?.quoteAmountEur !== undefined)
-          ? formatEur(latestSentQuote.quoteAmountEur)
-          : ((procEsc && procEsc.quoteAmountEur !== null && procEsc.quoteAmountEur !== undefined) ? formatEur(procEsc.quoteAmountEur) : '');
-        const isCaseActive = Boolean((activeCase && activeCase.enrolled) || procEsc);
-        const l2Metrics = AUTH_STATE.user ? getCaseLevel2Metrics(item) : null;
-        const qBadge = procEsc ? getQuoteDisplayBadge(procEsc) : null;
-        const factor = 1 - (disc / 100);
-        const minDisc = Math.round(item.livello_3.incarico_min_eur * factor);
-        const maxDisc = Math.round(item.livello_3.incarico_max_eur * factor);
-        const discLine = isSubscriber
-          ? `<small style="color:var(--green);font-weight:700;">${escapeHtml(t('lvl3Disc', disc, formatRange(minDisc, maxDisc, item.livello_3.incarico_plus)))}</small>`
-          : `<small>${escapeHtml(t('lvl3SubFee'))}</small>`;
-
-        const shortPlan = item.livello_2.piano_consigliato
-          .replace(/^Piano /i, '')
-          .replace(/ Plan /i, ' ')
-          .replace('/month', '/mo')
-          .replace('/mese', '/m');
-        const regimeBadgeText = item.regimeType === 'AUTORIZZAZIONE'
-          ? t('regimeAuthBadge')
-          : (item.regimeType === 'COMUNICAZIONE' ? t('regimeComBadge') : t('regimeSciaBadge'));
-        const nestedServiceStatusHtml = (isCaseActive || unlocked || procEsc)
-          ? `
-            <div class="l2-progress-row" style="margin-bottom:0.7rem;">
-              <div class="l2-progress-head">
-                <span>${escapeHtml(t('l2PercentCompleted', l2Metrics.percent, l2Metrics.doneCount, l2Metrics.totalCount))}</span>
-                <span style="display:inline-flex; align-items:center; gap:0.35rem;">
-                  <span class="l2-pct-pill ${l2Metrics.percent >= 100 ? 'full' : ''}">${escapeHtml(t('l2PercentShort', l2Metrics.percent))}</span>
-                  <button type="button" class="l2-info-icon-btn" onclick="openL2StepsInfoModal('${escapeHtml(item.id)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
-                </span>
-              </div>
-              <div class="l2-progress-track">
-                <div class="l2-progress-fill ${l2Metrics.percent >= 100 ? 'full' : ''}" style="width:${l2Metrics.percent}%;"></div>
-              </div>
-              ${renderLevel2PrecheckBannerHtml(activeCase)}
-              ${qBadge ? `
-                <div style="margin-top:0.25rem;">
-                  <button type="button" class="ws-quote-pill ws-quote-pill-btn ${qBadge.cls}" onclick="openModal('${escapeHtml(item.id)}', 3)">
-                    ${escapeHtml(hasQuoteReceived ? t('lvl3ReceivedAmtBtn', [verTag, receivedAmtStr].filter(Boolean).join(' · ')) : t('lvl3RequestedBtn', qBadge.stateText))}${!hasQuoteReceived && procEsc?.quoteVersion > 0 ? ` (${escapeHtml(t('quoteVersionPill', procEsc.quoteVersion))})` : ''}
-                  </button>
-                </div>
-              ` : ''}
-            </div>
-          `
-          : '';
-        const cardQuoteAlertHtml = hasQuoteReceived
-          ? `
-            <button type="button" class="quote-received-alert-bar" onclick="openModal('${escapeHtml(item.id)}', 3)">
-              <span class="quote-received-alert-left">
-                <span class="quote-pulse-dot" aria-hidden="true"></span>
-                <span>${escapeHtml(t('quoteReceivedHighlightTitle'))}${verTag ? ` · ${escapeHtml(verTag)}` : ''}${receivedAmtStr ? ` · ${escapeHtml(receivedAmtStr)}` : ''}</span>
-              </span>
-              <span class="quote-received-alert-tag">${escapeHtml(t('quoteReceivedActionBadge'))}</span>
-            </button>
-          `
-          : '';
-        return `
-          <article class="card ${isCaseActive ? 'card-enrolled' : ''} ${hasQuoteReceived ? 'card-quote-received' : ''}">
-            <div>
-              ${cardQuoteAlertHtml}
-              <div class="card-top">
-                <div class="card-id-portal">
-                  <span class="proc-num">${escapeHtml(t('procLabel', item.id, item.portale_num))}</span>
-                  <span class="badge-portal">${escapeHtml(item.portale)}</span>
-                </div>
-                <div class="badges-right">
-                  <span class="badge-tier tier-${escapeHtml(item.complessita)}">${escapeHtml(item.complessita_label)} &bull; ${formatEur(item.livello_2.tariffa_singola_eur)}</span>
-                  <span class="badge-regime regime-${escapeHtml(item.regimeType || 'SCIA')}">${escapeHtml(regimeBadgeText)}</span>
-                  ${isCaseActive
-                    ? `<span class="badge-unlocked" style="background:#DCFCE7;color:#166534;">${escapeHtml(t('cardStageBadge', activeCase?.stage || 1))}</span>`
-                    : (unlocked ? `<span class="badge-unlocked">${escapeHtml(isSubscriber ? t('badgeIncludedPlan') : t('badgeUnlockedSingle'))}</span>` : '')}
-                </div>
-              </div>
-
-              <h3>${escapeHtml(item.titolo)}</h3>
-              <p class="card-desc">${escapeHtml(item.livello_1.cos_e)}</p>
-            </div>
-
-            <div>
-              <div class="levels-box">
-                <div class="lvl-cell">
-                  <span>${escapeHtml(t('lvl1CellTitle'))}</span>
-                  <strong class="green">${formatEur(0)}</strong>
-                  <small>${escapeHtml(t('lvl1CellSub'))}</small>
-                </div>
-                <div class="lvl-cell">
-                  <span>${escapeHtml(t('lvl2CellTitle'))}</span>
-                  <strong>${unlocked ? escapeHtml(t('lvl2Unlocked')) : formatEur(item.livello_2.tariffa_singola_eur)}</strong>
-                  <small>${escapeHtml(t('lvl2Or'))} ${escapeHtml(shortPlan)}</small>
-                </div>
-                <div class="lvl-cell">
-                  <span>${escapeHtml(t('lvl3CellTitle'))}</span>
-                  <strong class="red">${escapeHtml(item.livello_3.forbice_label)}</strong>
-                  ${discLine}
-                </div>
-              </div>
-
-              ${nestedServiceStatusHtml}
-
-              <div class="nota-tariffaria">
-                <strong>${escapeHtml(t('noteLabel'))}</strong> ${escapeHtml(item.livello_3.nota_tariffaria)}
-              </div>
-
-              <div class="card-actions">
-                <button class="btn-dark" onclick="openModal('${item.id}', 1)">${escapeHtml(t('btnOpen3'))}</button>
-                <button class="btn-outline" onclick="openModal('${item.id}', 2)">${escapeHtml(t('btnLvl2'))}</button>
-                <button class="btn-primary" onclick="openModal('${item.id}', 3)">${escapeHtml(procEsc ? t('cardLvl3BtnActive') : t('btnLvl3'))}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+      grid.innerHTML = renderProcedureCardsHtml(list, isSubscriber, disc);
     }
 
     function openModal(id, tab = 1, prefillNote = '') {
@@ -3132,7 +3754,7 @@
       const activeProcedure = getEffectiveProcedure(found);
       document.getElementById('mPortalBadge').textContent = `${t('portalPrefix')} ${activeProcedure.portale_num}. ${activeProcedure.portale}`;
       const tierEl = document.getElementById('mTierBadge');
-      tierEl.textContent = `${activeProcedure.complessita_label} • ${t('lvl2CellTitle')} ${formatEur(activeProcedure.livello_2.tariffa_singola_eur)}`;
+      tierEl.textContent = activeProcedure.complessita_label;
       tierEl.className = `badge-tier tier-${activeProcedure.complessita}`;
       const regEl = document.getElementById('mRegimeBadge');
       if (regEl) {
@@ -3146,7 +3768,7 @@
       document.getElementById('tabBtn1').innerHTML = `${escapeHtml(t('tab1Title'))}<span>${escapeHtml(t('tab1Sub'))}</span>`;
       const tab2Sub = hasLevel2Access(activeProcedure.id)
         ? t('tab2SubActive')
-        : t('tab2SubLocked', activeProcedure.livello_2.tariffa_singola_eur, activeProcedure.livello_2.piano_consigliato);
+        : t('tab2SubPreview');
       document.getElementById('tabBtn2').innerHTML = `${escapeHtml(t('tab2Title'))}<span id="tab2SubLabel">${escapeHtml(tab2Sub)}</span>`;
       document.getElementById('tabBtn3').innerHTML = `${escapeHtml(t('tab3Title'))}<span>${escapeHtml(activeProcedure.livello_3.forbice_label)}</span>`;
 
@@ -3230,55 +3852,240 @@
       `;
     }
 
-    function renderTab2(item) {
-      if (!AUTH_STATE.user) {
-        return renderLoginGateHtml(t('loginRequiredL2Title', item.id), t('loginRequiredL2Desc'));
+    function renderTab2EscalationBlock(item) {
+      const lc = AUTH_STATE.user ? getProcQuoteLifecycleState(item.id) : { isWaitingAdminRevert: false, isAwaitingDecision: false, isApproved: false, isRejected: false };
+      if (lc.isWaitingAdminRevert) {
+        return `
+          <div class="l2-escalate-card" style="background:#FFFBEB; border-color:#FDE68A;">
+            <div style="flex:1; min-width:230px;">
+              <strong style="display:block; font-size:0.88rem; color:#92400E; margin-bottom:0.2rem;">${escapeHtml(t('waitingAdminRevertTitle'))}</strong>
+              <span style="font-size:0.8rem; color:#78350F;">${escapeHtml(t('l2EscalateLockedDesc'))}</span>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-outline" disabled style="opacity:0.65; cursor:not-allowed; border-color:#F59E0B; color:#92400E;">${escapeHtml(t('l2EscalateLockedBtn'))}</button>
+              <button type="button" class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('l2EscalateViewStatusBtn'))}</button>
+            </div>
+          </div>
+        `;
       }
+      if (lc.isAwaitingDecision) {
+        return `
+          <div class="l2-escalate-card" style="background:#EFF6FF; border-color:#93C5FD;">
+            <div style="flex:1; min-width:230px;">
+              <strong style="display:block; font-size:0.88rem; color:#1E40AF; margin-bottom:0.2rem;">${escapeHtml(t('qReadyTitle'))}</strong>
+              <span style="font-size:0.8rem; color:#1E3A8A;">${escapeHtml(t('awaitingDecisionLockDesc'))}</span>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('l2EscalateViewStatusBtn'))}</button>
+            </div>
+          </div>
+        `;
+      }
+      if (lc.isApproved) {
+        return `
+          <div class="l2-escalate-card" style="background:#ECFDF5; border-color:#86EFAC;">
+            <div style="flex:1; min-width:230px;">
+              <strong style="display:block; font-size:0.88rem; color:#166534; margin-bottom:0.2rem;">${escapeHtml(t('approvedLockTitle'))}</strong>
+              <span style="font-size:0.8rem; color:#14532D;">${escapeHtml(t('approvedLockDesc'))}</span>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" onclick="setModalTab(3)">${escapeHtml(t('cardLvl3BtnActive'))}</button>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="l2-escalate-card">
+          <div style="flex:1; min-width:230px;">
+            <strong style="display:block; font-size:0.88rem; color:var(--charcoal-dark); margin-bottom:0.2rem;">${escapeHtml(t('l2EscalateTitle'))}</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">${escapeHtml(t('l2EscalateDesc'))}</span>
+            ${lc.isRejected ? `<div style="font-size:0.76rem; color:#475569; margin-top:0.25rem; font-weight:600;">${escapeHtml(t('l2EscalateRejectedNote'))}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="openEscalationModal('${item.id}')">${escapeHtml(t('btnEscalateL2ToL3'))}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openLevel2UnlockModal(procId, reason = 'plans') {
+      const found = BASE_PRATICHE.find(p => p.id === procId);
+      if (!found) return;
+      const item = getEffectiveProcedure(found);
+      const ctrl = getAdminControls();
+      const disc = ctrl.subscriber_incarico_discount_pct;
+      const totalPre = ctrl.pro_monthly_prechecks;
+      const l2 = item.livello_2;
+      const isComplessa = item.complessita === 'Complessa';
+
+      let reasonMsg = t('l2UnlockReasonPlans');
+      if (reason === 'checklist') reasonMsg = t('l2UnlockReasonChecklist');
+      else if (reason === 'precheck') reasonMsg = t('l2UnlockReasonPrecheck');
+      else if (reason === 'template') reasonMsg = t('l2UnlockReasonTemplate');
+      else if (reason === 'alert') reasonMsg = t('l2UnlockReasonAlert');
+
+      document.getElementById('l2UnlockBadge').textContent = t('l2UnlockModalBadge');
+      document.getElementById('l2UnlockTitle').textContent = t('l2UnlockModalTitle', item.id);
+      document.getElementById('l2UnlockSub').textContent = reasonMsg;
+
+      document.getElementById('l2UnlockBody').innerHTML = `
+        <div class="unlock-split-grid">
+          <div class="unlock-group-box">
+            <div class="unlock-group-header">
+              <h5>${escapeHtml(t('unlockPathSingleTitle'))}</h5>
+              <p>${escapeHtml(t('unlockPathSingleSub'))}</p>
+            </div>
+            <div class="unlock-option" style="margin:0;">
+              <div>
+                <div class="opt-tag">${escapeHtml(t('opt2aTag'))}</div>
+                <div class="opt-price">${formatEur(l2.tariffa_singola_eur)} <small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optOnce'))}</small></div>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2aDesc', item.id))}</p>
+              </div>
+              <button type="button" class="btn-dark" onclick="triggerUnlockIntent('${escapeHtml(item.id)}', 'single')">${escapeHtml(t('opt2aBtn', item.id, l2.tariffa_singola_eur))}</button>
+            </div>
+          </div>
+
+          <div class="unlock-group-box">
+            <div class="unlock-group-header">
+              <h5>${escapeHtml(t('unlockPathMonthlyTitle'))}</h5>
+              <p>${escapeHtml(t('unlockPathMonthlySub'))}</p>
+            </div>
+            <div class="unlock-grid" style="margin:0;">
+              <div class="unlock-option ${!isComplessa ? 'recommended' : ''}">
+                <div>
+                  <div class="opt-tag">${escapeHtml(t('opt2bTag'))}</div>
+                  <div class="opt-price">${formatEur(29)}<small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optPerMonth'))}</small></div>
+                  <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2bDesc', disc))}</p>
+                </div>
+                <button type="button" class="btn-outline" style="border-color:var(--milan-red);color:var(--milan-red);" onclick="triggerUnlockIntent('${escapeHtml(item.id)}', 'base')">${escapeHtml(t('opt2bBtn'))}</button>
+              </div>
+
+              <div class="unlock-option ${isComplessa ? 'recommended' : ''}">
+                <div>
+                  <div class="opt-tag">${escapeHtml(t('opt2cTag'))}</div>
+                  <div class="opt-price">${formatEur(59)}<small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optPerMonth'))}</small></div>
+                  <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2cDesc', totalPre))}</p>
+                </div>
+                <button type="button" class="btn-primary" onclick="triggerUnlockIntent('${escapeHtml(item.id)}', 'pro')">${escapeHtml(t('opt2cBtn'))}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:0.5rem;">${escapeHtml(t('optAdvice', item.complessita_label, l2.piano_consigliato, l2.tariffa_singola_eur))}</p>
+        ${!AUTH_STATE.user ? `<p style="font-size:0.77rem; color:var(--charcoal); text-align:center; margin-top:0.45rem; font-weight:600;">${escapeHtml(t('l2UnlockAuthHint'))}</p>` : ''}
+      `;
+
+      document.getElementById('l2UnlockModal').style.display = 'flex';
+    }
+
+    function closeL2UnlockModal() {
+      const el = document.getElementById('l2UnlockModal');
+      if (el) el.style.display = 'none';
+    }
+
+    function triggerUnlockIntent(procId, mode) {
+      if (!AUTH_STATE.user) {
+        PENDING_UNLOCK_INTENT = { procId, mode };
+        closeL2UnlockModal();
+        openAuthModal();
+        return;
+      }
+      PENDING_UNLOCK_INTENT = null;
+      closeL2UnlockModal();
+      if (mode === 'single') {
+        unlockSingleProcedure(procId);
+      } else if (mode === 'base' || mode === 'pro') {
+        activatePlan(mode, true);
+      }
+    }
+
+    function renderTab2(item) {
       const access = getAccessState();
       const ctrl = getAdminControls();
       const disc = ctrl.subscriber_incarico_discount_pct;
       const totalPre = ctrl.pro_monthly_prechecks;
       const unlocked = hasLevel2Access(item.id);
       const l2 = item.livello_2;
+      const checklistRows = getChecklistRowsForItem(item);
 
       if (!unlocked) {
-        const isComplessa = item.complessita === 'Complessa';
+        const previewRows = checklistRows.slice(0, 2);
+        const lockedRemainingCount = Math.max(0, checklistRows.length - previewRows.length);
         return `
-          <div class="section-block" style="border-left:4px solid var(--milan-red);">
-            <h4>${escapeHtml(t('l2ProtectedTitle', item.complessita_label))}</h4>
-            <p>${escapeHtml(t('l2ProtectedDesc', item.id))}</p>
+          <div class="l2-preview-banner">
+            <div style="flex:1; min-width:230px;">
+              <strong style="display:block; font-size:0.9rem; color:var(--charcoal-dark); margin-bottom:0.2rem;">${escapeHtml(t('l2PreviewBannerTitle'))}</strong>
+              <span style="font-size:0.82rem; color:var(--muted); line-height:1.45; display:block;">${escapeHtml(t('l2PreviewBannerDesc', item.id))}</span>
+            </div>
+            <button type="button" class="btn-primary" onclick="openLevel2UnlockModal('${escapeHtml(item.id)}', 'plans')">${escapeHtml(t('l2PreviewUnlockBtn'))}</button>
           </div>
 
-          <div class="unlock-grid">
-            <div class="unlock-option">
-              <div>
-                <div class="opt-tag">${escapeHtml(t('opt2aTag'))}</div>
-                <div class="opt-price">${formatEur(l2.tariffa_singola_eur)} <small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optOnce'))}</small></div>
-                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2aDesc', item.id))}</p>
+          <div class="section-block">
+            <h4>${escapeHtml(t('l2Portal'))}</h4>
+            <p><strong>${escapeHtml(l2.portale_riferimento)}</strong></p>
+          </div>
+
+          <div class="section-block">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.3rem;">
+              <h4 style="margin-bottom:0;">${escapeHtml(t('l2PreviewChecklistTitle', checklistRows.length))}</h4>
+              <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+                <span class="l2-preview-lock-tag">${escapeHtml(t('l2PreviewToolBadge'))}</span>
+                <button type="button" class="l2-info-icon-btn" onclick="openL2StepsInfoModal('${escapeHtml(item.id)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
+              </span>
+            </div>
+            <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.55rem;">${escapeHtml(t('l2PreviewChecklistSub'))}</p>
+            <div>
+              ${previewRows.map((row, idx) => {
+                const stInfo = getChecklistStepPreviewTitle(row, idx);
+                return `
+                  <button type="button" class="l2-preview-step-row" style="width:100%; text-align:left;" onclick="openLevel2UnlockModal('${escapeHtml(item.id)}', 'checklist')">
+                    <span class="l2-preview-step-left">
+                      <span class="l2-preview-step-num">${String(stInfo.number).padStart(2, '0')}.</span>
+                      <span class="l2-preview-step-title">${escapeHtml(stInfo.title)}</span>
+                    </span>
+                    <span class="l2-preview-step-meta">${escapeHtml(stInfo.category)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${lockedRemainingCount > 0 ? `
+              <div class="l2-preview-locked-summary">
+                <div style="flex:1; min-width:220px;">
+                  <strong style="display:block; font-size:0.82rem; color:var(--charcoal-dark); margin-bottom:0.15rem;">${escapeHtml(t('l2PreviewLockedCount', lockedRemainingCount, checklistRows.length))}</strong>
+                  <span style="display:block; font-size:0.78rem; color:var(--muted); line-height:1.4;">${escapeHtml(t('l2PreviewLockedDesc'))}</span>
+                </div>
+                <button type="button" class="btn-outline" onclick="openLevel2UnlockModal('${escapeHtml(item.id)}', 'checklist')">${escapeHtml(t('l2PreviewUnlockStepsBtn', checklistRows.length))}</button>
               </div>
-              <button class="btn-dark" onclick="unlockSingleProcedure('${item.id}')">${escapeHtml(t('opt2aBtn', item.id, l2.tariffa_singola_eur))}</button>
+            ` : ''}
+          </div>
+
+          <div class="tools-grid">
+            <div class="tool-box">
+              <strong>${escapeHtml(t('toolPreTitle'))}</strong>
+              <p style="color:var(--muted); margin-bottom:0.5rem;">${escapeHtml(t('l2PreviewPrecheckDesc'))}</p>
+              <button type="button" class="btn-outline" onclick="openLevel2UnlockModal('${escapeHtml(item.id)}', 'precheck')">${escapeHtml(t('toolPreBtn'))}</button>
             </div>
 
-            <div class="unlock-option ${!isComplessa ? 'recommended' : ''}">
-              <div>
-                <div class="opt-tag">${escapeHtml(t('opt2bTag'))}</div>
-                <div class="opt-price">${formatEur(29)}<small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optPerMonth'))}</small></div>
-                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2bDesc', disc))}</p>
-              </div>
-              <button class="btn-outline" style="border-color:var(--milan-red);color:var(--milan-red);" onclick="activatePlan('base', true)">${escapeHtml(t('opt2bBtn'))}</button>
+            <div class="tool-box">
+              <strong>${escapeHtml(t('toolModTitle', false))}</strong>
+              <p style="color:var(--muted); margin-bottom:0.5rem;">${escapeHtml(t('l2PreviewTemplatesDesc'))}</p>
+              <button type="button" class="btn-outline" onclick="openLevel2UnlockModal('${escapeHtml(item.id)}', 'template')">${escapeHtml(t('toolModBtn', false))}</button>
             </div>
 
-            <div class="unlock-option ${isComplessa ? 'recommended' : ''}">
-              <div>
-                <div class="opt-tag">${escapeHtml(t('opt2cTag'))}</div>
-                <div class="opt-price">${formatEur(59)}<small style="font-size:0.75rem;color:var(--muted);font-weight:500;">${escapeHtml(t('optPerMonth'))}</small></div>
-                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">${escapeHtml(t('opt2cDesc', totalPre))}</p>
-              </div>
-              <button class="btn-primary" onclick="activatePlan('pro', true)">${escapeHtml(t('opt2cBtn'))}</button>
+            <div class="tool-box">
+              <strong>${escapeHtml(t('toolAlertTitle'))}</strong>
+              <p style="color:var(--muted); margin-bottom:0.5rem;">${escapeHtml(t('l2PreviewAlertsDesc'))}</p>
+              <button type="button" class="btn-outline" onclick="openLevel2UnlockModal('${escapeHtml(item.id)}', 'alert')">${escapeHtml(t('toolAlertOff'))}</button>
             </div>
           </div>
 
-          <p style="font-size:0.78rem; color:var(--muted); text-align:center;">${escapeHtml(t('optAdvice', item.complessita_label, l2.piano_consigliato, l2.tariffa_singola_eur))}</p>
+          ${renderTab2EscalationBlock(item)}
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-top:0.85rem;">
+            <button type="button" class="btn-outline" onclick="openLevel2UnlockModal('${escapeHtml(item.id)}', 'plans')">${escapeHtml(t('l2PreviewUnlockBtn'))}</button>
+            <button type="button" class="btn-outline" onclick="setModalTab(3)">${escapeHtml(t('goLvl3From2'))}</button>
+          </div>
         `;
       }
 
@@ -3289,11 +4096,6 @@
           ? t('unlockedBaseBanner', disc)
           : t('unlockedSingleBanner', item.id, l2.tariffa_singola_eur);
 
-      const checklistRows = [
-        ...l2.verifiche_preliminari.map((v, idx) => ({ key: `v_${idx}`, label: `${t('ddPrefix')} ${v}` })),
-        ...l2.allegati_tecnici.map((a, idx) => ({ key: `a_${idx}`, label: `${t('techPrefix')} ${a}` })),
-        ...item.livello_1.ordine_cronologico.map((s, idx) => ({ key: `s_${idx}`, label: `${t('stepPrefix')} ${idx + 1}: ${s}` }))
-      ];
       const savedChecks = access.checklist[item.id] || {};
       const doneCount = checklistRows.filter(r => savedChecks[r.key]).length;
       const isAlertSaved = (access.alerts || []).includes(item.id);
@@ -3317,33 +4119,14 @@
         </div>
 
         <div class="section-block">
-          <h4>${escapeHtml(t('l2Portal'))}</h4>
-          <p><strong>${escapeHtml(l2.portale_riferimento)}</strong></p>
-        </div>
-
-        <div class="section-block">
-          <h4>${escapeHtml(t('l2DD'))}</h4>
-          <ul>${l2.verifiche_preliminari.map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>
-        </div>
-
-        <div class="section-block">
-          <h4>${escapeHtml(t('l2Tech'))}</h4>
-          <ul>${l2.allegati_tecnici.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>
-        </div>
-
-        <div class="section-block" style="border-left:4px solid var(--milan-red);">
-          <h4>${escapeHtml(t('l2Time'))}</h4>
-          <p>${escapeHtml(l2.tempi_criticita)}</p>
-        </div>
-
-        <div class="section-block">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.3rem;">
             <h4 id="checklistProgressCount" style="margin-bottom:0;">${escapeHtml(t('l2Checklist', doneCount, checklistRows.length))}</h4>
             <span style="display:inline-flex; align-items:center; gap:0.35rem;">
               <span class="l2-pct-pill ${l2SnapMetrics.percent >= 100 ? 'full' : ''}">${escapeHtml(t('l2PercentShort', l2SnapMetrics.percent))}</span>
               <button type="button" class="l2-info-icon-btn" onclick="openL2StepsInfoModal('${escapeHtml(item.id)}')" aria-label="${escapeHtml(t('l2InfoBtnAria'))}" title="${escapeHtml(t('l2InfoBtnAria'))}">i</button>
             </span>
           </div>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.5rem;">${escapeHtml(t('l2InteractiveFirstDesc'))}</p>
           <div>
             ${checklistRows.map(row => `
               <label class="checklist-item">
@@ -3353,6 +4136,55 @@
             `).join('')}
           </div>
         </div>
+
+        <div class="section-block" style="background:#FFFFFF;">
+          <h4 style="margin-bottom:0.35rem;">${escapeHtml(t('toolPreTitle'))}</h4>
+          <p style="color:var(--muted); font-size:0.82rem; margin-bottom:0.45rem;">${precheckInfoHtml}</p>
+          <div style="font-size:0.78rem; font-weight:700; color:var(--charcoal-dark);">${escapeHtml(t('precheckDocsTitle'))}</div>
+          <div class="l2-upload-chips">
+            ${(USER_CASE_MAP[item.id]?.uploadedDocuments || []).length
+              ? (USER_CASE_MAP[item.id].uploadedDocuments || []).map((docName, idx) => `
+                <span class="l2-upload-chip">
+                  <span>${escapeHtml(docName)}</span>
+                  <button type="button" onclick="removePrecheckUploadDoc('${escapeHtml(item.id)}', ${idx})" aria-label="Remove document">&times;</button>
+                </span>
+              `).join('')
+              : `<span style="font-size:0.75rem; color:var(--muted);">${escapeHtml(t('precheckNoDocsYet'))}</span>`}
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin:0.45rem 0;">
+            <input type="text" id="precheckDocName_${escapeHtml(item.id)}" maxlength="180" placeholder="${escapeHtml(t('precheckAddDocPh'))}" style="flex:1; min-width:190px; padding:0.4rem 0.55rem; border:1px solid var(--border); border-radius:6px; font-size:0.8rem;" onkeydown="if(event.key==='Enter'){event.preventDefault();addPrecheckDocByName('${escapeHtml(item.id)}');}" />
+            <button type="button" class="btn-outline" style="padding:0.38rem 0.65rem;" onclick="addPrecheckDocByName('${escapeHtml(item.id)}')">${escapeHtml(t('precheckAddDocBtn'))}</button>
+            <label class="btn-outline" style="padding:0.38rem 0.65rem; display:inline-flex; align-items:center; cursor:pointer; margin:0;">
+              ${escapeHtml(t('precheckChooseFilesBtn'))}
+              <input type="file" multiple style="display:none;" onchange="addPrecheckFilesFromInput('${escapeHtml(item.id)}', this)" />
+            </label>
+          </div>
+          <textarea id="precheckNoteInput_${escapeHtml(item.id)}" rows="2" maxlength="1000" placeholder="${escapeHtml(t('precheckNotePh'))}" style="width:100%; padding:0.42rem 0.6rem; border:1px solid var(--border); border-radius:6px; font-size:0.8rem; margin-bottom:0.5rem; resize:vertical;">${escapeHtml(USER_CASE_MAP[item.id]?.level2Precheck?.userNotes || '')}</textarea>
+          <button type="button" class="btn-primary" onclick="requestPrecheck('${item.id}')">${escapeHtml(t('toolPreBtn'))}</button>
+          ${renderLevel2PrecheckBannerHtml(USER_CASE_MAP[item.id])}
+        </div>
+
+        <details class="l2-guide-details">
+          <summary>${escapeHtml(t('l2GuideSummary'))}</summary>
+          <div class="l2-guide-body">
+            <div>
+              <h5>${escapeHtml(t('l2Portal'))}</h5>
+              <p><strong>${escapeHtml(l2.portale_riferimento)}</strong></p>
+            </div>
+            <div>
+              <h5>${escapeHtml(t('l2DD'))}</h5>
+              <ul>${l2.verifiche_preliminari.map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>
+            </div>
+            <div>
+              <h5>${escapeHtml(t('l2Tech'))}</h5>
+              <ul>${l2.allegati_tecnici.map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>
+            </div>
+            <div>
+              <h5>${escapeHtml(t('l2Time'))}</h5>
+              <p>${escapeHtml(l2.tempi_criticita)}</p>
+            </div>
+          </div>
+        </details>
 
         <div class="tools-grid">
           <div class="tool-box">
@@ -3368,92 +4200,11 @@
               ${escapeHtml(isAlertSaved ? t('toolAlertOn') : t('toolAlertOff'))}
             </button>
           </div>
-
-          <div class="tool-box" style="grid-column: 1 / -1;">
-            <strong>${escapeHtml(t('toolPreTitle'))}</strong>
-            <p style="color:var(--muted); margin-bottom:0.45rem;">${precheckInfoHtml}</p>
-            <div style="font-size:0.78rem; font-weight:700; color:var(--charcoal-dark);">${escapeHtml(t('precheckDocsTitle'))}</div>
-            <div class="l2-upload-chips">
-              ${(USER_CASE_MAP[item.id]?.uploadedDocuments || []).length
-                ? (USER_CASE_MAP[item.id].uploadedDocuments || []).map((docName, idx) => `
-                  <span class="l2-upload-chip">
-                    <span>${escapeHtml(docName)}</span>
-                    <button type="button" onclick="removePrecheckUploadDoc('${escapeHtml(item.id)}', ${idx})" aria-label="Remove document">&times;</button>
-                  </span>
-                `).join('')
-                : `<span style="font-size:0.75rem; color:var(--muted);">${escapeHtml(t('precheckNoDocsYet'))}</span>`}
-            </div>
-            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin:0.45rem 0;">
-              <input type="text" id="precheckDocName_${escapeHtml(item.id)}" maxlength="180" placeholder="${escapeHtml(t('precheckAddDocPh'))}" style="flex:1; min-width:190px; padding:0.4rem 0.55rem; border:1px solid var(--border); border-radius:6px; font-size:0.8rem;" onkeydown="if(event.key==='Enter'){event.preventDefault();addPrecheckDocByName('${escapeHtml(item.id)}');}" />
-              <button type="button" class="btn-outline" style="padding:0.38rem 0.65rem;" onclick="addPrecheckDocByName('${escapeHtml(item.id)}')">${escapeHtml(t('precheckAddDocBtn'))}</button>
-              <label class="btn-outline" style="padding:0.38rem 0.65rem; display:inline-flex; align-items:center; cursor:pointer; margin:0;">
-                ${escapeHtml(t('precheckChooseFilesBtn'))}
-                <input type="file" multiple style="display:none;" onchange="addPrecheckFilesFromInput('${escapeHtml(item.id)}', this)" />
-              </label>
-            </div>
-            <textarea id="precheckNoteInput_${escapeHtml(item.id)}" rows="2" maxlength="1000" placeholder="${escapeHtml(t('precheckNotePh'))}" style="width:100%; padding:0.42rem 0.6rem; border:1px solid var(--border); border-radius:6px; font-size:0.8rem; margin-bottom:0.5rem; resize:vertical;">${escapeHtml(USER_CASE_MAP[item.id]?.level2Precheck?.userNotes || '')}</textarea>
-            <button type="button" class="btn-primary" onclick="requestPrecheck('${item.id}')">${escapeHtml(t('toolPreBtn'))}</button>
-            ${renderLevel2PrecheckBannerHtml(USER_CASE_MAP[item.id])}
-          </div>
         </div>
 
         ${lastPrecheckBanner ? `<div class="inline-banner">${escapeHtml(lastPrecheckBanner)}</div>` : ''}
 
-        ${(() => {
-          const lc = getProcQuoteLifecycleState(item.id);
-          if (lc.isWaitingAdminRevert) {
-            return `
-              <div class="l2-escalate-card" style="background:#FFFBEB; border-color:#FDE68A; border-left-color:#D97706;">
-                <div style="flex:1; min-width:230px;">
-                  <strong style="display:block; font-size:0.88rem; color:#92400E; margin-bottom:0.2rem;">${escapeHtml(t('waitingAdminRevertTitle'))}</strong>
-                  <span style="font-size:0.8rem; color:#78350F;">${escapeHtml(t('l2EscalateLockedDesc'))}</span>
-                </div>
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-                  <button type="button" class="btn-outline" disabled style="opacity:0.65; cursor:not-allowed; border-color:#F59E0B; color:#92400E;">${escapeHtml(t('l2EscalateLockedBtn'))}</button>
-                  <button type="button" class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('l2EscalateViewStatusBtn'))}</button>
-                </div>
-              </div>
-            `;
-          }
-          if (lc.isAwaitingDecision) {
-            return `
-              <div class="l2-escalate-card" style="background:#EFF6FF; border-color:#93C5FD; border-left-color:#1D4ED8;">
-                <div style="flex:1; min-width:230px;">
-                  <strong style="display:block; font-size:0.88rem; color:#1E40AF; margin-bottom:0.2rem;">${escapeHtml(t('qReadyTitle'))}</strong>
-                  <span style="font-size:0.8rem; color:#1E3A8A;">${escapeHtml(t('awaitingDecisionLockDesc'))}</span>
-                </div>
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                  <button type="button" class="btn-primary" onclick="setModalTab(3)">${escapeHtml(t('l2EscalateViewStatusBtn'))}</button>
-                </div>
-              </div>
-            `;
-          }
-          if (lc.isApproved) {
-            return `
-              <div class="l2-escalate-card" style="background:#ECFDF5; border-color:#86EFAC; border-left-color:var(--green);">
-                <div style="flex:1; min-width:230px;">
-                  <strong style="display:block; font-size:0.88rem; color:#166534; margin-bottom:0.2rem;">${escapeHtml(t('approvedLockTitle'))}</strong>
-                  <span style="font-size:0.8rem; color:#14532D;">${escapeHtml(t('approvedLockDesc'))}</span>
-                </div>
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                  <button type="button" class="btn-outline" onclick="setModalTab(3)">${escapeHtml(t('cardLvl3BtnActive'))}</button>
-                </div>
-              </div>
-            `;
-          }
-          return `
-            <div class="l2-escalate-card">
-              <div style="flex:1; min-width:230px;">
-                <strong style="display:block; font-size:0.88rem; color:var(--charcoal-dark); margin-bottom:0.2rem;">${escapeHtml(t('l2EscalateTitle'))}</strong>
-                <span style="font-size:0.8rem; color:var(--muted);">${escapeHtml(t('l2EscalateDesc'))}</span>
-                ${lc.isRejected ? `<div style="font-size:0.76rem; color:#475569; margin-top:0.25rem; font-weight:600;">${escapeHtml(t('l2EscalateRejectedNote'))}</div>` : ''}
-              </div>
-              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                <button type="button" class="btn-primary" onclick="openEscalationModal('${item.id}')">${escapeHtml(t('btnEscalateL2ToL3'))}</button>
-              </div>
-            </div>
-          `;
-        })()}
+        ${renderTab2EscalationBlock(item)}
 
         <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
           <button class="btn-outline" onclick="setModalTab(3)">${escapeHtml(t('goLvl3From2'))}</button>
@@ -3468,6 +4219,37 @@
         ...l2.allegati_tecnici.map((a, idx) => ({ key: `a_${idx}`, label: `${t('techPrefix')} ${a}` })),
         ...item.livello_1.ordine_cronologico.map((s, idx) => ({ key: `s_${idx}`, label: `${t('stepPrefix')} ${idx + 1}: ${s}` }))
       ];
+    }
+
+    function getChecklistStepPreviewTitle(row, idx) {
+      let raw = String((row && row.label) || '').trim();
+      const prefixes = [t('ddPrefix'), t('techPrefix')];
+      for (const px of prefixes) {
+        if (px && raw.startsWith(px)) {
+          raw = raw.slice(px.length).trim();
+          break;
+        }
+      }
+      const stepPrefixEsc = t('stepPrefix').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      raw = raw.replace(new RegExp('^' + stepPrefixEsc + '\\s*\\d+\\s*:\\s*', 'i'), '').trim();
+      const colonIdx = raw.indexOf(':');
+      let shortTitle = (colonIdx > 3 && colonIdx <= 68) ? raw.slice(0, colonIdx).trim() : '';
+      if (!shortTitle) {
+        const parenIdx = raw.indexOf('(');
+        const dashIdx = raw.indexOf(' — ');
+        const cuts = [parenIdx, dashIdx].filter(n => n > 10 && n <= 64);
+        if (cuts.length) {
+          shortTitle = raw.slice(0, Math.min(...cuts)).trim();
+        } else {
+          const words = raw.split(/\s+/);
+          shortTitle = words.slice(0, 7).join(' ') + (words.length > 7 ? '...' : '');
+        }
+      }
+      const key = String((row && row.key) || '');
+      const category = key.startsWith('v_')
+        ? t('l2StepCatDD')
+        : (key.startsWith('a_') ? t('l2StepCatTech') : t('l2StepCatFiling'));
+      return { number: idx + 1, category, title: shortTitle };
     }
 
     function computeLevel2Snapshot(item) {
@@ -3601,6 +4383,38 @@
       const found = BASE_PRATICHE.find(p => p.id === procId);
       if (!found) return;
       const eff = getEffectiveProcedure(found);
+      const unlocked = hasLevel2Access(eff.id);
+      if (!unlocked) {
+        const checklistRows = getChecklistRowsForItem(eff);
+        const previewRows = checklistRows.slice(0, 2);
+        const remCount = Math.max(0, checklistRows.length - previewRows.length);
+        document.getElementById('l2StepsModalBadge').textContent = t('l2StepsModalBadge');
+        document.getElementById('l2StepsModalTitle').textContent = t('l2StepsModalHeading', eff.id, eff.titolo);
+        document.getElementById('l2StepsModalSub').textContent = t('l2StepsModalLockedTitle', checklistRows.length);
+        document.getElementById('l2StepsModalBody').innerHTML = `
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;">${escapeHtml(t('l2StepsModalLockedBody', remCount, checklistRows.length))}</p>
+          <div>
+            ${previewRows.map((row, idx) => {
+              const stInfo = getChecklistStepPreviewTitle(row, idx);
+              return `
+                <div class="l2-preview-step-row" style="cursor:default;">
+                  <span class="l2-preview-step-left">
+                    <span class="l2-preview-step-num">${String(stInfo.number).padStart(2, '0')}.</span>
+                    <span class="l2-preview-step-title">${escapeHtml(stInfo.title)}</span>
+                  </span>
+                  <span class="l2-preview-step-meta">${escapeHtml(stInfo.category)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="l2-preview-locked-summary" style="margin-top:0.65rem;">
+            <strong style="font-size:0.82rem; color:var(--charcoal-dark);">${escapeHtml(t('l2PreviewLockedCount', remCount, checklistRows.length))}</strong>
+            <button type="button" class="btn-primary" onclick="closeL2StepsInfoModal(); openLevel2UnlockModal('${escapeHtml(eff.id)}', 'checklist')">${escapeHtml(t('l2PreviewUnlockStepsBtn', checklistRows.length))}</button>
+          </div>
+        `;
+        document.getElementById('l2StepsInfoModal').style.display = 'flex';
+        return;
+      }
       const metrics = getCaseLevel2Metrics(eff);
       document.getElementById('l2StepsModalBadge').textContent = t('l2StepsModalBadge');
       document.getElementById('l2StepsModalTitle').textContent = t('l2StepsModalHeading', eff.id, eff.titolo);
@@ -4241,7 +5055,7 @@
         else if (isDeclined) headerText = t('qDeclinedTitle');
 
         return `
-          <div class="quote-status-card ${cardCls}" style="${isDeclined ? 'background:#F8FAFC;border-color:#CBD5E1;border-left:4px solid #64748B;' : ''}">
+          <div class="quote-status-card ${cardCls}" style="${isDeclined ? 'background:#F8FAFC;border-color:#CBD5E1;' : ''}">
             <div class="quote-ready-top">
               <div>
                 <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.35px; color:${isAccepted ? '#166534' : (isRevision ? '#9A3412' : (isDeclined ? '#475569' : '#1E40AF'))};">
@@ -5278,7 +6092,7 @@
         if (formEl) formEl.style.display = 'none';
         if (confEl) {
           confEl.innerHTML = `
-            <div class="section-block" style="background:#ECFDF5; border-color:#A7F3D0; border-left:4px solid var(--green);">
+            <div class="section-block" style="background:#ECFDF5; border-color:#A7F3D0;">
               <h4 style="color:#065F46;">${escapeHtml(t('quoteConfirmedTitle', refCode))}</h4>
               <p style="margin-bottom:0.4rem;">${escapeHtml(t('quoteConfirmedBody', eff.id, eff.titolo, payload.address))}</p>
               <p style="font-size:0.84rem;"><strong>${escapeHtml(t('quoteConfirmedRange', eff.livello_3.forbice_label, isSubscriber, disc, access.plan === 'pro'))}</strong></p>
@@ -5695,7 +6509,9 @@
       ENROLLED_PROCEDURES.clear();
       DOWNLOADED_TEMPLATES.clear();
       USER_CASE_MAP = {};
+      PENDING_UNLOCK_INTENT = null;
       catalogScope = 'all';
+      closeL2UnlockModal();
       closeAuthModal();
       updatePlanHeaderBanner();
       renderMyWorkspace();
@@ -5905,11 +6721,17 @@
             const eff = getEffectiveProcedure(found);
             const tab2Sub = hasLevel2Access(eff.id)
               ? t('tab2SubActive')
-              : t('tab2SubLocked', eff.livello_2.tariffa_singola_eur, eff.livello_2.piano_consigliato);
+              : t('tab2SubPreview');
             const subEl = document.getElementById('tab2SubLabel');
             if (subEl) subEl.textContent = tab2Sub;
           }
           setModalTab(currentModalTab);
+        }
+        if (PENDING_UNLOCK_INTENT) {
+          const intent = PENDING_UNLOCK_INTENT;
+          PENDING_UNLOCK_INTENT = null;
+          if (intent.mode === 'single') unlockSingleProcedure(intent.procId);
+          else if (intent.mode === 'base' || intent.mode === 'pro') activatePlan(intent.mode, true);
         }
       } catch (e) {
         console.warn('Cloud account sync issue:', e);
@@ -5967,6 +6789,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (document.getElementById('quoteAcceptedPopupModal')?.style.display === 'flex') { closeQuoteAcceptedPopup(); return; }
+      if (document.getElementById('l2UnlockModal')?.style.display === 'flex') { closeL2UnlockModal(); return; }
       if (document.getElementById('l2StepsInfoModal')?.style.display === 'flex') { closeL2StepsInfoModal(); return; }
       if (document.getElementById('escalationModal')?.style.display === 'flex') { closeEscalationModal(); return; }
       if (document.getElementById('detailModal')?.style.display === 'flex') { closeModal(); return; }

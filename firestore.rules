@@ -227,7 +227,7 @@ service cloud.firestore {
         && isValidUserPrivateProfile(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'providerId', 'updatedAt']);
-      allow delete: if isValidId(quoteId) && isVerifiedUser() && (isAdmin() || isOwner(existing().uid));
+      allow delete: if false;
     }
 
     // User subscription & checklist state
@@ -304,7 +304,7 @@ service cloud.firestore {
             )
           )
         );
-      allow delete: if false;
+      allow delete: if isValidId(quoteId) && isVerifiedUser() && (isAdmin() || isOwner(existing().uid));
     }
 
     // Global tariff overrides published by Admin

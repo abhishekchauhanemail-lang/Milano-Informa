@@ -1228,83 +1228,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-
-    function openAdminResetModal() {
-      const modal = document.getElementById('adminResetModal');
-      if (!modal) return;
-      document.getElementById('resetModalBadge').textContent = t('resetModalBadge');
-      document.getElementById('resetModalTitle').textContent = t('resetModalTitle');
-      document.getElementById('resetModalDesc').textContent = t('resetModalDesc');
-      document.getElementById('btnResetModalCancel').textContent = t('resetModalCancel');
-      document.getElementById('btnResetModalConfirm').textContent = t('resetModalConfirm');
-      document.getElementById('btnResetModalConfirm').disabled = false;
-      const errEl = document.getElementById('resetModalError');
-      errEl.style.display = 'none';
-      errEl.textContent = '';
-
-      const warnEl = document.getElementById('resetCloudNotice');
-      const gBtn = document.getElementById('btnResetModalGoogle');
-      if (!ADMIN_AUTH.isAdmin) {
-        warnEl.textContent = t('resetCloudWarn');
-        warnEl.style.display = 'block';
-        gBtn.textContent = t('btnGoogleAdmin');
-        gBtn.style.display = 'inline-flex';
-      } else {
-        warnEl.style.display = 'none';
-        gBtn.style.display = 'none';
-      }
-      modal.style.display = 'flex';
-    }
-
-    function closeAdminResetModal() {
-      const modal = document.getElementById('adminResetModal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    async function confirmAdminResetAll() {
-      if (!hasAdminAccess() || !window.FirebaseBridge) return;
-      const confirmBtn = document.getElementById('btnResetModalConfirm');
-      const errEl = document.getElementById('resetModalError');
-      errEl.style.display = 'none';
-      errEl.textContent = '';
-      confirmBtn.disabled = true;
-      confirmBtn.textContent = t('resetModalWorking');
-      try {
-        const res = await window.FirebaseBridge.clearAllAdminData();
-        CLOUD_QUOTE_RECORDS = [];
-        API_QUOTE_RECORDS = [];
-        QUOTE_RECORDS = [];
-        CLOUD_USER_RECORDS = [];
-        API_USER_RECORDS = [];
-        USER_RECORDS = [];
-        selectedQuoteDocId = '';
-        closeUserDrawer();
-        closeQuickQuoteModal();
-        backToQuotesList();
-        const qSearchEl = document.getElementById('quoteSearchInput');
-        if (qSearchEl) qSearchEl.value = '';
-        const uSearchEl = document.getElementById('userSearchInput');
-        if (uSearchEl) uSearchEl.value = '';
-        quoteFilter = 'all';
-        updateQuotesNavBadge();
-        renderUserDirectory();
-        renderQuotesList();
-        closeAdminResetModal();
-        await refreshUserDirectory();
-        await renderAdminQuotes();
-        showToast(
-          res.cloudCleared
-            ? t('resetSuccessCloud', res.quotesDeleted || 0, res.usersCleared || 0)
-            : t('resetSuccessLocal'),
-          !res.cloudCleared
-        );
-      } catch (err) {
-        errEl.textContent = err?.message || 'Unable to clear data.';
-        errEl.style.display = 'block';
-        confirmBtn.disabled = false;
-        confirmBtn.textContent = t('resetModalConfirm');
-      }
-    }
     .case-field {
       display: flex;
       flex-direction: column;
@@ -4801,6 +4724,83 @@
           QUOTE_LOAD_STATUS.cloudError = err?.message || 'Unable to subscribe to Firestore quote requests.';
           renderQuotesBanner();
         }
+      }
+    }
+
+    function openAdminResetModal() {
+      const modal = document.getElementById('adminResetModal');
+      if (!modal) return;
+      document.getElementById('resetModalBadge').textContent = t('resetModalBadge');
+      document.getElementById('resetModalTitle').textContent = t('resetModalTitle');
+      document.getElementById('resetModalDesc').textContent = t('resetModalDesc');
+      document.getElementById('btnResetModalCancel').textContent = t('resetModalCancel');
+      document.getElementById('btnResetModalConfirm').textContent = t('resetModalConfirm');
+      document.getElementById('btnResetModalConfirm').disabled = false;
+      const errEl = document.getElementById('resetModalError');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+
+      const warnEl = document.getElementById('resetCloudNotice');
+      const gBtn = document.getElementById('btnResetModalGoogle');
+      if (!ADMIN_AUTH.isAdmin) {
+        warnEl.textContent = t('resetCloudWarn');
+        warnEl.style.display = 'block';
+        gBtn.textContent = t('btnGoogleAdmin');
+        gBtn.style.display = 'inline-flex';
+      } else {
+        warnEl.style.display = 'none';
+        gBtn.style.display = 'none';
+      }
+      modal.style.display = 'flex';
+    }
+
+    function closeAdminResetModal() {
+      const modal = document.getElementById('adminResetModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    async function confirmAdminResetAll() {
+      if (!hasAdminAccess() || !window.FirebaseBridge) return;
+      const confirmBtn = document.getElementById('btnResetModalConfirm');
+      const errEl = document.getElementById('resetModalError');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = t('resetModalWorking');
+      try {
+        const res = await window.FirebaseBridge.clearAllAdminData();
+        CLOUD_QUOTE_RECORDS = [];
+        API_QUOTE_RECORDS = [];
+        QUOTE_RECORDS = [];
+        CLOUD_USER_RECORDS = [];
+        API_USER_RECORDS = [];
+        USER_RECORDS = [];
+        selectedQuoteDocId = '';
+        closeUserDrawer();
+        closeQuickQuoteModal();
+        backToQuotesList();
+        const qSearchEl = document.getElementById('quoteSearchInput');
+        if (qSearchEl) qSearchEl.value = '';
+        const uSearchEl = document.getElementById('userSearchInput');
+        if (uSearchEl) uSearchEl.value = '';
+        quoteFilter = 'all';
+        updateQuotesNavBadge();
+        renderUserDirectory();
+        renderQuotesList();
+        closeAdminResetModal();
+        await refreshUserDirectory();
+        await renderAdminQuotes();
+        showToast(
+          res.cloudCleared
+            ? t('resetSuccessCloud', res.quotesDeleted || 0, res.usersCleared || 0)
+            : t('resetSuccessLocal'),
+          !res.cloudCleared
+        );
+      } catch (err) {
+        errEl.textContent = err?.message || 'Unable to clear data.';
+        errEl.style.display = 'block';
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = t('resetModalConfirm');
       }
     }
 
